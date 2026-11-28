@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Label, Slider, SliderOutput, SliderThumb, SliderTrack } from "react-aria-components"
-import { ArrowRight, Check, Mail } from "lucide-react"
+import { ArrowRight, Check, Mail } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn, formatCompact } from "@/lib/utils"

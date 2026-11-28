@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

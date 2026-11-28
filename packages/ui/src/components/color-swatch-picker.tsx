@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { ColorSwatchPicker as AriaColorSwatchPicker, ColorSwatchPickerItem as AriaColorSwatchPickerItem, composeRenderProps, type ColorSwatchPickerItemProps as AriaItemProps, type ColorSwatchPickerProps as AriaColorSwatchPickerProps } from "react-aria-components"
-import { Check } from "lucide-react"
+import { Check } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { ColorSwatch } from "@/components/ui/color-swatch"
 

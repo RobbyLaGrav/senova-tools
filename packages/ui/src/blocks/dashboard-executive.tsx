@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, CircleAlert, Lightbulb, Sparkles, TrendingUp, Users } from "lucide-react"
+import { ArrowRight, AlertCircle as CircleAlert, Lightbulb, Sparkles, TrendingUp, Users } from "@/components/ui/icons"
 import { LineChart } from "@/components/ui/line-chart"
 import { DeltaBadge } from "@/components/ui/chart-card"
 import { Sparkline } from "@/components/ui/sparkline"

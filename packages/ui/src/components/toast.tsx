@@ -12,7 +12,7 @@ import {
   UNSTABLE_ToastRegion as AriaToastRegion,
   type QueuedToast,
 } from "react-aria-components"
-import { CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert, X } from "lucide-react"
+import { AlertCircle as CircleAlert, CircleCheck, Info, LoaderCircle, AlertTriangle as TriangleAlert, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export type ToastVariant = "default" | "success" | "error" | "warning" | "info" | "loading"

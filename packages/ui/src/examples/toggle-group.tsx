@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
 import type { Key } from "react-aria-components"
-import { AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, Grid2x2, Italic, List, Rows3, Strikethrough, Underline } from "lucide-react"
+import { AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, Grid2x2, Italic, List, Rows3, Strikethrough, Underline } from "@/components/ui/icons"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { Meta } from "@/lib/meta"
 

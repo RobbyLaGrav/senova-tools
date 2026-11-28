@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { BookOpen, Check, Droplets, Dumbbell, Flame, Footprints, Moon, Plus, Brain } from "lucide-react"
+import { BookOpen, Check, Droplets, Dumbbell, Flame, Footprints, Moon, Plus, Brain } from "@/components/ui/icons"
 import { Heatmap } from "@/components/ui/heatmap"
 import { Button } from "@/components/ui/button"
 import { ProgressCircle } from "@/components/ui/progress-circle"

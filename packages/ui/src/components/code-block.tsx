@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Tabs, TabList, Tab, TabPanel } from "react-aria-components"
-import { FileCode2, Terminal } from "lucide-react"
+import { FileCode as FileCode2, Terminal } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { CopyButton } from "@/components/ui/description-list"
 

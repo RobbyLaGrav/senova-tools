@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarDays, Flame, LayoutGrid, List, Plus, SlidersHorizontal } from "lucide-react"
+import { CalendarDays, Flame, LayoutGrid, List, Plus, SlidersHorizontal } from "@/components/ui/icons"
 import { Kanban, type KanbanColumn, type KanbanItem } from "@/components/ui/kanban"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading, Tab, TabList, TabPanel, Tabs } from "react-aria-components"
-import { ChevronRight, CreditCard, Package, RotateCcw, Truck } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { ChevronRight, CreditCard, Package, RotateCcw, Truck } from "@/components/ui/icons"
+import { type Icon as LucideIcon } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {

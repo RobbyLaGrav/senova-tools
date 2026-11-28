@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bold, CheckSquare, ChevronsLeft, Clock, Code, FileText, Heading1, Heading2, Image as ImageIcon, Italic, Link2, List, MessageSquare, MoreHorizontal, Plus, Quote, Search, Share, Star, Strikethrough, Table, Type } from "lucide-react"
+import { Bold, SquareCheck as CheckSquare, ChevronsLeft, Clock, Code, FileText, Heading1, Heading2, Image as ImageIcon, Italic, Link2, List, MessageSquare, MoreHorizontal, Plus, Quote, Search, Share, Star, Strikethrough, Table, Type } from "@/components/ui/icons"
 import { Tree, TreeItem } from "@/components/ui/tree"
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarToggle } from "@/components/ui/toolbar"
 import { Button } from "@/components/ui/button"

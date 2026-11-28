@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bike, Droplets, Dumbbell, Flame, Footprints, Heart, Moon, PersonStanding, Timer, Waves } from "lucide-react"
+import { Bike, Droplets, Dumbbell, Flame, Footprints, Heart, Moon, Accessibility as PersonStanding, Timer, Waves } from "@/components/ui/icons"
 import { BarChart } from "@/components/ui/bar-chart"
 import { AreaChart } from "@/components/ui/area-chart"
 import { Avatar } from "@/components/ui/avatar"

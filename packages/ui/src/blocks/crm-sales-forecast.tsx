@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Download, Target, TrendingUp } from "lucide-react"
+import { Download, Target, TrendingUp } from "@/components/ui/icons"
 import { BarChart } from "@/components/ui/bar-chart"
 import { ChartCard } from "@/components/ui/chart-card"
 import { Stat, StatGroup } from "@/components/ui/stat"

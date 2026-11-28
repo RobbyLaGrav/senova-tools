@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { Archive, Fingerprint, Trash2, UserX } from "lucide-react"
+import { Archive, Fingerprint, Trash2, UserX } from "@/components/ui/icons"
 import { HoldButton } from "@/components/ui/hold-button"
 import type { Meta } from "@/lib/meta"
 

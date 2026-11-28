@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AlarmClock, CircleCheck, CircleDot, Hourglass, Inbox, Mail, MessageCircle, Phone, Smile } from "lucide-react"
+import { AlarmClock, CircleCheck, CircleDot, Hourglass, Inbox, Mail, MessageCircle, Phone, Smile } from "@/components/ui/icons"
 import { Gauge } from "@/components/ui/gauge"
 import { LineChart } from "@/components/ui/line-chart"
 import { Tracker } from "@/components/ui/tracker"

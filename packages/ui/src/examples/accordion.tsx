@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CreditCard, Lock, RefreshCcw } from "lucide-react"
+import { CreditCard, Lock, RefreshCcw } from "@/components/ui/icons"
 import { Accordion, AccordionItem } from "@/components/ui/accordion"
 import type { Meta } from "@/lib/meta"
 

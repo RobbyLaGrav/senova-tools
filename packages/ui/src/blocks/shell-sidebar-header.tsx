@@ -2,25 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import {
-  Activity,
-  Bell,
-  BookOpen,
-  ChartColumn,
-  ChevronsUpDown,
-  CircleHelp,
-  FolderKanban,
-  GitBranch,
-  Globe,
-  LayoutDashboard,
-  LogOut,
-  MoreHorizontal,
-  Plus,
-  Rocket,
-  Settings,
-  Star,
-  User,
-} from "lucide-react"
+import { Activity, Bell, BookOpen, ChartColumn, ChevronsUpDown, CircleHelp, FolderKanban, GitBranch, Globe, LayoutDashboard, LogOut, MoreHorizontal, Plus, Rocket, Settings, Star, User } from "@/components/ui/icons"
 import {
   Sidebar,
   SidebarContent,

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, Clock, Gift, Leaf, Sparkles, Truck } from "lucide-react"
+import { ArrowRight, Clock, Gift, Leaf, Sparkles, Truck } from "@/components/ui/icons"
 import { Link } from "react-aria-components"
 import { Button, LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { RadioGroup, Radio } from "react-aria-components"
-import { Download, Heart, Image as ImageIcon, RefreshCw, Sparkles, Wand2 } from "lucide-react"
+import { Download, Heart, Image as ImageIcon, RefreshCw, Sparkles, Wand2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

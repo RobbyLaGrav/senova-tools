@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, ColorPicker as AriaColorPicker, ColorPickerStateContext, DialogTrigger, parseColor, type ColorPickerProps as AriaColorPickerProps } from "react-aria-components"
-import { ChevronDown, Pipette } from "lucide-react"
+import { ChevronDown, Pipette } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Popover } from "@/components/ui/popover"
 import { ColorArea } from "@/components/ui/color-area"

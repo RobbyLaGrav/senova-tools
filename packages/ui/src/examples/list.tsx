@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CreditCard, FileText, MoreHorizontal, ShieldCheck, Smartphone } from "lucide-react"
+import { CreditCard, FileText, MoreHorizontal, ShieldCheck, Smartphone } from "@/components/ui/icons"
 import { List, ListItem, ListIcon } from "@/components/ui/list"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

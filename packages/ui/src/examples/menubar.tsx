@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import type { Selection } from "react-aria-components"
-import { ClipboardPaste, Copy, FilePlus, FolderOpen, Printer, Redo2, Save, Scissors, Search, Undo2 } from "lucide-react"
+import { ClipboardPaste, Copy, FilePlus, FolderOpen, Printer, Redo2, Save, Scissors, Search, Undo2 } from "@/components/ui/icons"
 import {
   Menubar,
   MenubarContent,

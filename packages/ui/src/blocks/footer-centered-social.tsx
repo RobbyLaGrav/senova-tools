@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Mail, Rss } from "lucide-react"
+import { Mail, Rss } from "@/components/ui/icons"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import type { Meta } from "@/lib/meta"
 

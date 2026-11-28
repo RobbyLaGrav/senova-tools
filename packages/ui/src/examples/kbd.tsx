@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Search } from "lucide-react"
+import { Search } from "@/components/ui/icons"
 import { Kbd, KbdCombo } from "@/components/ui/kbd"
 import type { Meta } from "@/lib/meta"
 

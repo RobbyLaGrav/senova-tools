@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog, Heading, Modal, ModalOverlay } from "react-aria-components"
-import { ChevronLeft, ChevronRight, Download, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Download, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface LightboxItem {

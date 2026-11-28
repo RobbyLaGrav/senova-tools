@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Heart, LayoutGrid, Rows2, ShoppingBag, SlidersHorizontal, Star, X } from "lucide-react"
+import { Heart, LayoutGrid, Rows2, ShoppingBag, SlidersHorizontal, Star, X } from "@/components/ui/icons"
 import { Button as AriaButton, ToggleButton } from "react-aria-components"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

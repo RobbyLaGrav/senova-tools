@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { PartyPopper, Rocket, Sparkles } from "lucide-react"
+import { PartyPopper, Rocket, Sparkles } from "@/components/ui/icons"
 import { ConfettiButton, fire, fireworks, sideCannons } from "@/components/ui/confetti"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

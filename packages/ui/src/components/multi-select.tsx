@@ -14,7 +14,7 @@ import {
   type ValidationResult,
   useFilter,
 } from "react-aria-components"
-import { ChevronsUpDown, SearchX, X } from "lucide-react"
+import { ChevronsUpDown, SearchX, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/field"
 import { PopoverSurface } from "@/components/ui/popover"

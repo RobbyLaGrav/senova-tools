@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { ChevronLeft, ChevronRight, Lock, Plus, RotateCw, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Lock, Plus, RotateCw, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface BrowserFrameProps extends React.ComponentProps<"div"> {

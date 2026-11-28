@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { CalendarClock, FileText, GitMerge, GitPullRequestArrow, Rocket, Save, Send, Trash2 } from "lucide-react"
+import { CalendarClock, FileText, GitMerge, GitPullRequestArrow, Rocket, Save, Send, Trash2 } from "@/components/ui/icons"
 import { SplitButton } from "@/components/ui/split-button"
 import type { Meta } from "@/lib/meta"
 

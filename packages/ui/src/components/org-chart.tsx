@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Avatar, type AvatarProps } from "@/components/ui/avatar"
 

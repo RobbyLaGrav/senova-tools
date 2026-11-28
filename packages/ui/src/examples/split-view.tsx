@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Archive, Inbox, Reply, Star } from "lucide-react"
+import { Archive, Inbox, Reply, Star } from "@/components/ui/icons"
 import { SplitView, SplitViewBackButton, SplitViewDetail, SplitViewEmpty, SplitViewList } from "@/components/ui/split-view"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

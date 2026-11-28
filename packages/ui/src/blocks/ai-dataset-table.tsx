@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Download, FlaskConical, Minus, Play } from "lucide-react"
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Download, Flask as FlaskConical, Minus, Play } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

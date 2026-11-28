@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Copy, Download, Minus, Plus, Share2, Trash2 } from "lucide-react"
+import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Copy, Download, Minus, Plus, Share2, Trash2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/ui/button-group"
 import type { Meta } from "@/lib/meta"

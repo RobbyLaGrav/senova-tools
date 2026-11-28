@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { CheckboxButton, CheckboxField, composeRenderProps, type CheckboxFieldProps } from "react-aria-components"
-import { Check, Minus } from "lucide-react"
+import { Check, Minus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError } from "@/components/ui/field"
 

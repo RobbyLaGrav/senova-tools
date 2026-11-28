@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Archive, Trash2 } from "lucide-react"
+import { Archive, Trash2 } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

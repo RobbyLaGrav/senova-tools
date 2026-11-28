@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Minus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const statVariants = cva("relative flex flex-col overflow-hidden", {

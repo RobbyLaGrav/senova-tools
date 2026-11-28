@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { Check, Copy, Download, FileArchive, FileImage, FileText, Mail } from "lucide-react"
+import { Check, Copy, Download, FileArchive, FileImage, FileText, Mail } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
 import { cn } from "@/lib/utils"

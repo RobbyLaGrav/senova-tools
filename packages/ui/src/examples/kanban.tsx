@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { CalendarClock, Plus } from "lucide-react"
+import { CalendarClock, Plus } from "@/components/ui/icons"
 import { Kanban, type KanbanColumn } from "@/components/ui/kanban"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

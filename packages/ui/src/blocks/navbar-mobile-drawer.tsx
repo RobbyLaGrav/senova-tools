@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog, DialogTrigger, Heading, Modal, ModalOverlay } from "react-aria-components"
-import { ArrowUpRight, X } from "lucide-react"
+import { ArrowUpRight, X } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
 

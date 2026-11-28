@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { Compass, Feather, Handshake, Hourglass } from "lucide-react"
+import { Compass, Feather, Handshake, Hourglass } from "@/components/ui/icons"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Calendar, Camera, Compass, FileText, Folder, Mail, MessageCircle, Music, Settings, Trash2 } from "lucide-react"
+import { Calendar, Camera, Compass, FileText, Folder, Mail, MessageCircle, Music, Settings, Trash2 } from "@/components/ui/icons"
 import { Dock, DockItem, DockSeparator } from "@/components/ui/dock"
 import type { Meta } from "@/lib/meta"
 

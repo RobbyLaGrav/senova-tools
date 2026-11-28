@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { MoreHorizontal, Plus, RotateCw } from "lucide-react"
+import { MoreHorizontal, Plus, RotateCw } from "@/components/ui/icons"
 import { ChartCard } from "@/components/ui/chart-card"
 import { LineChart } from "@/components/ui/line-chart"
 import { RadarChart } from "@/components/ui/radar-chart"

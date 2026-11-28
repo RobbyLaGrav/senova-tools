@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Check, Copy, CreditCard, Gift, MapPin, Package, Plus, Truck } from "lucide-react"
+import { Check, Copy, CreditCard, Gift, MapPin, Package, Plus, Truck } from "@/components/ui/icons"
 import { Stepper } from "@/components/ui/stepper"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

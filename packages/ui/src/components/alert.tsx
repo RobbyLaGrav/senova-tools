@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { AlertTriangle, CheckCircle2, Info, OctagonAlert, X, CircleDot } from "lucide-react"
+import { AlertTriangle, CheckCircle2, Info, OctagonAlert, X, CircleDot } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const alertVariants = cva("relative flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-sm", {

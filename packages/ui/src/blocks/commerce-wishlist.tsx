@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bell, BellRing, Check, Heart, Lock, Share2, ShoppingBag, TrendingDown, X } from "lucide-react"
+import { Bell, BellRing, Check, Heart, Lock, Share2, ShoppingBag, TrendingDown, X } from "@/components/ui/icons"
 import { ToggleButton } from "react-aria-components"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

@@ -13,7 +13,7 @@ import {
   type DropPosition,
   type Key,
 } from "react-aria-components"
-import { GripVertical } from "lucide-react"
+import { GripVertical } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export type KanbanTone = "neutral" | "info" | "primary" | "warning" | "success" | "destructive" | "violet"

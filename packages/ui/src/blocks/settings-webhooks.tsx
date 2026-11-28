@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Form } from "react-aria-components"
-import { Eye, EyeOff, Plus, RotateCw, Send, Webhook } from "lucide-react"
+import { Eye, EyeOff, Plus, RotateCw, Send, Webhook } from "@/components/ui/icons"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { TextField } from "@/components/ui/text-field"
 import { CheckboxGroup } from "@/components/ui/checkbox-group"

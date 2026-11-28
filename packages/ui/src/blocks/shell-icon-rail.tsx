@@ -3,26 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import {
-  Bell,
-  CircleDashed,
-  CircleDot,
-  CircleCheck,
-  Circle,
-  Inbox,
-  Layers,
-  ListTodo,
-  Plus,
-  RefreshCw,
-  Search,
-  Settings,
-  SignalHigh,
-  SignalLow,
-  SignalMedium,
-  SlidersHorizontal,
-  SquarePen,
-  TriangleAlert,
-} from "lucide-react"
+import { Bell, CircleDashed, CircleDot, CircleCheck, Circle, Inbox, Layers, ListTodo, Plus, RefreshCw, Search, Settings, Signal as SignalHigh, Signal as SignalLow, Signal as SignalMedium, SlidersHorizontal, SquarePen, AlertTriangle as TriangleAlert } from "@/components/ui/icons"
 import { NavRail, NavRailContent, NavRailFooter, NavRailHeader, NavRailItem, NavRailSeparator } from "@/components/ui/nav-rail"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

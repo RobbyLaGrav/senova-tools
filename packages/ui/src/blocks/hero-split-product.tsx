@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, Check, CircleDashed, CircleDot, CircleCheck, Inbox, Layers, Search, Settings2, Zap } from "lucide-react"
+import { ArrowRight, Check, CircleDashed, CircleDot, CircleCheck, Inbox, Layers, Search, Settings2, Zap } from "@/components/ui/icons"
 import { Button as AriaButton } from "react-aria-components"
 import { LinkButton } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"

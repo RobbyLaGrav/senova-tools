@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AlertCircle, Check, Database, FileText, Globe, RefreshCw, Search, Trash2 } from "lucide-react"
+import { AlertCircle, Check, Database, FileText, Globe, RefreshCw, Search, Trash2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { FileUpload } from "@/components/ui/file-upload"
 import { FileIcon } from "@/components/ui/file-item"

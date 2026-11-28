@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Copy, Filter, Lock, MoreHorizontal, Pin, Plus, Search, Send, Trash2, Users, Zap } from "lucide-react"
+import { Copy, Filter, Lock, MoreHorizontal, Pin, Plus, Search, Send, Trash2, Users, Zap } from "@/components/ui/icons"
 import { Sparkline } from "@/components/ui/stat"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

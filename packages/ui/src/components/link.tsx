@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Link as AriaLink, composeRenderProps, type LinkProps as AriaLinkProps } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const linkVariants = cva(

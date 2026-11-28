@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Building2, CircleDot, Download, Inbox, LayoutDashboard, ListChecks, Mail, Plus, Settings, Tag as TagIcon, Trash2, UserPlus, Users, Workflow } from "lucide-react"
+import { Building2, CircleDot, Download, Inbox, LayoutDashboard, ListChecks, Mail, Plus, Settings, Tag as TagIcon, Trash2, UserPlus, Users, Workflow } from "@/components/ui/icons"
 import { AppShell, AppShellSearch } from "@/components/ui/app-shell"
 import { SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
 import { PageHeader } from "@/components/ui/page-header"

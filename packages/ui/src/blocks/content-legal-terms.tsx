@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Download, Printer, Sparkles } from "lucide-react"
+import { Download, Printer, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { TableOfContents } from "@/components/ui/table-of-contents"

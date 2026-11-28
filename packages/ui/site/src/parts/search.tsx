@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Autocomplete, Dialog, Input, Menu, MenuItem, Modal, ModalOverlay, SearchField, useFilter, Header, MenuSection, Collection } from "react-aria-components"
-import { Search, Box, LayoutTemplate } from "lucide-react"
+import { Search, Box, LayoutTemplate } from "@/components/ui/icons"
 import { components, blocks } from "@site/registry"
 import { navigate } from "@site/router"
 

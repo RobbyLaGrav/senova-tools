@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Ruler } from "lucide-react"
+import { Ruler } from "@/components/ui/icons"
 import { NumberField } from "@/components/ui/number-field"
 import type { Meta } from "@/lib/meta"
 

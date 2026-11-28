@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Star } from "lucide-react"
+import { Star } from "@/components/ui/icons"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

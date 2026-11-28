@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { GitBranch, GitCommitHorizontal } from "lucide-react"
+import { GitBranch, GitCommit as GitCommitHorizontal } from "@/components/ui/icons"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Badge } from "@/components/ui/badge"
 import type { Meta } from "@/lib/meta"

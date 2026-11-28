@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { BellOff, Flag, Link2, MoreHorizontal, Share, Trash2 } from "lucide-react"
+import { BellOff, Flag, Link2, MoreHorizontal, Share, Trash2 } from "@/components/ui/icons"
 import { ActionSheet, ActionSheetTrigger } from "@/components/ui/action-sheet"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

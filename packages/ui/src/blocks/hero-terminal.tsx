@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { ArrowRight, Check, Copy, Star } from "lucide-react"
+import { ArrowRight, Check, Copy, Star } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"

@@ -11,7 +11,7 @@ import {
   ToggleButtonGroup,
   type Key,
 } from "react-aria-components"
-import { Apple, Car, Clock, Flag, Heart, Lightbulb, PawPrint, Search, Smile, Trophy } from "lucide-react"
+import { Apple, Car, Clock, Flag, Heart, Lightbulb, PawPrint, Search, Smile, Trophy } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface Emoji {

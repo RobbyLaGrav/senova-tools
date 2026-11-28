@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CheckCircle2, Inbox, Pencil, RefreshCw } from "lucide-react"
+import { CheckCircle2, Inbox, Pencil, RefreshCw } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useInterval } from "@/hooks/use-interval"

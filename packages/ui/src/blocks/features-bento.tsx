@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CreditCard, Globe, Receipt, ShieldCheck } from "lucide-react"
+import { CreditCard, Globe, Receipt, ShieldCheck } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

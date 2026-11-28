@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { DialogTrigger, Input as AriaInput, TextField as AriaTextField } from "react-aria-components"
-import { CircleAlert, TriangleAlert } from "lucide-react"
+import { AlertCircle as CircleAlert, AlertTriangle as TriangleAlert } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { DialogContent, DialogDescription, DialogFooter, DialogTitle, type DialogContentProps } from "@/components/ui/dialog"

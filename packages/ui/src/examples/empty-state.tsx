@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Inbox, Plus, SearchX, Upload, Users } from "lucide-react"
+import { Inbox, Plus, SearchX, Upload, Users } from "@/components/ui/icons"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

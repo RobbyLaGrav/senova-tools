@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Menu, MenuItem, MenuTrigger, Text, type Key, type ButtonProps as AriaButtonProps } from "react-aria-components"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { PopoverSurface } from "@/components/ui/popover"

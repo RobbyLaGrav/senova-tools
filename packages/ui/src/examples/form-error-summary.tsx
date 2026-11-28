@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { CheckCircle2 } from "lucide-react"
+import { CheckCircle2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Form, FormActions, FormGrid } from "@/components/ui/form"
 import { FormErrorSummary, type FormError } from "@/components/ui/form-error-summary"

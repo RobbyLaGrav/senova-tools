@@ -13,7 +13,7 @@ import {
   type Key,
   type ModalOverlayProps,
 } from "react-aria-components"
-import { CornerDownLeft, Search, SearchX } from "lucide-react"
+import { CornerDownLeft, Search, SearchX } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { overlayStyles } from "@/components/ui/dialog"
 import { Menu, MenuItem, MenuSection, MenuSeparator, type MenuItemProps, type MenuSectionProps } from "@/components/ui/menu"

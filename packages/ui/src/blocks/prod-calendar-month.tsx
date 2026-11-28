@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { CalendarPlus, Clock, MapPin, Plus, Users, Video } from "lucide-react"
+import { CalendarPlus, Clock, MapPin, Plus, Users, Video } from "@/components/ui/icons"
 import { CalendarView, eventToneClasses, type CalendarEvent, type EventTone } from "@/components/ui/calendar-view"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"

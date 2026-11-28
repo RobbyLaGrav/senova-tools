@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Monitor, Moon, Smartphone, Tablet, Zap } from "lucide-react"
+import { Monitor, Moon, Smartphone, Tablet, Zap } from "@/components/ui/icons"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

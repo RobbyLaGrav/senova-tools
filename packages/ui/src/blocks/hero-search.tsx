@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, SearchField, Input as AriaInput } from "react-aria-components"
-import { ArrowRight, BookOpen, Box, CornerDownLeft, LayoutTemplate, Palette, Puzzle, Search, Type, X } from "lucide-react"
+import { ArrowRight, BookOpen, Box, CornerDownLeft, LayoutTemplate, Palette, Puzzle, Search, Type, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 

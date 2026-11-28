@@ -2,23 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import {
-  ArrowDownLeft,
-  ArrowUpRight,
-  Bell,
-  ChartPie,
-  Coffee,
-  CreditCard,
-  House,
-  Plus,
-  Repeat,
-  Send,
-  ShoppingBag,
-  Snowflake,
-  Train,
-  User,
-  Wallet,
-} from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight, Bell, PieChart as ChartPie, Coffee, CreditCard, Home as House, Plus, Repeat, Send, ShoppingBag, Snowflake, Train, User, Wallet } from "@/components/ui/icons"
 import { BottomNav, type BottomNavItem } from "@/components/ui/bottom-nav"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

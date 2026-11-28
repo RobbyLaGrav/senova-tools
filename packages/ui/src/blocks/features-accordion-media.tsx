@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading, type Key } from "react-aria-components"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 

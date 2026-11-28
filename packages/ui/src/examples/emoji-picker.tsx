@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Dialog, DialogTrigger, Popover } from "react-aria-components"
-import { SmilePlus } from "lucide-react"
+import { SmilePlus } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { EmojiPicker } from "@/components/ui/emoji-picker"

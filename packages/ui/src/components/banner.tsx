@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ArrowRight, X } from "lucide-react"
+import { ArrowRight, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const bannerVariants = cva("relative flex w-full items-center justify-center gap-x-3 gap-y-1 px-10 py-2.5 text-sm", {

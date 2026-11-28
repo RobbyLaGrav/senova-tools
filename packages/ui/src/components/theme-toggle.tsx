@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { SelectionIndicator, ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components"
-import { Monitor, Moon, Sun } from "lucide-react"
+import { Monitor, Moon, Sun } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export type Theme = "light" | "dark" | "system"

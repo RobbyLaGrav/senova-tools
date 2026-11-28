@@ -113,7 +113,7 @@ const themeCss = readFileSync(src("styles", "theme.css"), "utf8")
 writeFileSync(join(outR, "theme.json"), JSON.stringify({
   $schema: "https://ui.shadcn.com/schema/registry-item.json", name: "theme", type: "registry:style", title: "Senova theme",
   description: "Senova UI design tokens: colours (light + dark), radius, shadows, fonts and motion keyframes.",
-  dependencies: ["react-aria-components", "lucide-react", "class-variance-authority", "clsx", "tailwind-merge"],
+  dependencies: ["react-aria-components", "class-variance-authority", "clsx", "tailwind-merge"],
   registryDependencies: [`${R}/utils.json`],
   files: [{ path: "styles/senova.css", type: "registry:file", target: "styles/senova.css", content: themeCss }],
   docs: `Add @import "./styles/senova.css"; after @import "tailwindcss"; in your global CSS.`,
@@ -163,6 +163,11 @@ const full = intro + "\n" + items.map((i) => {
   return `\n---\n\n## ${i.meta.title} (\`${i.name}\`, ${i.meta.category})\n\n${i.meta.description}\n\n${i.meta.agent ? `**When to use:** ${i.meta.agent}\n\n` : ""}Install: \`npx shadcn@latest add ${R}/${i.name}.json\`\nImport: \`import { ${i.exports.filter((e) => /^[A-Zu]/.test(e)).slice(0, 8).join(", ")} } from "${imp}"\`\n\n\`\`\`tsx\n${stripHeader(shipCode(i.kind === "block" ? i.code : i.example ?? i.code)).trim()}\n\`\`\`\n`
 }).join("")
 writeFileSync(join(root, "public", "llms-full.txt"), full)
+
+// site metadata (lets the docs site code-split: components load only when shown)
+const siteMeta = { examples: Object.fromEntries(items.filter((i) => i.kind !== "block" && i.example).map((i) => [i.name, i.meta])), blocks: Object.fromEntries(blocks.map((i) => [i.name, i.meta])) }
+mkdirSync(join(root, "site", "src", "generated"), { recursive: true })
+writeFileSync(join(root, "site", "src", "generated", "meta.json"), JSON.stringify(siteMeta))
 
 // src/index.ts barrel (components + hooks). Name clashes keep the first export.
 const seen = new Set<string>()

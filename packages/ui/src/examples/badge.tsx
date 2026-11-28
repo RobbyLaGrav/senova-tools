@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Check, Zap } from "lucide-react"
+import { Check, Zap } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import type { Meta } from "@/lib/meta"
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, BarChart3, Bell, Compass, Home, LineChart, Search, Users } from "lucide-react"
+import { ArrowRight, BarChart3, Bell, Compass, Home, LineChart, Search, Users } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"

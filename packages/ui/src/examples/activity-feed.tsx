@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { ArrowRight, MessageSquare, Paperclip, Trophy, UserPlus } from "lucide-react"
+import { ArrowRight, MessageSquare, Paperclip, Trophy, UserPlus } from "@/components/ui/icons"
 import { ActivityFeed, type Activity } from "@/components/ui/activity-feed"
 import { Badge } from "@/components/ui/badge"
 import type { Meta } from "@/lib/meta"

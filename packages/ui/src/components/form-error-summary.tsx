@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CircleAlert } from "lucide-react"
+import { AlertCircle as CircleAlert } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface FormError {

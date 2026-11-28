@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CreditCard, LogIn, Pause, Play, ShoppingCart, TriangleAlert, UserPlus, Zap } from "lucide-react"
+import { CreditCard, LogIn, Pause, Play, ShoppingCart, AlertTriangle as TriangleAlert, UserPlus, Zap } from "@/components/ui/icons"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Sparkline } from "@/components/ui/sparkline"
 import { Button } from "@/components/ui/button"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowDownAZ, Calendar, Heart, LayoutGrid, Mail, MapPin, MessageSquare, MoreHorizontal, Phone, Plus, Rows3 } from "lucide-react"
+import { SortAsc as ArrowDownAZ, Calendar, Heart, LayoutGrid, Mail, MapPin, MessageSquare, MoreHorizontal, Phone, Plus, Rows3 } from "@/components/ui/icons"
 import { ToggleButton } from "react-aria-components"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

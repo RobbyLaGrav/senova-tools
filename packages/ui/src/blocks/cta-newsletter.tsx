@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form, TextField } from "react-aria-components"
-import { CircleCheck, Mail } from "lucide-react"
+import { CircleCheck, Mail } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { FieldError, Label } from "@/components/ui/field"

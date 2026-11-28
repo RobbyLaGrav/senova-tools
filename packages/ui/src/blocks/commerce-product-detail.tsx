@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Check, ChevronRight, Heart, Leaf, Package, RotateCcw, Ruler, ShieldCheck, ShoppingBag, Truck } from "lucide-react"
+import { Check, ChevronRight, Heart, Leaf, Package, RotateCcw, Ruler, ShieldCheck, ShoppingBag, Truck } from "@/components/ui/icons"
 import { Radio, RadioGroup, Button as AriaButton, ToggleButton } from "react-aria-components"
 import { Accordion, AccordionItem } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"

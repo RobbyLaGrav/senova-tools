@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Check, CreditCard, Download, Mail, Pencil, Sparkles } from "lucide-react"
+import { Check, CreditCard, Download, Mail, Pencil, Sparkles } from "@/components/ui/icons"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogBody } from "@/components/ui/dialog"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

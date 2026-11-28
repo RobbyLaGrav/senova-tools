@@ -15,7 +15,7 @@ import {
   type BreadcrumbProps as AriaBreadcrumbProps,
   type LinkProps as AriaLinkProps,
 } from "react-aria-components"
-import { ChevronRight, MoreHorizontal } from "lucide-react"
+import { ChevronRight, MoreHorizontal } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { PopoverSurface } from "@/components/ui/popover"
 import { itemStyles } from "@/components/ui/list-box"

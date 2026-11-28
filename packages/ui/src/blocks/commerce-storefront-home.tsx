@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, Heart, Leaf, Menu as MenuIcon, RotateCcw, Search, ShieldCheck, ShoppingBag, Star, Truck, User } from "lucide-react"
+import { ArrowRight, Heart, Leaf, Menu as MenuIcon, RotateCcw, Search, ShieldCheck, ShoppingBag, Star, Truck, User } from "@/components/ui/icons"
 import { Link, ToggleButton } from "react-aria-components"
 import { Badge } from "@/components/ui/badge"
 import { Button, LinkButton } from "@/components/ui/button"

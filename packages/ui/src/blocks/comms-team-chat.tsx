@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { DialogTrigger } from "react-aria-components"
-import { AtSign, Bold, ChevronDown, Hash, Headphones, Italic, Lock, MessageSquare, Paperclip, Plus, Search, SendHorizontal, Smile, SmilePlus, Users, X } from "lucide-react"
+import { AtSign, Bold, ChevronDown, Hash, Headphones, Italic, Lock, MessageSquare, Paperclip, Plus, Search, SendHorizontal, Smile, SmilePlus, Users, X } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { CheckCircle2, ShieldCheck } from "lucide-react"
+import { CheckCircle2, ShieldCheck } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { OtpField } from "@/components/ui/otp-field"
 import type { Meta } from "@/lib/meta"

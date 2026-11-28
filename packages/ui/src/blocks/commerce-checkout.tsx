@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ChevronDown, CreditCard, Lock, Package, ShieldCheck, Store, Truck, Zap } from "lucide-react"
+import { ChevronDown, CreditCard, Lock, Package, ShieldCheck, Store, Truck, Zap } from "@/components/ui/icons"
 import { Disclosure, DisclosurePanel, Button as AriaButton, Heading } from "react-aria-components"
 import { AppleIcon, GoogleIcon } from "@/components/ui/brand-icons"
 import { Badge } from "@/components/ui/badge"

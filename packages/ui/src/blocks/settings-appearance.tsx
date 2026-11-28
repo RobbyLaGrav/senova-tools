@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Radio, RadioGroup, type Color } from "react-aria-components"
-import { Check, Inbox, LayoutDashboard, Monitor, Moon, Search, Settings, Sun, Users } from "lucide-react"
+import { Check, Inbox, LayoutDashboard, Monitor, Moon, Search, Settings, Sun, Users } from "@/components/ui/icons"
 import { ColorSwatchPicker, ColorSwatchPickerItem } from "@/components/ui/color-swatch-picker"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Slider } from "@/components/ui/slider"

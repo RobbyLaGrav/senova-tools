@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, MessageCircle } from "lucide-react"
+import { ArrowRight, MessageCircle } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

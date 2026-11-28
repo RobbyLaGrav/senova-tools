@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Dialog, Heading, OverlayArrow, Popover as AriaPopover, type Placement } from "react-aria-components"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { popoverSurface } from "@/components/ui/popover"

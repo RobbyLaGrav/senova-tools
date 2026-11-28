@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Mic, Music } from "lucide-react"
+import { Mic, Music } from "@/components/ui/icons"
 import { AudioPlayer } from "@/components/ui/audio-player"
 import type { Meta } from "@/lib/meta"
 

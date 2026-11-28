@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { BadgeCheck, Heart, MessageCircle, Repeat2, ThumbsUp } from "lucide-react"
+import { BadgeCheck, Heart, MessageCircle, Repeat2, ThumbsUp } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import type { Meta } from "@/lib/meta"

@@ -25,7 +25,7 @@ import {
   type CellProps as AriaCellProps,
   type ResizableTableContainerProps,
 } from "react-aria-components"
-import { ArrowDown, ArrowUp, ChevronsUpDown, Check, Minus, GripVertical } from "lucide-react"
+import { ArrowDown, ArrowUp, ChevronsUpDown, Check, Minus, GripVertical } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 type Density = "default" | "dense"

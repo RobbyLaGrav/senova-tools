@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Quote } from "lucide-react"
+import { Quote } from "@/components/ui/icons"
 import { Carousel } from "@/components/ui/carousel"
 import type { Meta } from "@/lib/meta"
 

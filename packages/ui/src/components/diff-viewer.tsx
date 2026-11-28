@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { ToggleButtonGroup, ToggleButton, Button as AriaButton } from "react-aria-components"
-import { ChevronsUpDown, FileDiff } from "lucide-react"
+import { ChevronsUpDown, FileDiff } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { tokenize, tokenLines, TokenLine, type CodeLanguage, type Token } from "@/components/ui/code-block"
 

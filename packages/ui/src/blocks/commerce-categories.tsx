@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "@/components/ui/icons"
 import { Link } from "react-aria-components"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"

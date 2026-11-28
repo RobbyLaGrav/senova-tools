@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { CalendarPlus, Check, Clock, MapPin, Play, Video } from "lucide-react"
+import { CalendarPlus, Check, Clock, MapPin, Play, Video } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Countdown } from "@/components/ui/countdown"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Minus, Plus } from "lucide-react"
+import { Minus, Plus } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import type { Meta } from "@/lib/meta"

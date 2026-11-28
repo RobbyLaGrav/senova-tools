@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Package, RotateCcw, ShoppingBag, Star, Store, Truck } from "lucide-react"
+import { Package, RotateCcw, ShoppingBag, Star, Store, Truck } from "@/components/ui/icons"
 import { Stat } from "@/components/ui/stat"
 import { Sparkline } from "@/components/ui/sparkline"
 import { FunnelChart } from "@/components/ui/funnel-chart"

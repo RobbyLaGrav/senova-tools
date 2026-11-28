@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import { Button as AriaButton, Disclosure, DisclosurePanel, Heading } from "react-aria-components"
-import { ChevronDown, ChevronRight, Globe } from "lucide-react"
+import { ChevronDown, ChevronRight, Globe } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {

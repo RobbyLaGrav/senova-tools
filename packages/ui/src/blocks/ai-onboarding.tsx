@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowLeft, ArrowRight, Calendar, Check, FolderOpen, Mail, MessageSquare, Plug, Sparkles, UserRound } from "lucide-react"
+import { ArrowLeft, ArrowRight, Calendar, Check, FolderOpen, Mail, MessageSquare, Plug, Sparkles, UserRound } from "@/components/ui/icons"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { Button } from "@/components/ui/button"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"

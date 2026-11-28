@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { BarChart3, CalendarDays, CreditCard, Mail, MessageSquare, Users } from "lucide-react"
+import { BarChart3, CalendarDays, CreditCard, Mail, MessageSquare, Users } from "@/components/ui/icons"
 import { CheckboxCard, CheckboxCards } from "@/components/ui/checkbox-cards"
 import type { Meta } from "@/lib/meta"
 

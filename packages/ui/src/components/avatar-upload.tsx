@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, DropZone, FileTrigger, isFileDropItem, type DropZoneProps } from "react-aria-components"
-import { Camera, Trash2 } from "lucide-react"
+import { Camera, Trash2 } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { colorFor, initials } from "@/components/ui/avatar"

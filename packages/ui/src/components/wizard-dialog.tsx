@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { DialogTrigger, Form, OverlayTriggerStateContext } from "react-aria-components"
-import { Check } from "lucide-react"
+import { Check } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle, type DialogContentProps } from "@/components/ui/dialog"

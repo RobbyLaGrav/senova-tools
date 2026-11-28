@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Activity, Boxes, Cpu, GitMerge, Network, ShieldHalf } from "lucide-react"
+import { Activity, Boxes, Cpu, GitMerge, Network, ShieldHalf } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ChevronLeft, ChevronRight, Copy, Plus, Send, Trash2 } from "lucide-react"
+import { ChevronLeft, ChevronRight, Copy, Plus, Send, Trash2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectItem } from "@/components/ui/select"

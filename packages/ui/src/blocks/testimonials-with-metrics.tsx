@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import { Tab, TabList, TabPanel, Tabs } from "react-aria-components"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

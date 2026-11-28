@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog as AriaDialog, Modal, ModalOverlay } from "react-aria-components"
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Info, Menu as MenuIcon, Pencil, Search, ThumbsDown, ThumbsUp, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Info, Menu as MenuIcon, Pencil, Search, ThumbsDown, ThumbsUp, X } from "@/components/ui/icons"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { TableOfContents } from "@/components/ui/table-of-contents"
 import { Breadcrumbs } from "@/components/ui/breadcrumbs"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Link as AriaLink } from "react-aria-components"
-import { ArrowLeft, Bookmark, Heart, Link2 } from "lucide-react"
+import { ArrowLeft, Bookmark, Heart, Link2 } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"

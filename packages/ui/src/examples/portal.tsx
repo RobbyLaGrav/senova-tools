@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { CheckCircle2, X } from "lucide-react"
+import { CheckCircle2, X } from "@/components/ui/icons"
 import { Button as AriaButton } from "react-aria-components"
 import { Portal } from "@/components/ui/portal"
 import { Button } from "@/components/ui/button"

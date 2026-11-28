@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, PartyPopper, Upload, X } from "lucide-react"
+import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, PartyPopper, Upload, X } from "@/components/ui/icons"
 import { DropZone, FileTrigger, Text } from "react-aria-components"
 import { Stepper } from "@/components/ui/stepper"
 import { Button } from "@/components/ui/button"

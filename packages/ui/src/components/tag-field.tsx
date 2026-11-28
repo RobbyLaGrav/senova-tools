@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Input, Tag, TagGroup, TagList, TextField, type Key } from "react-aria-components"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, Label } from "@/components/ui/field"
 

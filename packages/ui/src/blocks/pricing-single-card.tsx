@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Check, ShieldCheck } from "lucide-react"
+import { Check, ShieldCheck } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

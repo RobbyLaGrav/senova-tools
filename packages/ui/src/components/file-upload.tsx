@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, DropZone, FileTrigger, ProgressBar, Text, isFileDropItem, type DropZoneProps } from "react-aria-components"
-import { AlertCircle, CheckCircle2, File as FileIcon, FileArchive, FileImage, FileSpreadsheet, FileText, FileVideo, UploadCloud, X } from "lucide-react"
+import { AlertCircle, CheckCircle2, File as FileIcon, FileArchive, FileImage, FileSpreadsheet, FileText, FileVideo, CloudUpload as UploadCloud, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 

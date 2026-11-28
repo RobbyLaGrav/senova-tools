@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, composeRenderProps, type ButtonProps as AriaButtonProps, type Key } from "react-aria-components"
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react"
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Select, SelectItem } from "@/components/ui/select"
 

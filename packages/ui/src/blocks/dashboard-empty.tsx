@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import type { Key } from "react-aria-components"
-import { BookOpen, ChartLine, Code, Inbox, PlayCircle, Plug, Sparkles, Users } from "lucide-react"
+import { BookOpen, LineChart as ChartLine, Code, Inbox, PlayCircle, Plug, Sparkles, Users } from "@/components/ui/icons"
 import { Checklist, type ChecklistItem } from "@/components/ui/checklist"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Button } from "@/components/ui/button"

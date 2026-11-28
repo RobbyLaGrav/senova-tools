@@ -11,7 +11,7 @@ import {
   composeRenderProps,
   type LinkProps as AriaLinkProps,
 } from "react-aria-components"
-import { ArrowRight, ChevronDown } from "lucide-react"
+import { ArrowRight, ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { popoverSurface } from "@/components/ui/popover"
 

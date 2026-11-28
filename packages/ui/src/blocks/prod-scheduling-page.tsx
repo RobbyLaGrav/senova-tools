@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Form } from "react-aria-components"
 import { CalendarDate, getDayOfWeek, isWeekend } from "@internationalized/date"
-import { ArrowLeft, CalendarCheck, Clock, Globe, Video } from "lucide-react"
+import { ArrowLeft, CalendarCheck, Clock, Globe, Video } from "@/components/ui/icons"
 import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"

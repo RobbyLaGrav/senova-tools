@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Headphones } from "lucide-react"
+import { Headphones } from "@/components/ui/icons"
 import { TiltCard } from "@/components/ui/tilt-card"
 import type { Meta } from "@/lib/meta"
 

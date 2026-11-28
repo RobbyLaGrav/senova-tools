@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { Calendar, CalendarDays, CalendarRange, Kanban, LayoutGrid, List } from "lucide-react"
+import { Calendar, CalendarDays, CalendarRange, Kanban, LayoutGrid, List } from "@/components/ui/icons"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import type { Meta } from "@/lib/meta"
 

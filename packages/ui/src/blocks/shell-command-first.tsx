@@ -16,22 +16,7 @@ import {
   SearchField,
   useFilter,
 } from "react-aria-components"
-import {
-  ArrowRight,
-  CalendarDays,
-  ChartLine,
-  CircleUser,
-  CornerDownLeft,
-  FileText,
-  Inbox,
-  LayoutDashboard,
-  Moon,
-  Plus,
-  Search,
-  Settings,
-  UserPlus,
-  Users,
-} from "lucide-react"
+import { ArrowRight, CalendarDays, LineChart as ChartLine, UserCircle as CircleUser, CornerDownLeft, FileText, Inbox, LayoutDashboard, Moon, Plus, Search, Settings, UserPlus, Users } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Kbd } from "@/components/ui/kbd"
 import { Badge } from "@/components/ui/badge"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Check, Coffee, Pause, Repeat, Truck } from "lucide-react"
+import { Check, Coffee, Pause, Repeat, Truck } from "@/components/ui/icons"
 import { Radio, RadioGroup } from "react-aria-components"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
 import { Badge } from "@/components/ui/badge"

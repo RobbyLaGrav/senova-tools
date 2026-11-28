@@ -4,3 +4,4 @@ public/llms.txt
 public/llms-full.txt
 scripts/.shot.mjs
 public/icons.json
+site/src/generated/

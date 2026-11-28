@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CreditCard, GitMerge, MessageSquare, UserPlus, AlertTriangle, Star } from "lucide-react"
+import { CreditCard, GitMerge, MessageSquare, UserPlus, AlertTriangle, Star } from "@/components/ui/icons"
 import { AnimatedList } from "@/components/ui/animated-list"
 import type { Meta } from "@/lib/meta"
 

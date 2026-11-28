@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bold, Braces, CalendarClock, ChevronDown, Clock, Eye, Italic, Link2, List, Paperclip, Pencil, Send, Sparkles, X } from "lucide-react"
+import { Bold, Braces, CalendarClock, ChevronDown, Clock, Eye, Italic, Link2, List, Paperclip, Pencil, Send, Sparkles, X } from "@/components/ui/icons"
 import { today, getLocalTimeZone, type CalendarDate } from "@internationalized/date"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

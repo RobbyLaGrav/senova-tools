@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Database, Users, Webhook, Zap } from "lucide-react"
+import { Database, Users, Webhook, Zap } from "@/components/ui/icons"
 import { UsageMeter } from "@/components/ui/usage-meter"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

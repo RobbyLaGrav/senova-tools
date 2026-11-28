@@ -13,7 +13,7 @@ import {
   type Key,
 } from "react-aria-components"
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date"
-import { CalendarRange, ChevronLeft, ChevronRight, ChevronsUpDown } from "lucide-react"
+import { CalendarRange, ChevronLeft, ChevronRight, ChevronsUpDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/field"
 import { popoverSurface } from "@/components/ui/popover"

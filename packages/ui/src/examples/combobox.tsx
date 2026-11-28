@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Boxes, Globe, LayoutDashboard, Megaphone, Rocket, Search, ShieldCheck, Smartphone } from "lucide-react"
+import { Boxes, Globe, LayoutDashboard, Megaphone, Rocket, Search, ShieldCheck, Smartphone } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { ComboBox, ComboBoxHeader, ComboBoxItem, ComboBoxSection } from "@/components/ui/combobox"
 import type { Meta } from "@/lib/meta"

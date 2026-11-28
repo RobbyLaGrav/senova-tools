@@ -3,10 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import {
-  Activity, ArrowUpRight, BarChart3, Bell, Check, ChevronsUpDown, Copy, CreditCard, Download, Eye, FileBarChart, Globe2, KeyRound, LayoutDashboard,
-  LineChart as LineIcon, Monitor, MousePointerClick, Plus, Search, Settings, Smartphone, Star, Tablet, Timer, Users, Zap,
-} from "lucide-react"
+import { Activity, ArrowUpRight, BarChart3, Bell, Check, ChevronsUpDown, Copy, CreditCard, Download, Eye, FileSpreadsheet as FileBarChart, Globe2, KeyRound, LayoutDashboard, LineChart as LineIcon, Monitor, MousePointerClick, Plus, Search, Settings, Smartphone, Star, Tablet, Timer, Users, Zap } from "@/components/ui/icons"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger, useSidebar,

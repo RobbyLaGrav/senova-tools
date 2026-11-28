@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Meter as AriaMeter } from "react-aria-components"
-import { AlertTriangle } from "lucide-react"
+import { AlertTriangle } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 /** One quota line. */

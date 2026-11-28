@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Plane, Ship, Truck } from "lucide-react"
+import { Plane, Ship, Truck } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {

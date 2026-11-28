@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bell, CircleAlert, CircleCheck, Wrench } from "lucide-react"
+import { Bell, AlertCircle as CircleAlert, CircleCheck, Wrench } from "@/components/ui/icons"
 import { Tracker, type TrackerItem, type TrackerStatus } from "@/components/ui/tracker"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

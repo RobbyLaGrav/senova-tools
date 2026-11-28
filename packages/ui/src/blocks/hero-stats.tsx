@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, ShieldCheck } from "lucide-react"
+import { ArrowRight, ShieldCheck } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
 

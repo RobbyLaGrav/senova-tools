@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
 import { parseDate, type CalendarDate } from "@internationalized/date"
-import { Globe, Laptop, Smartphone, Tablet } from "lucide-react"
+import { Globe, Laptop, Smartphone, Tablet } from "@/components/ui/icons"
 import { DateRangePicker } from "@/components/ui/date-range-picker"
 import { AreaChart } from "@/components/ui/area-chart"
 import { BarList } from "@/components/ui/bar-list"

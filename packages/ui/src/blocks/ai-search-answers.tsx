@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, ArrowUp, BookOpen, Copy, Image as ImageIcon, Layers, Plus, RefreshCw, Share, Sparkles, ThumbsUp } from "lucide-react"
+import { ArrowRight, ArrowUp, BookOpen, Copy, Image as ImageIcon, Layers, Plus, RefreshCw, Share, Sparkles, ThumbsUp } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { Input } from "@/components/ui/text-field"

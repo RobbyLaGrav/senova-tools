@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, ArrowRightLeft, X } from "lucide-react"
+import { ArrowRight, ArrowRightLeft, X } from "@/components/ui/icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
 

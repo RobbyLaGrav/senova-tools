@@ -11,7 +11,7 @@ import {
   type DisclosurePanelProps,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface CollapsibleProps extends DisclosureProps {}

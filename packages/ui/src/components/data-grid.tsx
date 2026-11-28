@@ -17,7 +17,7 @@ import {
   type Selection,
   type SortDescriptor,
 } from "react-aria-components"
-import { Check, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown, Columns3, Search, SearchX, X } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown, Columns3, Search, SearchX, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { PopoverSurface } from "@/components/ui/popover"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Activity, Bell, CreditCard, FileText, KeyRound, LayoutGrid, List, MessageSquare, User, Users } from "lucide-react"
+import { Activity, Bell, CreditCard, FileText, KeyRound, LayoutGrid, List, MessageSquare, User, Users } from "@/components/ui/icons"
 import { Tab, TabList, TabPanel, Tabs } from "@/components/ui/tabs"
 import type { Meta } from "@/lib/meta"
 

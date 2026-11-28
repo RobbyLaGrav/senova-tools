@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bath, BedDouble, Eye, Home, Plus, Refrigerator, Send, Sparkles, SprayCan, Trash2, WashingMachine, Wind } from "lucide-react"
+import { Bath, Bed as BedDouble, Eye, Home, Plus, Fridge as Refrigerator, Send, Sparkles, SprayCan, Trash2, WashingMachine, Wind } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

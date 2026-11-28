@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog, DialogTrigger, Heading, Popover as AriaPopover, Tab, TabList, TabPanel, Tabs, type Key } from "react-aria-components"
-import { Bell, BellOff, CheckCheck } from "lucide-react"
+import { Bell, BellOff, CheckCheck } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { popoverSurface } from "@/components/ui/popover"
 import { Avatar } from "@/components/ui/avatar"

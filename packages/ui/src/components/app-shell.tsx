@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, composeRenderProps, type ButtonProps as AriaButtonProps } from "react-aria-components"
-import { Search } from "lucide-react"
+import { Search } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Sidebar, SidebarInset, SidebarProvider, SidebarRail, SidebarTrigger, type SidebarProps, type SidebarProviderProps } from "@/components/ui/sidebar"
 

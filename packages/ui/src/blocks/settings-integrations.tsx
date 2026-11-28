@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ExternalLink, Plug, Settings2 } from "lucide-react"
+import { ExternalLink, Plug, Settings2 } from "@/components/ui/icons"
 import { GitHubIcon, GoogleIcon } from "@/components/ui/brand-icons"
 import { Switch } from "@/components/ui/switch"
 import { SearchField } from "@/components/ui/search-field"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Building2, ExternalLink, Globe, MapPin, MoreHorizontal, Plus, Users } from "lucide-react"
+import { Building2, ExternalLink, Globe, MapPin, MoreHorizontal, Plus, Users } from "@/components/ui/icons"
 import { LinkedInIcon } from "@/components/ui/brand-icons"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

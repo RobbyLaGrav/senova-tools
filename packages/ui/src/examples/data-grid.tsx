@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Archive, Download, Plus, RefreshCw } from "lucide-react"
+import { Archive, Download, Plus, RefreshCw } from "@/components/ui/icons"
 import { DataGrid, type DataGridColumn } from "@/components/ui/data-grid"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

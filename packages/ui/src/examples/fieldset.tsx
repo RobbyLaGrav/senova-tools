@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Checkbox, Radio, RadioGroup } from "react-aria-components"
-import { Check } from "lucide-react"
+import { Check } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Fieldset } from "@/components/ui/fieldset"
 import { TextField } from "@/components/ui/text-field"

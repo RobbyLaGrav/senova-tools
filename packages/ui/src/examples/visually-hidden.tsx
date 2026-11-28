@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bell, Download, Settings } from "lucide-react"
+import { Bell, Download, Settings } from "@/components/ui/icons"
 import { VisuallyHidden } from "@/components/ui/visually-hidden"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

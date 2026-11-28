@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Disclosure, DisclosurePanel, DisclosureGroup, Button as AriaButton, CheckboxField, CheckboxButton, ProgressBar, type Key } from "react-aria-components"
-import { Check, ChevronDown } from "lucide-react"
+import { Check, ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface ChecklistItem {

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Slider, SliderThumb, SliderTrack, ToggleButton } from "react-aria-components"
-import { Captions, Maximize, Minimize, Pause, Play, Volume1, Volume2, VolumeX } from "lucide-react"
+import { Subtitles as Captions, Maximize, Minimize, Pause, Play, Volume1, Volume2, VolumeX } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface VideoCaption {

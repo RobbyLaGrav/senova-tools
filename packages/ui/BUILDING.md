@@ -28,7 +28,7 @@ This is the contract every component, example and block follows. Read it fully b
    - `@/components/ui/<file>` for components, `@/hooks/<file>` for hooks
    - `@/lib/meta` (type `Meta`) in examples and blocks only
    - Never relative imports, never import from `examples/`, `blocks/` (except a Template block may import other blocks via `@/components/blocks/<file>`), or `site/`.
-4. Allowed packages: `react`, `react-dom`, `react-aria-components`, `react-aria`, `react-stately`, `@internationalized/date`, `lucide-react`, `class-variance-authority`, `clsx`, `tailwind-merge`. Nothing else. No new dependencies.
+4. Allowed packages: `react`, `react-dom`, `react-aria-components`, `react-aria`, `react-stately`, `@internationalized/date`, `class-variance-authority`, `clsx`, `tailwind-merge`. Nothing else. No new dependencies.
 5. No side effects at module top level (no `window`/`document` access outside effects or handlers). Must be SSR-safe.
 
 ## Components
@@ -46,7 +46,7 @@ This is the contract every component, example and block follows. Read it fully b
 - Variants with `cva`; export the variants helper (`fooVariants`) when useful to others.
 - Export a `FooProps` interface for the main component and accept `className` (and `...props` spread onto the root).
 - One-line JSDoc on every main export saying what it is and the key usage rule. That text feeds the docs and AI agents.
-- `lucide-react` is v1: it has **no brand icons** (no Github, Twitter, Slack...). Use `@/components/ui/brand-icons` (`GitHubIcon GoogleIcon XIcon LinkedInIcon AppleIcon`) or draw a simple inline SVG. Typecheck catches missing icon names.
+- **Icons:** import from `@/components/ui/icons` (Senova Icons, 900+ original icons, names like `ArrowRight`, `ChevronDown`, `Search`, `Trash2`; browse at /icons). Add `animate` for motion and `variant="duotone"` for tiles. Brand marks (GitHub, Google, X, LinkedIn, Apple) are in `@/components/ui/brand-icons`. Need a new icon? Add it to `src/icons/*.ts` following ICONS.md.
 - React 19: `ref` is a regular prop; no `forwardRef` needed.
 - React Aria slider and colour thumbs already position themselves with `translate(-50%, -50%)`: don't add `-translate-x/y-1/2` or they sit offset.
 - In react-aria-components 1.22+, prefer the field APIs (`CheckboxField`/`CheckboxButton`, `RadioField`/`RadioButton`, `SwitchField`/`SwitchButton`); the old Checkbox/Radio/Switch are deprecated. Import hooks like `useControlledState` from their own entry points, not the `react-stately` root.

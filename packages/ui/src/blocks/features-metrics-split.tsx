@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowDownRight, ArrowUpRight, Clock3, PackageCheck, Warehouse } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Clock as Clock3, PackageCheck, Warehouse } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 

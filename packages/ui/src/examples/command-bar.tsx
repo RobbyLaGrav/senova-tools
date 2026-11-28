@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { GridList, GridListItem, Checkbox, type Selection } from "react-aria-components"
-import { Archive, Check, Tag, Trash2, UserPlus } from "lucide-react"
+import { Archive, Check, Tag, Trash2, UserPlus } from "@/components/ui/icons"
 import { CommandBar, CommandBarAction } from "@/components/ui/command-bar"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

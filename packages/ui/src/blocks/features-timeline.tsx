@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Check, CircleDashed, Loader } from "lucide-react"
+import { Check, CircleDashed, Loader } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

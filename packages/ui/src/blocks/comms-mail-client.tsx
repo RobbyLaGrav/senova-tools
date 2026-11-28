@@ -2,10 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import {
-  Archive, Clock, File, Forward, Inbox, MailOpen, MoreHorizontal, Paperclip, PenSquare, Reply, ReplyAll, Send, Star, Tag, Trash2,
-  AlertOctagon, Sparkles,
-} from "lucide-react"
+import { Archive, Clock, File, Forward, Inbox, MailOpen, MoreHorizontal, Paperclip, Edit3 as PenSquare, Reply, ReplyAll, Send, Star, Tag, Trash2, OctagonAlert as AlertOctagon, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

@@ -5,8 +5,8 @@ import * as React from "react"
 import {
   Autocomplete, Button as AriaButton, Dialog, Header, Input, Menu, MenuItem, MenuSection, Modal, ModalOverlay, SearchField, useFilter,
 } from "react-aria-components"
-import { Bell, CornerDownLeft, FileText, Hash, Search, Settings, Users } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { Bell, CornerDownLeft, FileText, Hash, Search, Settings, Users } from "@/components/ui/icons"
+import { type Icon as LucideIcon } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

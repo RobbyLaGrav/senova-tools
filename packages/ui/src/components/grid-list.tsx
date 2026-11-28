@@ -11,7 +11,7 @@ import {
   type GridListProps as AriaGridListProps,
   type GridListItemProps as AriaGridListItemProps,
 } from "react-aria-components"
-import { GripVertical } from "lucide-react"
+import { GripVertical } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { SelectionCheckbox } from "@/components/ui/table"
 

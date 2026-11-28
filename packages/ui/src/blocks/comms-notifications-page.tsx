@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AtSign, Bell, BellOff, Check, CheckCheck, GitPullRequest, MessageSquare, MoreHorizontal, Settings, ShieldAlert, UserPlus, Archive } from "lucide-react"
+import { AtSign, Bell, BellOff, Check, CheckCheck, GitPullRequest, MessageSquare, MoreHorizontal, Settings, ShieldAlert, UserPlus, Archive } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

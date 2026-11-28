@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { CalendarDate } from "@internationalized/date"
-import { Clock, MapPin, Plus, Users, Video, X } from "lucide-react"
+import { Clock, MapPin, Plus, Users, Video, X } from "@/components/ui/icons"
 import { WeekView, type CalendarEvent } from "@/components/ui/week-view"
 import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"

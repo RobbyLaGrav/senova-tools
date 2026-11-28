@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AtSign, Bold, CheckSquare, Hash, Heading2, Italic, Link2, List, Lock, Pin, Plus, Search, Trash2, Users } from "lucide-react"
+import { AtSign, Bold, SquareCheck as CheckSquare, Hash, Heading2, Italic, Link2, List, Lock, Pin, Plus, Search, Trash2, Users } from "@/components/ui/icons"
 import { ListBox as AriaListBox, ListBoxItem as AriaListBoxItem } from "react-aria-components"
 import { SplitView, SplitViewList, SplitViewDetail, SplitViewBackButton } from "@/components/ui/split-view"
 import { Avatar } from "@/components/ui/avatar"

@@ -14,7 +14,7 @@ import {
   type PopoverProps,
   type ValidationResult,
 } from "react-aria-components"
-import { CalendarDays } from "lucide-react"
+import { CalendarDays } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, Label } from "@/components/ui/field"
 import { popoverSurface } from "@/components/ui/popover"

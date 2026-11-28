@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Captions, ChevronDown, Mic, MicOff, PhoneOff, Settings, Volume2 } from "lucide-react"
+import { Subtitles as Captions, ChevronDown, Mic, MicOff, PhoneMissed as PhoneOff, Settings, Volume2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { ToggleButton } from "@/components/ui/toggle-button"
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"

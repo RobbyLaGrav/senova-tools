@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowDownLeft, ArrowUpRight, Building2, Cloud, Eye, EyeOff, Plane, Plus, Repeat, Send, Utensils, Wifi } from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight, Building2, Cloud, Eye, EyeOff, Plane, Plus, Repeat, Send, Utensils, Wifi } from "@/components/ui/icons"
 import { BarChart } from "@/components/ui/bar-chart"
 import { DonutChart } from "@/components/ui/donut-chart"
 import { Button } from "@/components/ui/button"

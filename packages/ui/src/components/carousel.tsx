@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"
+import { ChevronLeft, ChevronRight, Pause, Play } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface CarouselProps extends Omit<React.ComponentProps<"section">, "children"> {

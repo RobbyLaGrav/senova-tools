@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Gift, Lock, Minus, Plus, ShoppingBag, Tag, Trash2, Truck, X } from "lucide-react"
+import { Gift, Lock, Minus, Plus, ShoppingBag, Tag, Trash2, Truck, X } from "@/components/ui/icons"
 import { Dialog as AriaDialog, Heading, Modal, ModalOverlay, Button as AriaButton } from "react-aria-components"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

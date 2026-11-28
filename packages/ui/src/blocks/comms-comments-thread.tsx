@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AtSign, Check, CheckCircle2, MessageSquarePlus, MoreHorizontal, RotateCcw, SendHorizontal, SmilePlus } from "lucide-react"
+import { AtSign, Check, CheckCircle2, MessageSquarePlus, MoreHorizontal, RotateCcw, SendHorizontal, SmilePlus } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

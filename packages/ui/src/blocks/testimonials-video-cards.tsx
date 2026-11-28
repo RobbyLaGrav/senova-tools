@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, DialogTrigger } from "react-aria-components"
-import { Play, Pause, Volume2, Maximize2, Subtitles } from "lucide-react"
+import { Play, Pause, Volume2, Maximize2, Subtitles } from "@/components/ui/icons"
 import { DialogContent } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form, ToggleButton } from "react-aria-components"
-import { ArrowRight, Star } from "lucide-react"
+import { ArrowRight, Star } from "@/components/ui/icons"
 import { GoogleIcon } from "@/components/ui/brand-icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"

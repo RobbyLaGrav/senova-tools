@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowLeft, ArrowRight, Bell, Calendar, FileSpreadsheet, Languages, Mic, Sparkles } from "lucide-react"
+import { ArrowLeft, ArrowRight, Bell, Calendar, FileSpreadsheet, Languages, Mic, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

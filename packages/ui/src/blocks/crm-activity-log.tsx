@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarCheck, CheckCircle2, FileSignature, Mail, MessageSquare, Phone, Trophy, UserPlus } from "lucide-react"
+import { CalendarCheck, CheckCircle2, FileSignature, Mail, MessageSquare, Phone, Trophy, UserPlus } from "@/components/ui/icons"
 import { ActivityFeed, type Activity } from "@/components/ui/activity-feed"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { Volume1, Volume2, VolumeX } from "lucide-react"
+import { Volume1, Volume2, VolumeX } from "@/components/ui/icons"
 import { Slider } from "@/components/ui/slider"
 import type { Meta } from "@/lib/meta"
 

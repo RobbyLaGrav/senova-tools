@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Toolbar, Button as AriaButton, composeRenderProps, type ButtonProps as AriaButtonProps } from "react-aria-components"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface CommandBarProps extends Omit<React.ComponentProps<"div">, "children"> {

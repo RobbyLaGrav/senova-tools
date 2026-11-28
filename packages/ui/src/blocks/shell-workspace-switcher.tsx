@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Clock, FileText, Folder, Hash, Home, Inbox, Plus, Search, Settings, Star, Trash2, Users } from "lucide-react"
+import { Clock, FileText, Folder, Hash, Home, Inbox, Plus, Search, Settings, Star, Trash2, Users } from "@/components/ui/icons"
 import {
   Sidebar,
   SidebarContent,

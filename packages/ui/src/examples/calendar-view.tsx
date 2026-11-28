@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Plus } from "lucide-react"
+import { Plus } from "@/components/ui/icons"
 import { CalendarView, type CalendarEvent } from "@/components/ui/calendar-view"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

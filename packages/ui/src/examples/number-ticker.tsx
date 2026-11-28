@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { RefreshCw } from "lucide-react"
+import { RefreshCw } from "@/components/ui/icons"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

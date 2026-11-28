@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Calculator, CalendarPlus, CreditCard, FilePlus, FolderKanban, LayoutDashboard, LogOut, Moon, Search, Settings, UserPlus, Users } from "lucide-react"
+import { Calculator, CalendarPlus, CreditCard, FilePlus, FolderKanban, LayoutDashboard, LogOut, Moon, Search, Settings, UserPlus, Users } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandGroup, CommandItem, useCommandShortcut } from "@/components/ui/command"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { FileTrigger } from "react-aria-components"
-import { Clock, Download, Folder, FolderOpen, HardDrive, LayoutGrid, List, MoreHorizontal, Share2, Star, Trash2, Upload, Users, X } from "lucide-react"
+import { Clock, Download, Folder, FolderOpen, HardDrive, LayoutGrid, List, MoreHorizontal, Share2, Star, Trash2, Upload, Users, X } from "@/components/ui/icons"
 import { Tree, TreeItem } from "@/components/ui/tree"
 import { Button } from "@/components/ui/button"
 import { FileIcon, formatBytes } from "@/components/ui/file-item"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CreditCard, Download, Zap } from "lucide-react"
+import { CreditCard, Download, Zap } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { BarChart } from "@/components/ui/bar-chart"
 import { DonutChart } from "@/components/ui/donut-chart"

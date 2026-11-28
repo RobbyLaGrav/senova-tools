@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CreditCard, DollarSign, Download, Package, ShoppingCart, Users } from "lucide-react"
+import { CreditCard, DollarSign, Download, Package, ShoppingCart, Users } from "@/components/ui/icons"
 import { Stat } from "@/components/ui/stat"
 import { Sparkline } from "@/components/ui/sparkline"
 import { ChartCard } from "@/components/ui/chart-card"

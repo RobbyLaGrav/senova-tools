@@ -13,7 +13,7 @@ import {
   type Key,
   type ListBoxProps,
 } from "react-aria-components"
-import { Search, SearchX, X } from "lucide-react"
+import { Search, SearchX, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/field"
 import { popoverSurface } from "@/components/ui/popover"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check, Info, Loader2, TriangleAlert, X } from "lucide-react"
+import { Check, Info, LoaderCircle as Loader2, AlertTriangle as TriangleAlert, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 const tone = {

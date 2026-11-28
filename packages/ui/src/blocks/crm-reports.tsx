@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AreaChart as AreaIcon, BarChart3, Calendar, Download, LineChart as LineIcon, PieChart, Save, Share2 } from "lucide-react"
+import { AreaChart as AreaIcon, BarChart3, Calendar, Download, LineChart as LineIcon, PieChart, Save, Share2 } from "@/components/ui/icons"
 import { BarChart } from "@/components/ui/bar-chart"
 import { LineChart } from "@/components/ui/line-chart"
 import { AreaChart } from "@/components/ui/area-chart"

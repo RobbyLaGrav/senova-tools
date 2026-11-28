@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading, Input, Label, SearchField } from "react-aria-components"
-import { Plus, Search, SearchX, X } from "lucide-react"
+import { Plus, Search, SearchX, X } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Button as AriaButton, Dialog as AriaDialog, DialogTrigger, Heading, Modal, ModalOverlay, type DialogProps as AriaDialogProps, type HeadingProps, type ModalOverlayProps } from "react-aria-components"
 import { cva } from "class-variance-authority"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 /** Wraps a trigger (usually a Button) and a SheetContent. */

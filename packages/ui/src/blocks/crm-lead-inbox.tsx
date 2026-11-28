@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Ban, Check, Globe, Home, Mail, MapPin, Megaphone, Phone, Ruler, Sparkles, Users } from "lucide-react"
+import { Ban, Check, Globe, Home, Mail, MapPin, Megaphone, Phone, Ruler, Sparkles, Users } from "@/components/ui/icons"
 import { ListBox as AriaListBox, ListBoxItem as AriaListBoxItem } from "react-aria-components"
 import { SplitView, SplitViewList, SplitViewDetail, SplitViewBackButton } from "@/components/ui/split-view"
 import { Avatar } from "@/components/ui/avatar"

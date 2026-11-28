@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Clock, Coins, Code2, Gauge, Play, RotateCcw, Settings2, Square, Trophy } from "lucide-react"
+import { Clock, Coins, Code2, Gauge, Play, RotateCcw, Settings2, Square, Trophy } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"

@@ -18,7 +18,7 @@ import {
   type CalendarProps as AriaCalendarProps,
   type DateValue,
 } from "react-aria-components"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 const navButton = cn(

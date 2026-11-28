@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import type { Key } from "react-aria-components"
-import { Globe } from "lucide-react"
+import { Globe } from "@/components/ui/icons"
 import { ComboBox, ComboBoxItem, type ComboBoxProps } from "@/components/ui/combobox"
 
 export interface Country {

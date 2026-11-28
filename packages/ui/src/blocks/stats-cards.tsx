@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight } from "@/components/ui/icons"
 import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

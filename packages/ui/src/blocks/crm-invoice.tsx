@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CheckCircle2, CreditCard, Download, Landmark, Lock, Printer, Send } from "lucide-react"
+import { CheckCircle2, CreditCard, Download, Landmark, Lock, Printer, Send } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"

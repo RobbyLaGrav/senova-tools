@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { FileCode2, Folder, Terminal } from "lucide-react"
+import { FileCode as FileCode2, Folder, Terminal } from "@/components/ui/icons"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import type { Meta } from "@/lib/meta"
 

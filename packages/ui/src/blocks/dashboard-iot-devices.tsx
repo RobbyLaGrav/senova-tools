@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Battery, BatteryLow, BatteryWarning, Cpu, Droplets, Gauge as GaugeIcon, MapPin, Plus, RefreshCw, Thermometer, Wifi, WifiOff, Wind } from "lucide-react"
+import { Battery, BatteryLow, BatteryLow as BatteryWarning, Cpu, Droplets, Gauge as GaugeIcon, MapPin, Plus, RefreshCw, Thermometer, Wifi, WifiOff, Wind } from "@/components/ui/icons"
 import { Sparkline } from "@/components/ui/sparkline"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Badge } from "@/components/ui/badge"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff } from "@/components/ui/icons"
 import { useInView } from "@/hooks/use-in-view"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

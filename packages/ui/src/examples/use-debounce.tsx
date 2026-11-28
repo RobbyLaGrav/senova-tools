@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Search } from "lucide-react"
+import { Search } from "@/components/ui/icons"
 import { SearchField, Input } from "react-aria-components"
 import { useDebounce } from "@/hooks/use-debounce"
 import { inputStyles } from "@/components/ui/field"

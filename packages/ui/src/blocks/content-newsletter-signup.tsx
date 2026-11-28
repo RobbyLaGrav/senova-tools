@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form, ToggleButton } from "react-aria-components"
-import { ArrowRight, Check, Inbox, MailCheck } from "lucide-react"
+import { ArrowRight, Check, Inbox, MailCheck } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
 import { AvatarGroup } from "@/components/ui/avatar"
@@ -96,7 +96,7 @@ export default function ContentNewsletterSignup() {
                 </div>
               </div>
               <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                <Input name="email" type="email" required aria-label="Email address" placeholder="you@example.com" className="h-11 flex-1" />
+                <Input name="email" type="email" required aria-label="Email address" placeholder="you@example.com" className="h-11 w-full sm:flex-1" />
                 <Button type="submit" size="lg" className="h-11" isDisabled={topics.size === 0}>Subscribe<ArrowRight /></Button>
               </div>
               <div className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, ProgressBar } from "react-aria-components"
-import { AlertCircle, CheckCircle2, File, FileArchive, FileAudio, FileCode, FileImage, FileSpreadsheet, FileText, FileVideo, Presentation, RotateCw, X } from "lucide-react"
+import { AlertCircle, CheckCircle2, File, FileArchive, FileAudio, FileCode, FileImage, FileSpreadsheet, FileText, FileVideo, Presentation, RotateCw, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 /** Human-readable size: 1536 → "1.5 KB". */

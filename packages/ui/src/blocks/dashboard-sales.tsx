@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarClock, Crown, Medal, Trophy } from "lucide-react"
+import { CalendarClock, Crown, Medal, Trophy } from "@/components/ui/icons"
 import { Gauge } from "@/components/ui/gauge"
 import { BarChart } from "@/components/ui/bar-chart"
 import { Avatar } from "@/components/ui/avatar"

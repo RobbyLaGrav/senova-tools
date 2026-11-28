@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, BookOpen, CalendarDays, CreditCard, Mail, PlayCircle, Sparkles, Upload, Users, Workflow, X } from "lucide-react"
+import { ArrowRight, BookOpen, CalendarDays, CreditCard, Mail, PlayCircle, Sparkles, Upload, Users, Workflow, X } from "@/components/ui/icons"
 import type { Key } from "react-aria-components"
 import { Checklist, type ChecklistItem } from "@/components/ui/checklist"
 import { GoogleIcon } from "@/components/ui/brand-icons"

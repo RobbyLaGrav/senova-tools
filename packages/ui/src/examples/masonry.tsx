@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Star } from "lucide-react"
+import { Star } from "@/components/ui/icons"
 import { Masonry } from "@/components/ui/masonry"
 import { Avatar } from "@/components/ui/avatar"
 import type { Meta } from "@/lib/meta"

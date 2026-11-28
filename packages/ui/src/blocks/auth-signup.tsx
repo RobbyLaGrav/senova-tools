@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { Check } from "lucide-react"
+import { Check } from "@/components/ui/icons"
 import { GitHubIcon, GoogleIcon } from "@/components/ui/brand-icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"

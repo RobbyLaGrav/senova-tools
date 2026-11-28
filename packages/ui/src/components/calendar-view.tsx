@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button as AriaButton, DialogTrigger, type Key } from "react-aria-components"
 import { useLocale } from "react-aria"
 import { CalendarDate, getLocalTimeZone, getWeeksInMonth, isSameDay, startOfMonth, startOfWeek, today } from "@internationalized/date"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Popover } from "@/components/ui/popover"
 

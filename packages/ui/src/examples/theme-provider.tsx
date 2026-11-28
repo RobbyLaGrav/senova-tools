@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Laptop, Moon, Sun, TrendingUp } from "lucide-react"
+import { Laptop, Moon, Sun, TrendingUp } from "@/components/ui/icons"
 import { Radio, RadioGroup, ToggleButton, ToggleButtonGroup } from "react-aria-components"
 import { ThemeProvider, useThemeMode, type Theme, type ThemeMode } from "@/components/ui/theme-provider"
 import { Button } from "@/components/ui/button"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { MenuTrigger, Pressable } from "react-aria-components"
-import { MousePointerClick } from "lucide-react"
+import { MousePointerClick } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export { Menu as ContextMenuContent, MenuItem as ContextMenuItem, MenuSection as ContextMenuSection, MenuSeparator as ContextMenuSeparator, MenuPopover as ContextMenuPopover, SubmenuTrigger as ContextSubmenuTrigger } from "@/components/ui/menu"

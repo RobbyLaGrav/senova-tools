@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { ArrowUp, Paperclip } from "lucide-react"
+import { ArrowUp, Paperclip } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import type { Meta } from "@/lib/meta"

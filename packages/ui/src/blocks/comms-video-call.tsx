@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Hand, LayoutGrid, MessageSquare, Mic, MicOff, MonitorUp, MoreVertical, PhoneOff, SendHorizontal, Smile, Users, Video, VideoOff, X } from "lucide-react"
+import { Hand, LayoutGrid, MessageSquare, Mic, MicOff, ScreenShare as MonitorUp, MoreVertical, PhoneMissed as PhoneOff, SendHorizontal, Smile, Users, Video, VideoOff, X } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { ToggleButton } from "@/components/ui/toggle-button"
 import { Input } from "@/components/ui/text-field"

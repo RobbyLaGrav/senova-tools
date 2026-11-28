@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarDays, Flag, MessageSquare, Paperclip, Plus } from "lucide-react"
+import { CalendarDays, Flag, MessageSquare, Paperclip, Plus } from "@/components/ui/icons"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

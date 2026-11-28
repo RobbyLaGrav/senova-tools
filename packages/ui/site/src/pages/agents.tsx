@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Bot, Braces, FileText, Plug, Terminal, Workflow } from "lucide-react"
+import { Bot, Braces, FileText, Plug, Terminal, Workflow } from "@/components/ui/icons"
 import { all, REGISTRY_URL } from "@site/registry"
 import { Code } from "@site/parts/preview"
 import { cn } from "@/lib/utils"

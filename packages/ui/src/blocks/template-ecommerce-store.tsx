@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog as AriaDialog, Form, Heading, Link as AriaLink, Modal, ModalOverlay } from "react-aria-components"
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Lock, Menu as MenuIcon, Minus, Package, Plus, RotateCcw, Search, ShoppingBag, Star, Truck, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Lock, Menu as MenuIcon, Minus, Package, Plus, RotateCcw, Search, ShoppingBag, Star, Truck, X } from "@/components/ui/icons"
 import { Accordion, AccordionItem } from "@/components/ui/accordion"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

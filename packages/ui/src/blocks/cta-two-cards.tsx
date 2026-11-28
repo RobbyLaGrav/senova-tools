@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, BookOpen, CalendarDays, Code2 } from "lucide-react"
+import { ArrowRight, BookOpen, CalendarDays, Code2 } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
 

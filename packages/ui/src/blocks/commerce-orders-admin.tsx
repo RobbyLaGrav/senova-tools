@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Archive, Download, PackageCheck, Plus, Printer, Truck } from "lucide-react"
+import { Archive, Download, PackageCheck, Plus, Printer, Truck } from "@/components/ui/icons"
 import { DataGrid, type DataGridColumn } from "@/components/ui/data-grid"
 import { Stat, Sparkline } from "@/components/ui/stat"
 import { Avatar } from "@/components/ui/avatar"

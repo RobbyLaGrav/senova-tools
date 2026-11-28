@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, CalendarCheck, CheckCircle2, Clock, PartyPopper, TrendingUp } from "lucide-react"
+import { ArrowRight, CalendarCheck, CheckCircle2, Clock, PartyPopper, TrendingUp } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"

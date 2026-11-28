@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Star } from "lucide-react"
+import { Star } from "@/components/ui/icons"
 import { ToggleButton } from "react-aria-components"
 import { useControllableState } from "@/hooks/use-controllable-state"
 import { Button } from "@/components/ui/button"

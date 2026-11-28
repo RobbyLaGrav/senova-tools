@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { BookOpen, KeyRound, Plus, ShieldAlert, Terminal, Trash2, TriangleAlert } from "lucide-react"
+import { BookOpen, KeyRound, Plus, ShieldAlert, Terminal, Trash2, AlertTriangle as TriangleAlert } from "@/components/ui/icons"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { TextField } from "@/components/ui/text-field"
 import { Select, SelectItem } from "@/components/ui/select"

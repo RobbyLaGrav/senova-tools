@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Tab, TabList, TabPanel, Tabs } from "react-aria-components"
-import { ArrowRight, Check, Copy, Gauge, KeyRound, RefreshCcw } from "lucide-react"
+import { ArrowRight, Check, Copy, Gauge, KeyRound, RefreshCcw } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

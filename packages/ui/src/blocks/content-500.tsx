@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Link as AriaLink } from "react-aria-components"
-import { ArrowUpRight, RotateCw, ServerCrash } from "lucide-react"
+import { ArrowUpRight, RotateCw, ServerCog as ServerCrash } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
 import { cn } from "@/lib/utils"

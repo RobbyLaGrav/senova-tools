@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bell, Mail, MessageSquare, Moon, Smartphone } from "lucide-react"
+import { Bell, Mail, MessageSquare, Moon, Smartphone } from "@/components/ui/icons"
 import { Switch } from "@/components/ui/switch"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, Database, GitBranch, Sparkles, Timer } from "lucide-react"
+import { ArrowRight, Database, GitBranch, Sparkles, Timer } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

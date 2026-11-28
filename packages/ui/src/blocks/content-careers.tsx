@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components"
-import { ArrowRight, BriefcaseBusiness, Globe2, HeartPulse, Laptop, Plane, Sprout, Wallet, SearchX } from "lucide-react"
+import { ArrowRight, Briefcase as BriefcaseBusiness, Globe2, HeartPulse, Laptop, Plane, Sprout, Wallet, SearchX } from "@/components/ui/icons"
 import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"

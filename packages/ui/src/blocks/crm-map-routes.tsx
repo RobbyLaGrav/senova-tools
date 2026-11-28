@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Clock, Fuel, Navigation, Phone, Route, Send, Timer, Truck } from "lucide-react"
+import { Clock, Fuel, Navigation, Phone, Route, Send, Timer, Truck } from "@/components/ui/icons"
 import { Button as AriaButton } from "react-aria-components"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

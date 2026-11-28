@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import type { Key } from "react-aria-components"
-import { AlignCenter, AlignLeft, AlignRight, Bold, Code, Heading1, Heading2, Image as ImageIcon, Italic, Link2, List, ListOrdered, Quote, Redo2, Strikethrough, Underline, Undo2 } from "lucide-react"
+import { AlignCenter, AlignLeft, AlignRight, Bold, Code, Heading1, Heading2, Image as ImageIcon, Italic, Link2, List, ListOrdered, Quote, Redo2, Strikethrough, Underline, Undo2 } from "@/components/ui/icons"
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarToggle, ToolbarToggleGroup } from "@/components/ui/toolbar"
 import type { Meta } from "@/lib/meta"
 

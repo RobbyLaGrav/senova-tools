@@ -14,7 +14,7 @@ import {
   type ValidationResult,
 } from "react-aria-components"
 import { endOfMonth, endOfYear, getLocalTimeZone, startOfMonth, startOfYear, today, type CalendarDate } from "@internationalized/date"
-import { CalendarDays } from "lucide-react"
+import { CalendarDays } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, Label } from "@/components/ui/field"
 import { DateInput } from "@/components/ui/date-field"

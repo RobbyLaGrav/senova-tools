@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Mail, MessageSquare, MoreHorizontal, UserPlus } from "lucide-react"
+import { Mail, MessageSquare, MoreHorizontal, UserPlus } from "@/components/ui/icons"
 import { UserCard } from "@/components/ui/user-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

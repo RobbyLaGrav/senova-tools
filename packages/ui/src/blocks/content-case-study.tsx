@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, Building2, Globe2, Quote, Users } from "lucide-react"
+import { ArrowRight, Building2, Globe2, Quote, Users } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LinkButton } from "@/components/ui/button"
 import { NumberTicker } from "@/components/ui/number-ticker"

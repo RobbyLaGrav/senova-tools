@@ -11,7 +11,7 @@ import {
   type TreeProps as AriaTreeProps,
   type TreeItemProps as AriaTreeItemProps,
 } from "react-aria-components"
-import { ChevronRight } from "lucide-react"
+import { ChevronRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface TreeProps<T extends object> extends AriaTreeProps<T> {

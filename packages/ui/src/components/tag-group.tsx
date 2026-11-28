@@ -13,7 +13,7 @@ import {
   type TagProps as AriaTagProps,
 } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Label, FieldDescription } from "@/components/ui/field"
 

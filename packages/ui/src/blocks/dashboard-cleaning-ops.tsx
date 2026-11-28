@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { Car, CircleCheck, Clock, Coffee, KeyRound, MapPin, Navigation, Phone, Plus, Send, Sparkles, Star, TriangleAlert } from "lucide-react"
+import { Car, CircleCheck, Clock, Coffee, KeyRound, MapPin, Navigation, Phone, Plus, Send, Sparkles, Star, AlertTriangle as TriangleAlert } from "@/components/ui/icons"
 import { ProgressCircle } from "@/components/ui/progress-circle"
 import { BarChart } from "@/components/ui/bar-chart"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { ArrowRight, Crown, Gift, Lock, Mail, Sparkles, Trophy, Zap } from "lucide-react"
+import { ArrowRight, Crown, Gift, Lock, Mail, Sparkles, Trophy, Zap } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
 import { CopyButton } from "@/components/ui/copy-button"
@@ -59,7 +59,7 @@ export default function ContentWaitlistViral() {
               <Form onSubmit={(e) => { e.preventDefault(); setEmail(String(new FormData(e.currentTarget).get("email"))) }}>
                 <label htmlFor="wl-email" className="text-sm font-medium">Join 12,480 people on the waitlist</label>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                  <Input id="wl-email" name="email" type="email" required placeholder="you@company.com" className="h-11 flex-1" />
+                  <Input id="wl-email" name="email" type="email" required placeholder="you@company.com" className="h-11 w-full sm:flex-1" />
                   <Button type="submit" size="lg" className="h-11">Get my spot<ArrowRight /></Button>
                 </div>
                 <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3" />No spam. One email when it's your turn.</p>

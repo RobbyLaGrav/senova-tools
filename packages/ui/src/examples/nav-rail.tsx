@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { CalendarDays, CircleHelp, Hash, Home, Inbox, Plus, Search, Settings } from "lucide-react"
+import { CalendarDays, CircleHelp, Hash, Home, Inbox, Plus, Search, Settings } from "@/components/ui/icons"
 import { NavRail, NavRailContent, NavRailFooter, NavRailHeader, NavRailItem, NavRailSeparator } from "@/components/ui/nav-rail"
 import { Avatar } from "@/components/ui/avatar"
 import type { Meta } from "@/lib/meta"

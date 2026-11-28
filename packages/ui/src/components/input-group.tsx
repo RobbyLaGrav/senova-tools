@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Input, ListBox, Select, SelectValue, TextField, composeRenderProps, type ButtonProps as AriaButtonProps, type Key, type TextFieldProps, type ValidationResult } from "react-aria-components"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, FieldGroup, Label } from "@/components/ui/field"
 import { PopoverSurface } from "@/components/ui/popover"

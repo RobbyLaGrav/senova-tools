@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowUp, Bell, Check, ChevronRight, FileText, Filter, Mail, PanelRightClose, Search, Sparkles, X } from "lucide-react"
+import { ArrowUp, Bell, Check, ChevronRight, FileText, Filter, Mail, PanelRightClose, Search, Sparkles, X } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"

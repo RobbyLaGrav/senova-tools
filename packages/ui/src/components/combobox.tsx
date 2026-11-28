@@ -12,7 +12,7 @@ import {
   type ListBoxItemProps,
   type ValidationResult,
 } from "react-aria-components"
-import { Check, ChevronsUpDown, SearchX } from "lucide-react"
+import { Check, ChevronsUpDown, SearchX } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, FieldGroup, Label } from "@/components/ui/field"
 import { PopoverSurface } from "@/components/ui/popover"

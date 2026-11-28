@@ -39,6 +39,9 @@ const ALIAS = {
   CloudSun: "CloudSun", CloudRain: "CloudRain", Snowflake: "Snowflake", Umbrella: "Umbrella", Thermometer: "Thermometer", Wind: "Wind", Leaf: "Leaf",
   Sprout: "Sprout", Trees: "Trees", Waves: "Waves", PawPrint: "PawPrint", HeartPulse: "HeartPulse", Stethoscope: "Stethoscope", Pill: "Pill",
   Brain: "Brain", BrainCircuit: "BrainCircuit", Dumbbell: "Dumbbell", Accessibility: "Accessibility", Baby: "Baby", Atom: "Atom", Orbit: "Orbit",
+  PhoneOff: "PhoneMissed", BedDouble: "Bed", Refrigerator: "Fridge", AlertOctagon: "OctagonAlert", MonitorUp: "ScreenShare", ServerCrash: "ServerCog",
+  CheckSquare: "SquareCheck", ArrowDownAZ: "SortAsc", PersonStanding: "Accessibility", BatteryWarning: "BatteryLow", CalendarCheck2: "CalendarCheck", Bolt: "Zap",
+  UserCircle2: "UserCircle", FileBarChart: "FileSpreadsheet",
   PenSquare: "Edit3", SignalHigh: "Signal", SignalLow: "Signal", SignalMedium: "Signal", SignalZero: "Signal",
   Infinity: "Infinity", Ruler: "Ruler", PenTool: "PenTool", Brush: "Brush", Pipette: "Pipette", Magnet: "Magnet", Hammer: "Hammer", Wrench: "Wrench",
 }

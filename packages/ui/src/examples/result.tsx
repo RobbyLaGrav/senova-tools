@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Download, RotateCcw } from "lucide-react"
+import { Download, RotateCcw } from "@/components/ui/icons"
 import { Result } from "@/components/ui/result"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { useLocale } from "react-aria-components"
-import { Earth } from "lucide-react"
+import { Earth } from "@/components/ui/icons"
 import { ComboBox, ComboBoxHeader, ComboBoxItem, ComboBoxSection, type ComboBoxProps } from "@/components/ui/combobox"
 
 export interface TimeZoneOption {

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components"
-import { BarChart3, Bell, ChevronsUpDown, CircleHelp, FolderKanban, Inbox, LayoutDashboard, MoreHorizontal, Plus, Search, Settings, Users } from "lucide-react"
+import { BarChart3, Bell, ChevronsUpDown, CircleHelp, FolderKanban, Inbox, LayoutDashboard, MoreHorizontal, Plus, Search, Settings, Users } from "@/components/ui/icons"
 import {
   Sidebar,
   SidebarContent,

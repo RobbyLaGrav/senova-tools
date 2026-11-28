@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowLeft, CheckCircle2, ChevronDown, CreditCard, Mail, MapPin, MessageSquare, MoreHorizontal, Package, PackageCheck, Phone, Printer, RotateCcw, Truck } from "lucide-react"
+import { ArrowLeft, CheckCircle2, ChevronDown, CreditCard, Mail, MapPin, MessageSquare, MoreHorizontal, Package, PackageCheck, Phone, Printer, RotateCcw, Truck } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

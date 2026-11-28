@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Globe, Search, Mail, MessageSquare, Newspaper } from "lucide-react"
+import { Globe, Search, Mail, MessageSquare, Newspaper } from "@/components/ui/icons"
 import { BarList, type BarListItem } from "@/components/ui/bar-list"
 import { GitHubIcon, XIcon } from "@/components/ui/brand-icons"
 import type { Meta } from "@/lib/meta"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bot, Loader2 } from "lucide-react"
+import { Bot, LoaderCircle as Loader2 } from "@/components/ui/icons"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import type { Meta } from "@/lib/meta"
 

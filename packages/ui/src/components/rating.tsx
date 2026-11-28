@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { RadioButton, RadioField, RadioGroup, type RadioGroupProps } from "react-aria-components"
-import { Star } from "lucide-react"
+import { Star } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/field"
 

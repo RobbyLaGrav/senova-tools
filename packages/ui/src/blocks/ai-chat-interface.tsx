@@ -3,10 +3,7 @@
 "use client"
 import * as React from "react"
 import { FileTrigger } from "react-aria-components"
-import {
-  ArrowUp, Check, ChevronDown, Copy, FileText, Globe, MoreHorizontal, Paperclip, PenSquare, RefreshCw,
-  Search, Share, Sparkles, Square, ThumbsDown, ThumbsUp, X, Zap, Brain, Code2, Lightbulb, ChartLine,
-} from "lucide-react"
+import { ArrowUp, Check, ChevronDown, Copy, FileText, Globe, MoreHorizontal, Paperclip, Edit3 as PenSquare, RefreshCw, Search, Share, Sparkles, Square, ThumbsDown, ThumbsUp, X, Zap, Brain, Code2, Lightbulb, LineChart as ChartLine } from "@/components/ui/icons"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu,
   SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,

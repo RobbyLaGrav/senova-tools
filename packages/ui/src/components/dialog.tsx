@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { DialogTrigger, Modal, ModalOverlay, Dialog as AriaDialog, Heading, Button as AriaButton, type ModalOverlayProps, type DialogProps as AriaDialogProps, type HeadingProps, composeRenderProps } from "react-aria-components"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 /** Wraps a trigger (usually a Button) and a DialogContent. Opening and closing are handled for you. */

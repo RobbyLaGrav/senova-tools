@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading } from "react-aria-components"
-import { Clock, Mail, MessageSquare, Minus, Plus } from "lucide-react"
+import { Clock, Mail, MessageSquare, Minus, Plus } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button, LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Input, Meter, TextField, ToggleButton, composeRenderProps, type TextFieldProps, type ValidationResult } from "react-aria-components"
-import { Check, Eye, EyeOff, X } from "lucide-react"
+import { Check, Eye, EyeOff, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, FieldGroup, Label } from "@/components/ui/field"
 

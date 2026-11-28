@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Activity, CreditCard, DollarSign, Users, UserPlus, Timer } from "lucide-react"
+import { Activity, CreditCard, DollarSign, Users, UserPlus, Timer } from "@/components/ui/icons"
 import { AutoGrid } from "@/components/ui/auto-grid"
 import type { Meta } from "@/lib/meta"
 

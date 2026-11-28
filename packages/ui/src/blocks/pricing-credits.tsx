@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Label, Radio, RadioGroup } from "react-aria-components"
-import { Coins, ImageIcon, Lock, Sparkles, Video, Wand2 } from "lucide-react"
+import { Coins, Image as ImageIcon, Lock, Sparkles, Video, Wand2 } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

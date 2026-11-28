@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Activity, Flame, Star } from "lucide-react"
+import { Activity, Flame, Star } from "@/components/ui/icons"
 import { AppleIcon } from "@/components/ui/brand-icons"
 import type { Meta } from "@/lib/meta"
 

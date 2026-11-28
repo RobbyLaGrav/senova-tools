@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Select as AriaSelect, SelectValue, Button as AriaButton, type Key } from "react-aria-components"
-import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react"
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { PopoverSurface } from "@/components/ui/popover"
 import { ListBox, ListBoxItem } from "@/components/ui/list-box"

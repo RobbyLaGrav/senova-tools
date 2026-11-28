@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import type { Selection } from "react-aria-components"
-import { Archive, ChevronDown, Copy, FileText, Link2, Mail, MessageSquare, MoreHorizontal, Pencil, Share2, Star, Trash2, UserPlus } from "lucide-react"
+import { Archive, ChevronDown, Copy, FileText, Link2, Mail, MessageSquare, MoreHorizontal, Pencil, Share2, Star, Trash2, UserPlus } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from "@/components/ui/menu"
 import type { Meta } from "@/lib/meta"

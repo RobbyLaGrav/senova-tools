@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { ArrowUpRight, Bell, Building2, ChevronsUpDown, CircleDollarSign, Contact, LayoutDashboard, LineChart, Plus, Settings, Sparkles } from "lucide-react"
+import { ArrowUpRight, Bell, Building2, ChevronsUpDown, CircleDollarSign, Contact, LayoutDashboard, LineChart, Plus, Settings, Sparkles } from "@/components/ui/icons"
 import { AppShell, AppShellSearch } from "@/components/ui/app-shell"
 import {
   SidebarContent,

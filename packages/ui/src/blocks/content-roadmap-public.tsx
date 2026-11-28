@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { ChevronUp, CircleDashed, Clock3, Lightbulb, MessageSquare, Rocket } from "lucide-react"
+import { ChevronUp, CircleDashed, Clock as Clock3, Lightbulb, MessageSquare, Rocket } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
 import { cn } from "@/lib/utils"

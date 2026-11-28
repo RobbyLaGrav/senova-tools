@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, Check, Plus } from "lucide-react"
+import { ArrowRight, Check, Plus } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

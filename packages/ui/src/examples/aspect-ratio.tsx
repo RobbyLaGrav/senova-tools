@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Play } from "lucide-react"
+import { Play } from "@/components/ui/icons"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import type { Meta } from "@/lib/meta"
 

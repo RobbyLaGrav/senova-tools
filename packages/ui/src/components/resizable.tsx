@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { useFocusRing, useMove, mergeProps } from "react-aria"
-import { GripVertical } from "lucide-react"
+import { GripVertical } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 interface PanelConfig {

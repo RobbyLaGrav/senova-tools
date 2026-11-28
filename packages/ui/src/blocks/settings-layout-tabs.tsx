@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowLeft, Bell, CreditCard, KeyRound, Palette, Plug, ShieldCheck, User, Users } from "lucide-react"
+import { ArrowLeft, Bell, CreditCard, KeyRound, Palette, Plug, ShieldCheck, User, Users } from "@/components/ui/icons"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { Select, SelectItem, SelectSection, SelectHeader } from "@/components/ui/select"
 import { TextField } from "@/components/ui/text-field"

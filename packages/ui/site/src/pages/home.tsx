@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { ArrowRight, Bot, Braces, Check, Globe2, Hand, Keyboard, Languages, LayoutTemplate, MousePointerClick, Palette, Plug, ScanEye, Sparkles, Terminal, Wand2, Zap } from "lucide-react"
+import { ArrowRight, Bot, Braces, Check, Globe2, Hand, Keyboard, Languages, LayoutTemplate, MousePointerClick, Palette, Plug, ScanEye, Sparkles, Terminal, Wand2, Zap } from "@/components/ui/icons"
 import { components, blocks, all, sourceCount, REGISTRY_URL, type Entry } from "@site/registry"
 import { Render, CopyButton } from "@site/parts/preview"
 import { THEMES, useTheme } from "@site/parts/shell"
@@ -62,7 +62,7 @@ const FIELD_NAMES = (() => {
 function Hero() {
   return (
     <section className="noise relative overflow-hidden border-b">
-      <IconField names={FIELD_NAMES.length ? FIELD_NAMES : ["sparkles"]} />
+      <div className="hidden md:contents"><IconField names={FIELD_NAMES.length ? FIELD_NAMES : ["sparkles"]} /></div>
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[640px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--color-brand-from)_22%,transparent),transparent)]" />
       <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
         <A href="/agents" className="group inline-flex animate-rise items-center gap-2 rounded-full border bg-background/80 py-1 pl-1 pr-3 text-xs font-medium shadow-xs backdrop-blur transition hover:border-primary/40">
@@ -70,7 +70,7 @@ function Hero() {
           Plug it into Klyroe, Claude Code or Cursor
           <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
         </A>
-        <h1 className="mx-auto mt-7 max-w-5xl animate-rise text-[clamp(2.7rem,7.4vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] [animation-delay:80ms]">
+        <h1 className="mx-auto mt-7 max-w-5xl animate-rise text-[clamp(2.25rem,7.4vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] [animation-delay:80ms]">
           Your agent&rsquo;s <span className="font-display font-normal italic tracking-[-0.02em] text-gradient">favourite</span>
           <br className="hidden sm:block" /> component library.
         </h1>
@@ -116,7 +116,7 @@ function Bento() {
           <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Every piece is <span className="font-display font-normal italic">live.</span></h2>
           <p className="mt-4 text-lg text-muted-foreground">Not screenshots. Click, type, drag and tab through the real components below.</p>
         </div>
-        <LinkButton href="/components" variant="outline">All {components.length} components <ArrowRight /></LinkButton>
+        <LinkButton href="/components" variant="outline">All {components.length - hookCount} components <ArrowRight /></LinkButton>
       </div>
       <div className="mt-10 grid auto-rows-[minmax(210px,auto)] gap-3 md:grid-cols-6">
         {tiles.map((t) => (

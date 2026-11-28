@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { CircleDot, Flag, Search, User } from "lucide-react"
+import { CircleDot, Flag, Search, User } from "@/components/ui/icons"
 import { FilterBar, type FilterField, type FilterValue } from "@/components/ui/filter-bar"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

@@ -3,10 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, TextArea, TextField } from "react-aria-components"
-import {
-  ArrowUp, BookOpen, Bot, Check, ChevronDown, Copy, FileText, FolderKanban, Globe, Lightbulb, MessageSquare, MoreHorizontal, Paperclip,
-  PenLine, Plus, RotateCcw, Search, Settings, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2,
-} from "lucide-react"
+import { ArrowUp, BookOpen, Bot, Check, ChevronDown, Copy, FileText, FolderKanban, Globe, Lightbulb, MessageSquare, MoreHorizontal, Paperclip, Pencil as PenLine, Plus, RotateCcw, Search, Settings, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2 } from "@/components/ui/icons"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuAction,
   SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger, useSidebar,

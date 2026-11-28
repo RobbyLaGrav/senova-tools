@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowUpRight, Bot, Cpu, Database, Download, FileText, HardDrive, Zap } from "lucide-react"
+import { ArrowUpRight, Bot, Cpu, Database, Download, FileText, HardDrive, Zap } from "@/components/ui/icons"
 import { UsageMeter } from "@/components/ui/usage-meter"
 import { BarChart } from "@/components/ui/bar-chart"
 import { Table, TableContainer, TableHeader, TableBody, Column, Row, Cell } from "@/components/ui/table"

@@ -3,10 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog as AriaDialog, Heading, Modal, ModalOverlay, TextArea, TextField } from "react-aria-components"
-import {
-  Archive, ArrowLeft, Clock, CornerUpLeft, CornerUpRight, File, FileText, Forward, Inbox, Mail, MoreHorizontal, Paperclip, PenSquare, Reply, Search,
-  Send, Sparkles, Star, Trash2, X,
-} from "lucide-react"
+import { Archive, ArrowLeft, Clock, CornerUpLeft, CornerUpRight, File, FileText, Forward, Inbox, Mail, MoreHorizontal, Paperclip, Edit3 as PenSquare, Reply, Search, Send, Sparkles, Star, Trash2, X } from "@/components/ui/icons"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger, useSidebar,
@@ -162,6 +159,7 @@ export default function TemplateEmailClient() {
           {mail ? (
             <article key={mail.id} className="flex min-w-0 flex-1 animate-fade-in flex-col">
               <div className="flex items-center gap-1 border-b px-3 py-2">
+                <SidebarTrigger className="md:hidden" />
                 <Button variant="ghost" size="icon-sm" aria-label="Back" className="lg:hidden" onPress={() => setSel(null)}><ArrowLeft /></Button>
                 <Button variant="ghost" size="icon-sm" aria-label="Archive" onPress={() => move(mail.id, "archive")}><Archive /></Button>
                 <Button variant="ghost" size="icon-sm" aria-label="Delete" onPress={() => move(mail.id, "trash")}><Trash2 /></Button>

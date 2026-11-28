@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Input, NumberField as AriaNumberField, composeRenderProps, type NumberFieldProps as AriaNumberFieldProps, type ValidationResult } from "react-aria-components"
-import { ChevronDown, ChevronUp, Minus, Plus } from "lucide-react"
+import { ChevronDown, ChevronUp, Minus, Plus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, FieldGroup, Label } from "@/components/ui/field"
 

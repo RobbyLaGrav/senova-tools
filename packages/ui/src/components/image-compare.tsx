@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Slider, SliderThumb, SliderTrack } from "react-aria-components"
-import { ChevronsLeftRight } from "lucide-react"
+import { ChevronsLeftRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface ImageCompareProps extends Omit<React.ComponentProps<"div">, "children" | "defaultValue" | "onChange"> {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { BarChart3, BookOpen, Boxes, Building2, Code2, GraduationCap, LifeBuoy, Megaphone, Newspaper, Rocket, ShieldCheck, Workflow, Zap } from "lucide-react"
+import { BarChart3, BookOpen, Boxes, Building2, Code2, GraduationCap, LifeBuoy, Megaphone, Newspaper, Rocket, ShieldCheck, Workflow, Zap } from "@/components/ui/icons"
 import { MegaMenu, MegaMenuFeatured, MegaMenuFooter, MegaMenuGrid, MegaMenuItem, MegaMenuLink, MegaMenuPanelLink, MegaMenuSection } from "@/components/ui/mega-menu"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

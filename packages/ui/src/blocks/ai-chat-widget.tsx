@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowUp, ChevronDown, MessageCircle, Paperclip, Sparkles, ThumbsDown, ThumbsUp, X } from "lucide-react"
+import { ArrowUp, ChevronDown, MessageCircle, Paperclip, Sparkles, ThumbsDown, ThumbsUp, X } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/text-field"

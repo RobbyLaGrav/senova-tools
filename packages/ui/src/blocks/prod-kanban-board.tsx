@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarDays, Filter, MessageSquare, Paperclip, Plus, Rows3, Search, Share2, SignalHigh, SignalLow, SignalMedium } from "lucide-react"
+import { CalendarDays, Filter, MessageSquare, Paperclip, Plus, Rows3, Search, Share2, Signal as SignalHigh, Signal as SignalLow, Signal as SignalMedium } from "@/components/ui/icons"
 import { Kanban, type KanbanColumn } from "@/components/ui/kanban"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"

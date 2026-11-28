@@ -3,22 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import {
-  Archive,
-  ArrowLeft,
-  Clock,
-  File,
-  Forward,
-  Inbox,
-  Paperclip,
-  PenSquare,
-  Reply,
-  Send,
-  ShieldAlert,
-  Star,
-  Tag,
-  Trash2,
-} from "lucide-react"
+import { Archive, ArrowLeft, Clock, File, Forward, Inbox, Paperclip, Edit3 as PenSquare, Reply, Send, ShieldAlert, Star, Tag, Trash2 } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"

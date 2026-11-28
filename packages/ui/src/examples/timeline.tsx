@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CheckCircle2, FileSignature, GitPullRequest, Mail, Phone, Rocket, Sparkles } from "lucide-react"
+import { CheckCircle2, FileSignature, GitPullRequest, Mail, Phone, Rocket, Sparkles } from "@/components/ui/icons"
 import { Timeline, TimelineItem } from "@/components/ui/timeline"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

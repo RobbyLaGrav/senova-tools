@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { Download, KeyRound, Mail, ShieldCheck, Trash2, UserPlus, Users, UserX } from "lucide-react"
+import { Download, KeyRound, Mail, ShieldCheck, Trash2, UserPlus, Users, UserX } from "@/components/ui/icons"
 import { DataGrid, type DataGridColumn } from "@/components/ui/data-grid"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"

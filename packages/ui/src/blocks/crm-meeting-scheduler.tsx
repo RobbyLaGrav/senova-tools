@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarCheck, Check, Clock, Globe, MapPin, Plus, Video, X } from "lucide-react"
+import { CalendarCheck, Check, Clock, Globe, MapPin, Plus, Video, X } from "@/components/ui/icons"
 import { CalendarDate, isWeekend, getDayOfWeek } from "@internationalized/date"
 import { Calendar } from "@/components/ui/calendar"
 import { Avatar } from "@/components/ui/avatar"

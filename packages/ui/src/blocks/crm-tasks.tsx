@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AlertCircle, CalendarClock, ChevronDown, Flag, Mail, Phone, Plus, Sun, Users, Wrench } from "lucide-react"
+import { AlertCircle, CalendarClock, ChevronDown, Flag, Mail, Phone, Plus, Sun, Users, Wrench } from "@/components/ui/icons"
 import { Checkbox as AriaCheckbox, Disclosure, DisclosurePanel, Button as AriaButton, Heading } from "react-aria-components"
 import { CheckboxIndicator } from "@/components/ui/checkbox"
 import { Avatar } from "@/components/ui/avatar"

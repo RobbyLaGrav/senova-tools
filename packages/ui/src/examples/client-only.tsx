@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Monitor } from "lucide-react"
+import { Monitor } from "@/components/ui/icons"
 import { ClientOnly } from "@/components/ui/client-only"
 import type { Meta } from "@/lib/meta"
 

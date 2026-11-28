@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bell, Home, Search, User } from "lucide-react"
+import { Bell, Home, Search, User } from "@/components/ui/icons"
 import { DeviceFrame } from "@/components/ui/device-frame"
 import { Sparkline } from "@/components/ui/sparkline"
 import type { Meta } from "@/lib/meta"

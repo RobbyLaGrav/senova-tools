@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import type { Selection } from "react-aria-components"
-import { Bell, Globe, Lock, Palette, Plug, User } from "lucide-react"
+import { Bell, Globe, Lock, Palette, Plug, User } from "@/components/ui/icons"
 import { ListBox, ListBoxHeader, ListBoxItem, ListBoxSection, ListBoxSeparator } from "@/components/ui/list-box"
 import type { Meta } from "@/lib/meta"
 

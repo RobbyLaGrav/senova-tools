@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Coffee, Pause, Play, RotateCcw, SkipForward, Volume2, VolumeX, Zap } from "lucide-react"
+import { Coffee, Pause, Play, RotateCcw, SkipForward, Volume2, VolumeX, Zap } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { ToggleButton } from "@/components/ui/toggle-button"

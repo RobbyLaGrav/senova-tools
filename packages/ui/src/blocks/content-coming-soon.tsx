@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form, Link as AriaLink } from "react-aria-components"
-import { ArrowRight, CircleCheck } from "lucide-react"
+import { ArrowRight, CircleCheck } from "@/components/ui/icons"
 import { Countdown } from "@/components/ui/countdown"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
@@ -50,7 +50,7 @@ export default function ContentComingSoon() {
             </p>
           ) : (
             <Form className="flex flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); setEmail(String(new FormData(e.currentTarget).get("email"))) }}>
-              <Input name="email" type="email" required aria-label="Email address" placeholder="Enter your email" className="h-11 flex-1 bg-white/5" />
+              <Input name="email" type="email" required aria-label="Email address" placeholder="Enter your email" className="h-11 w-full sm:flex-1 bg-white/5" />
               <Button type="submit" size="lg" className="h-11">Notify me<ArrowRight /></Button>
             </Form>
           )}

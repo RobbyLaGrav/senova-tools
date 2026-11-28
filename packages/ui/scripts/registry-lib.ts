@@ -38,7 +38,7 @@ export function parseMeta(code: string): ParsedMeta | null {
 /** Module specifiers of every static import / re-export. */
 export function parseImports(code: string): string[] {
   const out = new Set<string>()
-  for (const m of code.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s+["']([^"']+)["']/g)) out.add(m[1]!)
+  for (const m of code.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;"'`]*?from\s+["']([^"']+)["']/g)) out.add(m[1]!)
   for (const m of code.matchAll(/(?:^|\n)\s*import\s+["']([^"']+)["']/g)) out.add(m[1]!)
   return [...out]
 }

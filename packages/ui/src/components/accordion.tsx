@@ -13,7 +13,7 @@ import {
   type DisclosureProps,
 } from "react-aria-components"
 import { cva } from "class-variance-authority"
-import { ChevronDown, Plus } from "lucide-react"
+import { ChevronDown, Plus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export type AccordionVariant = "default" | "bordered" | "separated"

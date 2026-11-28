@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components"
-import { TrendingUp } from "lucide-react"
+import { TrendingUp } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 

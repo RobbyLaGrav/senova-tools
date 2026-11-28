@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { Fingerprint, KeyRound, Laptop, LogOut, MessageSquareText, Monitor, ShieldCheck, Smartphone, Tablet } from "lucide-react"
+import { Fingerprint, KeyRound, Laptop, LogOut, MessageSquareText, Monitor, ShieldCheck, Smartphone, Tablet } from "@/components/ui/icons"
 import { PasswordField } from "@/components/ui/password-field"
 import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"

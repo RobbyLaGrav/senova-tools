@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { ListBox as AriaListBox, ListBoxItem as AriaListBoxItem, ListBoxSection, Header, Separator, type ListBoxProps, type ListBoxItemProps, composeRenderProps } from "react-aria-components"
-import { Check } from "lucide-react"
+import { Check } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 /** Row styles shared by listbox options and menu items. */

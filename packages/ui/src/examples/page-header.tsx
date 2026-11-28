@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CalendarDays, Download, Globe, MoreHorizontal, Pencil, Users } from "lucide-react"
+import { CalendarDays, Download, Globe, MoreHorizontal, Pencil, Users } from "@/components/ui/icons"
 import { PageHeader, PageHeaderMeta } from "@/components/ui/page-header"
 import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { Tab, TabList, Tabs } from "@/components/ui/tabs"

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Disclosure, DisclosurePanel, Heading } from "react-aria-components"
-import { Check, ChevronRight, Circle, Clock, FileSpreadsheet, FileText, Globe, Pause, Play, RotateCcw, Search, Square, Terminal, Wrench } from "lucide-react"
+import { Check, ChevronRight, Circle, Clock, FileSpreadsheet, FileText, Globe, Pause, Play, RotateCcw, Search, Square, Terminal, Wrench } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Spinner } from "@/components/ui/spinner"

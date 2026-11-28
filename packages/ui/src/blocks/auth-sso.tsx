@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { ArrowLeft, ArrowRight, Building, CheckCircle2, ExternalLink, Lock, ShieldCheck } from "lucide-react"
+import { ArrowLeft, ArrowRight, Building, CheckCircle2, ExternalLink, Lock, ShieldCheck } from "@/components/ui/icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { Spinner } from "@/components/ui/spinner"

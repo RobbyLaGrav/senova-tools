@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { BarChart3, Plus, Search, Sparkles } from "lucide-react"
+import { BarChart3, Plus, Search, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Tour, type TourStep } from "@/components/ui/tour"
 import type { Meta } from "@/lib/meta"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight } from "@/components/ui/icons"
 import { Sparkline } from "@/components/ui/sparkline"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Tracker } from "@/components/ui/tracker"

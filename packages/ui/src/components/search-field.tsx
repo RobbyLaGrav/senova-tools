@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Input, SearchField as AriaSearchField, composeRenderProps, type SearchFieldProps as AriaSearchFieldProps, type ValidationResult } from "react-aria-components"
-import { Search, X } from "lucide-react"
+import { Search, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, FieldGroup, Label } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"

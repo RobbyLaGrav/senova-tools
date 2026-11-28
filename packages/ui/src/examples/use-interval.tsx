@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Pause, Play, RotateCcw } from "lucide-react"
+import { Pause, Play, RotateCcw } from "@/components/ui/icons"
 import { ToggleButton } from "react-aria-components"
 import { useInterval } from "@/hooks/use-interval"
 import { Button } from "@/components/ui/button"

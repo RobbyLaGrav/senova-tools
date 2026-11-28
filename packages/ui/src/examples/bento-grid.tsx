@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bot, Globe2, Keyboard, Lock, Moon, Zap } from "lucide-react"
+import { Bot, Globe2, Keyboard, Lock, Moon, Zap } from "@/components/ui/icons"
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
 import type { Meta } from "@/lib/meta"
 

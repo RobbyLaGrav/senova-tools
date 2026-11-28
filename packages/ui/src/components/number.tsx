@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Minus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export type NumberFormatPreset = "decimal" | "compact" | "currency" | "percent" | "unit" | "bytes"

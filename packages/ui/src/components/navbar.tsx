@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Link as AriaLink, Dialog as AriaDialog, DialogTrigger, Modal, ModalOverlay, composeRenderProps, type LinkProps as AriaLinkProps } from "react-aria-components"
-import { Menu as MenuIcon, X } from "lucide-react"
+import { Menu as MenuIcon, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface NavbarLinkItem {

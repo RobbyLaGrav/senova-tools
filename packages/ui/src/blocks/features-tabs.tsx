@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import { Tab, TabList, TabPanel, Tabs } from "react-aria-components"
-import { CalendarClock, FileText, MessageSquareText, Stethoscope } from "lucide-react"
+import { CalendarClock, FileText, MessageSquareText, Stethoscope } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

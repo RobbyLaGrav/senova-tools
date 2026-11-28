@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { Check, Copy } from "lucide-react"
+import { Check, Copy } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 type Layout = "horizontal" | "vertical" | "grid"

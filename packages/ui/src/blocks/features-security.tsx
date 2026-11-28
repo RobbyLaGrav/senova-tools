@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, Eye, FileLock2, KeyRound, Lock, ScrollText, ServerCog } from "lucide-react"
+import { ArrowRight, Eye, FileLock as FileLock2, KeyRound, Lock, Scroll as ScrollText, ServerCog } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
 

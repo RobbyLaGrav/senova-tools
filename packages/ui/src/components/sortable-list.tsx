@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { GridList, GridListItem, Button as AriaButton, DropIndicator, useDragAndDrop, type Key } from "react-aria-components"
-import { GripVertical } from "lucide-react"
+import { GripVertical } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface SortableListProps<T extends { id: Key }> extends Omit<React.ComponentProps<"div">, "children" | "onChange"> {

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, composeRenderProps, type ButtonProps as AriaButtonProps } from "react-aria-components"
-import { ArrowUp } from "lucide-react"
+import { ArrowUp } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface BackToTopProps extends Omit<AriaButtonProps, "children"> {

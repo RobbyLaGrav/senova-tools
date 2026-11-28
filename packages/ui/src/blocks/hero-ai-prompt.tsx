@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Form, TextField as AriaTextField, TextArea as AriaTextArea, type Key } from "react-aria-components"
-import { ArrowUp, Globe, LayoutDashboard, Paperclip, ShoppingBag, Sparkles, Wand2 } from "lucide-react"
+import { ArrowUp, Globe, LayoutDashboard, Paperclip, ShoppingBag, Sparkles, Wand2 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { cn } from "@/lib/utils"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ImageOff } from "lucide-react"
+import { ImageOff } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface ImageProps extends Omit<React.ComponentProps<"img">, "placeholder"> {

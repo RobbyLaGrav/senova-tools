@@ -3,19 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import {
-  Bell,
-  CircleCheck,
-  Clock,
-  ExternalLink,
-  GitBranch,
-  GitCommitHorizontal,
-  Globe,
-  Menu as MenuIcon,
-  Search,
-  ShieldCheck,
-  Zap,
-} from "lucide-react"
+import { Bell, CircleCheck, Clock, ExternalLink, GitBranch, GitCommit as GitCommitHorizontal, Globe, Menu as MenuIcon, Search, ShieldCheck, Zap } from "@/components/ui/icons"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"

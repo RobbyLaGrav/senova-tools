@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { AtSign, Mail, RefreshCw, Search } from "lucide-react"
+import { AtSign, Mail, RefreshCw, Search } from "@/components/ui/icons"
 import { InputAddon, InputAddonButton, InputAddonSelect, InputGroup } from "@/components/ui/input-group"
 import { CopyButton } from "@/components/ui/copy-button"
 import type { Meta } from "@/lib/meta"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import type { Selection } from "react-aria-components"
-import { FileCode2, FileJson, FileText, Folder, FolderOpen, Image as ImageIcon, Settings2 } from "lucide-react"
+import { FileCode as FileCode2, FileJson, FileText, Folder, FolderOpen, Image as ImageIcon, Settings2 } from "@/components/ui/icons"
 import { Tree, TreeItem } from "@/components/ui/tree"
 import type { Meta } from "@/lib/meta"
 

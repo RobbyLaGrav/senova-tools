@@ -23,7 +23,7 @@ import {
   type PopoverProps as AriaPopoverProps,
   type SeparatorProps,
 } from "react-aria-components"
-import { Check, ChevronRight } from "lucide-react"
+import { Check, ChevronRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { popoverSurface } from "@/components/ui/popover"
 import { itemStyles } from "@/components/ui/list-box"

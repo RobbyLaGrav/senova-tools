@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { MessageCircle, Repeat2 } from "lucide-react"
+import { MessageCircle, Repeat2 } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LikeButton } from "@/components/ui/like-button"
 import type { Meta } from "@/lib/meta"

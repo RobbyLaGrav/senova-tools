@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowUpRight, Command, Keyboard, MousePointerClick, Palette, Puzzle, Zap } from "lucide-react"
+import { ArrowUpRight, Command, Keyboard, MousePointerClick, Palette, Puzzle, Zap } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {

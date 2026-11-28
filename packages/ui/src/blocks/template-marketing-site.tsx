@@ -3,9 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components"
-import {
-  ArrowRight, BarChart3, Bot, Check, ChevronRight, Inbox, Layers, Menu as MenuIcon, MessageSquareText, Quote, Sparkles, Tags, Users, X, Zap,
-} from "lucide-react"
+import { ArrowRight, BarChart3, Bot, Check, ChevronRight, Inbox, Layers, Menu as MenuIcon, MessageSquareText, Quote, Sparkles, Tags, Users, X, Zap } from "@/components/ui/icons"
 import { Accordion, AccordionItem } from "@/components/ui/accordion"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Button, LinkButton } from "@/components/ui/button"

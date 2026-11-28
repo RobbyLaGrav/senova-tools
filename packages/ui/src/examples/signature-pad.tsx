@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { FileSignature } from "lucide-react"
+import { FileSignature } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { SignaturePad } from "@/components/ui/signature-pad"
 import type { Meta } from "@/lib/meta"

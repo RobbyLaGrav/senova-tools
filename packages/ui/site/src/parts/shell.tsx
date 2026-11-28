@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Moon, Sun, Search, Palette } from "lucide-react"
+import { Moon, Sun, Search, Palette } from "@/components/ui/icons"
 import { A, usePath } from "@site/router"
 import { cn } from "@/lib/utils"
 import { CommandSearch } from "@site/parts/search"

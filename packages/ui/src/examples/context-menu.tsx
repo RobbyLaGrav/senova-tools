@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Copy, Download, ExternalLink, Folder, FolderInput, Pencil, Scissors, Star, Trash2 } from "lucide-react"
+import { Copy, Download, ExternalLink, Folder, FolderInput, Pencil, Scissors, Star, Trash2 } from "@/components/ui/icons"
 import {
   ContextMenu,
   ContextMenuArea,

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { CalendarDays, CheckCircle2, ChevronRight, Clock, CreditCard, FileText, Home, KeyRound, LogOut, MessageCircle, RefreshCw, Sparkles, Star } from "lucide-react"
+import { CalendarDays, CheckCircle2, ChevronRight, Clock, CreditCard, FileText, Home, KeyRound, LogOut, MessageCircle, RefreshCw, Sparkles, Star } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

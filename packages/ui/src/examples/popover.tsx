@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Heading, ToggleButton, ToggleButtonGroup } from "react-aria-components"
-import { Check, Copy, Globe, Link2, Lock, SlidersHorizontal } from "lucide-react"
+import { Check, Copy, Globe, Link2, Lock, SlidersHorizontal } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectItem } from "@/components/ui/select"

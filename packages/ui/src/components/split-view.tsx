@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, composeRenderProps, type ButtonProps as AriaButtonProps } from "react-aria-components"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 interface SplitViewCtx {

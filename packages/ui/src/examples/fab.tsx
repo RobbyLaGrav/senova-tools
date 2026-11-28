@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { Camera, FileText, FolderPlus, MessageSquarePlus, Pencil, Upload } from "lucide-react"
+import { Camera, FileText, FolderPlus, MessageSquarePlus, Pencil, Upload } from "@/components/ui/icons"
 import { Fab } from "@/components/ui/fab"
 import type { Meta } from "@/lib/meta"
 

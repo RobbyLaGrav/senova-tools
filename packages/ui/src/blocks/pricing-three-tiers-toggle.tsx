@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components"
-import { Check, Sparkles } from "lucide-react"
+import { Check, Sparkles } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

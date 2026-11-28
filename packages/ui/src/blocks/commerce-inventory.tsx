@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { AlertTriangle, Boxes, Download, PackageX, RefreshCw, Truck, Warehouse } from "lucide-react"
+import { AlertTriangle, Boxes, Download, PackageX, RefreshCw, Truck, Warehouse } from "@/components/ui/icons"
 import { DataGrid, type DataGridColumn } from "@/components/ui/data-grid"
 import { FilterBar, type FilterField, type FilterValue } from "@/components/ui/filter-bar"
 import { Badge } from "@/components/ui/badge"

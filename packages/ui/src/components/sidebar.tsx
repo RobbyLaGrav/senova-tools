@@ -17,7 +17,7 @@ import {
   type DisclosureProps,
 } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ChevronRight, PanelLeft } from "lucide-react"
+import { ChevronRight, PanelLeft } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 /* ------------------------------------------------------------------------------------------------

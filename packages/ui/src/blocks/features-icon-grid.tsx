@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bot, Fingerprint, Gauge, GitPullRequest, Globe2, Layers3, Lock, Webhook } from "lucide-react"
+import { Bot, Fingerprint, Gauge, GitPullRequest, Globe2, Layers3, Lock, Webhook } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {

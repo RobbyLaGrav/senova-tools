@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { AlertCircle, Check } from "lucide-react"
+import { AlertCircle, Check } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export interface StepItem {

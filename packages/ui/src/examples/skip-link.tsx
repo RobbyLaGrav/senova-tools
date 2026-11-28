@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { CornerDownLeft } from "lucide-react"
+import { CornerDownLeft } from "@/components/ui/icons"
 import { SkipLink, skipLinkStyles } from "@/components/ui/skip-link"
 import type { Meta } from "@/lib/meta"
 

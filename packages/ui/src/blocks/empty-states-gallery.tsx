@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import { useState } from "react"
-import { ArrowUpRight, FolderPlus, Mail, Plus, Upload, UserPlus } from "lucide-react"
+import { ArrowUpRight, FolderPlus, Mail, Plus, Upload, UserPlus } from "@/components/ui/icons"
 import { Spot, type SpotName, type SpotTone } from "@/components/ui/spot"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"

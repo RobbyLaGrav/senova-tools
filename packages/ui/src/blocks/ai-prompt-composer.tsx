@@ -3,10 +3,7 @@
 "use client"
 import * as React from "react"
 import { FileTrigger, ToggleButton } from "react-aria-components"
-import {
-  ArrowUp, AtSign, Brain, Camera, ChevronDown, Code2, FileText, Globe, HardDrive, ImageIcon, Mic, Paperclip, Plus,
-  Sparkles, Telescope, X, Zap, Wand2, BookOpen, Megaphone,
-} from "lucide-react"
+import { ArrowUp, AtSign, Brain, Camera, ChevronDown, Code2, FileText, Globe, HardDrive, Image as ImageIcon, Mic, Paperclip, Plus, Sparkles, Telescope, X, Zap, Wand2, BookOpen, Megaphone } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuSeparator, MenuTrigger } from "@/components/ui/menu"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"

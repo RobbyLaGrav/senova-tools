@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Button as AriaButton, Menu, MenuItem, MenuTrigger, Popover, type Key, type ButtonProps as AriaButtonProps } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Plus } from "lucide-react"
+import { Plus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const fabVariants = cva(

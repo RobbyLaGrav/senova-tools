@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Archive, AtSign, CheckCheck, ChevronLeft, Clock, Inbox, Mail, MessageSquare, MoreHorizontal, Paperclip, Phone, Send, Smile, Sparkles, Star, Tag, UserPlus } from "lucide-react"
+import { Archive, AtSign, CheckCheck, ChevronLeft, Clock, Inbox, Mail, MessageSquare, MoreHorizontal, Paperclip, Phone, Send, Smile, Sparkles, Star, Tag, UserPlus } from "@/components/ui/icons"
 import { ListBox as AriaListBox, ListBoxItem as AriaListBoxItem } from "react-aria-components"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

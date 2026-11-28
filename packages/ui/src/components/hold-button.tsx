@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check } from "lucide-react"
+import { Check } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const holdButtonVariants = cva(

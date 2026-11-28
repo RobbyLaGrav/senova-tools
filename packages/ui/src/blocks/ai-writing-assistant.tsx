@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bold, Check, CheckCheck, Heading2, Italic, Link2, List, Quote, Redo2, Sparkles, Undo2, Wand2, X } from "lucide-react"
+import { Bold, Check, CheckCheck, Heading2, Italic, Link2, List, Quote, Redo2, Sparkles, Undo2, Wand2, X } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarToggle } from "@/components/ui/toolbar"
 import { ProgressCircle } from "@/components/ui/progress-circle"

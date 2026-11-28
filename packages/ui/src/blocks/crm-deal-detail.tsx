@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Building2, CalendarDays, Check, CircleDollarSign, Clock, FileText, Mail, Paperclip, Pencil, Phone, Plus, Trophy, Users, X } from "lucide-react"
+import { Building2, CalendarDays, Check, CircleDollarSign, Clock, FileText, Mail, Paperclip, Pencil, Phone, Plus, Trophy, Users, X } from "@/components/ui/icons"
 import { Stepper } from "@/components/ui/stepper"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Megaphone, MousePointerClick, Plus, Target, Wallet } from "lucide-react"
+import { Megaphone, MousePointerClick, Plus, Target, Wallet } from "@/components/ui/icons"
 import { Stat, StatGroup } from "@/components/ui/stat"
 import { BarChart } from "@/components/ui/bar-chart"
 import { DonutChart } from "@/components/ui/donut-chart"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, Sparkles } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { AvatarGroup } from "@/components/ui/avatar"
 import type { Meta } from "@/lib/meta"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Gauge, ShieldCheck, Workflow } from "lucide-react"
+import { Gauge, ShieldCheck, Workflow } from "@/components/ui/icons"
 import { SpotlightCard } from "@/components/ui/spotlight-card"
 import type { Meta } from "@/lib/meta"
 

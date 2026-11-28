@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { BadgeCheck, MessageSquareText, PenLine, ThumbsUp } from "lucide-react"
+import { BadgeCheck, MessageSquareText, Pencil as PenLine, ThumbsUp } from "@/components/ui/icons"
 import { Button as AriaButton, ToggleButton } from "react-aria-components"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

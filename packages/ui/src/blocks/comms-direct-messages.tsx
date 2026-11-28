@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowUp, Camera, Check, CheckCheck, ChevronLeft, Image as ImageIcon, Mic, Phone, PenSquare, Plus, Video } from "lucide-react"
+import { ArrowUp, Camera, Check, CheckCheck, ChevronLeft, Image as ImageIcon, Mic, Phone, Edit3 as PenSquare, Plus, Video } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Link } from "react-aria-components"
-import { CalendarDays, GitPullRequest, MapPin, Star } from "lucide-react"
+import { CalendarDays, GitPullRequest, MapPin, Star } from "@/components/ui/icons"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Minus, Plus, RotateCcw } from "lucide-react"
+import { Minus, Plus, RotateCcw } from "@/components/ui/icons"
 import { useLocalStorage } from "@/hooks/use-local-storage"
 import { Button } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"

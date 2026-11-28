@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { highlight } from "sugar-high"
-import { Check, Copy } from "lucide-react"
+import { Check, Copy } from "@/components/ui/icons"
 import type { Entry } from "@site/registry"
 import { cn } from "@/lib/utils"
 

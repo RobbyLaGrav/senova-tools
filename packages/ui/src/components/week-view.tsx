@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
 import { useLocale } from "react-aria"
 import { getLocalTimeZone, isSameDay, startOfWeek, today, type CalendarDate } from "@internationalized/date"
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react"
+import { ChevronLeft, ChevronRight, MapPin } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { eventToneClasses, toCalendarDate, fromCalendarDate, type CalendarEvent } from "@/components/ui/calendar-view"
 

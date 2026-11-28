@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { TimeField as AriaTimeField, composeRenderProps, type TimeFieldProps as AriaTimeFieldProps, type TimeValue, type ValidationResult } from "react-aria-components"
-import { Clock } from "lucide-react"
+import { Clock } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, Label } from "@/components/ui/field"
 import { DateInput } from "@/components/ui/date-field"

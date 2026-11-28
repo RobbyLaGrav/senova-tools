@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bell, ChevronDown, X } from "lucide-react"
+import { Bell, ChevronDown, X } from "@/components/ui/icons"
 import { useDisclosure } from "@/hooks/use-disclosure"
 import { Button } from "@/components/ui/button"
 import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"

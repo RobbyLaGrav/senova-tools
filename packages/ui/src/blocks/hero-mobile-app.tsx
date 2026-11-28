@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { Droplets, Flame, Footprints, Moon, Star } from "lucide-react"
+import { Droplets, Flame, Footprints, Moon, Star } from "@/components/ui/icons"
 import { AppleIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

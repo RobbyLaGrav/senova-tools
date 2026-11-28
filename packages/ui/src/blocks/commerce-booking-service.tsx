@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Bath, BedDouble, CalendarCheck, Check, Dog, Hammer, Home, Leaf, Refrigerator, ShieldCheck, Sparkles, SprayCan, Star, Truck, WashingMachine, Wind } from "lucide-react"
+import { Bath, Bed as BedDouble, CalendarCheck, Check, Dog, Hammer, Home, Leaf, Fridge as Refrigerator, ShieldCheck, Sparkles, SprayCan, Star, Truck, WashingMachine, Wind } from "@/components/ui/icons"
 import { CalendarDate, isWeekend } from "@internationalized/date"
 import { Checkbox as AriaCheckbox } from "react-aria-components"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"

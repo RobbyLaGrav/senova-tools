@@ -4,7 +4,7 @@
 import * as React from "react"
 import { ToggleButton, type ToggleButtonProps } from "react-aria-components"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Heart } from "lucide-react"
+import { Heart } from "@/components/ui/icons"
 import { cn, formatCompact } from "@/lib/utils"
 
 export const likeButtonVariants = cva(

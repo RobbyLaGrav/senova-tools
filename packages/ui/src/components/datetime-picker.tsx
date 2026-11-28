@@ -14,7 +14,7 @@ import {
   type ValidationResult,
 } from "react-aria-components"
 import { Time } from "@internationalized/date"
-import { CalendarClock } from "lucide-react"
+import { CalendarClock } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { FieldDescription, FieldError, Label } from "@/components/ui/field"
 import { DateInput } from "@/components/ui/date-field"

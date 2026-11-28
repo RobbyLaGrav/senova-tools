@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, Building2, CalendarPlus, CheckSquare, Clock, Command, FileText, Mail, Plus, Search, Sparkles, Star, User, Workflow } from "lucide-react"
+import { ArrowRight, Building2, CalendarPlus, SquareCheck as CheckSquare, Clock, Command, FileText, Mail, Plus, Search, Sparkles, Star, User, Workflow } from "@/components/ui/icons"
 import { Autocomplete, Button as AriaButton, Menu, MenuItem, MenuSection, Header, SearchField, Input, Dialog as AriaDialog, Modal, ModalOverlay, useFilter, type Key } from "react-aria-components"
 import { overlayStyles } from "@/components/ui/dialog"
 import { itemStyles } from "@/components/ui/list-box"

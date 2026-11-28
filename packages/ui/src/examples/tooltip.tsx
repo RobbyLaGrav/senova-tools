@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Bold, Code, Italic, Link2, List, Quote, Strikethrough, Underline } from "lucide-react"
+import { Bold, Code, Italic, Link2, List, Quote, Strikethrough, Underline } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Meta } from "@/lib/meta"

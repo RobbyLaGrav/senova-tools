@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ChevronDown, CircleDashed, Circle, CircleDot, CheckCircle2, XCircle, Plus, SlidersHorizontal, MoreHorizontal, Minus, SignalHigh, SignalMedium, SignalLow, AlertTriangle, Inbox, Layers, Users, Target } from "lucide-react"
+import { ChevronDown, CircleDashed, Circle, CircleDot, CheckCircle2, CircleX as XCircle, Plus, SlidersHorizontal, MoreHorizontal, Minus, Signal as SignalHigh, Signal as SignalMedium, Signal as SignalLow, AlertTriangle, Inbox, Layers, Users, Target } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { Kbd } from "@/components/ui/kbd"

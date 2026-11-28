@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
 import { parseColor, type Color } from "react-aria-components"
-import { Bold, Highlighter, Italic } from "lucide-react"
+import { Bold, Highlighter, Italic } from "@/components/ui/icons"
 import { ColorPicker } from "@/components/ui/color-picker"
 import type { Meta } from "@/lib/meta"
 

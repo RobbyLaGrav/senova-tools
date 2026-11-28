@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Cloud, Database, GitBranch, Mail, MessageSquare, Shield, Terminal, Zap } from "lucide-react"
+import { Cloud, Database, GitBranch, Mail, MessageSquare, Shield, Terminal, Zap } from "@/components/ui/icons"
 import type { ReactNode } from "react"
 import { Orbit } from "@/components/ui/orbit"
 import { GitHubIcon, GoogleIcon } from "@/components/ui/brand-icons"

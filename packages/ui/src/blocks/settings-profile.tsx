@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Check, Globe, MapPin } from "lucide-react"
+import { Check, Globe, MapPin } from "@/components/ui/icons"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import { Form, FormSection, FormGrid } from "@/components/ui/form"
 import { TextField } from "@/components/ui/text-field"

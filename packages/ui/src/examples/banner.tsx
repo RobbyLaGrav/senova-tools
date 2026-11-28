@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { AlertTriangle, Gift, Sparkles } from "lucide-react"
+import { AlertTriangle, Gift, Sparkles } from "@/components/ui/icons"
 import { Banner } from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"

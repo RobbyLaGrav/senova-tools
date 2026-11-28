@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Tree, TreeItem, TreeItemContent, Button as AriaButton, Collection, type Key } from "react-aria-components"
-import { ChevronRight } from "lucide-react"
+import { ChevronRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { CopyButton } from "@/components/ui/description-list"
 

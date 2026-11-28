@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { Building2, Check, Rocket, Sparkles } from "lucide-react"
+import { Building2, Check, Rocket, Sparkles } from "@/components/ui/icons"
 import { RadioCard, RadioCards } from "@/components/ui/radio-cards"
 import type { Meta } from "@/lib/meta"
 

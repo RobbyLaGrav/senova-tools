@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Monitor, Tablet, Smartphone, ExternalLink, Search } from "lucide-react"
+import { Monitor, Tablet, Smartphone, ExternalLink, Search } from "@/components/ui/icons"
 import { components, blocks, groupBy, installCommand, type Entry } from "@site/registry"
 import { COMPONENT_CATEGORIES, BLOCK_CATEGORIES } from "@/lib/meta"
 import { A } from "@site/router"

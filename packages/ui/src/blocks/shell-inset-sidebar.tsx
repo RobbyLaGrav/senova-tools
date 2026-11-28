@@ -3,23 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import {
-  Building2,
-  Calendar,
-  ChevronsUpDown,
-  Download,
-  Inbox,
-  LayoutGrid,
-  LifeBuoy,
-  ListFilter,
-  LogOut,
-  Mail,
-  Plus,
-  Settings,
-  Sparkles,
-  Target,
-  Users,
-} from "lucide-react"
+import { Building2, Calendar, ChevronsUpDown, Download, Inbox, LayoutGrid, LifeBuoy, ListFilter, LogOut, Mail, Plus, Settings, Sparkles, Target, Users } from "@/components/ui/icons"
 import { AppShell, AppShellSearch } from "@/components/ui/app-shell"
 import {
   SidebarContent,

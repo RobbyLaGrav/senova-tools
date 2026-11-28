@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
-import { Bell, BellOff, Bold, Bookmark, Italic, Mic, MicOff, Pin, Star, Underline } from "lucide-react"
+import { Bell, BellOff, Bold, Bookmark, Italic, Mic, MicOff, Pin, Star, Underline } from "@/components/ui/icons"
 import { ToggleButton } from "@/components/ui/toggle-button"
 import type { Meta } from "@/lib/meta"
 

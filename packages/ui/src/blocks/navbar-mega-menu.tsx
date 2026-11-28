@@ -3,11 +3,8 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Header, Menu, MenuItem, MenuSection, MenuTrigger, Popover, Separator } from "react-aria-components"
-import {
-  ArrowRight, BarChart3, BookOpen, Boxes, Building2, ChevronDown, CreditCard, FileCode2, GraduationCap, Landmark, Menu as MenuIcon,
-  Newspaper, Receipt, Rocket, ShoppingBag, Sparkles, Users, Workflow,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { ArrowRight, BarChart3, BookOpen, Boxes, Building2, ChevronDown, CreditCard, FileCode as FileCode2, GraduationCap, Landmark, Menu as MenuIcon, Newspaper, Receipt, Rocket, ShoppingBag, Sparkles, Users, Workflow } from "@/components/ui/icons"
+import { type Icon as LucideIcon } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { popoverSurface } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Link } from "react-aria-components"
-import { CreditCard, Rocket, ShieldAlert } from "lucide-react"
+import { CreditCard, Rocket, ShieldAlert } from "@/components/ui/icons"
 import { NotificationCenter, type NotificationItem } from "@/components/ui/notification-center"
 import type { Meta } from "@/lib/meta"
 

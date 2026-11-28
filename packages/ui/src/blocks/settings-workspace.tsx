@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Check, Globe, LoaderCircle, TriangleAlert, X } from "lucide-react"
+import { Check, Globe, LoaderCircle, AlertTriangle as TriangleAlert, X } from "@/components/ui/icons"
 import { Form, FormSection, FormGrid, FormActions } from "@/components/ui/form"
 import { TextField } from "@/components/ui/text-field"
 import { InputGroup, InputAddon } from "@/components/ui/input-group"

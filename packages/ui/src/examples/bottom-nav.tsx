@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Bell, Compass, Home, MessageCircle, User } from "lucide-react"
+import { Bell, Compass, Home, MessageCircle, User } from "@/components/ui/icons"
 import { BottomNav } from "@/components/ui/bottom-nav"
 import type { Meta } from "@/lib/meta"
 

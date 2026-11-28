@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Link as AriaLink } from "react-aria-components"
-import { ArrowUpRight, BookOpen, Building2, LifeBuoy, Mail, MessageCircle, MessagesSquare, Users } from "lucide-react"
+import { ArrowUpRight, BookOpen, Building2, LifeBuoy, Mail, MessageCircle, MessagesSquare, Users } from "@/components/ui/icons"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

@@ -3,24 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import {
-  Box,
-  ChartColumn,
-  Copy,
-  CreditCard,
-  Home,
-  MapPin,
-  MoreHorizontal,
-  Package,
-  PanelRightClose,
-  PanelRightOpen,
-  Receipt,
-  RotateCcw,
-  Settings,
-  Tag,
-  Truck,
-  Users,
-} from "lucide-react"
+import { Box, ChartColumn, Copy, CreditCard, Home, MapPin, MoreHorizontal, Package, PanelRightClose, PanelRightOpen, Receipt, RotateCcw, Settings, Tag, Truck, Users } from "@/components/ui/icons"
 import {
   Sidebar,
   SidebarContent,

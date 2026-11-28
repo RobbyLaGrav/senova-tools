@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Sparkles } from "lucide-react"
+import { Sparkles } from "@/components/ui/icons"
 import { Typewriter } from "@/components/ui/typewriter"
 import type { Meta } from "@/lib/meta"
 

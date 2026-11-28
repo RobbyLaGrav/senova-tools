@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useDragAndDrop, type Selection } from "react-aria-components"
 import { useListData } from "react-stately"
-import { Calendar, CreditCard, Database, MessageSquare, Mail } from "lucide-react"
+import { Calendar, CreditCard, Database, MessageSquare, Mail } from "@/components/ui/icons"
 import { GridList, GridListItem, GridListDescription } from "@/components/ui/grid-list"
 import { Badge } from "@/components/ui/badge"
 import type { Meta } from "@/lib/meta"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { DollarSign, Timer, Users, Zap } from "lucide-react"
+import { DollarSign, Timer, Users, Zap } from "@/components/ui/icons"
 import { Stat, StatGroup, Sparkline } from "@/components/ui/stat"
 import type { Meta } from "@/lib/meta"
 

@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Form } from "react-aria-components"
-import { ArrowLeft, Check, Fingerprint, KeyRound, Mail, ScanFace, Smartphone } from "lucide-react"
+import { ArrowLeft, Check, Fingerprint, KeyRound, Mail, ScanFace, Smartphone } from "@/components/ui/icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { PasswordField } from "@/components/ui/password-field"

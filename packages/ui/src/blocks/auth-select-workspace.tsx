@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { GridList, GridListItem } from "react-aria-components"
-import { ChevronRight, LogOut, Plus, Search } from "lucide-react"
+import { ChevronRight, LogOut, Plus, Search } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"

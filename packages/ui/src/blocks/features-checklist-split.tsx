@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Checkbox } from "react-aria-components"
-import { ArrowRight, Check, Sparkles } from "lucide-react"
+import { ArrowRight, Check, Sparkles } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"

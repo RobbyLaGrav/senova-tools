@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Info } from "lucide-react"
+import { Info } from "@/components/ui/icons"
 import { Stat, StatGroup } from "@/components/ui/stat"
 import { LineChart } from "@/components/ui/line-chart"
 import { BarChart } from "@/components/ui/bar-chart"
