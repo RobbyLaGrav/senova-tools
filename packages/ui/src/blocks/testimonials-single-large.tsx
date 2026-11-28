@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Senova Systems LLC and contributors
+import { ArrowRight } from "lucide-react"
+import { LinkButton } from "@/components/ui/button"
+import type { Meta } from "@/lib/meta"
+
+export const meta = {
+  title: "Testimonials: single large quote",
+  description: "One oversized editorial quote in a serif display face beside a stylised portrait card, with the customer's logo and a link to the case study.",
+  category: "Marketing",
+  tags: ["testimonial", "quote", "case study", "editorial", "portrait", "large"],
+  agent: "Use for one flagship customer story. Edit QUOTE; the portrait is a CSS illustration with initials (swap for an <img> if you have one).",
+  height: 720,
+} satisfies Meta
+
+const QUOTE = {
+  text: "Halcyon didn't just speed up our builds. It changed how often we're willing to ship. We went from a nervous Thursday release to forty deploys a day.",
+  name: "Imani Brooks",
+  initials: "IB",
+  role: "Director of Platform Engineering",
+  company: "Meridian Bank",
+  stat: "40×",
+  statLabel: "more deploys per day",
+}
+
+function MeridianLogo() {
+  return (
+    <div className="flex items-center gap-2 text-foreground">
+      <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
+        <path d="M3 20 L9 6 L12 13 L15 6 L21 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+      </svg>
+      <span className="text-lg font-semibold tracking-tight">Meridian</span>
+    </div>
+  )
+}
+
+export default function TestimonialsSingleLarge() {
+  return (
+    <section className="bg-background py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[22rem_1fr] lg:gap-20">
+        <div className="relative mx-auto w-full max-w-sm">
+          <div aria-hidden className="absolute -inset-4 -z-0 rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-from/25 to-brand-to/25" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-[oklch(0.82_0.08_40)] to-[oklch(0.55_0.14_20)] shadow-xl">
+            <div aria-hidden className="absolute left-1/2 top-[22%] size-36 -translate-x-1/2 rounded-full bg-[oklch(0.42_0.08_40)]" />
+            <div aria-hidden className="absolute -bottom-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[oklch(0.3_0.05_260)]" />
+            <div aria-hidden className="absolute left-1/2 top-[19%] h-20 w-40 -translate-x-1/2 rounded-t-full bg-[oklch(0.2_0.02_40)]" />
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-black/30 p-4 text-white backdrop-blur-md">
+              <p className="text-3xl font-semibold tracking-tight">{QUOTE.stat}</p>
+              <p className="text-sm text-white/80">{QUOTE.statLabel}</p>
+            </div>
+            <span className="sr-only">Portrait of {QUOTE.name}</span>
+          </div>
+        </div>
+
+        <figure>
+          <MeridianLogo />
+          <blockquote className="mt-8 font-display text-3xl leading-[1.15] tracking-tight text-balance sm:text-4xl lg:text-5xl">
+            <span className="text-primary">“</span>{QUOTE.text}<span className="text-primary">”</span>
+          </blockquote>
+          <figcaption className="mt-10 flex flex-col gap-6 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-semibold">{QUOTE.name}</p>
+              <p className="text-sm text-muted-foreground">{QUOTE.role}, {QUOTE.company}</p>
+            </div>
+            <LinkButton href="#" variant="outline" className="w-fit">Read the case study <ArrowRight /></LinkButton>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
