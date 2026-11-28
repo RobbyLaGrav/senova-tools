@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Senova Systems LLC and contributors
+import type { IconSet } from "./types.ts"
+
+const PIN = "M12 21c-4-3.8-7-7.4-7-11a7 7 0 0 1 14 0c0 3.6-3 7.2-7 11z"
+const PINB = `<path data-duo d="${PIN}"/><path d="${PIN}"/>`
+
+export default {
+  category: "Places",
+  icons: {
+    "map-pin": { tags: ["location", "place", "marker", "address", "destination"], body: `${PINB}<circle cx="12" cy="10" r="2.5"/>` },
+    "map-pin-plus": { tags: ["add location", "new place", "add address", "drop pin"], body: `${PINB}<path d="M12 7.5v5M9.5 10h5"/>` },
+    "map-pin-check": { tags: ["arrived", "checked in", "location confirmed", "visited"], body: `${PINB}<path d="m9.5 10 1.8 1.8 3.3-3.3"/>` },
+    "map-pin-x": { tags: ["remove location", "no location", "invalid address", "closed"], body: `${PINB}<path d="m10 8 4 4M14 8l-4 4"/>` },
+    "map-pin-user": { tags: ["technician location", "staff on site", "where is", "live location", "agent"], body: `${PINB}<circle cx="12" cy="8.3" r="2"/><path d="M8.7 13.4a3.3 3.3 0 0 1 6.6 0"/>` },
+    "map-pinned": { tags: ["location", "pinned place", "geotag", "site", "spot"], body: '<path data-duo d="M12 17.5c-3.2-3-5.5-5.7-5.5-8.5a5.5 5.5 0 0 1 11 0c0 2.8-2.3 5.5-5.5 8.5z"/><path d="M12 17.5c-3.2-3-5.5-5.7-5.5-8.5a5.5 5.5 0 0 1 11 0c0 2.8-2.3 5.5-5.5 8.5z"/><circle cx="12" cy="9" r="2"/><path d="M7 15.5c-2.4.5-4 1.3-4 2.3 0 1.5 4 2.7 9 2.7s9-1.2 9-2.7c0-1-1.6-1.8-4-2.3"/>' },
+    "map": { tags: ["atlas", "directions", "area", "region", "folded map"], body: '<path data-duo d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5z"/><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5z"/><path d="M9 4v13M15 6.5v13"/>' },
+    "navigation": { tags: ["direction", "gps", "arrow", "heading", "location"], body: '<path data-duo d="M3.5 11 20 4l-7 16.5-2-7.5z"/><path d="M3.5 11 20 4l-7 16.5-2-7.5z"/>' },
+    "navigation-2": { tags: ["direction", "north", "gps", "compass arrow", "heading"], body: '<path data-duo d="M12 3 19 20l-7-3.5L5 20z"/><path d="M12 3 19 20l-7-3.5L5 20z"/>' },
+    "locate": { tags: ["crosshair", "find me", "position", "target", "gps"], body: '<circle data-duo cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>' },
+    "locate-fixed": { tags: ["my location", "current position", "gps fixed", "found"], body: '<circle data-duo cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle data-fill cx="12" cy="12" r="2.2"/>' },
+    "compass": { tags: ["explore", "direction", "navigation", "orientation", "discover"], body: '<circle data-duo cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5l2.1-4.9z"/><path data-fill d="M15.5 8.5 13.4 13.4 10.6 10.6z"/>' },
+    "footprints": { tags: ["steps", "walk", "track", "trail", "visit", "foot"], body: '<path data-duo d="M6.5 3.5c1.7 0 2.5 1.8 2.5 4 0 1.6-.4 3-.4 4.5H4.9C4.9 10.5 4 9.2 4 7.5c0-2.2.8-4 2.5-4z"/><path data-duo d="M17.5 6.5c1.7 0 2.5 1.8 2.5 4 0 1.6-.4 3-.4 4.5h-3.7c0-1.5-.9-2.8-.9-4.5 0-2.2.8-4 2.5-4z"/><path d="M6.5 3.5c1.7 0 2.5 1.8 2.5 4 0 1.6-.4 3-.4 4.5H4.9C4.9 10.5 4 9.2 4 7.5c0-2.2.8-4 2.5-4z"/><path d="M4.9 14.5h3.7v1a1.85 1.85 0 0 1-3.7 0z"/><path d="M17.5 6.5c1.7 0 2.5 1.8 2.5 4 0 1.6-.4 3-.4 4.5h-3.7c0-1.5-.9-2.8-.9-4.5 0-2.2.8-4 2.5-4z"/><path d="M15.9 17.5h3.7v1a1.85 1.85 0 0 1-3.7 0z"/>' },
+    "route": { tags: ["path", "directions", "journey", "itinerary", "trip", "way"], body: '<circle cx="6" cy="18.5" r="2"/><circle data-fill cx="18" cy="6.5" r="2"/><path d="M8 18.5h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>' },
+    "signpost": { tags: ["directions", "wayfinding", "crossroads", "sign", "guide"], body: '<path data-duo d="M6.5 4.5h11l2.5 2.5-2.5 2.5h-11A1.5 1.5 0 0 1 5 8V6a1.5 1.5 0 0 1 1.5-1.5z"/><path data-duo d="M17.5 12h-11L4 14.5 6.5 17h11a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1.5-1.5z"/><path d="M6.5 4.5h11l2.5 2.5-2.5 2.5h-11A1.5 1.5 0 0 1 5 8V6a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M17.5 12h-11L4 14.5 6.5 17h11a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1.5-1.5z"/><path d="M12 2.5v2M12 9.5V12M12 17v4.5"/>' },
+    "milestone": { tags: ["goal", "flag", "progress", "checkpoint", "waypoint"], body: '<path data-duo d="M5.5 4.5c2-1 4-1 6 0s4 1 6.5 0v8c-2.5 1-4.5 1-6.5 0s-4-1-6 0z"/><path d="M5.5 21V3.5"/><path d="M5.5 4.5c2-1 4-1 6 0s4 1 6.5 0v8c-2.5 1-4.5 1-6.5 0s-4-1-6 0"/>' },
+    "earth": { tags: ["world", "planet", "global", "international", "geography"], body: '<circle data-duo cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M3.3 10c1.8-.3 3.4.3 4.1 1.7.6 1.1 0 2.4.7 3.4.7 1 2.1 1.2 2.4 2.4.3 1-.2 2.2-.8 3.2"/><path d="M12.4 3c-.5 1.5.3 2.9 1.7 3.3 1.4.4 1.9 1.8 3.3 2 1.1.2 2-.2 2.8-.8"/><path d="M15.2 15.2c.6-1.2 2-1.6 3-1 .9.6.9 2 0 2.7-.9.8-2.4.6-3-.3"/>' },
+    "tent": { tags: ["camping", "campsite", "outdoors", "shelter", "glamping"], body: '<path data-duo d="M3 20h18L12 4.5z"/><path d="M3 20h18L12 4.5z"/><path d="m9 20 3-5.5 3 5.5"/>' },
+    "beach": { tags: ["vacation", "holiday", "umbrella", "seaside", "summer", "resort"], body: '<path data-duo d="M4 11a8 8 0 0 1 16 0c-1.3-.9-2.7-.9-4 0-1.3-.9-2.7-.9-4 0-1.3-.9-2.7-.9-4 0-1.3-.9-2.7-.9-4 0z"/><path d="M4 11a8 8 0 0 1 16 0c-1.3-.9-2.7-.9-4 0-1.3-.9-2.7-.9-4 0-1.3-.9-2.7-.9-4 0-1.3-.9-2.7-.9-4 0z"/><path d="M12 10.5V19"/><path d="M3 20.5c3-1.3 6-1.5 9-1.5s6 .2 9 1.5"/>' },
+    "hotel": { tags: ["stay", "lodging", "accommodation", "booking", "room", "inn"], body: '<path data-duo d="M12.5 16v-4a1.5 1.5 0 0 1 1.5-1.5h4.5A2.5 2.5 0 0 1 21 13v3z"/><path d="M3 5.5v14M3 16h18v3.5"/><rect x="5.5" y="10.5" width="5" height="3" rx="1.5"/><path d="M12.5 16v-4a1.5 1.5 0 0 1 1.5-1.5h4.5A2.5 2.5 0 0 1 21 13v3"/>' },
+    "restaurant": { tags: ["dining", "food", "eat", "cafe", "fork and knife", "meal"], body: '<path data-duo d="M17 13V3c-1.8 1.2-3 3.5-3 6.5V13z"/><path d="M6.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M9 3v18"/><path d="M17 21V3c-1.8 1.2-3 3.5-3 6.5V13h3"/>' },
+    "hospital": { tags: ["medical", "clinic", "health", "emergency", "care"], body: '<rect data-duo x="4.5" y="3" width="15" height="18" rx="2.5"/><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M12 6.5v5M9.5 9h5"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>' },
+    "school": { tags: ["education", "campus", "academy", "learning", "classes"], body: '<path data-duo d="M3.5 20v-7.5a2 2 0 0 1 2-2H9V7l3-3 3 3v3.5h3.5a2 2 0 0 1 2 2V20z"/><path d="M3.5 20v-7.5a2 2 0 0 1 2-2H9V7l3-3 3 3v3.5h3.5a2 2 0 0 1 2 2V20z"/><path d="M2.5 20h19"/><path d="M10.5 20v-3a1.5 1.5 0 0 1 3 0v3"/><circle cx="12" cy="9" r="1.3"/><path d="M6.5 14h.01M17.5 14h.01"/>' },
+    "city": { tags: ["skyline", "urban", "downtown", "town", "buildings"], body: '<path data-duo d="M3 20.5v-11A1.5 1.5 0 0 1 4.5 8H10V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 16 5v7h3a1.5 1.5 0 0 1 1.5 1.5v7z"/><path d="M3 20.5v-11A1.5 1.5 0 0 1 4.5 8h4A1.5 1.5 0 0 1 10 9.5v11"/><path d="M10 9V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 16 5v15.5"/><path d="M16 12h3a1.5 1.5 0 0 1 1.5 1.5v7"/><path d="M2 20.5h20"/><path d="M6.5 12h.01M6.5 15.5h.01M13 7.5h.01M13 11h.01M13 14.5h.01M18.2 15.5h.01"/>' },
+    "park": { tags: ["trees", "garden", "outdoors", "nature", "green space"], body: '<circle data-duo cx="8.5" cy="9" r="5.5"/><circle cx="8.5" cy="9" r="5.5"/><path d="M8.5 14.5v6"/><path d="M17.5 6l3.5 8h-7z"/><path d="M17.5 14v6.5"/><path d="M3 20.5h18"/>' },
+  },
+} satisfies IconSet

@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "rootDir": ".",
+    "outDir": "dist",
+    "emitDeclarationOnly": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": false,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/lib/*": ["./src/lib/*"],
+      "@/hooks/*": ["./src/hooks/*"],
+      "@/components/ui/*": ["./src/components/*"],
+      "@/components/blocks/*": ["./src/blocks/*"],
+      "@site/*": ["./site/src/*"]
+    }
+  },
+  "include": ["src", "site/src", "site/src/generated/*.json"]
+}

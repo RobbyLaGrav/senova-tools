@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MIT
+   Copyright (c) 2026 Senova Systems LLC and contributors */
+@import "tailwindcss";
+@import "../../src/styles/theme.css";
+@source "../../src";
+@source "./";
+
+.sh-code { --sh-class: oklch(0.7 0.15 250); --sh-identifier: var(--color-foreground); --sh-sign: oklch(0.6 0.02 60); --sh-property: oklch(0.65 0.15 200); --sh-entity: oklch(0.68 0.17 35); --sh-jsxliterals: oklch(0.65 0.12 300); --sh-string: oklch(0.62 0.14 150); --sh-keyword: oklch(0.6 0.2 350); --sh-comment: oklch(0.6 0.01 60); }
+.bg-grid { background-image: linear-gradient(to right, color-mix(in oklch, var(--color-border) 60%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklch, var(--color-border) 60%, transparent) 1px, transparent 1px); background-size: 40px 40px; }
+.bg-dots { background-image: radial-gradient(color-mix(in oklch, var(--color-foreground) 14%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
+.text-gradient { background: linear-gradient(100deg, var(--color-brand-from), var(--color-brand-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Scroll-driven reveals (progressive enhancement: static where unsupported) */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  .reveal-scale { animation: reveal-scale linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+}
+@keyframes reveal-scale { from { opacity: 0; transform: perspective(1400px) rotateX(14deg) scale(0.94); } }
+.tag-chip { background: linear-gradient(var(--color-background), var(--color-background)) padding-box, linear-gradient(100deg, var(--color-brand-from), var(--color-brand-to)) border-box; border: 1px solid transparent; }
+.noise::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+::view-transition-old(theater), ::view-transition-new(theater) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes silk-drift { from { transform: translate3d(-1.5%, 1%, 0) scale(1.02); } to { transform: translate3d(1.5%, -1%, 0) scale(1.06); } }

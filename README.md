@@ -6,6 +6,7 @@ Open-source developer tools from [Senova Systems](https://senovasys.com), built 
 
 | Tool | What it does | For | Status |
 | --- | --- | --- | --- |
+| [Senova UI](packages/ui) | 210+ accessible React components, 250+ app and marketing blocks, 10 app templates, 936 animated icons, an MCP server for coding agents. **MIT licensed** | Product teams and coding agents | Ready |
 | [Seedrun](packages/seedrun) | Run reproducible experiments: fixed seeds, parallel parts, one merged results file | Researchers, ML and simulation work | Ready |
 | [Smoothchart](packages/smoothchart) | Tiny SVG charts: monotone smooth lines, hover per line, animation, no dependencies | Web developers, research sites | Ready |
 | [Typeset](packages/typeset) | Equation cards rendered at build time: the equation, its symbols, the meaning; never a scrollbar | Technical writers, docs sites | Ready |
@@ -54,4 +55,4 @@ Found a security problem? Please don't open an issue: see [SECURITY.md](SECURITY
 
 ## Licence
 
-Copyright © 2026 Senova Systems LLC. Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). In plain words, and in [docs/LICENSING.md](docs/LICENSING.md): you may use, study, change and share these tools, including commercially. If you distribute them, or let people use a changed version over a network, you must make your source code available under the same licence.
+Copyright © 2026 Senova Systems LLC. Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE), except Senova UI, which is MIT ([packages/ui/LICENSE](packages/ui/LICENSE)). In plain words, and in [docs/LICENSING.md](docs/LICENSING.md): you may use, study, change and share these tools, including commercially. If you distribute them, or let people use a changed version over a network, you must make your source code available under the same licence.

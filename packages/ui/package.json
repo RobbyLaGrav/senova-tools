@@ -1,0 +1,65 @@
+{
+  "name": "@senova/ui",
+  "version": "0.1.0",
+  "description": "Accessible React components, layouts and app blocks, built so people and coding agents can ship great products fast.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/theme.css"
+  },
+  "scripts": {
+    "dev": "node scripts/build-registry.ts && vite",
+    "build": "node scripts/build-registry.ts && vite build",
+    "registry": "node scripts/build-registry.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "mcp": "node mcp/server.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "react-aria",
+    "tailwind",
+    "shadcn",
+    "design-system",
+    "accessibility",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RobbyLaGrav/senova-tools.git",
+    "directory": "packages/ui"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react-aria": "^3.53.1",
+    "react-aria-components": "^1.22.1",
+    "react-stately": "^3.51.0",
+    "sugar-high": "^2.7.0",
+    "tailwind-merge": "^3.7.1"
+  }
+}
