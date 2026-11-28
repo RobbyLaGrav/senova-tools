@@ -27,8 +27,8 @@ export default function ContentComingSoon() {
   return (
     <section className="dark relative isolate flex min-h-[760px] items-center overflow-hidden bg-background px-4 py-20 text-foreground sm:px-6">
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[62%] h-[620px] w-[1200px] -translate-x-1/2 rounded-[100%] bg-gradient-to-r from-brand-from via-primary to-brand-to opacity-40 blur-[110px]" />
-        <div className="absolute left-1/2 top-[70%] h-[900px] w-[1600px] -translate-x-1/2 rounded-[100%] border-t border-white/25 bg-background" />
+        <div className="absolute left-1/2 top-[72%] h-[620px] w-[1200px] -translate-x-1/2 rounded-[100%] bg-gradient-to-r from-brand-from via-primary to-brand-to opacity-40 blur-[110px]" />
+        <div className="absolute left-1/2 top-[82%] h-[900px] w-[1600px] -translate-x-1/2 rounded-[100%] border-t border-white/25 bg-background" />
         <div className="absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.18) 1px, transparent 0)", backgroundSize: "28px 28px" }} />
       </div>
 

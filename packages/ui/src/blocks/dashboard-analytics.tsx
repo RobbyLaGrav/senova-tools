@@ -136,8 +136,8 @@ export default function DashboardAnalytics() {
           </div>
         </section>
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          <section className="rounded-xl border bg-card p-5 shadow-xs">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <section className="rounded-xl border bg-card p-5 shadow-xs md:col-span-2 xl:col-span-1">
             <Tabs selectedKey={sourceTab} onSelectionChange={(k) => setSourceTab(String(k))} variant="segment" className="gap-5">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-sm font-semibold">Top sources</h2>
@@ -157,7 +157,6 @@ export default function DashboardAnalytics() {
               aria-label="Top sources"
             />
           </section>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <section className="rounded-xl border bg-card p-5 shadow-xs">
               <h2 className="text-sm font-semibold">Devices</h2>
               <DonutChart className="mt-4" data={DEVICES} height={170} legendPosition="bottom" valueFormat="compact" centerLabel="Visitors" label="Visitors by device" />
@@ -166,7 +165,6 @@ export default function DashboardAnalytics() {
               <h2 className="text-sm font-semibold">Countries</h2>
               <BarList className="mt-4" data={COUNTRIES} valueFormat="compact" color="var(--color-chart-2)" aria-label="Visitors by country" />
             </section>
-          </div>
         </div>
       </div>
     </div>

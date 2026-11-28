@@ -36,12 +36,12 @@ export interface ContextMenuAreaProps extends React.ComponentProps<"div"> {
   placeholder?: boolean
 }
 
-/** A focusable region that receives the context menu. Keyboard users press Shift+F10 inside it. */
+/** A focusable target (role="button") that receives the context menu. Keyboard users focus it and press Shift+F10. Give it an aria-label. */
 export function ContextMenuArea({ className, placeholder = false, children, ...props }: ContextMenuAreaProps) {
   return (
     <div
       tabIndex={0}
-      role="region"
+      role="button"
       {...props}
       className={cn(
         "relative rounded-xl outline-none transition-[box-shadow,background-color] focus-visible:ring-[3px] focus-visible:ring-ring",

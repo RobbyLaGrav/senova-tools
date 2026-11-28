@@ -58,7 +58,7 @@ export function Command({ children, placeholder = "Type a command or search…",
   const { contains } = useFilter({ sensitivity: "base" })
   const [query, setQuery] = React.useState("")
   return (
-    <div className={cn("flex max-h-[min(30rem,70dvh)] w-full flex-col overflow-hidden rounded-2xl border bg-popover text-popover-foreground", className)}>
+    <div className={cn("flex max-h-[min(30rem,70dvh)] w-full flex-col overflow-hidden rounded-2xl border bg-popover text-sm text-popover-foreground", className)}>
       <Autocomplete filter={contains} inputValue={query} onInputChange={setQuery}>
         <SearchField aria-label="Search commands" autoFocus={autoFocus} className="flex shrink-0 items-center gap-3 border-b px-4">
           <Search aria-hidden className="size-[18px] shrink-0 text-muted-foreground" />

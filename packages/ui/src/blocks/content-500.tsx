@@ -32,7 +32,7 @@ export default function Content500() {
 
   React.useEffect(() => {
     if (shown >= TRACE.length) return
-    const t = setTimeout(() => setShown((n) => n + 1), 380)
+    const t = setTimeout(() => setShown((n) => n + 1), 140)
     return () => clearTimeout(t)
   }, [shown])
 

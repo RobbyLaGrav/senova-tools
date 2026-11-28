@@ -108,7 +108,7 @@ export default function ContentHelpCenter() {
         </ul>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_20rem]">
-          <div>
+          <div className="min-w-0">
             <h3 className="text-xl font-semibold tracking-tight">Popular articles</h3>
             <ol className="mt-4 divide-y rounded-2xl border">
               {ARTICLES.slice(0, 6).map((a, i) => (
