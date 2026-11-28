@@ -81,8 +81,8 @@ export default function CrmCompanyProfile() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="-mt-10 flex flex-col gap-4 sm:-mt-12 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-end gap-4">
+        <div className="-mt-10 flex flex-col gap-4 sm:-mt-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
             <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl border-4 border-background bg-foreground text-2xl font-bold text-background shadow-md sm:size-24">BP</span>
             <div className="min-w-0 pb-1">
               <h1 className="text-2xl font-semibold tracking-tight">{COMPANY.name}</h1>

@@ -37,4 +37,7 @@ function Routes() {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<React.StrictMode><AppRouter><Routes /></AppRouter></React.StrictMode>)
+const container = document.getElementById("root")! as HTMLElement & { __root?: ReturnType<typeof createRoot> }
+// Reuse the root across hot reloads so Vite HMR never calls createRoot twice on one container.
+container.__root ??= createRoot(container)
+container.__root.render(<React.StrictMode><AppRouter><Routes /></AppRouter></React.StrictMode>)

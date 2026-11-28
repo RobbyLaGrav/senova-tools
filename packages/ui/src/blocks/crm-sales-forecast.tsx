@@ -65,7 +65,7 @@ function AttainmentBar({ quota, closed, commit, best }: { quota: number; closed:
   const pct = (n: number) => `${(n / max) * 100}%`
   return (
     <div className="relative h-3 w-full overflow-hidden rounded-full bg-muted" role="img" aria-label={`${Math.round((closed / quota) * 100)}% of quota closed`}>
-      <div className="absolute inset-y-0 left-0 flex">
+      <div className="absolute inset-0 flex">
         <span className="h-full bg-chart-1" style={{ width: pct(closed) }} />
         <span className="h-full bg-chart-1/55" style={{ width: pct(commit) }} />
         <span className="h-full bg-[repeating-linear-gradient(135deg,var(--color-chart-1)_0_3px,transparent_3px_6px)] opacity-40" style={{ width: pct(best) }} />

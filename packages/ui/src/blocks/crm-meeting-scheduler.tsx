@@ -21,7 +21,7 @@ export const meta = {
   category: "CRM",
   tags: ["crm", "meeting", "scheduler", "calendar", "booking", "time slots", "attendees"],
   agent: "Use as a book-meeting panel or page. Replace TEAM, SUGGESTED and the busy-slot logic with free/busy from your calendar API; onConfirm is local only.",
-  height: 800,
+  height: 620,
 } satisfies Meta
 
 const TEAM = [
@@ -52,7 +52,7 @@ export default function CrmMeetingScheduler() {
 
   if (confirmed) {
     return (
-      <div className="flex min-h-[800px] items-center justify-center bg-background px-4 text-foreground">
+      <div className="flex min-h-[620px] items-center justify-center bg-background px-4 text-foreground">
         <div className="w-full max-w-md animate-zoom-in rounded-2xl border bg-card p-8 text-center shadow-sm">
           <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-success/12 text-success"><CalendarCheck className="size-7" /></span>
           <h1 className="mt-4 text-xl font-semibold tracking-tight">Meeting booked</h1>
@@ -69,7 +69,7 @@ export default function CrmMeetingScheduler() {
   }
 
   return (
-    <div className="min-h-[800px] bg-background px-4 py-8 text-foreground sm:px-6">
+    <div className="min-h-[620px] bg-background px-4 py-8 text-foreground sm:px-6">
       <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border bg-card shadow-sm">
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)_240px]">
           <div className="border-b p-6 lg:border-b-0 lg:border-r">

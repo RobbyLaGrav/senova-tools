@@ -111,7 +111,7 @@ export default function ContentDocsArticle() {
           </AriaButton>
           {menuOpen ? <Sidebar className="mb-8 animate-fade-in rounded-xl border p-4 lg:hidden" /> : null}
 
-          <Breadcrumbs items={[{ label: "Docs", href: "#" }, { label: "Core concepts", href: "#" }, { label: ACTIVE }]} />
+          <Breadcrumbs items={[{ id: "docs", label: "Docs", href: "#" }, { id: "core", label: "Core concepts", href: "#" }, { id: "page", label: ACTIVE }]} />
           <h1 className="mt-4 text-4xl font-semibold tracking-tight">Retries &amp; backoff</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">Make jobs resilient to flaky networks and rate limits with automatic retries, exponential backoff and dead-letter queues.</p>
 

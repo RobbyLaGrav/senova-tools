@@ -22,7 +22,7 @@ export const meta = {
   category: "CRM",
   tags: ["crm", "email", "compose", "template", "merge fields", "schedule send", "outreach"],
   agent: "Use in a contact or deal page, or as a sequence step editor. Replace TEMPLATES, MERGE_FIELDS and RECIPIENT. Send/schedule only update local state; call your mail API there.",
-  height: 820,
+  height: 760,
 } satisfies Meta
 
 const RECIPIENT = { name: "Rachel Kim", email: "rachel.kim@gmail.com", first_name: "Rachel", company: "Westlake Hills home", service: "bi-weekly home clean", price: "$148 per visit", next_slot: "Friday, Dec 4 at 9:00 AM", owner: "Maya" }
@@ -106,7 +106,7 @@ export default function CrmEmailComposer() {
   }
 
   return (
-    <div className="min-h-[820px] bg-muted/30 px-4 py-8 text-foreground sm:px-6">
+    <div className="min-h-[760px] bg-muted/30 px-4 py-8 text-foreground sm:px-6">
       <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm">
           <div className="flex items-center justify-between border-b px-4 py-3">

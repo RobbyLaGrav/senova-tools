@@ -125,7 +125,7 @@ export default function ContentHelpCenter() {
               ))}
             </ol>
           </div>
-          <div className="flex flex-col justify-between rounded-2xl bg-foreground p-6 text-background">
+          <div className="flex flex-col justify-between self-start rounded-2xl bg-foreground p-6 text-background lg:mt-11">
             <div>
               <p className="text-lg font-semibold tracking-tight">Still stuck?</p>
               <p className="mt-2 text-sm text-background/70">Our support team answers in under 2 hours on weekdays, and in under 6 on weekends.</p>

@@ -114,13 +114,14 @@ function usePromiseState(toast: QueuedToast<ToastContent>) {
   return { ...toast.content, title: state.title, variant: state.status as ToastVariant, description: undefined }
 }
 
-function ToastItem({ toast: queued, index, offset, expanded, top, onHeight }: { toast: QueuedToast<ToastContent>; index: number; offset: number; expanded: boolean; top: boolean; onHeight: (key: string, h: number) => void }) {
+function ToastItem({ toast: queued, index, offset, expanded, top, frontHeight, onHeight }: { toast: QueuedToast<ToastContent>; index: number; offset: number; expanded: boolean; top: boolean; frontHeight?: number; onHeight: (key: string, h: number) => void }) {
   const content = usePromiseState(queued)
   const ref = React.useRef<HTMLDivElement>(null)
   React.useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(() => onHeight(queued.key, el.offsetHeight))
+    // Measure the natural height (scrollHeight), since collapsed cards are clamped to the front card's height.
+    const ro = new ResizeObserver(() => onHeight(queued.key, el.scrollHeight))
     ro.observe(el)
     return () => ro.disconnect()
   }, [queued.key, onHeight])
@@ -131,11 +132,11 @@ function ToastItem({ toast: queued, index, offset, expanded, top, onHeight }: { 
     <AriaToast
       ref={ref}
       toast={queued}
-      style={{ transform, zIndex: 100 - index, opacity: !expanded && index > 2 ? 0 : 1, viewTransitionName: `toast-${queued.key.slice(1)}`, viewTransitionClass: "senova-toast" } as React.CSSProperties}
+      style={{ transform, zIndex: 100 - index, height: !expanded && index > 0 && frontHeight ? frontHeight : undefined, opacity: !expanded && index > 2 ? 0 : 1, viewTransitionName: `toast-${queued.key.slice(1)}`, viewTransitionClass: "senova-toast" } as React.CSSProperties}
       className={cn(
-        "absolute inset-x-0 flex items-start gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg outline-none",
+        "absolute inset-x-0 flex items-start gap-3 overflow-hidden rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg outline-none",
         top ? "top-0 origin-bottom" : "bottom-0 origin-top",
-        "transition-[transform,opacity] duration-300 ease-out-expo [:root:active-view-transition_&]:transition-none",
+        "transition-[transform,opacity,height] duration-300 ease-out-expo [:root:active-view-transition_&]:transition-none",
         "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
         !expanded && index > 0 && "pointer-events-none [&>*]:opacity-0",
       )}
@@ -211,7 +212,7 @@ export function Toaster({ placement = "bottom-right", queue = toastQueue, expand
           const list = queue.visibleToasts
           const index = list.findIndex((x) => x.key === t.key)
           const offset = list.slice(0, index).reduce((sum, x) => sum + (heights[x.key] ?? 64) + 8, 0)
-          return <ToastItem toast={t} index={index} offset={offset} expanded={expand || hovered || focused} top={top} onHeight={onHeight} />
+          return <ToastItem toast={t} index={index} offset={offset} expanded={expand || hovered || focused} top={top} frontHeight={list[0] ? heights[list[0].key] : undefined} onHeight={onHeight} />
         }}
       </AriaToastRegion>
       </div>
