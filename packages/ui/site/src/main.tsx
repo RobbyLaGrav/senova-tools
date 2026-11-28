@@ -3,8 +3,11 @@
 import * as React from "react"
 import { createRoot } from "react-dom/client"
 import "./index.css"
+import { cn } from "@/lib/utils"
 import { AppRouter, usePath } from "@site/router"
 import { Header, Footer } from "@site/parts/shell"
+import { SiteBinaryField } from "@site/brand/binary-field"
+import { SiteMotion } from "@site/brand/site-motion"
 import { ComponentsIndex, ComponentPage, BlocksIndex, BlockPage, View, NotFound } from "@site/pages/catalog"
 
 const Home = React.lazy(() => import("@site/pages/home"))
@@ -28,12 +31,20 @@ function Routes() {
   else if (seg[0] === "icons") page = <Icons />
   else if (seg[0] === "agents") page = <Agents />
   else page = <NotFound />
+  // Layering, as on the Senova Systems site (one stacking context, `isolate` on the root):
+  //   z -2  page backdrops (the hero gradient), placed inside the page
+  //   z -1  the binary cursor trail (fixed, whole window)
+  //   auto  page content
+  // The landing page takes the marketing site's page colour and type scale (.site-home, brand/brand.css).
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <div className="flex-1"><React.Suspense fallback={<div className="h-screen" />}>{page}</React.Suspense></div>
-      <Footer />
-    </div>
+    <SiteMotion>
+      <div className={cn("relative isolate flex min-h-screen flex-col", path === "/" && "site-home bg-site text-ink")}>
+        <div className="site-brand"><SiteBinaryField /></div>
+        <Header />
+        <div className="relative flex-1"><React.Suspense fallback={<div className="h-screen" />}>{page}</React.Suspense></div>
+        <div className="relative z-10"><Footer /></div>
+      </div>
+    </SiteMotion>
   )
 }
 

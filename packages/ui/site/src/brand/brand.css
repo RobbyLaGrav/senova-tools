@@ -1,0 +1,251 @@
+/* SPDX-License-Identifier: MIT
+   Copyright (c) 2026 Senova Systems LLC and contributors
+
+   The Senova Systems marketing look (senovasys.com/studio), ported for the docs site's chrome: the pill nav, the
+   landing hero and the binary cursor trail. Site only; the component library never imports this.
+
+   The brand colours are fixed Senova crimson. They use their own token names (--site-*, --brand-navy..ice), which
+   the theme picker never touches, so picking "amber" recolours component previews but not the hero or the nav.
+   Where the ported code relies on shadcn token names (--primary, --card, --muted...), .site-brand pins them to the
+   marketing site's values, so previews elsewhere on the page keep following the picked theme. */
+
+@theme inline {
+  --color-site: var(--site-bg);
+  --color-ink: var(--site-ink);
+  --color-ink-muted: var(--site-ink-muted);
+  --color-hairline: var(--site-hairline);
+  --color-scribble-blue: var(--scribble-blue);
+  --color-scribble-purple: var(--scribble-purple);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-cobalt: var(--brand-cobalt);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-ice: var(--brand-ice);
+}
+
+/* Marketing site tokens. Names are unique to the brand layer, so they can live on :root. */
+:root {
+  --site-bg: oklch(0.99 0.002 90);
+  --site-ink: oklch(0.18 0 0);
+  --site-ink-muted: oklch(0.47 0.005 90);
+  --site-hairline: oklch(0.9 0.003 90);
+  --scribble-blue: oklch(0.58 0.2 262);
+  --scribble-purple: oklch(0.6 0.2 290);
+  /* Senova crimson: a deep base, red into #ff4558, with a peach highlight. */
+  --brand-navy: #1a0b10;
+  --brand-cobalt: #b3132e;
+  --brand-blue: #ff4558;
+  --brand-violet: #ff4558;
+  --brand-ice: #ffc0a6;
+  --brand-gradient: linear-gradient(120deg, var(--brand-navy) 0%, var(--brand-cobalt) 30%, var(--brand-blue) 62%, var(--brand-violet) 100%);
+  --brand-gradient-text: linear-gradient(100deg, var(--brand-cobalt) 0%, var(--brand-blue) 45%, var(--brand-violet) 100%);
+  --glow-blue: color-mix(in oklab, var(--brand-blue) 22%, transparent);
+  --glow-violet: color-mix(in oklab, var(--brand-violet) 18%, transparent);
+  --glow-ice: color-mix(in oklab, var(--brand-ice) 26%, transparent);
+  /* Freshest part of the binary cursor trail. */
+  --trail-accent: var(--brand-blue);
+  /* Hero backdrop fallback (also what shows before or without WebGL). */
+  --hero-fallback:
+    radial-gradient(55% 45% at 78% 22%, var(--glow-violet), transparent 70%),
+    radial-gradient(60% 50% at 18% 62%, var(--glow-blue), transparent 72%),
+    radial-gradient(35% 28% at 58% 40%, var(--glow-ice), transparent 70%),
+    var(--site-bg);
+  --shadow-float: 0 1px 0 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -32px rgb(11 26 51 / 0.35);
+}
+
+.dark {
+  --brand-gradient-text: linear-gradient(100deg, var(--brand-ice) 0%, #ff8a5c 40%, #ff7ab8 100%);
+  --glow-blue: color-mix(in oklab, var(--brand-blue) 30%, transparent);
+  --glow-violet: color-mix(in oklab, var(--brand-violet) 26%, transparent);
+  --glow-ice: color-mix(in oklab, var(--brand-ice) 14%, transparent);
+  --site-bg: oklch(0.16 0.003 90);
+  --site-ink: oklch(0.96 0.002 90);
+  --site-ink-muted: oklch(0.7 0.005 90);
+  --site-hairline: oklch(0.28 0.003 90);
+  --scribble-blue: oklch(0.68 0.17 262);
+  --trail-accent: var(--brand-ice);
+  --shadow-float: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+/* The brand chrome: shadcn tokens and fonts pinned to the marketing site's values. */
+.site-brand {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --card-glass: color-mix(in oklab, var(--card) 78%, transparent);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", ui-rounded, cursive;
+  /* The marketing site swaps its mono labels for the handwriting (Caveat). */
+  --font-geist-mono: var(--font-hand), ui-rounded, cursive;
+  font-feature-settings: normal;
+}
+.dark .site-brand,
+.site-brand.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --card-glass: color-mix(in oklab, var(--card) 70%, transparent);
+}
+/* The library's font utilities are inlined (Instrument Serif, Geist Mono); inside the brand chrome they resolve to
+   the marketing faces instead. Unlayered, so they win over the utilities. */
+.site-brand .font-display {
+  font-family: var(--font-display);
+}
+.site-brand .font-mono,
+.site-brand.font-mono {
+  font-family: var(--font-geist-mono);
+  /* Caveat has a much smaller x-height: scale it up to stay readable at 10-12px. */
+  font-size-adjust: 0.62;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* The landing page renders a little smaller than the browser default, like the marketing site: 90% on tall
+   screens, scaling down with the viewport height on shorter laptop screens. */
+html:has(.site-home) {
+  font-size: clamp(12px, 1.72svh, 14.4px);
+}
+/* Elsewhere the nav keeps the same size as on the landing page. */
+html:not(:has(.site-home)) .site-nav {
+  zoom: 0.9;
+}
+
+@layer utilities {
+  /* Brand gradient text (headline highlights). */
+  .text-brand-gradient {
+    background-image: var(--brand-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-brand-gradient {
+    background-image: var(--brand-gradient);
+  }
+
+  .hero-card-in {
+    opacity: 0;
+    animation: hero-card-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+  /* The hero's lead paragraph: readable from the first paint and only rises into place. */
+  .hero-card-in.hero-lead {
+    opacity: 1;
+    animation-name: hero-lead-rise;
+  }
+
+  /* A 1px gradient line (section dividers, card tops). */
+  .brand-hairline {
+    height: 1px;
+    background-image: linear-gradient(90deg, transparent, var(--brand-blue) 25%, var(--brand-violet) 75%, transparent);
+    opacity: 0.45;
+  }
+
+  /* Solid gradient button with a soft sheen that sweeps across on hover. */
+  .btn-brand {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background-image: var(--brand-gradient);
+    box-shadow: 0 14px 34px -14px color-mix(in oklab, var(--brand-blue) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+  .btn-brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+    transform: translateX(-110%);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .btn-brand:hover::after {
+    transform: translateX(110%);
+  }
+
+  /* Frosted card used over glows. */
+  .glass-card {
+    background: var(--card-glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+@keyframes hero-lead-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The headline rises word by word (hero.tsx splits it into .snv-word spans). */
+.snv-word {
+  display: inline-block;
+  opacity: 0;
+  animation: snv-word-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--delay, 0ms) + var(--snv-offset, 0ms));
+}
+@keyframes snv-word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(0.12em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-snv-hero] .hero-card-in {
+    animation-delay: calc(var(--delay, 0ms) + var(--snv-offset, 0ms));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-in {
+    animation: none;
+    opacity: 1;
+  }
+  .snv-word {
+    animation: none;
+    opacity: 1;
+  }
+  .btn-brand::after {
+    display: none;
+  }
+}

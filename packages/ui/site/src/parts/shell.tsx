@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Moon, Sun, Search, Palette, ArrowUpRight, ArrowRight, Menu } from "@/components/ui/icons"
 import { A, usePath } from "@site/router"
 import { withBase } from "@site/router"
 import { cn } from "@/lib/utils"
 import { CommandSearch } from "@site/parts/search"
+import { SiteNav } from "@site/brand/site-nav"
 
 export const THEMES = ["senova", "ink", "ocean", "forest", "violet", "rose", "amber"] as const
 
@@ -60,64 +60,19 @@ export function Header() {
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey)
   }, [])
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
-      <div className="mx-auto flex h-14 max-w-[1120px] items-center gap-4 rounded-full border border-border/70 bg-background/80 py-1.5 pl-4 pr-1.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)] backdrop-blur-xl supports-[backdrop-filter]:bg-background/65">
-        <A href="/" aria-label="Senova UI home" className="shrink-0"><Logo /></A>
-        <nav className="ml-auto hidden items-center gap-0.5 text-[13.5px] lg:flex">
-          {NAV.map((n) => (
-            <A key={n.href} href={n.href} className={cn("rounded-full px-3 py-1.5 font-medium text-foreground/75 transition hover:bg-accent hover:text-foreground", path.startsWith(n.href) && "bg-accent text-foreground")}>{n.label}</A>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-1 lg:ml-2">
-          <button aria-label="Search (⌘K)" title="Search  ⌘K" onClick={() => setSearchOpen(true)} className="inline-flex size-9 items-center justify-center rounded-full text-foreground/75 hover:bg-accent hover:text-foreground"><Search className="size-4" /></button>
-          <label className="relative inline-flex size-9 items-center justify-center rounded-full text-foreground/75 hover:bg-accent hover:text-foreground" title="Theme">
-            <Palette className="size-4" />
-            <select aria-label="Theme" value={theme} onChange={(e) => setTheme(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0">
-              {THEMES.map((t) => <option key={t} value={t}>{t}</option>)}
-            </select>
-          </label>
-          <button aria-label="Toggle dark mode" onClick={toggle} className="inline-flex size-9 items-center justify-center rounded-full text-foreground/75 hover:bg-accent hover:text-foreground">{dark ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
-          <CtaPill href="/docs/installation" size="sm" className="ml-1 hidden sm:inline-flex">Get started</CtaPill>
-          <MobileNav path={path} />
-        </div>
-      </div>
-      <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
-    </header>
-  )
-}
-
-/** The Senova brand call to action: a crimson gradient pill with a white arrow chip. */
-export function CtaPill({ href, children, size = "md", className }: { href: string; children: React.ReactNode; size?: "sm" | "md" | "lg"; className?: string }) {
-  const sz = { sm: "h-11 pl-4 pr-1.5 text-[13.5px] gap-3", md: "h-12 pl-5 pr-1.5 text-[15px] gap-3", lg: "h-14 pl-6 pr-2 text-base gap-4" }[size]
-  const chip = { sm: "size-8", md: "size-9", lg: "size-10" }[size]
-  return (
-    <A href={href} className={cn("group inline-flex items-center rounded-full bg-gradient-to-r from-brand-from to-brand-to font-semibold text-white shadow-[0_10px_28px_-10px_var(--brand-from)] ring-1 ring-inset ring-white/15 transition hover:shadow-[0_14px_34px_-10px_var(--brand-from)] hover:brightness-[1.06] active:scale-[0.98]", sz, className)}>
-      {children}
-      <span className={cn("flex items-center justify-center rounded-full bg-white text-[oklch(0.4_0.15_16)] transition-transform duration-300 group-hover:rotate-45", chip)}><ArrowUpRight className="size-4" /></span>
-    </A>
-  )
-}
-
-/** Secondary pill: quiet white glass with a trailing arrow. */
-export function GhostPill({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return (
-    <A href={href} className={cn("group inline-flex h-12 items-center gap-2 rounded-full border border-border/80 bg-background/70 px-5 text-[15px] font-medium shadow-xs backdrop-blur transition hover:bg-background", className)}>
-      {children}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-    </A>
-  )
-}
-
-function MobileNav({ path }: { path: string }) {
-  const [open, setOpen] = React.useState(false)
-  return (
     <>
-      <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="inline-flex size-9 items-center justify-center rounded-full hover:bg-accent lg:hidden"><Menu className="size-4" /></button>
-      {open ? (
-        <div className="absolute inset-x-3 top-[4.5rem] z-50 animate-slide-in-top rounded-3xl border bg-popover p-2 shadow-xl lg:hidden">
-          {NAV.map((n) => <A key={n.href} href={n.href} onClick={() => setOpen(false)} className={cn("block rounded-2xl px-4 py-3 text-[15px] font-medium", path.startsWith(n.href) ? "bg-accent" : "hover:bg-accent")}>{n.label}</A>)}
-          <A href="/docs/installation" onClick={() => setOpen(false)} className="mt-1 block rounded-2xl bg-gradient-to-r from-brand-from to-brand-to px-4 py-3 text-center text-[15px] font-semibold text-white">Get started</A>
-        </div>
-      ) : null}
+      <SiteNav
+        pathname={path}
+        items={NAV}
+        cta={{ href: "/docs/installation", label: "Get started" }}
+        dark={dark}
+        onToggleDark={toggle}
+        onSearch={() => setSearchOpen(true)}
+        theme={theme}
+        themes={THEMES}
+        onTheme={setTheme}
+      />
+      <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </>
   )
 }
