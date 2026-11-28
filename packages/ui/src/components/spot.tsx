@@ -783,9 +783,9 @@ function CelebrationArt() {
   return (
     <>
       <Squircle />
-      <path className="p k" d="M40 124l20-52 34 34z" />
-      <path className="t2" d="M47.6 104.2 53 90l17 17-14 5.3zM43.5 114.8 45.3 110l4.8 4.8z" />
-      <path className="k" d="M60 72l34 34" />
+      <path className="p k" d="M40 124 60 72l34 34z" />
+      <path className="kc w3" d="M50 98l17 17M55 85l25.5 25.5" />
+      <ellipse className="t2 k" cx={77} cy={89} rx={24} ry={7} transform="rotate(45 77 89)" />
       <path className="kc w3 a-drift" d="M96 62c5-6 2-11 7-15s10 0 12-6" />
       <path className="kc w3 a-drift d2" d="M70 54c-4-5-2-10-6-13" />
       <rect className="f a-drift d1" x={108} y={70} width={8} height={8} rx={2} />

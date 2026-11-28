@@ -144,7 +144,7 @@ export function Carousel({
     <section
       aria-roledescription="carousel"
       {...props}
-      className={cn("group/carousel relative flex w-full flex-col gap-4", className)}
+      className={cn("group/carousel relative flex w-full min-w-0 flex-col gap-4 [contain:inline-size]", className)}
       onKeyDown={onKeyDown}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={() => setHovered(false)}

@@ -19,7 +19,6 @@ export default {
     "key": { tags: ["password", "access", "credentials", "login"], body: '<circle data-duo cx="7.5" cy="12" r="4.5"/><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h8.5"/><path d="M17.5 12v3.5"/><path d="M20.5 12v2.5"/><circle data-fill cx="7.5" cy="12" r="1.25"/>' },
     "key-round": { tags: ["password", "api key", "access", "credentials", "token"], body: '<circle data-duo cx="8.5" cy="15.5" r="4.5"/><circle cx="8.5" cy="15.5" r="4.5"/><path d="m11.7 12.3 8.3-8.3"/><path d="m17.5 6.5 2 2"/><path d="m15 9 1.5 1.5"/><circle data-fill cx="7.5" cy="16.5" r="1.2"/>' },
     "rectangle-ellipsis": { tags: ["password", "pin", "input", "masked", "secret"], body: '<rect data-duo x="2.5" y="7" width="19" height="10" rx="3"/><rect x="2.5" y="7" width="19" height="10" rx="3"/><circle data-fill cx="7.5" cy="12" r="1.1"/><circle data-fill cx="12" cy="12" r="1.1"/><circle data-fill cx="16.5" cy="12" r="1.1"/>' },
-    "vault": { tags: ["safe", "secure storage", "secrets", "bank"], body: '<rect data-duo x="3" y="3" width="18" height="16" rx="2.5"/><rect x="3" y="3" width="18" height="16" rx="2.5"/><circle cx="12" cy="11" r="4"/><circle data-fill cx="12" cy="11" r="1.1"/><path d="M6.5 19v2M17.5 19v2"/>' },
 
     // Shields
     "shield": { tags: ["security", "protection", "safe", "defense"], body: duo(SHIELD) },

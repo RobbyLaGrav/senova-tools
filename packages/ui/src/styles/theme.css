@@ -7,7 +7,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
+:root, .light {
   --radius: 0.75rem;
   --background: oklch(0.993 0.003 80);
   --foreground: oklch(0.2 0.012 60);
@@ -77,6 +77,19 @@
   --sidebar: oklch(0.175 0.006 60);
   --sidebar-accent: oklch(0.25 0.008 60);
   --shadow-color: 0 0% 0%;
+}
+
+
+/* Aliases are re-declared on every scope so nested .dark / .light / [data-theme] sections resolve them locally. */
+:root, .light, .dark, [data-theme] {
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 /* ---------- Themes (primary / brand hue) ---------- */
