@@ -72,8 +72,8 @@ export default function CommerceStorefrontHome() {
       </header>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8">
-        <div className="relative flex min-h-[460px] flex-col justify-end overflow-hidden rounded-[2rem] bg-[oklch(0.9_0.04_60)] p-8 text-neutral-900 sm:p-12">
-          <div aria-hidden className="absolute right-[-6%] top-[8%] flex h-[70%] w-[60%] items-end justify-center gap-4">
+        <div className="relative flex min-h-[540px] flex-col justify-end overflow-hidden rounded-[2rem] bg-[oklch(0.9_0.04_60)] p-8 text-neutral-900 sm:p-12">
+          <div aria-hidden className="absolute right-6 top-8 flex h-[34%] w-[52%] items-end justify-end gap-3 sm:right-10">
             <Pot hue={35} variant={0} /><Pot hue={20} variant={2} /><Pot hue={60} variant={1} />
           </div>
           <div className="relative max-w-md">
@@ -87,13 +87,12 @@ export default function CommerceStorefrontHome() {
           </div>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-          <Link href="#" className="group relative flex min-h-[217px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.3_0.04_260)] p-7 text-white outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
+          <Link href="#" className="group relative flex min-h-[257px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.3_0.04_260)] p-7 text-white outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
             <div aria-hidden className="absolute right-8 top-6 size-28 rounded-full bg-[oklch(0.85_0.12_85)] opacity-90 blur-[2px] transition-transform duration-700 group-data-[hovered]:scale-110" />
             <div aria-hidden className="absolute right-[4.5rem] top-[7.5rem] h-16 w-2 bg-white/40" />
             <div className="relative"><div className="text-xs uppercase tracking-widest text-white/60">Lighting</div><div className="mt-1 text-2xl font-semibold tracking-tight">The glow edit</div><div className="mt-1 inline-flex items-center gap-1 text-sm text-white/80">Shop lamps <ArrowRight className="size-4" /></div></div>
           </Link>
-          <Link href="#" className="group relative flex min-h-[217px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.88_0.05_150)] p-7 text-neutral-900 outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
-            <div aria-hidden className="absolute right-6 top-8 flex items-end gap-2 transition-transform duration-500 group-data-[hovered]:-translate-y-1"><Pot hue={150} variant={3} /></div>
+          <Link href="#" className="group relative flex min-h-[257px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.88_0.05_150)] p-7 text-neutral-900 outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
             <div aria-hidden className="absolute bottom-6 right-8 flex h-28 w-40 items-end justify-center"><Pot hue={160} variant={3} /></div>
             <div className="relative"><div className="text-xs uppercase tracking-widest text-neutral-600">Gifts under $50</div><div className="mt-1 text-2xl font-semibold tracking-tight">Small joys</div><div className="mt-1 inline-flex items-center gap-1 text-sm">Shop gifts <ArrowRight className="size-4" /></div></div>
           </Link>

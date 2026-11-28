@@ -141,7 +141,7 @@ export default function CrmContactDetail() {
         {/* Main */}
         <main className="min-w-0 p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="grid flex-1 grid-cols-3 gap-3 sm:max-w-lg">
+            <div className="grid w-full grid-cols-3 gap-3 sm:w-auto sm:max-w-lg sm:flex-1">
               {[
                 { label: "Open deals", value: "$80.8k" },
                 { label: "Visits this month", value: "104" },

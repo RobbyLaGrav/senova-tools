@@ -115,7 +115,7 @@ export default function CrmReports() {
         </aside>
 
         <div className="flex min-w-0 flex-col gap-6">
-          <section className="rounded-xl border bg-card">
+          <section className="relative overflow-hidden rounded-xl border bg-card">
             <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
               <div>
                 <div className="text-sm text-muted-foreground">Total {m.label.toLowerCase()}</div>

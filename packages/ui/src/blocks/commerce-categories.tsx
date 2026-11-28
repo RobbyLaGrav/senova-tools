@@ -81,7 +81,7 @@ export default function CommerceCategories() {
               className={cn(
                 "group relative flex overflow-hidden rounded-3xl p-5 outline-none transition-shadow data-[hovered]:shadow-lg data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
                 i === 0 && "col-span-2 row-span-2",
-                i === 3 && "md:col-span-2",
+                (i === 3 || i >= 4) && "md:col-span-2",
               )}
               style={{ background: `linear-gradient(150deg, oklch(0.96 0.03 ${c.hue}), oklch(0.86 0.06 ${c.hue}))` }}
             >

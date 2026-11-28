@@ -150,14 +150,14 @@ export default function DashboardAdminUsers() {
           defaultSort={{ column: "name", direction: "ascending" }}
           toolbar={
             <>
-              <Select aria-label="Role" selectedKey={role} onSelectionChange={(k) => setRole(String(k))} className="w-40">
+              <Select aria-label="Role" selectedKey={role} onSelectionChange={(k) => setRole(String(k))} className="w-[7.5rem] sm:w-40 [&_button]:min-w-0">
                 <SelectItem id="all">All roles</SelectItem>
                 <SelectItem id="Owner">Owner</SelectItem>
                 <SelectItem id="Admin">Admin</SelectItem>
                 <SelectItem id="Member">Member</SelectItem>
                 <SelectItem id="Viewer">Viewer</SelectItem>
               </Select>
-              <Select aria-label="Status" selectedKey={status} onSelectionChange={(k) => setStatus(String(k))} className="w-40">
+              <Select aria-label="Status" selectedKey={status} onSelectionChange={(k) => setStatus(String(k))} className="w-[7.5rem] sm:w-40 [&_button]:min-w-0">
                 <SelectItem id="all">Any status</SelectItem>
                 <SelectItem id="Active">Active</SelectItem>
                 <SelectItem id="Invited">Invited</SelectItem>

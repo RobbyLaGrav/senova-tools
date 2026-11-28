@@ -47,8 +47,8 @@ export default function CommercePromoBannerGrid() {
           {/* Hero */}
           <div className="relative flex min-h-[440px] flex-col justify-end overflow-hidden rounded-3xl bg-[oklch(0.28_0.05_40)] p-6 text-white sm:p-10">
             <div aria-hidden className="absolute -right-24 -top-24 size-[420px] rounded-full bg-[oklch(0.62_0.17_40)] opacity-80 blur-2xl" />
-            <div aria-hidden className="absolute right-10 top-10 hidden size-56 rounded-full border-[18px] border-[oklch(0.8_0.12_70)]/60 sm:block" />
-            <div aria-hidden className="absolute right-24 top-28 hidden size-40 rounded-[42%] bg-[oklch(0.86_0.08_80)] shadow-2xl sm:block" />
+            <div aria-hidden className="absolute right-8 top-8 hidden size-40 rounded-full border-[14px] border-[oklch(0.8_0.12_70)]/60 sm:block" />
+            <div aria-hidden className="absolute right-16 top-20 hidden size-24 rounded-[42%] bg-[oklch(0.86_0.08_80)] shadow-2xl sm:block" />
             <div className="relative">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur"><Sparkles className="size-3.5" /> Winter Warehouse Sale</span>
               <h2 className="mt-4 max-w-md font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">Up to 40% off ceramics</h2>

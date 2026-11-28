@@ -710,7 +710,7 @@ export function ChartShell({
   }
 
   return (
-    <div {...props} className={cn("flex w-full min-w-0 flex-col gap-3", className)}>
+    <div {...props} className={cn("relative flex w-full min-w-0 flex-col gap-3", className)}>
       {legend && legendPosition === "top" ? legend : null}
       <div
         ref={ref}

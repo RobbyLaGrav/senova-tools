@@ -75,7 +75,7 @@ export default function CrmQuoteBuilder() {
     <div className="min-h-[900px] bg-background text-foreground">
       <div className="border-b px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3">
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-semibold tracking-tight">Estimate #Q-1182</h1>
               <Badge variant={sent ? "success" : "secondary"} dot>{sent ? "Sent" : "Draft"}</Badge>

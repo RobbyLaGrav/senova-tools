@@ -77,7 +77,7 @@ export default function CommerceProductDetail() {
           <span>Men</span><ChevronRight className="size-3" /><span>Jackets</span><ChevronRight className="size-3" /><span className="text-foreground">Insulated</span>
         </nav>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           {/* Gallery */}
           <div className="flex flex-col-reverse gap-3 self-start sm:flex-row lg:sticky lg:top-6">
             <div className="flex gap-3 sm:flex-col">
