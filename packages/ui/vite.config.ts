@@ -10,6 +10,8 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
 export default defineConfig({
   root: r("./site"),
+  // Sub-path deploys (GitHub Pages project site): BASE_PATH=/senova-tools/ npm run build
+  base: process.env.BASE_PATH ?? "/",
   publicDir: r("./public"),
   plugins: [react(), tailwindcss(), {
       name: "watch-src",

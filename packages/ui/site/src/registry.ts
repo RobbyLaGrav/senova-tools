@@ -60,5 +60,6 @@ export function groupBy(list: Entry[]) {
   return map
 }
 
-export const REGISTRY_URL = "https://ui.senovasys.com/r"
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://robbylagrav.github.io/senova-tools"
+export const REGISTRY_URL = `${SITE_URL}/r`
 export const installCommand = (slug: string) => `npx shadcn@latest add ${REGISTRY_URL}/${slug}.json`

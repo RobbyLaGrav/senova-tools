@@ -20,7 +20,7 @@ Drop this file (or the snippet at the end) into your agent's instructions when b
 - Colours: semantic tokens only (`bg-background bg-card bg-muted bg-primary text-foreground text-muted-foreground border`, plus `success warning info destructive`, `chart-1..5`). No hex values. Themes and dark mode then work for free.
 - Labels: every field gets `label` or `aria-label`; every icon-only button gets `aria-label`.
 - Imports: `@/components/ui/<name>`, `@/components/blocks/<name>`, `@/hooks/<name>`, `@/lib/utils` (`cn`).
-- Install: `npx shadcn@latest add https://ui.senovasys.com/r/<name>.json` (once per project: `theme.json`).
+- Install: `npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/<name>.json` (once per project: `theme.json`).
 
 ## Recipes
 

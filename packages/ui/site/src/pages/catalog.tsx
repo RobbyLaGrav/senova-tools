@@ -5,6 +5,7 @@ import { Monitor, Tablet, Smartphone, ExternalLink, Search } from "@/components/
 import { components, blocks, groupBy, installCommand, type Entry } from "@site/registry"
 import { COMPONENT_CATEGORIES, BLOCK_CATEGORIES } from "@/lib/meta"
 import { A } from "@site/router"
+import { withBase } from "@site/router"
 import { Render, Code, useRaw, stripHeader, CopyButton } from "@site/parts/preview"
 import { cn } from "@/lib/utils"
 
@@ -106,7 +107,7 @@ export function ComponentPage({ slug }: { slug: string }) {
         <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{e.meta.description}</p>
         <div className="mt-8 flex items-center justify-between gap-4">
           <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
-          <a href={`/view/components/${slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open <ExternalLink className="size-3" /></a>
+          <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open <ExternalLink className="size-3" /></a>
         </div>
         <div className="mt-3">
           {tab === "Preview" ? (
@@ -164,7 +165,7 @@ export function BlockCard({ e, base = "/blocks" }: { e: Entry; base?: string }) 
   return (
     <A href={`${base}/${e.slug}`} className="group block">
       <div ref={ref} className="relative aspect-[16/10] overflow-hidden rounded-2xl border bg-muted/30 transition group-hover:shadow-lg">
-        {visible ? <iframe title={e.meta.title} src={`/view/blocks/${e.slug}`} loading="lazy" className="pointer-events-none absolute left-0 top-0 h-[250%] w-[250%] origin-top-left scale-[0.4] border-0" tabIndex={-1} /> : null}
+        {visible ? <iframe title={e.meta.title} src={withBase(`/view/blocks/${e.slug}`)} loading="lazy" className="pointer-events-none absolute left-0 top-0 h-[250%] w-[250%] origin-top-left scale-[0.4] border-0" tabIndex={-1} /> : null}
       </div>
       <div className="mt-3 flex items-center justify-between">
         <div><div className="text-sm font-medium">{e.meta.title}</div><div className="text-xs text-muted-foreground">{e.meta.category}</div></div>
@@ -195,12 +196,12 @@ export function BlockPage({ slug, base = "/blocks" }: { slug: string; base?: str
           </div>
         ) : null}
         <div className="ml-auto min-w-0 flex-1 sm:max-w-md"><Install slug={slug} /></div>
-        <a href={`/view/blocks/${slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Full screen <ExternalLink className="size-3" /></a>
+        <a href={withBase(`/view/blocks/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Full screen <ExternalLink className="size-3" /></a>
       </div>
       <div className="mt-4">
         {tab === "Preview" ? (
           <div className="flex justify-center rounded-2xl border bg-dots p-2">
-            <iframe title={e.meta.title} src={`/view/blocks/${slug}`} style={{ width, height: e.meta.height ?? 720 }} className="max-w-full rounded-xl border bg-background transition-[width] duration-300" />
+            <iframe title={e.meta.title} src={withBase(`/view/blocks/${slug}`)} style={{ width, height: e.meta.height ?? 720 }} className="max-w-full rounded-xl border bg-background transition-[width] duration-300" />
           </div>
         ) : <Code code={stripHeader(code)} />}
       </div>

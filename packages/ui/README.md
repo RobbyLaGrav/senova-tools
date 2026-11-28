@@ -17,7 +17,7 @@ You need React 19, TypeScript, Tailwind CSS v4 and an `@/*` import alias (Vite o
 
 ```sh
 npx shadcn@latest init                                        # new projects only
-npx shadcn@latest add https://ui.senovasys.com/r/theme.json   # once: tokens, fonts, motion
+npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/theme.json   # once: tokens, fonts, motion
 ```
 
 ```css
@@ -29,9 +29,9 @@ npx shadcn@latest add https://ui.senovasys.com/r/theme.json   # once: tokens, fo
 Then add anything:
 
 ```sh
-npx shadcn@latest add https://ui.senovasys.com/r/data-grid.json
-npx shadcn@latest add https://ui.senovasys.com/r/template-crm-app.json
-npx shadcn@latest add https://ui.senovasys.com/r/icons.json
+npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/data-grid.json
+npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/template-crm-app.json
+npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/icons.json
 ```
 
 ## Two-minute example
@@ -71,7 +71,7 @@ Focus is trapped and restored, Escape closes, the field validates, and it all wo
 claude mcp add senova-ui -- node /path/to/senova-tools/packages/ui/mcp/server.ts
 ```
 
-Tools: `search_components`, `list_components`, `get_component` (guidance, example, full source), `get_setup`, `get_recipe` (crm, dashboard, landing, saas, ecommerce, ai). Set `SENOVA_REGISTRY=https://ui.senovasys.com` to read the hosted registry. Without MCP, point the agent at `/llms.txt`. Rules and recipes for agents: [AGENTS.md](AGENTS.md).
+Tools: `search_components`, `list_components`, `get_component` (guidance, example, full source), `get_setup`, `get_recipe` (crm, dashboard, landing, saas, ecommerce, ai). Set `SENOVA_REGISTRY=https://robbylagrav.github.io/senova-tools` to read the hosted registry. Without MCP, point the agent at `/llms.txt`. Rules and recipes for agents: [AGENTS.md](AGENTS.md).
 
 ## Theming
 

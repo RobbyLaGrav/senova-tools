@@ -6,7 +6,7 @@
 // per line). No dependencies.
 //
 //   claude mcp add senova-ui -- node /path/to/packages/ui/mcp/server.ts
-//   SENOVA_REGISTRY=https://ui.senovasys.com node mcp/server.ts     (read from the hosted registry instead of disk)
+//   SENOVA_REGISTRY=https://robbylagrav.github.io/senova-tools node mcp/server.ts     (read from the hosted registry instead of disk)
 import { readFileSync, existsSync } from "node:fs"
 import { createInterface } from "node:readline"
 import { join } from "node:path"
@@ -48,9 +48,9 @@ const brief = (i: CatalogItem) => `${i.name} [${i.kind}, ${i.category}] ${i.titl
 const SETUP = `# Using Senova UI in a project
 
 1. Tailwind CSS v4 + React 19 + TypeScript project with the "@/*" path alias (Vite or Next.js). If it is not a shadcn project yet: npx shadcn@latest init
-2. Install the theme once: npx shadcn@latest add https://ui.senovasys.com/r/theme.json
+2. Install the theme once: npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/theme.json
    then in your global CSS, after @import "tailwindcss";  add  @import "./styles/senova.css";
-3. Add items: npx shadcn@latest add https://ui.senovasys.com/r/<name>.json  (dependencies come along automatically)
+3. Add items: npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/<name>.json  (dependencies come along automatically)
 4. Import: @/components/ui/<name>, @/components/blocks/<name>, @/hooks/<name>
 
 Rules:

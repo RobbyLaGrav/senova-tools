@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Moon, Sun, Search, Palette, ArrowUpRight, ArrowRight, Menu } from "@/components/ui/icons"
 import { A, usePath } from "@site/router"
+import { withBase } from "@site/router"
 import { cn } from "@/lib/utils"
 import { CommandSearch } from "@site/parts/search"
 
@@ -128,8 +129,8 @@ export function Footer() {
         <div className="flex items-center gap-3"><Logo /><span>Built by Senova Systems. Open source under the MIT licence.</span></div>
         <div className="flex gap-5">
           <A href="/docs" className="hover:text-foreground">Docs</A>
-          <a href="/llms.txt" className="hover:text-foreground">llms.txt</a>
-          <a href="/r/index.json" className="hover:text-foreground">Registry</a>
+          <a href={withBase("/llms.txt")} className="hover:text-foreground">llms.txt</a>
+          <a href={withBase("/r/index.json")} className="hover:text-foreground">Registry</a>
           <A href="/agents" className="hover:text-foreground">MCP</A>
         </div>
       </div>

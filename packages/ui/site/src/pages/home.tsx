@@ -6,6 +6,7 @@ import { components, blocks, all, sourceCount, REGISTRY_URL, type Entry } from "
 import { Render, CopyButton } from "@site/parts/preview"
 import { THEMES, useTheme, CtaPill, GhostPill } from "@site/parts/shell"
 import { A } from "@site/router"
+import { withBase } from "@site/router"
 import { LinkButton } from "@/components/ui/button"
 import { icons } from "@/components/ui/icons"
 import { Theater, Ic } from "@site/parts/theater"
@@ -372,7 +373,7 @@ function Showcase() {
           <A href={`/${cur.entry!.meta.category === "Templates" ? "templates" : "blocks"}/${cur.entry!.slug}`} className="text-xs font-medium text-primary">View code →</A>
         </div>
         <div className="relative h-[560px] overflow-hidden sm:h-[680px]">
-          <iframe key={cur.entry!.slug} title={cur.entry!.meta.title} src={`/view/blocks/${cur.entry!.slug}`} className="absolute inset-0 h-full w-full border-0" />
+          <iframe key={cur.entry!.slug} title={cur.entry!.meta.title} src={withBase(`/view/blocks/${cur.entry!.slug}`)} className="absolute inset-0 h-full w-full border-0" />
         </div>
       </div>
     </section>

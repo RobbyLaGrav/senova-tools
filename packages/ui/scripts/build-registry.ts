@@ -12,7 +12,7 @@ import { join, basename } from "node:path"
 import { parseMeta, parseImports, parseExports, parseTypeExports, stripHeader, firstDoc, type ParsedMeta } from "./registry-lib.ts"
 
 const root = new URL("..", import.meta.url).pathname
-const SITE = process.env.SITE_URL ?? "https://ui.senovasys.com"
+const SITE = process.env.SITE_URL ?? "https://robbylagrav.github.io/senova-tools"
 const R = `${SITE}/r`
 const src = (...p: string[]) => join(root, "src", ...p)
 const ls = (dir: string, re: RegExp) => (existsSync(src(dir)) ? readdirSync(src(dir)).filter((f) => re.test(f)).sort() : [])

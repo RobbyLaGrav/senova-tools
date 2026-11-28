@@ -88,7 +88,7 @@ export default function Icons() {
         </div>
       ) : null}
       <div className="mt-16 grid gap-6 lg:grid-cols-2">
-        <Code title="Install" code={"npx shadcn@latest add https://ui.senovasys.com/r/icons.json"} />
+        <Code title="Install" code={"npx shadcn@latest add https://robbylagrav.github.io/senova-tools/r/icons.json"} />
         <Code title="Use" code={'import { Search, Sparkles, Bell, ArrowRight, Settings } from "@/components/ui/icons"\n\n<Search className="size-4" />\n<Sparkles variant="duotone" size={20} label="AI" />\n<Bell animate />  // rings on hover\n<ArrowRight animate trigger="loop" />\n<Settings animate="spin" trigger="in-view" />'} />
       </div>
     </main>

@@ -4,13 +4,14 @@ import * as React from "react"
 import { Bot, Braces, FileText, Plug, Terminal, Workflow } from "@/components/ui/icons"
 import { all, REGISTRY_URL } from "@site/registry"
 import { Code } from "@site/parts/preview"
+import { withBase } from "@site/router"
 import { cn } from "@/lib/utils"
 
 const CLIENTS: Record<string, { lang?: string; code: string; note: string }> = {
   "Claude Code": { code: "claude mcp add senova-ui -- node ./node_modules/@senova/ui/mcp/server.ts\n\n# or straight from a clone of senova-tools\nclaude mcp add senova-ui -- node /path/to/senova-tools/packages/ui/mcp/server.ts", note: "Then ask: \"Use senova-ui to build a settings page with billing and team members.\"" },
   Cursor: { code: '// .cursor/mcp.json\n{\n  "mcpServers": {\n    "senova-ui": {\n      "command": "node",\n      "args": ["/path/to/senova-tools/packages/ui/mcp/server.ts"]\n    }\n  }\n}', note: "Cursor picks it up on restart. The tools show under MCP in settings." },
-  "Klyroe / any MCP client": { code: '{\n  "senova-ui": {\n    "command": "node",\n    "args": ["/path/to/senova-tools/packages/ui/mcp/server.ts"],\n    "env": { "SENOVA_REGISTRY": "https://ui.senovasys.com" }\n  }\n}', note: "SENOVA_REGISTRY makes the server read the hosted registry instead of local files." },
-  "No MCP": { lang: "text", code: "Read https://ui.senovasys.com/llms.txt for the index,\nhttps://ui.senovasys.com/llms-full.txt for every item with code,\nor https://ui.senovasys.com/catalog.json for structured data.", note: "Paste the llms.txt URL into any chat assistant's context." },
+  "Klyroe / any MCP client": { code: '{\n  "senova-ui": {\n    "command": "node",\n    "args": ["/path/to/senova-tools/packages/ui/mcp/server.ts"],\n    "env": { "SENOVA_REGISTRY": "https://robbylagrav.github.io/senova-tools" }\n  }\n}', note: "SENOVA_REGISTRY makes the server read the hosted registry instead of local files." },
+  "No MCP": { lang: "text", code: "Read https://robbylagrav.github.io/senova-tools/llms.txt for the index,\nhttps://robbylagrav.github.io/senova-tools/llms-full.txt for every item with code,\nor https://robbylagrav.github.io/senova-tools/catalog.json for structured data.", note: "Paste the llms.txt URL into any chat assistant's context." },
 }
 
 const TOOLS = [
@@ -62,7 +63,7 @@ export default function Agents() {
       <h2 className="mt-14 flex items-center gap-2 text-2xl font-semibold tracking-tight"><Braces className="size-5 text-primary" /> Static endpoints</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {[["/llms.txt", "Index of every item, grouped, one line each with guidance."], ["/llms-full.txt", "Every item with install, import and full example code."], ["/catalog.json", "Structured: name, kind, category, exports, deps, install."], ["/r/index.json", "shadcn registry index. Items at /r/<name>.json."]].map(([p, d]) => (
-          <a key={p} href={p} className="rounded-2xl border bg-card p-4 transition hover:border-primary/40"><div className="font-mono text-sm text-primary">{p}</div><div className="mt-1 text-sm text-muted-foreground">{d}</div></a>
+          <a key={p} href={withBase(p!)} className="rounded-2xl border bg-card p-4 transition hover:border-primary/40"><div className="font-mono text-sm text-primary">{p}</div><div className="mt-1 text-sm text-muted-foreground">{d}</div></a>
         ))}
       </div>
 
