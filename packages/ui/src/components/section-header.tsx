@@ -13,6 +13,7 @@ export const sectionHeaderVariants = cva("flex flex-col", {
 })
 
 const titleSize = { sm: "text-2xl sm:text-3xl", md: "text-3xl sm:text-4xl", lg: "text-4xl sm:text-5xl" }
+const displaySize = { sm: "text-3xl sm:text-4xl", md: "text-4xl sm:text-5xl", lg: "text-5xl sm:text-6xl" }
 const descSize = { sm: "text-sm sm:text-base", md: "text-base sm:text-lg", lg: "text-lg sm:text-xl" }
 
 export interface SectionHeaderProps extends Omit<React.ComponentProps<"div">, "title">, VariantProps<typeof sectionHeaderVariants> {
@@ -67,7 +68,7 @@ export function SectionHeader({
         className={cn(
           "text-balance text-foreground",
           font === "display" ? "font-display font-normal tracking-tight" : "font-semibold tracking-tight",
-          font === "display" ? cn(titleSize[s], "sm:text-[1.15em]") : titleSize[s],
+          font === "display" ? displaySize[s] : titleSize[s],
         )}
       >
         {title}

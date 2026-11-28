@@ -43,14 +43,14 @@ export interface GanttProps extends Omit<React.ComponentProps<"div">, "children"
   listWidth?: number
 }
 
-const tones: Record<GanttTone, { track: string; fill: string; text: string }> = {
-  primary: { track: "bg-primary/15", fill: "bg-primary", text: "text-primary" },
-  info: { track: "bg-info/15", fill: "bg-info", text: "text-info" },
-  success: { track: "bg-success/15", fill: "bg-success", text: "text-success" },
-  warning: { track: "bg-warning/25", fill: "bg-warning", text: "text-warning-foreground dark:text-warning" },
-  destructive: { track: "bg-destructive/15", fill: "bg-destructive", text: "text-destructive" },
-  violet: { track: "bg-chart-5/15", fill: "bg-chart-5", text: "text-chart-5" },
-  neutral: { track: "bg-muted-foreground/15", fill: "bg-muted-foreground", text: "text-muted-foreground" },
+const tones: Record<GanttTone, { track: string; fill: string; text: string; on: string }> = {
+  primary: { track: "bg-primary/15", fill: "bg-primary", text: "text-primary", on: "text-primary-foreground" },
+  info: { track: "bg-info/15", fill: "bg-info", text: "text-info", on: "text-info-foreground" },
+  success: { track: "bg-success/15", fill: "bg-success", text: "text-success", on: "text-success-foreground" },
+  warning: { track: "bg-warning/25", fill: "bg-warning", text: "text-warning-foreground dark:text-warning", on: "text-warning-foreground" },
+  destructive: { track: "bg-destructive/15", fill: "bg-destructive", text: "text-destructive", on: "text-destructive-foreground" },
+  violet: { track: "bg-chart-5/15", fill: "bg-chart-5", text: "text-chart-5", on: "text-white" },
+  neutral: { track: "bg-muted-foreground/15", fill: "bg-muted-foreground", text: "text-muted-foreground", on: "text-background" },
 }
 
 const DAY = 86_400_000
@@ -63,6 +63,7 @@ const daysBetween = (a: Date, b: Date) => Math.round((midnight(b).getTime() - mi
  */
 export function Gantt({ tasks, startDate, endDate, dayWidth = 30, rowHeight = 40, today: todayProp, showDependencies = true, onTaskPress, listWidth = 220, className, ...props }: GanttProps) {
   const { locale } = useLocale()
+  const arrowId = `gantt-arrow-${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const [clientToday, setClientToday] = React.useState<Date | null>(null)
   React.useEffect(() => setClientToday(new Date()), [])
   const todayDate = todayProp === undefined ? clientToday : todayProp
@@ -160,7 +161,7 @@ export function Gantt({ tasks, startDate, endDate, dayWidth = 30, rowHeight = 40
               {showDependencies ? (
                 <svg className="pointer-events-none absolute inset-0 z-[1] overflow-visible text-muted-foreground/70" width={width} height={height}>
                   <defs>
-                    <marker id="gantt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <marker id={arrowId} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
                       <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
                     </marker>
                   </defs>
@@ -178,7 +179,7 @@ export function Gantt({ tasks, startDate, endDate, dayWidth = 30, rowHeight = 40
                       const d = x2 - 10 >= x1
                         ? `M${x1},${y1} H${mid} V${y2} H${x2 - 1}`
                         : `M${x1},${y1} H${x1 + 10} V${y1 + (y2 > y1 ? rowHeight / 2 : -rowHeight / 2)} H${x2 - 12} V${y2} H${x2 - 1}`
-                      return <path key={`${depId}-${t.id}`} d={d} fill="none" stroke="currentColor" strokeWidth={1.25} markerEnd="url(#gantt-arrow)" strokeLinejoin="round" />
+                      return <path key={`${depId}-${t.id}`} d={d} fill="none" stroke="currentColor" strokeWidth={1.25} markerEnd={`url(#${arrowId})`} strokeLinejoin="round" />
                     }),
                   )}
                 </svg>
@@ -222,7 +223,7 @@ export function Gantt({ tasks, startDate, endDate, dayWidth = 30, rowHeight = 40
                     <span
                       className={cn(
                         "relative truncate px-2 text-xs font-medium",
-                        (t.progress ?? 0) > 45 ? "text-white" : "text-foreground",
+                        (t.progress ?? 0) > 45 ? tone.on : "text-foreground",
                         w < 90 && "absolute left-full ml-1.5 overflow-visible whitespace-nowrap px-0 text-foreground",
                       )}
                     >

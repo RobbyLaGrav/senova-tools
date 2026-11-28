@@ -41,6 +41,16 @@ export function Gallery({ items, columns = 3, layout = "grid", className, ...pro
   const current = open != null ? items[open] : undefined
   const go = (d: number) => setOpen((i) => (i == null ? i : (i + d + items.length) % items.length))
   const thumbs = React.useRef<HTMLDivElement>(null)
+  const count = items.length
+  React.useEffect(() => {
+    if (open == null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") setOpen((i) => (i == null ? i : (i + 1) % count))
+      else if (e.key === "ArrowLeft") setOpen((i) => (i == null ? i : (i - 1 + count) % count))
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [open != null, count])
   React.useEffect(() => {
     if (open == null) return
     thumbs.current?.querySelector<HTMLElement>(`[data-index="${open}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" })
@@ -82,13 +92,7 @@ export function Gallery({ items, columns = 3, layout = "grid", className, ...pro
         <Modal className="flex size-full outline-none data-[entering]:animate-zoom-in data-[exiting]:animate-zoom-out">
           <Dialog aria-label="Image viewer" className="relative size-full outline-none">
             {current ? (
-              <div
-                className="flex size-full flex-col"
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight") go(1)
-                  else if (e.key === "ArrowLeft") go(-1)
-                }}
-              >
+              <div className="flex size-full flex-col">
                 <div className="flex items-center justify-between gap-4 p-4 text-white">
                   <Heading slot="title" className="truncate text-sm font-medium">
                     {current.caption ?? current.alt}

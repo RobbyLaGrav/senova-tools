@@ -38,7 +38,7 @@ const channels = [
 export default function Example() {
   return (
     <div className="grid w-full max-w-3xl gap-6 md:grid-cols-2">
-      <Fieldset variant="card" legend="Notifications" description="Choose where we reach you." action={<Badge variant="soft" size="sm">2 on</Badge>}>
+      <Fieldset variant="card" legend="Notifications" description="Choose where we reach you." action={<Badge variant="soft" size="sm">Recommended</Badge>}>
         {channels.map((c) => (
           <Checkbox key={c.id} name="channels" value={c.id} defaultSelected={c.id !== "sms"} className="group flex cursor-default items-start gap-3 outline-none">
             {({ isSelected }) => (

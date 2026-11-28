@@ -164,7 +164,7 @@ export function AudioPlayer({ src, title, subtitle, artwork, bars = 56, peaks, s
                   )
                 })}
               </div>
-              <SliderThumb aria-valuetext={`${fmt(shown)} of ${fmt(duration)}`} className="top-0 h-9 w-0.5 rounded-full bg-primary opacity-0 outline-none data-[focus-visible]:opacity-100 data-[focus-visible]:ring-4 data-[focus-visible]:ring-ring group-data-[hovered]/wave:opacity-100" />
+              <SliderThumb aria-valuetext={`${fmt(shown)} of ${fmt(duration)}`} className="top-1/2 h-9 w-0.5 rounded-full bg-primary opacity-0 outline-none data-[focus-visible]:opacity-100 data-[focus-visible]:ring-4 data-[focus-visible]:ring-ring group-data-[hovered]/wave:opacity-100" />
             </SliderTrack>
           </Slider>
           <span className="w-9 text-right text-[11px] tabular-nums text-muted-foreground">{fmt(duration)}</span>

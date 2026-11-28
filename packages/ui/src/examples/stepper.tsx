@@ -30,7 +30,7 @@ const SETUP = [
 export default function Example() {
   const [step, setStep] = React.useState(1)
   return (
-    <div className="grid w-full max-w-4xl gap-6 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-full max-w-4xl items-start gap-6 md:grid-cols-[1.4fr_1fr]">
       <div className="flex flex-col gap-6 rounded-xl border bg-card p-6">
         <Stepper steps={CHECKOUT} currentStep={step} onStepChange={setStep} aria-label="Checkout progress" />
         <div className="flex items-center justify-between border-t pt-4">

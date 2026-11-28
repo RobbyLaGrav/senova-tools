@@ -26,17 +26,17 @@ const LANES = [
 
 function Globe() {
   const dots: { x: number; y: number; o: number }[] = []
-  for (let lat = -80; lat <= 80; lat += 8) {
+  for (let lat = -84; lat <= 84; lat += 6) {
     const r = Math.cos((lat * Math.PI) / 180)
-    const n = Math.max(6, Math.round(44 * r))
+    const n = Math.max(6, Math.round(64 * r))
     for (let i = 0; i < n; i++) {
-      const lon = (i / n) * 360
+      const lon = ((i + (Math.round(lat / 6) % 2) * 0.5) / n) * 360 + lat * 0.7
       const z = Math.cos((lon * Math.PI) / 180)
       if (z < 0) continue
       const px = 200 + 170 * r * Math.sin((lon * Math.PI) / 180)
       const py = 200 - 170 * Math.sin((lat * Math.PI) / 180)
       const land = Math.sin(lon * 0.09 + lat * 0.05) + Math.cos(lat * 0.11 - lon * 0.04) > 0.3
-      dots.push({ x: px, y: py, o: (land ? 0.85 : 0.18) * (0.35 + 0.65 * z) })
+      dots.push({ x: px, y: py, o: (land ? 0.8 : 0.14) * (0.3 + 0.7 * z) })
     }
   }
   const arcs = [["M110 150 Q 200 40 300 130", 0], ["M140 260 Q 230 180 320 230", 1.2], ["M90 210 Q 170 300 250 290", 2.1]] as const
@@ -46,7 +46,7 @@ function Globe() {
         <radialGradient id="ssv-glow" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stopColor="var(--color-info)" stopOpacity=".18" /><stop offset="1" stopColor="var(--color-info)" stopOpacity="0" /></radialGradient>
       </defs>
       <circle cx="200" cy="200" r="178" fill="url(#ssv-glow)" stroke="var(--color-border)" />
-      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="1.9" fill="var(--color-foreground)" opacity={d.o} />)}
+      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={1.6} fill="var(--color-foreground)" opacity={d.o} />)}
       {arcs.map(([path, delay], i) => (
         <g key={i}>
           <path d={path} fill="none" stroke="var(--color-info)" strokeWidth="1.5" strokeOpacity=".35" />

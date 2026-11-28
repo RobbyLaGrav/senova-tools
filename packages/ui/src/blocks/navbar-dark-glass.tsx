@@ -64,7 +64,7 @@ export default function NavbarDarkGlass() {
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center">
         <p className="mx-auto w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-muted-foreground">v5.0 · streaming SSR at the edge</p>
         <h1 className="mt-6 text-balance bg-gradient-to-b from-foreground to-foreground/55 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-6xl">The framework for instant web apps</h1>
-        <p className="mx-auto mt-5 max-w-lg text-muted-foreground">Hover the navigation to see the spotlight glide. Built for speed from the first byte.</p>
+        <p className="mx-auto mt-5 max-w-lg text-muted-foreground">Ship full-stack apps that render in under 50ms, everywhere. Open source, MIT licensed.</p>
       </div>
     </div>
   )

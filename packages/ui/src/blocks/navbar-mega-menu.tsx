@@ -153,7 +153,10 @@ export default function NavbarMegaMenu() {
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Financial infrastructure to grow your revenue</h1>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">Join millions of businesses that use Tillpoint to accept payments, send payouts and manage money online.</p>
-          <p className="mt-6 text-sm text-muted-foreground">Tip: open <span className="font-medium text-foreground">Products</span> and use the arrow keys.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <LinkButton href="#" size="lg">Start now <ArrowRight /></LinkButton>
+            <LinkButton href="#" size="lg" variant="outline">Contact sales</LinkButton>
+          </div>
         </div>
       </div>
     </div>

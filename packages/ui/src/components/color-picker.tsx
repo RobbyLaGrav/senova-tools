@@ -12,7 +12,7 @@ import { ColorField } from "@/components/ui/color-field"
 import { ColorSwatch } from "@/components/ui/color-swatch"
 import { ColorSwatchPicker, ColorSwatchPickerItem } from "@/components/ui/color-swatch-picker"
 
-const DEFAULT_PRESETS = ["#0f172a", "#64748b", "#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"]
+const DEFAULT_PRESETS = ["#0f172a", "#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899", "#64748b", "#a16207", "#ffffff"]
 
 interface EyeDropperLike { open: () => Promise<{ sRGBHex: string }> }
 
@@ -97,8 +97,8 @@ export function ColorPicker({ label = "Colour", presets = DEFAULT_PRESETS, showA
             </div>
             {presets.length ? (
               <div className="border-t pt-3">
-                <ColorSwatchPicker aria-label="Presets" size="sm" shape="rounded" className="grid grid-cols-10 gap-1">
-                  {presets.map((c) => <ColorSwatchPickerItem key={c} color={c} className="[&>div]:size-[1.125rem]" />)}
+                <ColorSwatchPicker aria-label="Presets" size="sm" shape="rounded" className="grid grid-cols-6 justify-between gap-y-2">
+                  {presets.map((c) => <ColorSwatchPickerItem key={c} color={c} className="justify-self-center" />)}
                 </ColorSwatchPicker>
               </div>
             ) : null}

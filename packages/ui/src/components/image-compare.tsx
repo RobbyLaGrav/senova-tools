@@ -45,7 +45,7 @@ export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel
           <span className={cn("pointer-events-none absolute right-3 top-3 rounded-md bg-black/55 px-2 py-0.5 text-xs font-medium text-white backdrop-blur transition-opacity", pos > 86 && "opacity-0")}>{afterLabel}</span>
           <SliderThumb
             aria-valuetext={`${Math.round(pos)}% ${beforeLabel.toLowerCase()}`}
-            className="group/thumb top-0 h-full w-10 cursor-ew-resize outline-none"
+            className="group/thumb top-1/2 h-full w-10 cursor-ew-resize outline-none"
           >
             <span aria-hidden className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white shadow-md ring-1 ring-black/10" />
             <span

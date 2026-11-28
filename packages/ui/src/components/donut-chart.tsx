@@ -92,7 +92,7 @@ export function DonutChart({
 
   const geometry = (width: number) => {
     const labelRoom = showLabels ? 110 : 8
-    const r = Math.max(24, Math.min(width / 2 - labelRoom, height / 2 - (showLabels ? 22 : 8)))
+    const r = Math.max(24, Math.min(width / 2 - labelRoom, height / 2 - (showLabels ? 36 : 8)))
     const r0 = isPie ? 0 : r * (1 - thickness)
     const cx = width / 2
     const cy = height / 2
@@ -132,7 +132,8 @@ export function DonutChart({
       orientation={legendPosition === "right" || showPercent ? "vertical" : "horizontal"}
       align="center"
       onHover={(k) => setActive(k == null ? null : slices.findIndex((s) => s.key === k))}
-      className={cn(legendPosition === "right" ? "w-full min-w-44 max-w-64 gap-y-2.5 [&>div]:w-full" : showPercent ? "mx-auto w-full max-w-64 gap-y-2 [&>div]:w-full" : "", "[&>div]:transition-opacity", active != null && "[&>div]:opacity-60 [&>div:hover]:opacity-100")}
+      className={cn(legendPosition === "right" ? "w-full min-w-44 max-w-64 gap-y-2.5 [&>div]:w-full" : showPercent ? "mx-auto w-full max-w-64 gap-y-2 [&>div]:w-full" : "", "[&>div]:transition-opacity")}
+      activeKey={active != null ? (slices[active]?.key ?? null) : null}
     />
   ) : null
 

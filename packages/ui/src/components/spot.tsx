@@ -212,7 +212,6 @@ function NoResultsArt() {
         <circle className="mf" cx={81} cy={89} r={2.4} />
         <circle className="mf" cx={90} cy={89} r={2.4} />
         <circle className="mf" cx={99} cy={89} r={2.4} />
-        <path className="kc" d="M107.5 101.5 112 106" strokeWidth={0} />
         <rect className="f" x={109} y={98} width={10} height={30} rx={5} transform="rotate(-45 114 113)" />
       </g>
       <Sparkle x={126} y={42} r={6} />
@@ -234,9 +233,10 @@ function NoDataArt() {
         [82, 24],
         [98, 42],
       ].map(([x, h], i) => (
-        <rect key={x} className={cn("kc w2 dash a-breathe", ["", "d1", "d2", "d3"][i])} x={x} y={104 - h} width={11} height={h} rx={3.5} />
+        <rect key={x} className={cn("m a-breathe", ["", "d1", "d2", "d3"][i])} x={x} y={104 - h} width={11} height={h} rx={3.5} />
       ))}
-      <path className="k" d="M44 106h72" />
+      <path className="ks w2" d="M44 106h72" />
+      <path className="kc w2 dash a-flow" d="M48 90c10 0 14-8 24-8s14 6 24 6 12-6 18-8" />
       <Sparkle x={130} y={36} r={6.5} />
       <Sparkle x={30} y={112} r={4} d="d2" />
     </>
@@ -345,7 +345,7 @@ function NoContactsArt() {
       <Person cx={58} cy={74} r={13} />
       <path className="ks w3" d="M82 68h20M82 80h14" />
       <path className="ks w2" d="M46 96h20" />
-      <circle className="f a-ping" cx={116} cy={106} r={11} opacity={0.4} />
+      <circle className="f a-ping" cx={116} cy={106} r={11} opacity={0} />
       <circle className="f" cx={116} cy={106} r={11} />
       <path className="kp w3" d="M116 101v10M111 106h10" />
       <Sparkle x={34} y={34} r={4.5} d="d2" />
@@ -386,7 +386,7 @@ function NoCalendarEventsArt() {
             x === 94 && y === 90 ? null : <circle key={`${x}${y}`} className="mf" cx={x} cy={y} r={2.2} />,
           ),
         )}
-        <circle className="f a-ping" cx={94} cy={90} r={6} opacity={0.5} />
+        <circle className="f a-ping" cx={94} cy={90} r={6} opacity={0} />
         <circle className="kc w2 dash" cx={94} cy={90} r={6} strokeDasharray="3 3" />
       </g>
       <Sparkle x={132} y={38} r={6} />
@@ -399,12 +399,15 @@ function NoConnectionArt() {
   return (
     <>
       <Circle />
-      <path className="ks w4 dash a-breathe d2" d="M46.1 74.1a48 48 0 0 1 67.8 0" />
-      <path className="ks w4 dash a-breathe d1" d="M57.4 85.4a32 32 0 0 1 45.2 0" />
-      <path className="k w4" d="M68.7 96.7a16 16 0 0 1 22.6 0" />
-      <circle className="k p" cx={80} cy={110} r={5} />
-      <circle className="f" cx={110} cy={110} r={13} />
-      <path className="kp w3" d="M105 105l10 10M115 105l-10 10" />
+      <g transform="translate(0 -6)">
+        <path className="ks w4 dash a-breathe d2" d="M46.1 74.1a48 48 0 0 1 67.8 0" />
+        <path className="ks w4 dash a-breathe d1" d="M57.4 85.4a32 32 0 0 1 45.2 0" />
+        <path className="k w4" d="M68.7 96.7a16 16 0 0 1 22.6 0" />
+        <circle className="k p" cx={80} cy={110} r={5} />
+        <circle className="f" cx={110} cy={110} r={13} />
+        <circle className="kp w3" cx={110} cy={110} r={13} />
+        <path className="kp w3" d="M105 105l10 10M115 105l-10 10" />
+      </g>
       <Sparkle x={36} y={44} r={4.5} d="d3" />
       <Dot x={126} y={50} r={2.5} />
     </>
@@ -472,8 +475,8 @@ function AccessDeniedArt() {
   )
 }
 
-const GEAR_BIG = gearPath(70, 86, 28, 10)
-const GEAR_SMALL = gearPath(108, 54, 16, 8)
+const GEAR_BIG = gearPath(64, 74, 27, 10)
+const GEAR_SMALL = gearPath(103, 47, 15, 8)
 
 function MaintenanceArt() {
   return (
@@ -482,17 +485,19 @@ function MaintenanceArt() {
       <g className="a-spin">
         <path className="p k" d={GEAR_BIG} />
       </g>
-      <circle className="t k" cx={70} cy={86} r={10} />
+      <circle className="t k" cx={64} cy={74} r={9} />
       <g className="a-spinr">
         <path className="t k" d={GEAR_SMALL} />
       </g>
-      <circle className="p k" cx={108} cy={54} r={5} />
-      <g transform="rotate(-45 112 112)">
-        <rect className="f" x={107.5} y={100} width={9} height={30} rx={4.5} />
-        <path className="p k" d="M106 86v8h12v-8a11 11 0 1 1-12 0z" transform="translate(0 2)" />
+      <circle className="p k" cx={103} cy={47} r={4.5} />
+      <g className="a-sway">
+        <g transform="rotate(45 106 102)">
+          <rect className="f" x={101.5} y={102} width={9} height={30} rx={4.5} />
+          <path className="p k" d="M100 84.8V92h12v-7.2A11 11 0 1 1 100 84.8z" />
+        </g>
       </g>
-      <Sparkle x={126} y={92} r={5} d="d2" />
-      <Dot x={36} y={46} r={2.5} />
+      <Sparkle x={130} y={70} r={5} d="d2" />
+      <Dot x={34} y={116} r={2.5} />
     </>
   )
 }
@@ -526,7 +531,7 @@ function SuccessArt() {
       <Circle r={58} />
       <path className="kc w3 a-burst" d={RAYS} />
       <circle className="t" cx={80} cy={80} r={36} />
-      <circle className="f a-ping" cx={80} cy={80} r={28} opacity={0.35} />
+      <circle className="f a-ping" cx={80} cy={80} r={28} opacity={0} />
       <circle className="f" cx={80} cy={80} r={28} />
       <Check d="M67 81l9 9 18-19" w="w4" />
       <Sparkle x={126} y={36} r={6} />
@@ -547,7 +552,7 @@ function PaymentSuccessArt() {
           <path className="ks w3" d="M66 88h22" />
         </g>
       </g>
-      <circle className="f a-ping" cx={114} cy={104} r={15} opacity={0.4} />
+      <circle className="f a-ping" cx={114} cy={104} r={15} opacity={0} />
       <circle className="f" cx={114} cy={104} r={15} />
       <circle className="kp w3" cx={114} cy={104} r={15} />
       <Check d="M107.5 104.5l4.5 4.5 9-9.5" />
@@ -565,7 +570,6 @@ function EmailSentArt() {
       <g className="a-glide">
         <path className="p k" d="M124 40 36 74l30 12z" />
         <path className="t k" d="M124 40 66 86l14 30z" />
-        <path className="k" d="M66 86l2 18 12-12" />
       </g>
       <Sparkle x={42} y={44} r={5.5} />
       <Dot x={122} y={110} r={2.5} d="d2" />
@@ -578,7 +582,7 @@ function WelcomeArt() {
   return (
     <>
       <Squircle />
-      <path className="t" d="M58 118h44l22 14H40z" />
+      <path className="t" d="M50 118h60l14 10H36z" />
       <rect className="t k" x={50} y={32} width={60} height={86} rx={7} />
       <path className="k" d="M42 118h76" />
       <g className="a-swing">
@@ -599,11 +603,11 @@ function OnboardingProfileArt() {
       <rect className="p k" x={38} y={36} width={84} height={88} rx={13} />
       <circle className="t" cx={80} cy={66} r={14} />
       <Person cx={80} cy={67} r={14} c="kc" />
-      <circle className="m" cx={80} cy={66} r={20} fill="none" stroke="var(--color-muted)" strokeWidth={3} />
-      <circle className="kc w3 a-draw" cx={80} cy={66} r={20} pathLength={1} transform="rotate(-90 80 66)" />
+      <circle className="ks w3" cx={80} cy={66} r={20} />
+      <path className="kc w3 a-draw" d="M80 46a20 20 0 1 1-19 26" pathLength={1} />
+      <circle className="f" cx={61} cy={72} r={3} />
       <path className="ks w4" d="M62 98h36" />
       <path className="ks w3" d="M68 110h24" />
-      <circle className="f" cx={110} cy={48} r={0} />
       <Sparkle x={130} y={40} r={6} />
       <Dot x={30} y={110} r={2.5} d="d2" />
     </>
@@ -628,7 +632,7 @@ function OnboardingTeamArt() {
         <circle className="t" cx={80} cy={70} r={20} />
         <Person cx={80} cy={71} r={20} c="kc" />
       </g>
-      <circle className="f a-ping" cx={128} cy={70} r={7} opacity={0.4} />
+      <circle className="f a-ping" cx={128} cy={70} r={7} opacity={0} />
       <circle className="f" cx={128} cy={70} r={7} />
       <path className="kp w2" d="M128 66.5v7M124.5 70h7" />
       <Sparkle x={40} y={44} r={5} d="d3" />
@@ -646,11 +650,10 @@ function OnboardingIntegrationsArt() {
       <rect className="t k" x={96} y={62} width={36} height={36} rx={10} />
       <path className="kc w3" d="M107 86l7-12 7 12z" />
       <rect className="p k" x={62} y={22} width={36} height={34} rx={10} />
-      <path className="kc w3" d="M73 39h14M80 32v14" strokeWidth={0} />
       <rect className="t2" x={73} y={32} width={14} height={14} rx={4} />
       <rect className="ks w2 dash" x={62} y={104} width={36} height={34} rx={10} />
       <path className="ks w3" d="M80 115v12M74 121h12" />
-      <circle className="f a-ping" cx={80} cy={80} r={6} opacity={0.4} />
+      <circle className="f a-ping" cx={80} cy={80} r={6} opacity={0} />
       <circle className="f" cx={80} cy={80} r={6} />
     </>
   )
@@ -665,6 +668,7 @@ function OnboardingImportArt() {
         <path className="ks w2" d="M26 66h40M26 80h40M40 52v50" />
         <path className="t" d="M28.5 54.5h35v9.5h-35z" />
       </g>
+      <path className="kc w3" d="M84 71l5 6-5 6" />
       <circle className="f a-travel" cx={72} cy={77} r={2.6} />
       <circle className="f a-travel d1" cx={72} cy={77} r={2.6} />
       <circle className="f a-travel d2" cx={72} cy={77} r={2.6} />
@@ -732,7 +736,7 @@ function AnalyticsArt() {
       <path className="t" d="M46 106V94l17-8 16 6 18-22 17-12v48z" />
       <path className="kc w3 a-draw" d="M46 94l17-8 16 6 18-22 17-12" pathLength={1} />
       <path className="ks w2" d="M46 106h68" />
-      <circle className="f a-ping" cx={114} cy={58} r={5} opacity={0.4} />
+      <circle className="f a-ping" cx={114} cy={58} r={5} opacity={0} />
       <circle className="f" cx={114} cy={58} r={4.5} />
       <Sparkle x={130} y={34} r={6} d="d1" />
       <Dot x={28} y={110} r={2.5} d="d2" />
@@ -744,7 +748,7 @@ function SecurityArt() {
   return (
     <>
       <Circle />
-      <circle className="ks w2 a-ping" cx={80} cy={80} r={44} opacity={0.6} />
+      <circle className="ks w2 a-ping" cx={80} cy={80} r={44} opacity={0} />
       <path className="p k" d="M80 32l34 12c2 .7 3 2 3 4v22c0 25-15 42-37 50-22-8-37-25-37-50V48c0-2 1-3.3 3-4z" />
       <path className="t" d="M80 42l26 9.5v18c0 19-10.5 32-26 39-15.5-7-26-20-26-39v-18z" />
       <Check d="M68 76l8.5 8.5L93 68" c="kc" w="w4" />
@@ -780,7 +784,7 @@ function CelebrationArt() {
     <>
       <Squircle />
       <path className="p k" d="M40 124l20-52 34 34z" />
-      <path className="t" d="M47.6 104.2 53 90l17 17-14 5.3zM43.5 114.8 45.3 110l4.8 4.8z" />
+      <path className="t2" d="M47.6 104.2 53 90l17 17-14 5.3zM43.5 114.8 45.3 110l4.8 4.8z" />
       <path className="k" d="M60 72l34 34" />
       <path className="kc w3 a-drift" d="M96 62c5-6 2-11 7-15s10 0 12-6" />
       <path className="kc w3 a-drift d2" d="M70 54c-4-5-2-10-6-13" />
@@ -788,6 +792,9 @@ function CelebrationArt() {
       <rect className="t2 a-drift d3" x={84} y={34} width={7} height={7} rx={2} />
       <circle className="f a-drift d2" cx={124} cy={96} r={3.5} />
       <circle className="t2 a-drift" cx={112} cy={112} r={4} />
+      <path className="f a-drift d4" d="M66 29.5l5.2 3-4 7-5.2-3z" />
+      <path className="kc w2 a-drift d1" d="M128 76l4 4" />
+      <circle className="f a-drift d3" cx={100} cy={30} r={2.5} />
       <Sparkle x={124} y={44} r={6} />
       <Sparkle x={42} y={44} r={4.5} d="d2" />
     </>
@@ -878,7 +885,6 @@ function FeedbackArt() {
     <>
       <Blob />
       <path className="t k" d="M96 78h18a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12h-1v9l-11-9H96a12 12 0 0 1-12-12V90a12 12 0 0 1 12-12z" />
-      <circle className="kc" cx={98} cy={95} r={0.1} />
       <path className="ks w4" d="M96 95h18" />
       <path className="p k" d="M46 38h40a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H58l-12 10V91.9A14 14 0 0 1 32 78V52a14 14 0 0 1 14-14z" />
       <g className="a-pulse">
@@ -917,7 +923,7 @@ function SchedulingArt() {
       <path className="t" d="M30 49a11 11 0 0 1 11-11h56a11 11 0 0 1 11 11v8H30z" />
       <path className="k" d="M30 57h78M52 32v12M86 32v12" />
       {[70, 84, 98].map((y) =>
-        [44, 58, 72, 86].map((x) => <circle key={`${x}${y}`} className="mf" cx={x} cy={y} r={2.2} />),
+        [44, 58, 72, 86].map((x) => (x === 86 && y > 70 ? null : <circle key={`${x}${y}`} className="mf" cx={x} cy={y} r={2.2} />)),
       )}
       <circle className="f" cx={58} cy={84} r={4} />
       <circle className="p k" cx={108} cy={102} r={24} />
@@ -937,10 +943,12 @@ function DeliveryArt() {
       <path className="ks w3 dash a-flow" d="M82 112c18 0 26-8 34-20" />
       <path className="ks w3 a-breathe" d="M18 76h12M14 88h14M20 100h10" />
       <g className="a-roll">
-        <rect className="p k" x={36} y={66} width={46} height={44} rx={6} />
-        <rect className="t" x={52} y={67.2} width={14} height={41.6} />
-        <path className="k" d="M52 66v44M66 66v44" />
-        <path className="ks w2" d="M42 100h6" />
+        <rect className="p k" x={38} y={74} width={44} height={38} rx={5} />
+        <rect className="t" x={53} y={75} width={14} height={36} />
+        <path className="k w2" d="M53 74v38M67 74v38" />
+        <rect className="p k" x={34} y={62} width={52} height={13} rx={4} />
+        <rect className="t2" x={53} y={63.2} width={14} height={10.6} />
+        <path className="ks w2" d="M43 102h5" />
       </g>
       <g className="a-float">
         <path className="t k" d="M118 84c-9-9-13-16-13-22a13 13 0 0 1 26 0c0 6-4 13-13 22z" />

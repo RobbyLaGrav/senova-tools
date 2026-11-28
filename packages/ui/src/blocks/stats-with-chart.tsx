@@ -33,11 +33,12 @@ export default function StatsWithChart() {
   const key = ([...range][0] as string) ?? "12m"
   const { labels, values } = SERIES[key]
   const [hover, setHover] = React.useState<number | null>(null)
-  const max = Math.ceil(Math.max(...values))
+  const step = Math.ceil(Math.max(...values) / 4)
+  const max = step * 4
   const x = (i: number) => PAD.l + (i / (values.length - 1)) * (W - PAD.l - PAD.r)
   const y = (v: number) => PAD.t + (1 - v / max) * (H - PAD.t - PAD.b)
   const line = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")
-  const ticks = Array.from({ length: 4 }, (_, i) => (max / 3) * i)
+  const ticks = Array.from({ length: 5 }, (_, i) => step * i)
   const hi = hover ?? values.length - 1
   return (
     <section className="bg-background px-4 py-20 sm:px-6 sm:py-24">

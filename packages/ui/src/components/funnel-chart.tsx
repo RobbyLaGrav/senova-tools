@@ -84,7 +84,7 @@ export function FunnelChart({ data, height = 280, color = "var(--color-chart-1)"
                   const i = k + 1
                   const x0 = band(i - 1) + band.bandwidth
                   const x1 = band(i)
-                  const cy = (y(data[i - 1]!.value) + y(d.value)) / 2 + (height - bottom - (y(data[i - 1]!.value) + y(d.value)) / 2) / 2
+                  const cy = Math.max(top + 12, y(d.value) - 16)
                   return (
                     <span
                       key={d.name}

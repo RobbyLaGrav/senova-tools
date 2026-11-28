@@ -68,7 +68,7 @@ export function formatValue(value: number | null | undefined, format: ValueForma
     case "compact":
       return Math.abs(value) < 1000 ? numberFmt.format(value) : formatCompact(value)
     case "currency":
-      return (value < 0 ? "−" : "") + (Math.abs(value) >= 100000 ? "$" + formatCompact(Math.abs(value)) : formatCurrency(Math.abs(value)))
+      return (value < 0 ? "−" : "") + (Math.abs(value) >= 1000000 ? "$" + formatCompact(Math.abs(value)) : formatCurrency(Math.abs(value)))
     case "percent":
       return `${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(value)}%`
     default:
@@ -536,13 +536,15 @@ export interface ChartLegendProps {
   /** Make entries toggle buttons that show/hide their series. */
   onToggle?: (key: string) => void
   onHover?: (key: string | null) => void
+  /** Emphasise one entry and fade the rest (e.g. the hovered slice). */
+  activeKey?: string | null
   align?: "start" | "center" | "end"
   orientation?: "horizontal" | "vertical"
   className?: string
 }
 
 /** Series legend. Pass `onToggle` to make each entry a toggle button (aria-pressed). */
-export function ChartLegend({ items, hidden, onToggle, onHover, align = "end", orientation = "horizontal", className }: ChartLegendProps) {
+export function ChartLegend({ items, hidden, onToggle, onHover, activeKey, align = "end", orientation = "horizontal", className }: ChartLegendProps) {
   return (
     <div
       className={cn(
@@ -565,7 +567,7 @@ export function ChartLegend({ items, hidden, onToggle, onHover, align = "end", o
             {it.detail != null ? <span className="ml-auto pl-3 font-medium tabular-nums text-foreground">{it.detail}</span> : null}
           </>
         )
-        const cls = cn("group flex min-w-0 items-center gap-1.5 rounded-md py-0.5 outline-none transition-opacity", off && "opacity-55")
+        const cls = cn("group flex min-w-0 items-center gap-1.5 rounded-md py-0.5 outline-none transition-opacity duration-200", (off || (activeKey != null && activeKey !== it.key)) && "opacity-50")
         return onToggle ? (
           <ToggleButton
             key={it.key}

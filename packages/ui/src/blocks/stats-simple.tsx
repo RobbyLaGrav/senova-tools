@@ -28,7 +28,7 @@ export default function StatsSimple() {
         </div>
         <dl className="mt-12 grid grid-cols-2 gap-y-10 border-t pt-10 lg:grid-cols-4">
           {STATS.map((s, i) => (
-            <div key={s.label} className={"flex flex-col-reverse gap-2 pr-4 " + (i % 2 === 1 ? "border-l pl-6 " : "") + (i === 2 ? "lg:border-l lg:pl-6 " : "") + (i > 0 ? "lg:border-l lg:pl-8" : "")}>
+            <div key={s.label} className={"flex flex-col-reverse justify-end gap-2 pr-4 " + (i % 2 === 1 ? "border-l pl-6 " : "") + (i === 2 ? "lg:border-l lg:pl-6 " : "") + (i > 0 ? "lg:border-l lg:pl-8" : "")}>
               <dt className="max-w-[14rem] text-sm text-muted-foreground">{s.label}</dt>
               <dd className="text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">{s.value}<span className="text-primary">{s.unit}</span></dd>
             </div>

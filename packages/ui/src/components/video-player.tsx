@@ -55,7 +55,7 @@ export function MediaSlider({ value, max, onChange, onChangeEnd, label, buffered
             </div>
             <SliderThumb
               aria-valuetext={valueText}
-              className="top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-white shadow-md outline-none ring-black/20 transition-transform data-[dragging]:scale-125 data-[focus-visible]:ring-4 data-[focus-visible]:ring-white/50 scale-0 group-data-[hovered]/slider:scale-100 data-[focus-visible]:scale-100"
+              className="top-1/2 size-3.5 rounded-full bg-white shadow-md outline-none ring-black/20 transition-transform data-[dragging]:scale-125 data-[focus-visible]:ring-4 data-[focus-visible]:ring-white/50 scale-0 group-data-[hovered]/slider:scale-100 data-[focus-visible]:scale-100"
             />
           </>
         )}
@@ -162,7 +162,7 @@ export function VideoPlayer({ src, poster, title, captions, ratio = 16 / 9, defa
       onPointerMove={poke}
       onFocus={poke}
       className={cn(
-        "group/player relative isolate w-full overflow-hidden rounded-xl bg-black text-white shadow-lg outline-none data-[focus-visible]:ring-2 focus-visible:ring-[3px] focus-visible:ring-ring",
+        "group/player relative isolate w-full overflow-hidden rounded-xl bg-black text-white shadow-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
         fullscreen && "rounded-none",
         hide && "cursor-none",
         className,

@@ -51,7 +51,7 @@ function Shape({ points, color, cx, cy, animate, delay, dim, showDots }: { point
   const d = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`).join("") + "Z"
   return (
     <g ref={ref} style={{ transformOrigin: `${cx}px ${cy}px` }} className={cn("transition-opacity duration-200", dim && "opacity-20")}>
-      <path d={d} fill={color} fillOpacity={0.1} stroke={color} strokeWidth={2} strokeLinejoin="round" className="transition-[d] duration-500 ease-out-expo" />
+      <path d={d} fill={color} fillOpacity={0.08} stroke={color} strokeWidth={2} strokeLinejoin="round" className="transition-[d] duration-500 ease-out-expo" />
       {showDots ? points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={color} className="stroke-card" strokeWidth={1.5} />) : null}
     </g>
   )
