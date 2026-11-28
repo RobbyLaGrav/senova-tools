@@ -1,6 +1,6 @@
 # Licensing, in plain words
 
-Everything here is licensed under the **GNU Affero General Public License, version 3 or later** (AGPL-3.0-or-later). The full text is in [LICENSE](../LICENSE). This page summarises it; the licence itself is what counts.
+Everything here is licensed under the **GNU Affero General Public License, version 3 or later** (AGPL-3.0-or-later), except **Senova UI** (`packages/ui`), which is MIT licensed so its components and icons can be copied into any app ([packages/ui/LICENSE](../packages/ui/LICENSE)). The full text is in [LICENSE](../LICENSE). This page summarises it; the licence itself is what counts.
 
 ## You may
 

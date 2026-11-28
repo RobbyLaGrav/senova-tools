@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 // Discovers every example and block by file name. Adding a file is all it takes to publish it on the site.
 import type { ComponentType } from "react"

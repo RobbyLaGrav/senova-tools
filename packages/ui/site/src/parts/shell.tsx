@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Moon, Sun, Search, Palette } from "lucide-react"
@@ -44,6 +44,7 @@ const NAV = [
   { href: "/components", label: "Components" },
   { href: "/blocks", label: "Blocks" },
   { href: "/templates", label: "Templates" },
+  { href: "/icons", label: "Icons" },
   { href: "/themes", label: "Themes" },
   { href: "/agents", label: "For agents" },
 ]
@@ -90,7 +91,7 @@ export function Footer() {
   return (
     <footer className="border-t">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-6 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3"><Logo /><span>Built by Senova Systems. Open source under AGPL-3.0.</span></div>
+        <div className="flex items-center gap-3"><Logo /><span>Built by Senova Systems. Open source under the MIT licence.</span></div>
         <div className="flex gap-5">
           <A href="/docs" className="hover:text-foreground">Docs</A>
           <a href="/llms.txt" className="hover:text-foreground">llms.txt</a>

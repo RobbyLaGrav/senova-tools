@@ -19,7 +19,7 @@ This is the contract every component, example and block follows. Read it fully b
 
 1. Starts with exactly these two lines:
    ```ts
-   // SPDX-License-Identifier: AGPL-3.0-or-later
+   // SPDX-License-Identifier: MIT
    // Copyright (c) 2026 Senova Systems LLC and contributors
    ```
 2. Then `"use client"` on its own line if the file uses hooks, state, effects, event handlers or React Aria interactive components (components and blocks; not needed in examples).

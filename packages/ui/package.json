@@ -2,7 +2,7 @@
   "name": "@senova/ui",
   "version": "0.1.0",
   "description": "Accessible React components, layouts and app blocks, built so people and coding agents can ship great products fast.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "sideEffects": [

@@ -8,6 +8,8 @@ import { join } from "node:path"
 
 const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
 const refs = new Set(JSON.parse(readFileSync(join(root, "tsconfig.json"), "utf8")).references.map((r) => r.path))
+// Component libraries are copied into other people's apps, so they use MIT (docs/LICENSING.md).
+const MIT_PACKAGES = new Set(["ui"])
 const problems = []
 for (const name of readdirSync(join(root, "packages"))) {
   const dir = join(root, "packages", name)
@@ -20,7 +22,8 @@ for (const name of readdirSync(join(root, "packages"))) {
   need(refs.has(`packages/${name}`), "not listed in the root tsconfig.json references")
   if (existsSync(join(dir, "package.json"))) {
     const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"))
-    need(pkg.license === "AGPL-3.0-or-later", `licence field is "${pkg.license}", expected "AGPL-3.0-or-later"`)
+    const expected = MIT_PACKAGES.has(name) ? "MIT" : "AGPL-3.0-or-later"
+    need(pkg.license === expected, `licence field is "${pkg.license}", expected "${expected}"`)
     need(name === "_template" || pkg.name === `@senova/${name}`, `name is "${pkg.name}", expected "@senova/${name}"`)
   } else problems.push(`packages/${name}: missing package.json`)
 }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { ArrowRight, Bot, Braces, Check, Globe2, Hand, Keyboard, Languages, LayoutTemplate, MousePointerClick, Palette, Plug, ScanEye, Sparkles, Terminal, Wand2, Zap } from "lucide-react"
@@ -344,7 +344,7 @@ function FinalCta() {
           <LinkButton href="/docs/installation" size="xl" className="bg-white px-7 text-[oklch(0.25_0.02_30)] data-[hovered]:bg-white/90">Get started <ArrowRight /></LinkButton>
           <LinkButton href="/templates" size="xl" variant="glass" className="px-7 text-white">See templates</LinkButton>
         </div>
-        <div className="relative mt-8 font-mono text-xs text-white/70">{total} items · {sourceCount} source files · AGPL-3.0</div>
+        <div className="relative mt-8 font-mono text-xs text-white/70">{total} items · {sourceCount} source files · MIT licence</div>
       </div>
     </section>
   )

@@ -8,6 +8,7 @@ import { join, relative } from "node:path"
 
 const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
 const SKIP = new Set(["node_modules", "dist", ".git"])
+const MIT_PACKAGES = ["packages/ui/"]
 const missing = []
 const walk = (dir) => {
   for (const f of readdirSync(dir)) {
@@ -16,7 +17,10 @@ const walk = (dir) => {
     if (statSync(p).isDirectory()) walk(p)
     else if (/\.(ts|tsx|mjs|js)$/.test(f) && !f.endsWith(".d.ts")) {
       const head = readFileSync(p, "utf8").split("\n", 3).join("\n")
-      if (!head.includes("SPDX-License-Identifier: AGPL-3.0-or-later")) missing.push(relative(root, p))
+      // Packages may choose a permissive licence; it is declared in their package.json (see MIT_PACKAGES).
+      const rel = relative(root, p)
+      const id = MIT_PACKAGES.some((m) => rel.startsWith(m)) ? "MIT" : "AGPL-3.0-or-later"
+      if (!head.includes(`SPDX-License-Identifier: ${id}`)) missing.push(`${rel} (expected ${id})`)
     }
   }
 }

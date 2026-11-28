@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 //
 // Contract tests over every component, hook, example and block (BUILDING.md). Source text only: fast, no DOM.
@@ -24,7 +24,7 @@ const hooks = new Set(files("hooks").map(slug))
 const blocks = new Set(files("blocks").map(slug))
 
 test("registry-lib parses meta, imports and exports", () => {
-  const code = `// SPDX-License-Identifier: AGPL-3.0-or-later\n// Copyright (c) 2026 X\n\nimport { a } from "react-aria-components"\nimport type { Meta } from "@/lib/meta"\nexport const meta = { title: "A {b}", description: "d's", category: "Inputs", tags: ["x"] } satisfies Meta\nexport function Foo() {}\nexport { Bar as Baz, type Q }\n/** The thing. */`
+  const code = `// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 X\n\nimport { a } from "react-aria-components"\nimport type { Meta } from "@/lib/meta"\nexport const meta = { title: "A {b}", description: "d's", category: "Inputs", tags: ["x"] } satisfies Meta\nexport function Foo() {}\nexport { Bar as Baz, type Q }\n/** The thing. */`
   assert.deepEqual(parseMeta(code), { title: "A {b}", description: "d's", category: "Inputs", tags: ["x"] })
   assert.deepEqual(parseImports(code).sort(), ["@/lib/meta", "react-aria-components"])
   assert.deepEqual(parseExports(code).sort(), ["Baz", "Foo"])
@@ -38,7 +38,7 @@ for (const [d, list] of [["components", files("components")], ["hooks", files("h
     const problems: string[] = []
     for (const f of list) {
       const code = read(d, f)
-      if (!code.startsWith("// SPDX-License-Identifier: AGPL-3.0-or-later")) problems.push(`${f}: missing SPDX header`)
+      if (!code.startsWith("// SPDX-License-Identifier: MIT")) problems.push(`${f}: missing SPDX header`)
       for (const spec of parseImports(code)) {
         if (spec.startsWith(".")) problems.push(`${f}: relative import "${spec}"`)
         else if (spec.startsWith("@/")) {
