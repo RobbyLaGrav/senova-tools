@@ -60,7 +60,7 @@ export default function AuthLoginCentered() {
               <TextField label="Email" type="email" name="email" placeholder="you@company.com" autoComplete="email" isRequired />
               <div className="relative">
                 <PasswordField name="password" isRequired placeholder="••••••••" />
-                <LinkButton variant="link" href="#" className="absolute right-0 top-0 text-xs font-medium">Forgot password?</LinkButton>
+                <LinkButton variant="link" href="#" className="h-auto px-0 absolute right-0 top-0 text-xs font-medium">Forgot password?</LinkButton>
               </div>
               <Checkbox name="remember" defaultSelected>Keep me signed in for 30 days</Checkbox>
               <Button type="submit" size="lg" className="w-full" isPending={pending}>Sign in <ArrowRight /></Button>
@@ -71,7 +71,7 @@ export default function AuthLoginCentered() {
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          New to {BRAND.name}? <LinkButton variant="link" href="#" className="text-sm">Start a free trial</LinkButton>
+          New to {BRAND.name}? <LinkButton variant="link" href="#" className="h-auto px-0 text-sm">Start a free trial</LinkButton>
         </p>
         <p className="mt-10 text-center text-xs text-muted-foreground/80">
           Protected by enterprise-grade encryption · <a href="#" className="underline-offset-4 hover:underline">Privacy</a> · <a href="#" className="underline-offset-4 hover:underline">Terms</a>

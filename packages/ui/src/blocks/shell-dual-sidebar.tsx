@@ -168,7 +168,7 @@ export default function ShellDualSidebar() {
                       <span className="truncate font-medium">{o.customer}</span>
                       <span className="font-mono text-xs text-muted-foreground">{o.id}</span>
                     </span>
-                    <span className="block truncate text-xs text-muted-foreground">{o.date} · {o.items.reduce((s, i) => s + i.qty, 0)} items</span>
+                    <span className="block truncate text-xs text-muted-foreground">{o.date} · {o.items.reduce((s, i) => s + i.qty, 0)} {o.items.reduce((s, i) => s + i.qty, 0) === 1 ? "item" : "items"}</span>
                   </span>
                   <span className="flex flex-col items-end gap-1">
                     <span className="font-medium tabular-nums">{money(o.total)}</span>

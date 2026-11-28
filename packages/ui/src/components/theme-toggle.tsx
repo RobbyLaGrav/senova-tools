@@ -25,6 +25,14 @@ function useThemeState(value: Theme | undefined, defaultValue: Theme | undefined
   const [ready, setReady] = React.useState(defaultValue != null)
   React.useEffect(() => {
     if (value == null && defaultValue == null) { setInternal(readTheme()); setReady(true) }
+    // Stay in sync when something else (another toggle) flips the class.
+    const mo = new MutationObserver(() => {
+      const t = readTheme()
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+      setInternal((prev) => (prev === "system" && systemDark === (t === "dark") ? "system" : t))
+    })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    return () => mo.disconnect()
   }, [value, defaultValue])
   const theme = value ?? internal
   const set = (t: Theme) => {
@@ -80,7 +88,7 @@ export function ThemeToggle({ theme, defaultTheme, onThemeChange, showLabels, si
             !showLabels && (size === "sm" ? "w-7 px-0" : "w-8 px-0"),
           )}
         >
-          <SelectionIndicator className="absolute inset-0 -z-0 rounded-full bg-background shadow-sm ring-1 ring-border transition-[translate,width] duration-300 ease-out-expo" />
+          <SelectionIndicator className="absolute inset-0 -z-0 rounded-full bg-background shadow-sm ring-1 ring-border transition-[translate,width] dark:bg-white/12 dark:ring-white/10 duration-300 ease-out-expo" />
           <span className="relative z-10 flex items-center gap-1.5">{o.icon}{showLabels ? o.label : null}</span>
         </ToggleButton>
       ))}
@@ -97,7 +105,12 @@ export interface ThemeToggleButtonProps {
 /** Icon-only button that flips between light and dark with a sun/moon rotation. */
 export function ThemeToggleButton({ className, size = "md", onThemeChange }: ThemeToggleButtonProps) {
   const [dark, setDark] = React.useState(false)
-  React.useEffect(() => setDark(readTheme() === "dark"), [])
+  React.useEffect(() => {
+    setDark(readTheme() === "dark")
+    const mo = new MutationObserver(() => setDark(readTheme() === "dark"))
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    return () => mo.disconnect()
+  }, [])
   return (
     <ToggleButton
       aria-label="Dark mode"

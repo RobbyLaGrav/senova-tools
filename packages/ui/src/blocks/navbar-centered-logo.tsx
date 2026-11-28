@@ -22,7 +22,7 @@ export default function NavbarCenteredLogo() {
   const [open, setOpen] = React.useState(false)
   return (
     <div className="min-h-[480px] bg-background">
-      <p className="bg-foreground py-2 text-center text-[11px] uppercase tracking-[0.2em] text-background">Complimentary shipping over €150 · Hand-blown in Murano</p>
+      <p className="bg-foreground py-2 text-center text-[11px] uppercase tracking-[0.2em] text-background">Complimentary shipping over €150<span className="hidden sm:inline"> · Hand-blown in Murano</span></p>
       <header className="border-b">
         <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8">
           <nav aria-label="Shop" className="hidden items-center gap-7 text-[13px] uppercase tracking-[0.14em] lg:flex">

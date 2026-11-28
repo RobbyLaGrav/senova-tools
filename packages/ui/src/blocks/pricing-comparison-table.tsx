@@ -96,15 +96,11 @@ export default function PricingComparisonTable() {
           ))}
         </ToggleButtonGroup>
 
-        <table className="mt-6 w-full table-fixed border-separate border-spacing-0 md:mt-12">
+        <table className="mt-6 w-full border-separate md:table-fixed border-spacing-0 md:mt-12">
           <caption className="sr-only">Plan feature comparison</caption>
-          <colgroup>
-            <col className="w-[55%] md:w-[28%]" />
-            {PLANS.map((p) => <col key={p.id} className={cn(p.id !== mobilePlan && "hidden md:table-column")} />)}
-          </colgroup>
           <thead>
             <tr>
-              <th scope="col" className="sticky top-0 z-10 bg-background/90 pb-5 text-left align-bottom backdrop-blur">
+              <th scope="col" className="sticky top-0 z-10 w-1/2 bg-background/90 pb-5 text-left align-bottom backdrop-blur md:w-[28%]">
                 <span className="sr-only">Feature</span>
               </th>
               {PLANS.map((p) => (

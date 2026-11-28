@@ -83,9 +83,9 @@ export default function AuthTwoFactor() {
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm">
                   {method === "sms" ? (
                     left > 0 ? <span className="tabular-nums text-muted-foreground">Resend code in 0:{String(left).padStart(2, "0")}</span>
-                      : <Button variant="link" className="text-sm" onPress={() => setLeft(30)}>Resend code</Button>
+                      : <Button variant="link" className="h-auto px-0 text-sm" onPress={() => setLeft(30)}>Resend code</Button>
                   ) : <span className="text-muted-foreground">Demo code: <span className="font-mono text-foreground">{DEMO_CODE}</span></span>}
-                  <Button variant="link" className="text-sm" onPress={() => setMode("backup")}>Use a backup code</Button>
+                  <Button variant="link" className="h-auto px-0 text-sm" onPress={() => setMode("backup")}>Use a backup code</Button>
                 </div>
               </>
             ) : (

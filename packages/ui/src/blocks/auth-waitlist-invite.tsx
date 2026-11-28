@@ -63,7 +63,7 @@ export default function AuthWaitlistInvite() {
                
               />
               <Button type="submit" variant="gradient" size="lg" className="w-full" isDisabled={code.length < 6} isPending={pending}>Unlock access <ArrowRight /></Button>
-              <p className="text-center text-sm text-white/60">No code? <Button variant="link" className="text-sm text-white" onPress={() => setMode("wait")}>Join the waitlist</Button></p>
+              <p className="text-center text-sm text-white/60">No code? <Button variant="link" className="h-auto px-0 text-sm text-white" onPress={() => setMode("wait")}>Join the waitlist</Button></p>
             </Form>
           ) : mode === "wait" ? (
             <Form className="grid animate-fade-in gap-4" onSubmit={(e) => { e.preventDefault(); setPending(true); setTimeout(() => { setPending(false); setMode("joined") }, 800) }}>

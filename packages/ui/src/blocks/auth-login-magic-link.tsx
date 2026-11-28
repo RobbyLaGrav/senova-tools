@@ -39,7 +39,7 @@ export default function AuthLoginMagicLink() {
 
   return (
     <div className="grid min-h-[720px] bg-background md:grid-cols-[1fr_1.1fr]">
-      <div className="relative hidden overflow-hidden border-r bg-[oklch(0.97_0.02_85)] p-12 md:flex md:flex-col md:justify-between dark:bg-card">
+      <div className="relative hidden overflow-hidden border-r bg-muted/60 p-12 md:flex md:flex-col md:justify-between dark:bg-card">
         <div className="flex items-center gap-2 font-display text-xl">Fieldnote</div>
         <div className="space-y-6">
           <p className="max-w-sm font-display text-4xl leading-[1.1] tracking-tight">Write it down.<br />Find it later.<br /><span className="text-muted-foreground">Never lose a thought.</span></p>
@@ -84,7 +84,7 @@ export default function AuthLoginMagicLink() {
                 {left > 0 ? (
                   <span className="tabular-nums">resend in 0:{String(left).padStart(2, "0")}</span>
                 ) : (
-                  <Button variant="link" className="text-sm" onPress={send} isPending={pending}>resend the link</Button>
+                  <Button variant="link" className="h-auto px-0 text-sm" onPress={send} isPending={pending}>resend the link</Button>
                 )}
               </div>
               <Button variant="ghost" size="sm" className="mt-6 text-muted-foreground" onPress={() => setStep("enter")}><ArrowLeft /> Use a different email</Button>

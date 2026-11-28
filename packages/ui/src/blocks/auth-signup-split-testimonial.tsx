@@ -55,8 +55,8 @@ export default function AuthSignupSplitTestimonial() {
             <PasswordField name="password" showStrength isRequired minLength={8} placeholder="8+ characters" />
             <Button type="submit" size="lg" className="w-full" isPending={pending}>Create free account <ArrowRight /></Button>
           </Form>
-          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">By signing up you agree to our <LinkButton variant="link" href="#" className="text-xs">Terms</LinkButton> and <LinkButton variant="link" href="#" className="text-xs">Privacy Policy</LinkButton>.</p>
-          <p className="mt-8 text-sm text-muted-foreground">Already on Cadence? <LinkButton variant="link" href="#" className="text-sm">Sign in</LinkButton></p>
+          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">By signing up you agree to our <LinkButton variant="link" href="#" className="h-auto px-0 text-xs">Terms</LinkButton> and <LinkButton variant="link" href="#" className="h-auto px-0 text-xs">Privacy Policy</LinkButton>.</p>
+          <p className="mt-8 text-sm text-muted-foreground">Already on Cadence? <LinkButton variant="link" href="#" className="h-auto px-0 text-sm">Sign in</LinkButton></p>
         </div>
       </div>
 

@@ -167,7 +167,7 @@ export default function ShellTopNav() {
                   <div className="grid grid-cols-3 gap-2">
                     {[0, 1, 2].map((i) => (
                       <div key={i} className="space-y-1.5">
-                        <div className="aspect-square rounded-md bg-muted" />
+                        <div className="aspect-[4/3] rounded-md bg-muted" />
                         <div className="h-1.5 w-3/4 rounded bg-muted" />
                         <div className="h-1.5 w-1/3 rounded bg-foreground/40" />
                       </div>
@@ -176,7 +176,7 @@ export default function ShellTopNav() {
                 </div>
               </div>
             </div>
-            <dl className="grid grid-cols-1 gap-5 p-4 text-sm sm:grid-cols-2 sm:p-6">
+            <dl className="grid grid-cols-1 content-start gap-5 p-4 text-sm sm:grid-cols-2 sm:p-6">
               <div>
                 <dt className="text-xs text-muted-foreground">Status</dt>
                 <dd className="mt-1.5"><StatusDot tone="success" label="Ready" /></dd>

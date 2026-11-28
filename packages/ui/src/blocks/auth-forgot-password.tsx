@@ -79,8 +79,8 @@ export default function AuthForgotPassword() {
           )}
 
           <div className="mt-8 flex items-center justify-between border-t pt-5 text-sm">
-            <LinkButton variant="link" href="#" className="text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Back to sign in</LinkButton>
-            <LinkButton variant="link" href="#" className="text-sm text-muted-foreground">Contact support</LinkButton>
+            <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Back to sign in</LinkButton>
+            <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground">Contact support</LinkButton>
           </div>
         </div>
       </div>

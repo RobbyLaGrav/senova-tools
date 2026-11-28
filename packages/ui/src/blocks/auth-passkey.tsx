@@ -84,7 +84,7 @@ export default function AuthPasskey() {
               <PasswordField name="password" isRequired />
               <Button type="submit" size="lg" className="w-full" isPending={pending}>Sign in</Button>
             </Form>
-            <p className="mt-6 text-center text-sm"><LinkButton variant="link" href="#" className="text-sm text-muted-foreground">Forgot password?</LinkButton></p>
+            <p className="mt-6 text-center text-sm"><LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground">Forgot password?</LinkButton></p>
           </div>
         )}
       </div>

@@ -33,7 +33,7 @@ export default function AuthVerifyEmail() {
 
   return (
     <div className="min-h-[760px] overflow-hidden bg-gradient-to-b from-muted/60 to-background px-4 py-12 sm:py-16">
-      <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-5xl items-center gap-12 lg:min-h-[630px] lg:grid-cols-2">
         <div>
           <div className="mb-10 flex items-center gap-2 font-semibold tracking-tight">
             <span className="size-6 rounded-full bg-gradient-to-br from-brand-from to-brand-to ring-4 ring-primary/10" /> Pebble
@@ -61,7 +61,7 @@ export default function AuthVerifyEmail() {
                   <RefreshCw /> {cool > 0 ? <span className="tabular-nums">Resend in {cool}s</span> : "Resend email"}
                 </Button>
               </div>
-              <Button variant="link" className="mt-5 text-sm text-muted-foreground"><Pencil className="size-3.5" /> Wrong address? Change email</Button>
+              <Button variant="link" className="h-auto px-0 mt-5 text-sm text-muted-foreground"><Pencil className="size-3.5" /> Wrong address? Change email</Button>
             </div>
           )}
         </div>

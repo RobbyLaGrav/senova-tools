@@ -63,7 +63,7 @@ export function SegmentedControlItem({ children, icon, className, "aria-label": 
       >
         <SelectionIndicator
           className={cn(
-            "absolute inset-0 -z-10 bg-background shadow-sm ring-1 ring-foreground/5 transition-[translate,width,height] duration-300 ease-out-expo dark:bg-accent",
+            "absolute inset-0 -z-10 bg-background shadow-sm ring-1 ring-foreground/5 transition-[translate,width,height] duration-300 ease-out-expo dark:bg-white/12 dark:ring-white/10",
             size === "sm" ? "rounded-md" : "rounded-lg",
             "group-data-[pressed]/seg:scale-[0.97]",
           )}

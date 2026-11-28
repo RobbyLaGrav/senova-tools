@@ -84,7 +84,7 @@ export default function AuthSso() {
                 ) : null}
                 {phase === "missing" ? (
                   <p className="animate-fade-in rounded-xl border border-warning/40 bg-warning/10 p-3 text-sm">
-                    SSO isn't set up for <span className="font-medium">{domain || "that domain"}</span>. Ask your admin, or <LinkButton variant="link" href="#" className="text-sm">sign in with email</LinkButton>.
+                    SSO isn't set up for <span className="font-medium">{domain || "that domain"}</span>. Ask your admin, or <LinkButton variant="link" href="#" className="h-auto px-0 text-sm">sign in with email</LinkButton>.
                   </p>
                 ) : null}
                 <Button type="submit" size="lg" className="w-full" isPending={phase === "looking"}>
@@ -100,7 +100,7 @@ export default function AuthSso() {
                 </div>
               </div>
               <div className="mt-10 border-t pt-5 text-sm text-muted-foreground">
-                <LinkButton variant="link" href="#" className="text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Other sign-in options</LinkButton>
+                <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Other sign-in options</LinkButton>
               </div>
             </>
           )}

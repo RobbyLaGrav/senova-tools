@@ -108,7 +108,7 @@ export default function ShellSplitMail() {
   const [filter, setFilter] = React.useState("all")
   const [query, setQuery] = React.useState("")
   const [selected, setSelected] = React.useState<string | null>("m1")
-  const [read, setRead] = React.useState<Set<string>>(() => new Set())
+  const [read, setRead] = React.useState<Set<string>>(() => new Set(["m1"]))
   const [starred, setStarred] = React.useState<Set<string>>(() => new Set(MESSAGES.filter((m) => m.starred).map((m) => m.id)))
 
   // Phones start on the list; wider screens open the first message.

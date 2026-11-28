@@ -189,7 +189,7 @@ export default function ShellMobileTabbar() {
           </div>
           <Button variant="outline" size="icon-sm" aria-label="Notifications" className="relative rounded-full">
             <Bell />
-            <span className="absolute right-2 top-2 size-1.5 rounded-full bg-destructive" />
+            <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-destructive ring-2 ring-background" />
           </Button>
         </header>
         <div key={tab} className="min-h-0 flex-1 animate-fade-in overflow-y-auto px-5 pb-6">

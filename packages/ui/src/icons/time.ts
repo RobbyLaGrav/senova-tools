@@ -20,7 +20,7 @@ export default {
     "calendar-minus": { tags: ["remove event", "cancel", "unschedule"], body: `${CAL}<path d="M9.5 15.25h5"/>` },
     "calendar-x": { tags: ["cancelled", "unavailable", "remove booking", "day off"], body: `${CAL}<path d="m10 13.25 4 4M14 13.25l-4 4"/>` },
     "calendar-range": { tags: ["date range", "period", "duration", "multi-day", "span"], body: `${CAL}<path d="M9.5 15.25h5"/><circle data-fill cx="7.75" cy="15.25" r="1.5"/><circle data-fill cx="16.25" cy="15.25" r="1.5"/>` },
-    "calendar-repeat": { tags: ["recurring", "repeat booking", "weekly", "subscription", "regular clean"], body: `${CAL}<path d="M8.9 14.12A3.3 3.3 0 1 1 9.14 16.9"/><path d="m8.67 18.64.47-1.74 1.74.47"/>` },
+    "calendar-repeat": { tags: ["recurring", "repeat booking", "weekly", "subscription", "regular clean"], body: `${CAL}<path d="M8.9 13.62A3.3 3.3 0 1 1 9.14 16.4"/><path d="M8.59 18.43 9.14 16.4l2.03.55"/>` },
     "calendar-event": { tags: ["event", "appointment", "selected day", "booking", "date"], body: `${CAL}<rect data-fill x="13" y="13" width="4.5" height="4.5" rx="1.2"/>` },
     "calendar-clock": { tags: ["appointment time", "schedule", "deadline", "booking slot", "due"], body: `${CAL_CUT}<circle data-duo cx="17" cy="17" r="4.5"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.3 1.3"/>` },
     "calendar-search": { tags: ["find date", "availability", "look up booking", "search events"], body: `${CAL_CUT}<circle cx="16.5" cy="16.5" r="3.3"/><path d="m19 19 2.2 2.2"/>` },
