@@ -275,7 +275,7 @@ function ContactsScreen({ onOpen }: { onOpen: (c: Client) => void }) {
         </div>
       ) },
     { id: "plan", header: "Plan", sortable: true, value: (c) => c.plan, cell: (c) => <span className="text-sm">{c.plan}</span> },
-    { id: "city", header: "Location", sortable: true, value: (c) => c.city, cell: (c) => <span className="text-sm text-muted-foreground">{c.address}, {c.city}</span> },
+    { id: "city", header: "Location", sortable: true, value: (c) => c.city, cell: (c) => <span className="whitespace-nowrap text-sm text-muted-foreground">{c.address}, {c.city}</span> },
     { id: "status", header: "Status", sortable: true, value: (c) => c.status, cell: (c) => <Badge variant={statusBadge[c.status]} dot size="sm">{c.status}</Badge> },
     { id: "ltv", header: "Lifetime value", sortable: true, align: "end", value: (c) => c.ltv, cell: (c) => <span className="tabular-nums">{formatCurrency(c.ltv)}</span> },
     { id: "last", header: "Last visit", value: (c) => c.lastVisit, cell: (c) => <span className="text-sm text-muted-foreground">{c.lastVisit}</span>, defaultHidden: false },
@@ -611,6 +611,7 @@ export default function TemplateCrmApp() {
           <SidebarTrigger className="-ml-1" />
           <div aria-hidden className="mx-1 hidden h-4 w-px bg-border sm:block" />
           <p className="hidden text-sm sm:block"><span className="text-muted-foreground">ThoroClean</span><span className="mx-1.5 text-muted-foreground/50">/</span><span className="font-medium">{title}</span></p>
+          <p className="truncate text-sm font-medium sm:hidden">{title}</p>
           <div className="flex-1" />
           <AriaButton onPress={() => setCmd(true)} className="flex h-8 min-w-0 items-center gap-2 rounded-lg border border-input bg-muted/40 px-2.5 text-sm text-muted-foreground outline-none transition-colors data-[hovered]:bg-muted/70 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring sm:w-64">
             <Search className="size-4 shrink-0" /><span className="hidden flex-1 truncate text-left sm:block">Search or jump to…</span><kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] sm:inline">⌘K</kbd>
