@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { PatternBackground, type PatternVariant } from "@/components/ui/pattern-background"
 import type { Meta } from "@/lib/meta"

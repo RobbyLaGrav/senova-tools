@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Laptop, Moon, Sun, TrendingUp } from "lucide-react"
 import { Radio, RadioGroup, ToggleButton, ToggleButtonGroup } from "react-aria-components"

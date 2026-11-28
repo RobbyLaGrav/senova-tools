@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { H1, H2, H3, H4, P, Lead, Large, Small, Muted, InlineCode, List, Eyebrow } from "@/components/ui/typography"
 import type { Meta } from "@/lib/meta"

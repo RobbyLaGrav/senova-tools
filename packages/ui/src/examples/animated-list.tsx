@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { CreditCard, GitMerge, MessageSquare, UserPlus, AlertTriangle, Star } from "lucide-react"
 import { AnimatedList } from "@/components/ui/animated-list"

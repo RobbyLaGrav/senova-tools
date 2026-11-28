@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Bell, Download, Settings } from "lucide-react"
 import { VisuallyHidden } from "@/components/ui/visually-hidden"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Monitor, Moon, Smartphone, Tablet, Zap } from "lucide-react"
 import { useMediaQuery } from "@/hooks/use-media-query"

@@ -259,7 +259,7 @@
 @keyframes icon-nudge { 50% { transform: translate(var(--nx), var(--ny)); } }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * { border-color: var(--border); }
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
   ::selection { background: color-mix(in oklch, var(--color-primary) 22%, transparent); }

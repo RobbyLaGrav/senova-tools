@@ -52,7 +52,7 @@ for (const [d, list] of [["components", files("components")], ["hooks", files("h
           if (!ALLOWED.has(pkg)) problems.push(`${f}: package "${pkg}" is not allowed`)
         }
       }
-      const topLevel = code.split("\n").filter((l) => /^\S/.test(l) && !l.startsWith("//") && !/=>|function/.test(l))
+      const topLevel = code.split("\n").filter((l) => /^\S/.test(l) && !/^(\/|\*)/.test(l) && !/=>|function/.test(l))
       if (topLevel.some((l) => /\b(window|document|localStorage)\./.test(l))) problems.push(`${f}: top-level window/document access`)
     }
     assert.deepEqual(problems, [])

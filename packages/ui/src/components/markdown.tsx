@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
+"use client"
 import * as React from "react"
 import { Prose, type ProseProps } from "@/components/ui/prose"
 import { cn } from "@/lib/utils"
