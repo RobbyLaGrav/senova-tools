@@ -116,8 +116,10 @@ export function JsonViewer({ data, rootName = "root", defaultExpandDepth = 1, co
                     ) : (
                       <span className="w-4 shrink-0" />
                     )}
-                    <span className={cn("shrink-0", typeof node.name === "number" ? "text-muted-foreground" : "text-info")}>{node.name}</span>
-                    <span className="shrink-0 text-foreground/50">:</span>
+                    <span className="shrink-0">
+                      <span className={typeof node.name === "number" ? "text-muted-foreground" : "text-info"}>{node.name}</span>
+                      <span className="text-foreground/50">:</span>
+                    </span>
                     <span className="min-w-0 truncate pl-1">
                       {obj ? isExpanded ? <span className="text-muted-foreground">{Array.isArray(node.value) ? "[" : "{"}</span> : <Preview value={node.value as Record<string, unknown>} /> : <Value value={node.value} />}
                     </span>
