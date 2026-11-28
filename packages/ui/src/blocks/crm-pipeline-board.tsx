@@ -67,8 +67,8 @@ const TYPE_TONE: Record<Deal["type"], string> = {
 
 function DealCard({ deal }: { deal: Deal }) {
   return (
-    <div className="flex flex-col gap-2.5 pr-5">
-      <div className="min-w-0">
+    <div className="flex flex-col gap-2.5">
+      <div className="min-w-0 pr-5">
         <div className="flex items-center gap-1.5">
           <span className="truncate font-medium leading-tight">{deal.name}</span>
           {deal.hot ? <Flame aria-label="Hot deal" className="size-3.5 shrink-0 text-destructive" /> : null}
@@ -168,7 +168,7 @@ export default function CrmPipelineBoard() {
             onItemsChange={onItemsChange}
             getTextValue={(d) => `${d.name}, ${d.company}, ${formatCurrency(d.value)}`}
             renderCard={(d) => <DealCard deal={d} />}
-            columnWidth={250}
+            columnWidth={226}
             columnSummary={(items) => formatCurrency(items.reduce((s, d) => s + d.value, 0))}
             columnFooter={() => (
               <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground"><Plus /> Add deal</Button>

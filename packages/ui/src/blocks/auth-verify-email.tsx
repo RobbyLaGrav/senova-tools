@@ -32,7 +32,7 @@ export default function AuthVerifyEmail() {
   }
 
   return (
-    <div className="min-h-[760px] bg-gradient-to-b from-muted/60 to-background px-4 py-12 sm:py-16">
+    <div className="min-h-[760px] overflow-hidden bg-gradient-to-b from-muted/60 to-background px-4 py-12 sm:py-16">
       <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
         <div>
           <div className="mb-10 flex items-center gap-2 font-semibold tracking-tight">

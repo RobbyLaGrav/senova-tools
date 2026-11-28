@@ -38,7 +38,7 @@ export default function Example() {
           ))}
         </ul>
       </div>
-      <div className="flex flex-col justify-center gap-4">
+      <div className="flex flex-col items-start justify-center gap-4">
         <StatusDot tone="destructive" pulse label="Recording" pill />
         <StatusDot tone="success" pulse label="Live · 1,284 viewers" />
         <StatusDot tone="primary" pulse label="Deploying build #4821" />

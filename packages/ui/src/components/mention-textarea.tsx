@@ -78,7 +78,8 @@ export function MentionTextarea({ people, label, description, placeholder, value
     const q = mention.query.toLowerCase()
     return people.filter((p) => p.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(q)) || p.name.toLowerCase().startsWith(q) || p.handle?.toLowerCase().startsWith(q)).slice(0, maxSuggestions)
   }, [mention, people, maxSuggestions])
-  const open = !!mention && matches.length > 0
+  const [focused, setFocused] = React.useState(false)
+  const open = focused && !!mention && matches.length > 0
   const openRef = React.useRef(open)
   openRef.current = open
 
@@ -151,7 +152,8 @@ export function MentionTextarea({ people, label, description, placeholder, value
               aria-controls={open ? listId : undefined}
               onSelect={(e) => detect(e.currentTarget)}
               onKeyUp={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") detect(e.currentTarget) }}
-              onBlur={() => setTimeout(() => { if (document.activeElement !== ref.current) setMention(null) }, 120)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setTimeout(() => { if (document.activeElement !== ref.current) { setFocused(false); setMention(null) } }, 120)}
               className={cn(inputStyles, "min-h-20 resize-y py-2 leading-6")}
             />
             {open ? (

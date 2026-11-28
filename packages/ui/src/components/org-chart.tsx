@@ -64,7 +64,7 @@ export function OrgChart({ data, renderNode, defaultCollapsedDepth, highlightId,
           <AriaButton
             onPress={() => onNodePress(n)}
             className={cn(
-              "flex w-52 items-center gap-3 rounded-xl border bg-card p-3 text-card-foreground shadow-xs outline-none transition-[box-shadow,border-color]",
+              "flex w-48 items-center gap-3 rounded-xl border bg-card p-3 text-card-foreground shadow-xs outline-none transition-[box-shadow,border-color]",
               "data-[hovered]:border-foreground/20 data-[hovered]:shadow-md data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
               highlightId === n.id && "border-primary/50 ring-2 ring-primary/20",
             )}
@@ -72,7 +72,7 @@ export function OrgChart({ data, renderNode, defaultCollapsedDepth, highlightId,
             {body}
           </AriaButton>
         ) : (
-          <div className={cn("flex w-52 items-center gap-3 rounded-xl border bg-card p-3 text-card-foreground shadow-xs", highlightId === n.id && "border-primary/50 ring-2 ring-primary/20")}>{body}</div>
+          <div className={cn("flex w-48 items-center gap-3 rounded-xl border bg-card p-3 text-card-foreground shadow-xs", highlightId === n.id && "border-primary/50 ring-2 ring-primary/20")}>{body}</div>
         )}
         {reports ? (
           <AriaButton

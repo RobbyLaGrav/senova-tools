@@ -40,7 +40,6 @@ const ORG: OrgNode = {
         { id: "eng2", name: "Theo Garcia", title: "Product Eng Lead", department: "Apps", children: [{ id: "fe", name: "Sofia Haddad", title: "Frontend" }, { id: "be", name: "Diego Silva", title: "Backend" }] },
       ],
     },
-    { id: "cfo", name: "Noor Bennett", title: "Chief Financial Officer", department: "Finance" },
   ],
 }
 

@@ -147,8 +147,8 @@ export default function ContentBlogArticle() {
           <CodeBlock code={CODE} language="tsx" filename="island.tsx" highlightLines="9-10" className="mx-auto my-8 max-w-[68ch]" />
           <Prose size="lg" className="mx-auto">
             <figure>
-              <div aria-hidden className="grid aspect-[16/8] grid-cols-6 gap-2 rounded-xl border bg-muted/40 p-4">
-                {Array.from({ length: 18 }, (_, i) => <div key={i} className={cn("rounded-md", [0, 3, 7, 8, 13].includes(i) ? "bg-primary/70" : "bg-foreground/10")} />)}
+              <div aria-hidden className="grid grid-cols-6 gap-2 rounded-xl border bg-muted/40 p-4">
+                {Array.from({ length: 18 }, (_, i) => <div key={i} className={cn("h-8 rounded-md sm:h-10", [0, 3, 7, 8, 13].includes(i) ? "bg-primary/70" : "bg-foreground/10")} />)}
               </div>
               <figcaption>Highlighted islands hydrate at launch; the rest wait for interaction.</figcaption>
             </figure>

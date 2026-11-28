@@ -202,7 +202,7 @@ export function Gantt({ tasks, startDate, endDate, dayWidth = 30, rowHeight = 40
                       style={{ left: left + dayWidth / 2 - 7, top: top + rowHeight / 2 - 7 }}
                     >
                       <span className={cn("size-3.5 rotate-45 rounded-[3px] shadow-sm ring-2 ring-card", tone.fill)} />
-                      <span className="whitespace-nowrap text-xs font-medium">{t.name}</span>
+                      <span className="whitespace-nowrap rounded bg-card/90 px-1 text-xs font-medium">{t.name}</span>
                     </Diamond>
                   )
                 }
@@ -220,16 +220,25 @@ export function Gantt({ tasks, startDate, endDate, dayWidth = 30, rowHeight = 40
                     style={{ left: left + 2, width: w, top: top + 8, height: rowHeight - 16 }}
                   >
                     <span className={cn("absolute inset-y-0 left-0 rounded-md", tone.fill)} style={{ width: `${t.progress ?? 0}%` }} />
-                    <span
-                      className={cn(
-                        "relative truncate px-2 text-xs font-medium",
-                        (t.progress ?? 0) > 45 ? tone.on : "text-foreground",
-                        w < 90 && "absolute left-full ml-1.5 overflow-visible whitespace-nowrap px-0 text-foreground",
-                      )}
-                    >
-                      {t.name}
-                      {t.progress != null && w >= 140 ? <span className="ml-1.5 opacity-75">{t.progress}%</span> : null}
-                    </span>
+                    {w < t.name.length * 6.4 + 20 ? (
+                      <span className="absolute left-full ml-1 whitespace-nowrap rounded bg-card/90 px-1 text-xs font-medium text-foreground">{t.name}</span>
+                    ) : (
+                      <>
+                        <span className="relative truncate px-2 text-xs font-medium text-foreground">
+                          {t.name}
+                          {t.progress != null && w >= 140 ? <span className="ml-1.5 opacity-70">{t.progress}%</span> : null}
+                        </span>
+                        {/* Same label in the "on fill" colour, clipped to the progress so text stays readable on both parts. */}
+                        <span
+                          aria-hidden
+                          className={cn("absolute inset-0 flex items-center truncate px-2 text-xs font-medium", tone.on)}
+                          style={{ clipPath: `inset(0 ${100 - (t.progress ?? 0)}% 0 0)` }}
+                        >
+                          {t.name}
+                          {t.progress != null && w >= 140 ? <span className="ml-1.5 opacity-80">{t.progress}%</span> : null}
+                        </span>
+                      </>
+                    )}
                   </Bar>
                 )
               })}

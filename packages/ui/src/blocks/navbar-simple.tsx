@@ -15,7 +15,7 @@ export const meta = {
   category: "Marketing",
   tags: ["navbar", "header", "navigation", "top bar", "responsive"],
   agent: "Default site header. Edit LINKS (mark the current page with `current`). The mobile panel is a simple toggled region with aria-expanded.",
-  height: 400,
+  height: 420,
 } satisfies Meta
 
 const LINKS = [
@@ -29,7 +29,7 @@ const LINKS = [
 export default function NavbarSimple() {
   const [open, setOpen] = React.useState(false)
   return (
-    <div className="min-h-[400px] bg-background">
+    <div className="min-h-[420px] bg-background">
       <header className="relative z-20 border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6">
           <a href="#" className="flex items-center gap-2 font-semibold tracking-tight">

@@ -12,6 +12,7 @@ export default {
   icons: {
     "credit-card": { tags: ["card", "payment", "debit", "pay", "checkout", "billing"], body: `${CARD}<path d="M6 15h4"/>` },
     "credit-card-check": { tags: ["payment successful", "card verified", "paid", "approved"], body: `${CARD}<path d="M6 15h3.5"/><path d="m14.5 14.5 1.8 1.8 3.2-3.2"/>` },
+    "credit-card-x": { tags: ["declined", "payment failed", "card rejected", "remove card"], body: `${CARD}<path d="M6 15h3.5"/><path d="m15 13.5 3.5 3.5M18.5 13.5 15 17"/>` },
     "contactless": { tags: ["tap to pay", "nfc", "wireless payment", "contactless card"], body: '<path d="M8.2 9.75a3.5 3.5 0 0 1 0 4.5"/><path d="M10.9 7.5a7 7 0 0 1 0 9"/><path d="M13.5 5.25a10.5 10.5 0 0 1 0 13.5"/><path d="M16.2 3a14 14 0 0 1 0 18"/>' },
     "dollar-sign": { tags: ["usd", "money", "currency", "price", "cash"], body: '<path d="M16.5 7.2C15.6 6.1 14 5.5 12.2 5.5 9.6 5.5 7.8 6.8 7.8 8.8c0 4.4 8.6 2.6 8.6 6.6 0 1.9-1.9 3.1-4.4 3.1-2 0-3.6-.7-4.6-1.9"/><path d="M12 3v2.5M12 18.5V21"/>' },
     "circle-dollar-sign": { tags: ["money", "usd", "payment", "price", "coin", "revenue"], body: `${RING}<path d="${S_SMALL}"/><path d="M12 6.2V8M12 16v1.8"/>` },

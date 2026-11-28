@@ -13,7 +13,7 @@ export const meta = {
   category: "Marketing",
   tags: ["navbar", "dark", "glass", "developer", "open source", "github"],
   agent: "Use for developer tools and open-source projects. Always dark (scoped .dark tokens). Edit LINKS and the star count.",
-  height: 460,
+  height: 520,
 } satisfies Meta
 
 const LINKS = ["Docs", "Showcase", "Templates", "Enterprise", "Blog"]
@@ -29,7 +29,7 @@ export default function NavbarDarkGlass() {
   }
 
   return (
-    <div className="dark relative isolate min-h-[460px] overflow-hidden bg-background text-foreground">
+    <div className="dark relative isolate min-h-[520px] overflow-hidden bg-background text-foreground">
       <div aria-hidden className="absolute -top-40 left-1/2 -z-10 h-96 w-[60rem] max-w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--color-primary)_45%,transparent),transparent)]" />
       <div aria-hidden className="absolute inset-0 -z-10 opacity-70 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px)] [background-size:80px_100%] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
 

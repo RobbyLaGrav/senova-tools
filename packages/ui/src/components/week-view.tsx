@@ -105,9 +105,10 @@ export function WeekView({ events, week, defaultWeek, onWeekChange, onEventPress
     const el = scroller.current
     if (!el) return
     const n = new Date()
-    const y = ((n.getHours() - startHour - 1.5) * 60 + n.getMinutes()) / 60 * hourHeight
+    const inRange = n.getHours() >= startHour && n.getHours() < endHour
+    const y = inRange ? ((n.getHours() - startHour - 1.5) * 60 + n.getMinutes()) / 60 * hourHeight : 0
     el.scrollTop = Math.max(0, Math.min(y, total))
-  }, [startHour, hourHeight, total])
+  }, [startHour, endHour, hourHeight, total])
 
   const navBtn = "flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"
   const allDayEvents = events.filter((e) => e.allDay)

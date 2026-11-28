@@ -15,13 +15,13 @@ export const meta = {
 // [id, name, startOffsetDays (from this Monday), durationDays, progress, tone, deps, assignee, group, milestone]
 type Seed = [string, string, number, number, number | undefined, GanttTask["tone"], string[], string?, string?, boolean?]
 const SEEDS: Seed[] = [
-  ["research", "Customer interviews", -14, 8, 100, "success", [], "Priya Patel", "Discovery"],
-  ["spec", "Write spec", -6, 5, 100, "success", ["research"], "Maya Chen", "Discovery"],
-  ["design", "Workflow builder design", -1, 8, 60, "violet", ["spec"], "Theo Garcia", "Build"],
-  ["api", "Automation API", 2, 10, 35, "primary", ["spec"], "Jonah Okafor", "Build"],
-  ["ui", "Frontend implementation", 7, 12, 0, "primary", ["design"], "Lucas Moreau", "Build"],
-  ["qa", "QA and beta", 19, 6, undefined, "warning", ["ui", "api"], "Elena Rossi", "Launch"],
-  ["launch", "GA launch", 26, 0, undefined, "destructive", ["qa"], undefined, "Launch", true],
+  ["research", "Customer interviews", -7, 5, 100, "success", [], "Priya Patel", "Discovery"],
+  ["spec", "Write spec", -2, 4, 100, "success", ["research"], "Maya Chen", "Discovery"],
+  ["design", "Workflow builder design", 2, 7, 60, "violet", ["spec"], "Theo Garcia", "Build"],
+  ["api", "Automation API", 3, 9, 35, "primary", ["spec"], "Jonah Okafor", "Build"],
+  ["ui", "Frontend implementation", 9, 8, 0, "info", ["design"], "Lucas Moreau", "Build"],
+  ["qa", "QA and beta", 17, 5, undefined, "warning", ["ui", "api"], "Elena Rossi", "Launch"],
+  ["launch", "GA launch", 22, 0, undefined, "destructive", ["qa"], undefined, "Launch", true],
 ]
 
 export default function Example() {
@@ -35,7 +35,7 @@ export default function Example() {
   })
   return (
     <div className="w-[900px] max-w-full">
-      <Gantt tasks={tasks} dayWidth={22} listWidth={230} />
+      <Gantt tasks={tasks} dayWidth={18} listWidth={210} />
     </div>
   )
 }

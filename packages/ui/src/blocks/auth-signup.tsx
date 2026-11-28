@@ -75,7 +75,7 @@ export default function AuthSignup() {
               <TextField label="Work email" type="email" name="email" placeholder="priya@company.com" autoComplete="email" isRequired />
               <PasswordField name="password" showStrength showRules isRequired minLength={8} placeholder="Create a password" />
               <Checkbox name="terms" isRequired errorMessage="You must accept the terms to continue" description="We'll only email you about your account and major product updates.">
-                I agree to the <LinkButton variant="link" href="#" className="text-sm">Terms of Service</LinkButton> and <LinkButton variant="link" href="#" className="text-sm">Privacy Policy</LinkButton>
+                <span className="font-normal">I agree to the <a href="#" className="font-medium text-primary underline-offset-4 hover:underline">Terms of Service</a> and <a href="#" className="font-medium text-primary underline-offset-4 hover:underline">Privacy Policy</a></span>
               </Checkbox>
               <Button type="submit" size="lg" className="w-full" isPending={pending}>Create account</Button>
             </Form>
