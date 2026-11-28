@@ -40,6 +40,10 @@ export const buttonVariants = cva(
         "icon-lg": "size-10",
       },
     },
+    compoundVariants: [
+      // Links sit inside text: no box height or padding, whatever the size.
+      { variant: "link", className: "h-auto px-0 py-0" },
+    ],
     defaultVariants: { variant: "default", size: "md" },
   },
 )
