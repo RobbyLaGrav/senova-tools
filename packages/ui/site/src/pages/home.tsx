@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { ArrowRight, Bot, Braces, Check, Globe2, Hand, Keyboard, Languages, LayoutTemplate, MousePointerClick, Palette, Plug, ScanEye, Sparkles, Terminal, Wand2, Zap } from "@/components/ui/icons"
+import { ArrowRight, Braces, Globe2, Hand, Keyboard, Languages, LayoutTemplate, Palette, Plug, ScanEye, Sparkles, Terminal, Wand2, Zap } from "@/components/ui/icons"
 import { components, blocks, all, sourceCount, REGISTRY_URL, type Entry } from "@site/registry"
 import { Render, CopyButton } from "@site/parts/preview"
-import { THEMES, useTheme, CtaPill, GhostPill } from "@site/parts/shell"
+import { THEMES, useTheme } from "@site/parts/shell"
+import { Hero } from "@site/brand/hero"
 import { A } from "@site/router"
 import { withBase } from "@site/router"
 import { LinkButton } from "@/components/ui/button"
@@ -51,104 +52,6 @@ function Install() {
       <span className="flex-1 truncate text-left">{cmd}</span>
       <CopyButton text={cmd} />
     </div>
-  )
-}
-
-const BINARY = Array.from({ length: 11 }, (_, r) => Array.from({ length: 22 }, (_, c) => ((r * 7 + c * 13 + (r * c) % 5) % 3 === 0 ? "1" : "0")).join(" "))
-
-/** Soft crimson silk ribbons sweeping across the hero (pure SVG + blur, no images). */
-function Silk() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.72] dark:opacity-60">
-      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full animate-[silk-drift_18s_ease-in-out_infinite_alternate]">
-        <defs>
-          <linearGradient id="silk-a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="var(--brand-to)" stopOpacity="0" /><stop offset="0.35" stopColor="var(--brand-to)" stopOpacity="0.55" /><stop offset="0.7" stopColor="var(--brand-from)" stopOpacity="0.5" /><stop offset="1" stopColor="var(--brand-to)" stopOpacity="0.9" /></linearGradient>
-          <linearGradient id="silk-b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="var(--brand-to)" stopOpacity="0.5" /><stop offset="0.5" stopColor="var(--brand-to)" stopOpacity="0.15" /><stop offset="1" stopColor="var(--brand-from)" stopOpacity="0.6" /></linearGradient>
-          <filter id="silk-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28" /></filter>
-          <filter id="silk-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" /></filter>
-        </defs>
-        <g filter="url(#silk-blur)">
-          <path d="M-100 980 C 300 760 520 820 820 560 S 1300 120 1720 -60" stroke="url(#silk-a)" strokeWidth="190" fill="none" />
-          <path d="M-200 760 C 200 640 480 700 760 520 S 1250 200 1700 160" stroke="url(#silk-b)" strokeWidth="90" fill="none" />
-        </g>
-        <g filter="url(#silk-soft)" opacity="0.85">
-          <path d="M1180 -40 C 1300 160 1380 300 1640 380" stroke="var(--brand-to)" strokeOpacity="0.5" strokeWidth="46" fill="none" />
-          <path d="M1260 -60 C 1380 140 1470 260 1680 300" stroke="white" strokeOpacity="0.55" strokeWidth="10" fill="none" />
-          <path d="M-60 830 C 260 700 520 760 760 600" stroke="white" strokeOpacity="0.5" strokeWidth="8" fill="none" />
-        </g>
-      </svg>
-    </div>
-  )
-}
-
-function WindowCard({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
-  return (
-    <div className={cn("absolute hidden w-[230px] rounded-2xl border border-border/70 bg-background/80 p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.35)] backdrop-blur-md lg:block", className)}>
-      <div className="mb-2.5 flex items-center gap-1.5">
-        <span className="size-1.5 rounded-full bg-border" /><span className="size-1.5 rounded-full bg-border" /><span className="size-1.5 rounded-full bg-border" />
-        <span className="ml-2 font-hand text-[15px] leading-none text-muted-foreground">{title}</span>
-      </div>
-      {children}
-    </div>
-  )
-}
-
-function Hero() {
-  const checks: [string, boolean][] = [["Theme installed", true], ["Sidebar + shell", true], ["Data grid wired", true], ["Ship it", false]]
-  return (
-    <section className="noise relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]">
-      <Silk />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_50%_30%,black,transparent_70%)]" />
-      <pre aria-hidden className="pointer-events-none absolute left-[2%] top-[14%] hidden select-none font-mono text-[10px] leading-[1.35] text-foreground/[0.14] [mask-image:radial-gradient(closest-side,black,transparent)] md:block">{BINARY.join("\n")}</pre>
-
-      <WindowCard title="ship-checklist" className="right-[7%] top-[9%] rotate-[4deg] animate-float">
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground"><span>Ready to ship</span><span className="tabular-nums">3/4</span></div>
-        <div className="mt-1.5 h-1 rounded-full bg-muted"><div className="h-full w-3/4 rounded-full bg-foreground" /></div>
-        <ul className="mt-2.5 grid gap-1.5 text-[12.5px]">
-          {checks.map(([t, done]) => (
-            <li key={t} className="flex items-center gap-2">
-              {done ? <span className="flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-2.5" strokeWidth={3.5} /></span> : <span className="size-4 rounded-full border" />}
-              <span className={done ? "text-muted-foreground line-through decoration-primary/60" : "font-medium"}>{t}</span>
-            </li>
-          ))}
-        </ul>
-      </WindowCard>
-      <WindowCard title="agent-session" className="left-[10%] top-[47%] -rotate-[4deg] animate-float [animation-delay:-3s]">
-        <div className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-foreground px-3 py-1.5 text-[11.5px] font-medium text-background">Add a booking page?</div>
-        <div className="mt-2 w-fit max-w-[92%] rounded-2xl rounded-bl-md bg-muted px-3 py-1.5 text-[11.5px]">Done: scheduling-page + calendar, wired to your data.</div>
-        <div className="mt-2.5 flex items-center justify-between rounded-full border px-3 py-1.5 text-[11px] text-muted-foreground">Ask for another screen<ArrowRight className="size-3" /></div>
-      </WindowCard>
-
-      <div className="relative mx-auto max-w-5xl px-4 pb-10 pt-20 text-center sm:px-6 sm:pt-28">
-        <A href="/agents" className="group inline-flex animate-rise items-center gap-2 rounded-full border border-border/80 bg-background/70 py-1 pl-1 pr-3 text-xs font-medium shadow-xs backdrop-blur transition hover:border-primary/40">
-          <span className="rounded-full bg-gradient-to-r from-brand-from to-brand-to px-2 py-0.5 text-[11px] font-semibold text-white">MCP</span>
-          Plug it into Klyroe, Claude Code or Cursor
-          <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
-        </A>
-        <h1 className="mx-auto mt-7 max-w-[15ch] animate-rise text-[clamp(2.4rem,7vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.045em] [animation-delay:80ms] sm:max-w-none">
-          The UI library your
-          <br className="hidden sm:block" />{" "}
-          <span className="bg-gradient-to-r from-brand-from via-brand-to to-brand-to bg-clip-text pb-1 text-transparent">agent already knows</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-[38rem] animate-rise text-[17px] leading-relaxed text-muted-foreground [animation-delay:160ms] sm:text-lg">
-          {total}+ accessible components, blocks and full app templates, {Object.keys(icons).length} animated icons and an MCP server, for people and coding agents building sites, dashboards and CRMs.
-        </p>
-        <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
-          <CtaPill href="/docs/installation">Get started</CtaPill>
-          <GhostPill href="#theater">See it build</GhostPill>
-        </div>
-        <p className="mt-4 animate-rise font-hand text-[19px] text-muted-foreground [animation-delay:300ms]">free and MIT licensed. copy it, own it.</p>
-      </div>
-
-      <div className="relative select-none px-4 text-center" aria-hidden>
-        <div className="bg-gradient-to-b from-brand-from via-brand-to to-brand-to/0 bg-clip-text text-[clamp(4.5rem,17vw,15rem)] font-black leading-[0.8] tracking-[-0.06em] text-transparent [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">SENOVA UI</div>
-      </div>
-      <div className="relative mx-auto flex max-w-[1120px] items-end justify-between gap-6 px-4 pb-6 pt-6 sm:px-6">
-        <p className="text-lg font-medium leading-snug sm:text-[22px]">Components, blocks and icons,<br /><span className="text-muted-foreground">built by people who build with agents.</span></p>
-        <a href="#parts" className="hidden shrink-0 font-hand text-xl text-muted-foreground transition hover:text-foreground sm:block">What&rsquo;s inside ↓</a>
-      </div>
-      <div className="relative mx-auto h-px max-w-[1120px] bg-gradient-to-r from-transparent via-brand-to/60 to-transparent" />
-    </section>
   )
 }
 

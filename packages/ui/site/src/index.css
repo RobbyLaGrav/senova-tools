@@ -2,6 +2,7 @@
    Copyright (c) 2026 Senova Systems LLC and contributors */
 @import "tailwindcss";
 @import "../../src/styles/theme.css";
+@import "./brand/brand.css";
 @source "../../src";
 @source "./";
 
