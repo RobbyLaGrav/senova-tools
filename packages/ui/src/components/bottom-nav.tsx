@@ -44,12 +44,12 @@ export function BottomNav({ items, value, onChange, position = "fixed", hideInac
       )}
       {...props}
     >
-      <ul className="mx-auto flex max-w-lg items-stretch justify-around px-2">
+      <ul className="mx-auto flex max-w-lg items-stretch justify-around px-1">
         {items.map((item) => {
           const active = item.id === value
           const inner = (
             <>
-              <span className="relative flex h-8 w-16 items-center justify-center">
+              <span className="relative flex h-8 w-14 max-w-full items-center justify-center">
                 <span
                   aria-hidden
                   className={cn(
@@ -84,11 +84,11 @@ export function BottomNav({ items, value, onChange, position = "fixed", hideInac
             </>
           )
           const cls = cn(
-            "flex min-w-16 flex-col items-center gap-1 rounded-xl pb-2 pt-2.5 outline-none transition-transform",
+            "flex w-full min-w-0 flex-col items-center gap-1 rounded-xl pb-2 pt-2.5 outline-none transition-transform",
             "data-[pressed]:scale-95 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
           )
           return (
-            <li key={item.id} className="flex flex-1 justify-center">
+            <li key={item.id} className="flex min-w-0 flex-1 justify-center">
               {item.href ? (
                 <AriaLink href={item.href} aria-current={active ? "page" : undefined} onPress={() => onChange?.(item.id)} className={cls}>{inner}</AriaLink>
               ) : (

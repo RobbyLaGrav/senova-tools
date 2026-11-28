@@ -41,7 +41,7 @@ export default {
     "highlighter": { tags: ["marker", "highlight", "emphasize", "pen"], body: '<path data-duo d="M14.5 4 20 9.5l-7 7L7.5 11z"/><path d="M14.5 4 20 9.5l-7 7L7.5 11z"/><path d="m7.5 11-2 4.5L8.5 18.5 13 16.5"/><path d="M3.5 20.5h4"/>' },
     "scissors": { tags: ["cut", "trim", "clip", "snip"], body: '<circle data-duo cx="6.5" cy="7" r="2.6"/><circle data-duo cx="6.5" cy="17" r="2.6"/><circle cx="6.5" cy="7" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><path d="m8.7 8.5 11.3 8M8.7 15.5l11.3-8"/>' },
     "crop": { tags: ["trim", "cut", "resize", "frame", "image"], body: '<path d="M7 3.5V15a2 2 0 0 0 2 2h11.5"/><path d="M3.5 7H15a2 2 0 0 1 2 2v11.5"/>' },
-    "lasso": { tags: ["select", "freeform", "selection", "loop"], body: '<path d="M7.2 14.2C5.3 13.3 4.5 12 4.5 10.5c0-3 3.6-5.5 8-5.5s8 2.5 8 5.5-3.6 5.5-8 5.5c-1 0-2-.1-2.9-.4"/><path d="M9.6 15.6c-1.6-.2-2.6.6-2.4 1.8.2 1.1 1.3 1.3 1.6.4.4-1.2-1.2-1.6-2.3-.8-1 .7-1.4 1.9-1.5 3.2"/>' },
+    "lasso": { tags: ["select", "freeform", "selection", "loop"], body: '<path d="M7.2 14.2C5.3 13.3 4.5 12 4.5 10.5c0-3 3.6-5.5 8-5.5s8 2.5 8 5.5-3.6 5.5-8 5.5c-1 0-2-.1-2.9-.4"/><path d="M9.6 15.6c-2.2 0-3.4 1.2-2.9 2.7.4 1.1-.3 2-1.7 2.2"/>' },
 
     // History
     "undo": { tags: ["back", "revert", "step back", "cancel"], body: '<path d="M9 15 4 10l5-5"/><path d="M4 10h10.5a5.5 5.5 0 0 1 5.5 5.5V19"/>' },
