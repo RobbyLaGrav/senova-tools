@@ -21,6 +21,9 @@ const GIT_ENV = {
   ...process.env,
   GIT_AUTHOR_NAME: "diskguard test", GIT_AUTHOR_EMAIL: "test@invalid", GIT_COMMITTER_NAME: "diskguard test", GIT_COMMITTER_EMAIL: "test@invalid",
   GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: emptyConfig,
+  // Newer git runs auto-maintenance in the background after commits, creating and deleting files such as
+  // .git/objects/maintenance.lock while a test walks the tree. Off, so fixture repos only change when a test does.
+  GIT_CONFIG_COUNT: "2", GIT_CONFIG_KEY_0: "maintenance.auto", GIT_CONFIG_VALUE_0: "false", GIT_CONFIG_KEY_1: "gc.auto", GIT_CONFIG_VALUE_1: "0",
 }
 
 /** A fresh folder under os.tmpdir() (real path), removed by the returned cleanup. */
@@ -60,10 +63,11 @@ export function commit(dir: string, message: string, time?: number): void {
 /** Sets the modification time of a folder and everything in it to `minutes` ago. */
 export function age(path: string, minutes: number): void {
   const t = new Date(Date.now() - minutes * 60_000)
-  const st = lstatSync(path)
-  if (st.isSymbolicLink()) return
+  // A file can vanish between readdir and lstat (git lock files); skip it rather than fail the test.
+  const st = lstatSync(path, { throwIfNoEntry: false })
+  if (!st || st.isSymbolicLink()) return
   if (st.isDirectory()) for (const n of readdirSync(path)) age(join(path, n), minutes)
-  utimesSync(path, t, t)
+  try { utimesSync(path, t, t) } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e }
 }
 
 /**
