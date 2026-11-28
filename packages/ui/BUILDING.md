@@ -48,6 +48,8 @@ This is the contract every component, example and block follows. Read it fully b
 - One-line JSDoc on every main export saying what it is and the key usage rule. That text feeds the docs and AI agents.
 - `lucide-react` is v1: it has **no brand icons** (no Github, Twitter, Slack...). Use `@/components/ui/brand-icons` (`GitHubIcon GoogleIcon XIcon LinkedInIcon AppleIcon`) or draw a simple inline SVG. Typecheck catches missing icon names.
 - React 19: `ref` is a regular prop; no `forwardRef` needed.
+- React Aria slider and colour thumbs already position themselves with `translate(-50%, -50%)`: don't add `-translate-x/y-1/2` or they sit offset.
+- In react-aria-components 1.22+, prefer the field APIs (`CheckboxField`/`CheckboxButton`, `RadioField`/`RadioButton`, `SwitchField`/`SwitchButton`); the old Checkbox/Radio/Switch are deprecated. Import hooks like `useControlledState` from their own entry points, not the `react-stately` root.
 
 ## Examples
 
