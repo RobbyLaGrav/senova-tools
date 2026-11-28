@@ -49,7 +49,7 @@ function useSweep(animate: boolean) {
     let raf = 0
     const start = performance.now()
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 950)
+      const p = Math.min(1, (now - start) / 700)
       setT(1 - Math.pow(1 - p, 4))
       if (p < 1) raf = requestAnimationFrame(tick)
     }
@@ -129,10 +129,10 @@ export function DonutChart({
   const legend = showLegend ? (
     <ChartLegend
       items={legendItems}
-      orientation={legendPosition === "right" ? "vertical" : "horizontal"}
+      orientation={legendPosition === "right" || showPercent ? "vertical" : "horizontal"}
       align="center"
       onHover={(k) => setActive(k == null ? null : slices.findIndex((s) => s.key === k))}
-      className={cn(legendPosition === "right" ? "w-full min-w-44 max-w-64 gap-y-2.5 [&>div]:w-full" : "", "[&>div]:transition-opacity", active != null && "[&>div]:opacity-60 [&>div:hover]:opacity-100")}
+      className={cn(legendPosition === "right" ? "w-full min-w-44 max-w-64 gap-y-2.5 [&>div]:w-full" : showPercent ? "mx-auto w-full max-w-64 gap-y-2 [&>div]:w-full" : "", "[&>div]:transition-opacity", active != null && "[&>div]:opacity-60 [&>div:hover]:opacity-100")}
     />
   ) : null
 

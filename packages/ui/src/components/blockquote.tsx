@@ -46,7 +46,7 @@ export function Blockquote({ className, variant, author, source, avatar, cite, c
   return (
     <figure data-slot="blockquote" className={cn(blockquoteVariants({ variant }), className)} {...props}>
       {isPull ? <QuoteMark className="mx-auto mb-6 h-6 w-8 text-primary" /> : null}
-      {isCard ? <QuoteMark className="absolute right-5 top-5 h-8 w-10 text-primary/10" /> : null}
+      {isCard ? <QuoteMark className="mb-4 h-5 w-7 text-primary/35" /> : null}
       <blockquote cite={cite} className={cn(isPull && "text-balance", isCard && "relative")}>
         {children}
       </blockquote>

@@ -14,8 +14,8 @@ export const meta = {
 } satisfies Meta
 
 const SNIPPET = [
-  ["const", " ledger = ", "new", " Ledger({ key: process.env.LEDGER_KEY })"],
-  ["await", " ledger.payouts.create({ amount: ", "4200", ", currency: 'eur' })"],
+  ["const", " ledger = ", "new", " Ledger(KEY)"],
+  ["await", " ledger.payouts.create({ amount: ", "4200", " })"],
 ]
 
 const SLOTS = ["Tue 10:00", "Tue 14:30", "Wed 09:00", "Thu 16:00"]
@@ -37,6 +37,7 @@ export default function CtaTwoCards() {
                   <span className="text-chart-5">{line[0]}</span>{line[1]}<span className="text-chart-2">{line[2]}</span>{line[3]}
                 </code>
               ))}
+              <code className="block text-muted-foreground">{"// → po_8f2kq1 · paid in 1.2s"}</code>
             </pre>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton href="#" variant="default">Get API keys <ArrowRight /></LinkButton>

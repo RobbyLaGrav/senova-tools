@@ -10,19 +10,19 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "dark", "glow", "developer", "cli", "install"],
   agent: "Use as the final CTA on developer-tool landing pages. Always dark (scoped .dark tokens). Edit the heading and INSTALL command.",
-  height: 620,
+  height: 680,
 } satisfies Meta
 
 const INSTALL = "npm create nebula@latest"
 
 export default function CtaDarkGlow() {
   return (
-    <section className="dark relative isolate overflow-hidden bg-background px-4 pb-24 pt-28 text-foreground sm:px-6 sm:pb-32 sm:pt-36">
+    <section className="dark relative isolate overflow-hidden bg-background px-4 pb-44 pt-24 text-foreground sm:px-6 sm:pb-52 sm:pt-28">
       {/* horizon arc */}
-      <div aria-hidden className="absolute left-1/2 top-[62%] -z-10 aspect-square w-[160%] -translate-x-1/2 rounded-full border-t border-primary/60 bg-background shadow-[0_-30px_120px_-20px_var(--color-primary)] sm:w-[120%]" />
-      <div aria-hidden className="absolute left-1/2 top-[58%] -z-20 h-56 w-[70%] -translate-x-1/2 rounded-full bg-primary/40 blur-[100px]" />
+      <div aria-hidden className="absolute left-1/2 top-[80%] -z-10 aspect-square w-[180%] -translate-x-1/2 rounded-full border-t border-primary/60 bg-background shadow-[0_-30px_120px_-20px_var(--color-primary)] sm:w-[120%]" />
+      <div aria-hidden className="absolute left-1/2 top-[76%] -z-20 h-48 w-[60%] -translate-x-1/2 rounded-full bg-primary/40 blur-[100px]" />
       {/* beam */}
-      <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-[62%] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-primary/50 to-primary" />
+      <div aria-hidden className="absolute left-1/2 top-[66%] -z-10 h-[14%] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-primary/50 to-primary" />
       {/* stars */}
       <div aria-hidden className="absolute inset-0 -z-10 opacity-50 [background-image:radial-gradient(1px_1px_at_20%_30%,white,transparent),radial-gradient(1px_1px_at_70%_20%,white,transparent),radial-gradient(1px_1px_at_40%_70%,white,transparent),radial-gradient(1px_1px_at_85%_55%,white,transparent),radial-gradient(1px_1px_at_10%_80%,white,transparent),radial-gradient(1px_1px_at_55%_10%,white,transparent)] [background-size:340px_340px]" />
 

@@ -81,7 +81,7 @@ export default function HeroTerminal() {
           </div>
         </div>
 
-        <div className="dark relative">
+        <div className="dark relative isolate">
           <div aria-hidden className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-brand-from/30 to-chart-2/30 blur-2xl" />
           <div className="overflow-hidden rounded-xl border border-border bg-background text-foreground shadow-xl ring-1 ring-white/5">
             <div className="flex items-center gap-2 border-b border-border px-4 py-3">

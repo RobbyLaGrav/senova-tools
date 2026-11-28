@@ -50,7 +50,7 @@ export function Kbd({ className, variant, size, children, ...props }: KbdProps) 
 }
 
 export interface KbdComboProps extends Omit<React.ComponentProps<"kbd">, "children">, VariantProps<typeof kbdVariants> {
-  /** Keys in order, e.g. ["mod", "K"] or ["ctrl", "shift", "P"]. Names like mod, shift, enter become symbols. */
+  /** Keys in order, e.g. ["mod", "K"] or ["Ctrl", "Shift", "P"]. Lowercase names (mod, shift, enter, alt) become symbols; capitalised words show as written. */
   keys: string[]
   /** Text between keys. Defaults to nothing (keys sit side by side); use "+" for Windows-style combos. */
   separator?: React.ReactNode
@@ -58,7 +58,7 @@ export interface KbdComboProps extends Omit<React.ComponentProps<"kbd">, "childr
 
 /** A keyboard shortcut made of several keys, e.g. <KbdCombo keys={["mod", "K"]} />. Screen readers hear the full key names. */
 export function KbdCombo({ keys, separator, variant, size, className, ...props }: KbdComboProps) {
-  const shown = keys.map((k) => KEY_SYMBOLS[k.toLowerCase()] ?? (k.length === 1 ? k.toUpperCase() : k))
+  const shown = keys.map((k) => (k === k.toLowerCase() ? KEY_SYMBOLS[k] : undefined) ?? (k.length === 1 ? k.toUpperCase() : k))
   const spoken = shown.map((k) => KEY_NAMES[k] ?? k).join(" ")
   return (
     <kbd data-slot="kbd-combo" aria-label={spoken} className={cn("inline-flex items-center gap-1 font-sans", className)} {...props}>

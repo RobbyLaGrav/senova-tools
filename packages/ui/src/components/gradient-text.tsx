@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils"
 export const gradientTextVariants = cva("inline-block bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] bg-[length:200%_auto] [background-position:0%_50%]", {
   variants: {
     gradient: {
-      brand: "bg-[linear-gradient(90deg,var(--color-brand-from),var(--color-brand-to),var(--color-brand-from))]",
-      aurora: "bg-[linear-gradient(90deg,var(--color-chart-2),var(--color-chart-5),var(--color-chart-1),var(--color-chart-3),var(--color-chart-2))]",
-      sunset: "bg-[linear-gradient(90deg,var(--color-warning),var(--color-primary),var(--color-brand-to),var(--color-warning))]",
-      ocean: "bg-[linear-gradient(90deg,var(--color-info),var(--color-chart-3),var(--color-chart-5),var(--color-info))]",
-      mono: "bg-[linear-gradient(90deg,var(--color-foreground),var(--color-muted-foreground),var(--color-foreground))]",
+      brand: "bg-[linear-gradient(90deg,var(--brand-from),var(--brand-to),var(--brand-from))]",
+      aurora: "bg-[linear-gradient(90deg,var(--chart-2),var(--chart-5),var(--chart-1),var(--chart-3),var(--chart-2))]",
+      sunset: "bg-[linear-gradient(90deg,var(--warning),var(--primary),var(--brand-to),var(--warning))]",
+      ocean: "bg-[linear-gradient(90deg,var(--info),var(--chart-3),var(--chart-5),var(--info))]",
+      mono: "bg-[linear-gradient(90deg,var(--foreground),var(--muted-foreground),var(--foreground))]",
     },
     animate: {
       true: "animate-gradient",

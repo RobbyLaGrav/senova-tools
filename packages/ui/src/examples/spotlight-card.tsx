@@ -13,9 +13,9 @@ export const meta = {
 } satisfies Meta
 
 const features = [
-  { icon: Gauge, title: "Edge-fast", text: "Pages render in 38 regions, so every user is close to a server.", color: "var(--color-primary)" },
-  { icon: ShieldCheck, title: "Secure by default", text: "SSO, audit logs and encryption at rest on every plan.", color: "var(--color-info)" },
-  { icon: Workflow, title: "Automations", text: "Trigger workflows from any event without writing glue code.", color: "var(--color-success)" },
+  { icon: Gauge, title: "Edge-fast", text: "Pages render in 38 regions, so every user is close to a server.", color: "var(--primary)" },
+  { icon: ShieldCheck, title: "Secure by default", text: "SSO, audit logs and encryption at rest on every plan.", color: "var(--info)" },
+  { icon: Workflow, title: "Automations", text: "Trigger workflows from any event without writing glue code.", color: "var(--success)" },
 ]
 
 export default function Example() {

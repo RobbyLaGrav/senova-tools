@@ -26,7 +26,7 @@ const KEYFRAMES = "@keyframes senova-border-beam{to{offset-distance:100%}}"
  * (it inherits the radius). Stack two with different `delay`/colours for a richer effect. Hidden with reduced motion.
  */
 export function BorderBeam({
-  size = 90, duration = 7, delay = 0, borderWidth = 1.5, colorFrom = "var(--color-brand-from)", colorTo = "var(--color-brand-to)",
+  size = 90, duration = 7, delay = 0, borderWidth = 1.5, colorFrom = "var(--brand-from)", colorTo = "var(--brand-to)",
   reverse, className, style, ...props
 }: BorderBeamProps) {
   return (

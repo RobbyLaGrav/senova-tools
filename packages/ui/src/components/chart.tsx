@@ -68,7 +68,7 @@ export function formatValue(value: number | null | undefined, format: ValueForma
     case "compact":
       return Math.abs(value) < 1000 ? numberFmt.format(value) : formatCompact(value)
     case "currency":
-      return Math.abs(value) >= 100000 ? "$" + formatCompact(value) : formatCurrency(value)
+      return (value < 0 ? "−" : "") + (Math.abs(value) >= 100000 ? "$" + formatCompact(Math.abs(value)) : formatCurrency(Math.abs(value)))
     case "percent":
       return `${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(value)}%`
     default:
@@ -78,8 +78,10 @@ export function formatValue(value: number | null | undefined, format: ValueForma
 
 /** Axis ticks read best compact: 0 / 10K / 20K. Keeps presets, compacts plain numbers past 10,000. */
 export function formatTick(value: number, format: ValueFormat = "number") {
-  if (format === "number") return Math.abs(value) >= 10000 ? formatCompact(value) : numberFmt.format(value)
-  if (format === "currency") return Math.abs(value) >= 10000 ? "$" + formatCompact(value) : formatCurrency(value)
+  const sign = value < 0 ? "−" : ""
+  const abs = Math.abs(value)
+  if (format === "number") return sign + (abs >= 10000 ? formatCompact(abs) : numberFmt.format(abs))
+  if (format === "currency") return sign + (abs >= 10000 ? "$" + formatCompact(abs) : formatCurrency(abs))
   return formatValue(value, format)
 }
 

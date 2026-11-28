@@ -24,8 +24,9 @@ export interface StackProps extends React.ComponentProps<"div">, VariantProps<ty
  * Flexbox layout primitive. `direction` (column by default, or "responsive" = column on mobile, row from sm),
  * `gap` on the 4px scale, `align`, `justify`, `wrap`. Use HStack/VStack for the common cases.
  */
-export function Stack({ as: Comp = "div", direction, gap, align, justify, wrap, className, ...props }: StackProps) {
-  return <Comp data-slot="stack" className={cn(stackVariants({ direction, gap, align, justify, wrap }), className)} {...(props as React.ComponentProps<"div">)} />
+export function Stack({ as = "div", direction, gap, align, justify, wrap, className, ...props }: StackProps) {
+  const Comp = as as "div"
+  return <Comp data-slot="stack" className={cn(stackVariants({ direction, gap, align, justify, wrap }), className)} {...props} />
 }
 
 /** Horizontal Stack, vertically centred by default. */

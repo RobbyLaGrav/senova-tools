@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 export interface AuroraProps extends React.ComponentProps<"div"> {
   /** Colour set. "brand" uses the theme brand gradient; "aurora" the chart palette. Default "aurora". */
   palette?: "aurora" | "brand" | "mono"
-  /** Overall strength, 0-1. Default 0.8. */
+  /** Overall strength, 0-1. Default 0.9. */
   intensity?: number
   /** Seconds per drift cycle; higher is calmer. Default 22. */
   speed?: number
@@ -17,9 +17,9 @@ export interface AuroraProps extends React.ComponentProps<"div"> {
 }
 
 const PALETTES = {
-  aurora: ["var(--color-chart-2)", "var(--color-chart-5)", "var(--color-chart-3)", "var(--color-chart-1)"],
-  brand: ["var(--color-brand-from)", "var(--color-brand-to)", "var(--color-primary)", "var(--color-brand-from)"],
-  mono: ["var(--color-muted-foreground)", "var(--color-foreground)", "var(--color-muted-foreground)", "var(--color-border)"],
+  aurora: ["var(--chart-2)", "var(--chart-5)", "var(--chart-3)", "var(--chart-1)"],
+  brand: ["var(--brand-from)", "var(--brand-to)", "var(--primary)", "var(--brand-from)"],
+  mono: ["var(--muted-foreground)", "var(--foreground)", "var(--muted-foreground)", "var(--border)"],
 }
 
 const KEYFRAMES = `
@@ -38,7 +38,7 @@ const BLOBS = [
  * A section with a slow, soft aurora of blurred colour drifting behind its content. Owns its background;
  * put hero copy in children. Colours come from theme tokens so it adapts to every theme and dark mode.
  */
-export function Aurora({ palette = "aurora", intensity = 0.8, speed = 22, fade = true, className, contentClassName, children, ...props }: AuroraProps) {
+export function Aurora({ palette = "aurora", intensity = 0.9, speed = 22, fade = true, className, contentClassName, children, ...props }: AuroraProps) {
   const colors = PALETTES[palette]
   const mask = fade ? "linear-gradient(to bottom, black 30%, transparent 95%)" : undefined
   return (
@@ -50,12 +50,12 @@ export function Aurora({ palette = "aurora", intensity = 0.8, speed = 22, fade =
             key={i}
             className={cn("absolute rounded-full blur-3xl will-change-transform dark:opacity-70", b.cls)}
             style={{
-              background: `radial-gradient(closest-side, color-mix(in oklch, ${colors[i]} 55%, transparent), transparent)`,
+              background: `radial-gradient(closest-side, color-mix(in oklch, ${colors[i]} 70%, transparent), transparent)`,
               animation: `${b.anim} ${speed * b.k}s ease-in-out ${-i * 3}s infinite`,
             }}
           />
         ))}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--color-background)_100%)] opacity-60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_100%)] opacity-60" />
       </div>
       <div className={cn("relative", contentClassName)}>{children}</div>
     </div>

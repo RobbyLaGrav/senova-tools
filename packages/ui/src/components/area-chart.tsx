@@ -65,7 +65,7 @@ function AnimatedGroup({ animate, delay, children, className }: { animate: boole
       { clipPath: "inset(0 100% 0 0)", opacity: 0.4 },
       { clipPath: "inset(0 0 0 0)", opacity: 1 },
     ],
-    { duration: 1200, delay },
+    { duration: 800, delay },
     animate,
   )
   return (
@@ -224,7 +224,7 @@ export function AreaChart({
               const base: Point[] = stacks[si]!.map((p, i) => [x(i), y(Math.max(p[0], lo))])
               const dim = hoverKey != null && hoverKey !== s.key
               return (
-                <AnimatedGroup key={s.key} animate={animate} delay={si * 90} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
+                <AnimatedGroup key={s.key} animate={animate} delay={si * 50} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
                   {fill !== "none" ? (
                     <path
                       d={areaPath(top, base, curve)}

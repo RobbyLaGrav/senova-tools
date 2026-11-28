@@ -18,10 +18,13 @@ export default function Example() {
   const VolumeIcon = volume === 0 ? VolumeX : volume < 50 ? Volume1 : Volume2
   return (
     <div className="grid w-full max-w-2xl gap-x-12 gap-y-9 sm:grid-cols-2">
-      <div className="flex items-end gap-3">
-        <VolumeIcon className="mb-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
-        <Slider label="Volume" value={volume} onChange={setVolume} showTooltip formatOptions={{ style: "percent" }} formatValue={(v) => `${v}%`} />
-      </div>
+      <Slider
+        label={<span className="inline-flex items-center gap-1.5"><VolumeIcon className="size-4 text-muted-foreground" aria-hidden /> Volume</span>}
+        value={volume}
+        onChange={setVolume}
+        showTooltip
+        formatValue={(v) => `${v}%`}
+      />
       <Slider label="Opacity" defaultValue={0.8} minValue={0} maxValue={1} step={0.01} formatOptions={{ style: "percent" }} size="sm" />
       <Slider
         label="Team size"

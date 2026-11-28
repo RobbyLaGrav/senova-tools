@@ -62,13 +62,16 @@ export interface PaginationProps extends Omit<React.ComponentProps<"nav">, "onCh
   showEdges?: boolean
   /** "full" shows page numbers; "compact" shows "Page 3 of 12" between arrows (good on mobile). */
   variant?: "full" | "compact"
+  /** Show "Previous"/"Next" text next to the arrows (from sm). Default true. */
+  showLabels?: boolean
 }
 
 /**
  * Page navigation with numbered pages, ellipsis gaps and previous/next. Controlled: pass `page`, `totalPages`, `onPageChange`.
  * For a data table footer with "Showing 1–20 of 248" and a page size select, use DataPagination.
  */
-export function Pagination({ page, totalPages, onPageChange, siblings = 1, showEdges, variant = "full", className, ...props }: PaginationProps) {
+export function Pagination({ page, totalPages, onPageChange, siblings = 1, showEdges, variant = "full", showLabels = true, className, ...props }: PaginationProps) {
+  const labels = variant === "full" && showLabels
   const range = getPaginationRange(page, totalPages, siblings)
   const go = (p: number) => onPageChange(Math.min(Math.max(1, p), totalPages))
   return (
@@ -78,9 +81,9 @@ export function Pagination({ page, totalPages, onPageChange, siblings = 1, showE
           <li><PaginationButton aria-label="First page" isDisabled={page <= 1} onPress={() => go(1)}><ChevronsLeft /></PaginationButton></li>
         ) : null}
         <li>
-          <PaginationButton aria-label="Previous page" isDisabled={page <= 1} onPress={() => go(page - 1)} className={variant === "full" ? "pr-2.5" : undefined}>
+          <PaginationButton aria-label="Previous page" isDisabled={page <= 1} onPress={() => go(page - 1)} className={labels ? "pr-2.5" : undefined}>
             <ChevronLeft />
-            {variant === "full" ? <span className="hidden sm:inline">Previous</span> : null}
+            {labels ? <span className="hidden sm:inline">Previous</span> : null}
           </PaginationButton>
         </li>
         {variant === "compact" ? (
@@ -101,8 +104,8 @@ export function Pagination({ page, totalPages, onPageChange, siblings = 1, showE
           )
         )}
         <li>
-          <PaginationButton aria-label="Next page" isDisabled={page >= totalPages} onPress={() => go(page + 1)} className={variant === "full" ? "pl-2.5" : undefined}>
-            {variant === "full" ? <span className="hidden sm:inline">Next</span> : null}
+          <PaginationButton aria-label="Next page" isDisabled={page >= totalPages} onPress={() => go(page + 1)} className={labels ? "pl-2.5" : undefined}>
+            {labels ? <span className="hidden sm:inline">Next</span> : null}
             <ChevronRight />
           </PaginationButton>
         </li>
@@ -191,7 +194,7 @@ export function DataPagination({ page, pageSize, total, onPageChange, onPageSize
             }}
           />
         ) : null}
-        <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} className="hidden md:flex" />
+        <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} showLabels={false} className="hidden md:flex" />
         <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} variant="compact" className="md:hidden" />
       </div>
     </div>

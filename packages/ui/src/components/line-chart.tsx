@@ -19,6 +19,7 @@ import {
   niceTicks,
   pointScale,
   resolveSeries,
+  textWidth,
   seriesTable,
   summarizeSeries,
   toNumber,
@@ -71,7 +72,7 @@ function DrawnPath({ d, color, animate, delay, dim, width = 2 }: { d: string; co
       { strokeDasharray: "1 1", strokeDashoffset: 1 },
       { strokeDasharray: "1 1", strokeDashoffset: 0 },
     ],
-    { duration: 1100, delay },
+    { duration: 750, delay },
     animate,
   )
   return (
@@ -131,7 +132,8 @@ export function LineChart({
 
   const layout = (width: number) => {
     const m = cartesianMargins({ yLabels: ticks.ticks.map((t) => formatTick(t, valueFormat)), showXAxis, showYAxis })
-    const x = pointScale(data.length, [m.left + 6, width - m.right - 6])
+    const pad = Math.min(28, Math.max(6, ...labels.map((l) => textWidth(l) / 2)))
+    const x = pointScale(data.length, [m.left + (showXAxis ? pad : 6), width - m.right - (showXAxis ? pad : 6)])
     const y = linearScale([lo, hi], [height - m.bottom, m.top], { tickCount: height < 160 ? 3 : 5 })
     return { m, x, y }
   }
@@ -193,7 +195,7 @@ export function LineChart({
               <XAxis
                 y={height - m.bottom + 10}
                 clampEdges={{ left: 0, right: width }}
-                items={labels.map((l, i) => ({ x: x(i), label: l })).filter((_, i) => i % step === 0 || (i === data.length - 1 && (data.length - 1) % step > step / 2))}
+                items={labels.map((l, i) => ({ x: x(i), label: l })).filter((_, i) => i % step === 0)}
               />
             ) : null}
             {active != null ? (
@@ -222,7 +224,7 @@ export function LineChart({
                     pts.length === 1 ? (
                       <circle key={k} cx={pts[0]![0]} cy={pts[0]![1]} r={2.5} fill={s.color} />
                     ) : (
-                      <DrawnPath key={k} d={curvePath(pts, curve)} color={s.color} animate={animate} delay={si * 120} dim={dim} />
+                      <DrawnPath key={k} d={curvePath(pts, curve)} color={s.color} animate={animate} delay={si * 60} dim={dim} />
                     ),
                   )}
                   {showDots === "always"

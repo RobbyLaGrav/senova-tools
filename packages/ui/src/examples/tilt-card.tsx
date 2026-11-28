@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Senova Systems LLC and contributors
+import { Headphones } from "lucide-react"
 import { TiltCard } from "@/components/ui/tilt-card"
 import type { Meta } from "@/lib/meta"
 
@@ -21,7 +22,7 @@ export default function Example() {
             <span className="h-8 w-11 rounded-md bg-white/25 ring-1 ring-white/40" />
           </div>
           <div>
-            <p className="font-mono text-lg tracking-[0.2em]">4821 •••• •••• 0937</p>
+            <p className="whitespace-nowrap font-mono text-[17px] tracking-[0.12em]">4821 •••• •••• 0937</p>
             <div className="mt-3 flex justify-between text-xs uppercase tracking-wider text-white/80">
               <span>Ada Nwosu</span>
               <span>09/29</span>
@@ -32,7 +33,7 @@ export default function Example() {
       <TiltCard maxTilt={8} className="w-64">
         <div className="p-5">
           <div className="flex h-32 items-center justify-center rounded-xl bg-gradient-to-br from-chart-2/25 to-chart-5/25 [transform:translateZ(30px)]">
-            <span className="text-5xl">🎧</span>
+            <Headphones className="size-14 text-foreground/70" strokeWidth={1.5} />
           </div>
           <div className="mt-4 [transform:translateZ(20px)]">
             <p className="font-semibold tracking-tight">Halcyon Studio Pro</p>

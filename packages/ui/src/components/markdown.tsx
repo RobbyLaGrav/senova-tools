@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 // ---------- inline ----------
 
 const INLINE =
-  /(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)|!?\[([^\]]+)\]\(\s*([^)\s]+)(?:\s+"([^"]*)")?\s*\)|\*\*(?=\S)([\s\S]*?\S)\*\*|__(?=\S)([\s\S]*?\S)__|~~(?=\S)([\s\S]*?\S)~~|\*(?=[^\s*])([\s\S]*?[^\s*])\*|(?<![\p{L}\p{N}])_(?=[^\s_])([\s\S]*?[^\s_])_(?![\p{L}\p{N}])|<((?:https?:\/\/|mailto:)[^>\s]+)>|(\\[\\`*_{}[\]()#+\-.!~>|])|( {2,}\n)/u
+  /(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)|!?\[([^\]]+)\]\(\s*((?:[^()\s]|\([^()\s]*\))+)(?:\s+"([^"]*)")?\s*\)|\*\*(?=\S)([\s\S]*?\S)\*\*|__(?=\S)([\s\S]*?\S)__|~~(?=\S)([\s\S]*?\S)~~|\*(?=[^\s*])([\s\S]*?[^\s*])\*|(?<![\p{L}\p{N}])_(?=[^\s_])([\s\S]*?[^\s_])_(?![\p{L}\p{N}])|<((?:https?:\/\/|mailto:)[^>\s]+)>|(\\[\\`*_{}[\]()#+\-.!~>|])|( {2,}\n)/u
 
 /** Only allow http(s), mailto, tel and relative URLs. Anything else (javascript:, data:, vbscript:) is dropped. */
 export function sanitizeUrl(url: string): string | undefined {
@@ -61,7 +61,7 @@ const HEADING = /^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/
 const HR = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/
 const QUOTE = /^ {0,3}>\s?/
 const ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/
-const TABLE_SEP = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/
+const TABLE_SEP = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/
 
 const indentOf = (s: string) => s.match(/^\s*/)![0].replace(/\t/g, "    ").length
 const cells = (row: string) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => c.trim())
@@ -161,7 +161,7 @@ function blocks(lines: string[], key = "b"): React.ReactNode[] {
               <li key={j} className={task ? "flex items-start gap-2 pl-0!" : undefined}>
                 {task ? (
                   <>
-                    <input type="checkbox" checked={task[1] !== " "} readOnly disabled aria-label={task[2]} className="mt-[0.45em] size-3.5 shrink-0 accent-[var(--color-primary)]" />
+                    <input type="checkbox" checked={task[1] !== " "} readOnly disabled aria-label={task[2]} className="mt-[0.45em] size-3.5 shrink-0 accent-[var(--primary)]" />
                     <span className={cn(task[1] !== " " && "text-muted-foreground line-through")}>{inline(task[2]!, ik)}</span>
                   </>
                 ) : (

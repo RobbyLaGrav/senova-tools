@@ -15,8 +15,9 @@ export const meta = {
 export default function Example() {
   return (
     <div className="flex w-full max-w-2xl flex-col items-center gap-10">
-      <h2 className="text-center text-4xl font-semibold tracking-tight">
-        The workspace for{" "}
+      <h2 className="w-full text-4xl font-semibold leading-tight tracking-tight">
+        The workspace for
+        <br />
         <Typewriter className="text-primary" phrases={["product teams.", "solo founders.", "remote studios.", "people who ship."]} />
       </h2>
       <div className="w-full rounded-2xl border bg-card p-2 shadow-md">

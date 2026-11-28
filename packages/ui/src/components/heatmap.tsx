@@ -54,12 +54,12 @@ const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
 function levelColor(color: string, level: number, levels = 4) {
   if (level <= 0) return "var(--color-muted)"
   const pct = Math.round(22 + (78 * (level - 1)) / Math.max(1, levels - 1))
-  return `color-mix(in oklch, ${color} ${pct}%, var(--color-muted))`
+  return `color-mix(in oklab, ${color} ${pct}%, transparent)`
 }
 
 function scaleColor(color: string, t: number) {
-  const pct = Math.round(8 + 92 * Math.max(0, Math.min(1, t)))
-  return `color-mix(in oklch, ${color} ${pct}%, var(--color-muted))`
+  const pct = Math.round(10 + 90 * Math.max(0, Math.min(1, t)))
+  return `color-mix(in oklab, ${color} ${pct}%, transparent)`
 }
 
 function Legend({ color, className }: { color: string; className?: string }) {

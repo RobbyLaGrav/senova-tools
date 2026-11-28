@@ -21,16 +21,16 @@ export interface PatternBackgroundProps extends React.ComponentProps<"div"> {
 }
 
 const MASKS: Record<PatternFade, string | undefined> = {
-  radial: "radial-gradient(ellipse at center, black 10%, transparent 70%)",
+  radial: "radial-gradient(ellipse at center, black 25%, transparent 78%)",
   top: "linear-gradient(to bottom, black, transparent 85%)",
   bottom: "linear-gradient(to top, black, transparent 85%)",
-  edges: "radial-gradient(ellipse at center, black 45%, transparent 85%)",
+  edges: "radial-gradient(ellipse at center, black 55%, transparent 100%)",
   none: undefined,
 }
 
 /**
  * A decorative grid, dot, line, cross or diagonal pattern with a fade mask. Absolutely fills its nearest `relative`
- * parent behind content. Colour follows `currentColor`: set it with a text class (default `text-foreground/10`).
+ * parent behind content. Colour follows `currentColor`: set it with a text class (default `text-foreground/15`).
  */
 export function PatternBackground({ variant = "grid", size = 24, strokeWidth = 1, fade = "radial", animated, className, style, ...props }: PatternBackgroundProps) {
   const id = React.useId().replace(/:/g, "")
@@ -60,7 +60,7 @@ export function PatternBackground({ variant = "grid", size = 24, strokeWidth = 1
     <div
       aria-hidden
       data-slot="pattern-background"
-      className={cn("pointer-events-none absolute inset-0 overflow-hidden text-foreground/10", variant === "dots" && "text-foreground/20", className)}
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden text-foreground/15", variant === "dots" && "text-foreground/30", className)}
       style={{ maskImage: mask, WebkitMaskImage: mask, ...style }}
       {...props}
     >

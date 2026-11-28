@@ -94,7 +94,7 @@ export default function HeroAppMockup() {
           <LinkButton href="#" size="lg" variant="outline">See a live demo</LinkButton>
         </div>
       </div>
-      <div className="relative mx-auto mt-16 max-w-6xl [perspective:2000px]">
+      <div className="relative isolate mx-auto mt-16 max-w-6xl [perspective:2000px]">
         <div aria-hidden className="absolute inset-x-10 top-10 -z-10 h-2/3 rounded-full bg-gradient-to-r from-brand-from/30 to-brand-to/30 blur-3xl" />
         <div className="origin-top lg:[transform:rotateX(18deg)_scale(0.98)]">
           <Dashboard />

@@ -7,15 +7,15 @@ import { useInView } from "@/hooks/use-in-view"
 import { cn } from "@/lib/utils"
 
 export const highlightVariants = cva(
-  "rounded-[0.2em] bg-no-repeat px-[0.12em] text-inherit transition-[background-size] ease-out-expo",
+  "rounded-[0.2em] bg-transparent bg-no-repeat px-[0.12em] text-inherit transition-[background-size] ease-out-expo",
   {
     variants: {
       color: {
-        primary: "[--hl:color-mix(in_oklch,var(--color-primary)_24%,transparent)]",
-        yellow: "[--hl:color-mix(in_oklch,var(--color-warning)_42%,transparent)]",
-        green: "[--hl:color-mix(in_oklch,var(--color-success)_26%,transparent)]",
-        blue: "[--hl:color-mix(in_oklch,var(--color-info)_24%,transparent)]",
-        pink: "[--hl:color-mix(in_oklch,var(--color-brand-to)_24%,transparent)]",
+        primary: "[--hl:color-mix(in_oklch,var(--primary)_24%,transparent)]",
+        yellow: "[--hl:color-mix(in_oklch,var(--warning)_42%,transparent)]",
+        green: "[--hl:color-mix(in_oklch,var(--success)_26%,transparent)]",
+        blue: "[--hl:color-mix(in_oklch,var(--info)_24%,transparent)]",
+        pink: "[--hl:color-mix(in_oklch,var(--brand-to)_24%,transparent)]",
       },
       variant: {
         marker: "bg-[linear-gradient(102deg,transparent_0.15em,var(--hl)_0.3em,var(--hl)_calc(100%-0.4em),transparent_100%)] [background-position:0_80%] [background-size:var(--hl-w)_76%]",

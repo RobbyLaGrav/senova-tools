@@ -40,7 +40,7 @@ const labelTone: Record<string, string> = { Bug: "bg-destructive/10 text-destruc
 function AppWindow() {
   const [active, setActive] = React.useState("FLD-482")
   return (
-    <div className="relative">
+    <div className="relative isolate">
       <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-from/25 via-transparent to-brand-to/25 blur-2xl" />
       <div className="overflow-hidden rounded-2xl border bg-card shadow-xl">
         <div className="flex items-center gap-2 border-b bg-muted/50 px-4 py-2.5">

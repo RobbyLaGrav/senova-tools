@@ -7,6 +7,8 @@ import { Render, CopyButton } from "@site/parts/preview"
 import { THEMES, useTheme } from "@site/parts/shell"
 import { A } from "@site/router"
 import { LinkButton } from "@/components/ui/button"
+import { icons } from "@/components/ui/icons"
+import { Theater, IconField, Ic } from "@site/parts/theater"
 import { cn } from "@/lib/utils"
 
 const pick = (list: Entry[], slugs: string[]) => slugs.map((s) => list.find((e) => e.slug === s)).filter(Boolean) as Entry[]
@@ -43,7 +45,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 function Install() {
   const cmd = `npx shadcn@latest add ${REGISTRY_URL}/theme.json`
   return (
-    <div className="mx-auto mt-8 flex w-full max-w-xl items-center gap-3 rounded-2xl border bg-card/80 py-2 pl-4 pr-2 font-mono text-[13px] shadow-sm backdrop-blur">
+    <div className="mx-auto flex w-full max-w-xl items-center gap-3 rounded-xl border bg-card/80 py-1.5 pl-3.5 pr-1.5 font-mono text-[12.5px] shadow-xs backdrop-blur">
       <span className="text-primary">$</span>
       <span className="flex-1 truncate text-left">{cmd}</span>
       <CopyButton text={cmd} />
@@ -51,70 +53,120 @@ function Install() {
   )
 }
 
+const FIELD_NAMES = (() => {
+  const keys = Object.keys(icons)
+  let seed = 3
+  return [...keys].sort(() => ((seed = (seed * 9301 + 49297) % 233280) / 233280) - 0.5).slice(0, 40)
+})()
+
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-from/20 via-brand-to/20 to-brand-from/10 blur-3xl" />
-      <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-20 text-center sm:px-6 sm:pt-28">
-        <A href="/agents" className="group inline-flex animate-rise items-center gap-2 rounded-full border bg-background/70 py-1 pl-1 pr-3 text-xs font-medium shadow-xs backdrop-blur transition hover:border-primary/40">
-          <span className="rounded-full bg-gradient-to-r from-brand-from to-brand-to px-2 py-0.5 text-[11px] font-semibold text-white">New</span>
-          MCP server and llms.txt for coding agents
+    <section className="noise relative overflow-hidden border-b">
+      <IconField names={FIELD_NAMES.length ? FIELD_NAMES : ["sparkles"]} />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[640px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--color-brand-from)_22%,transparent),transparent)]" />
+      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
+        <A href="/agents" className="group inline-flex animate-rise items-center gap-2 rounded-full border bg-background/80 py-1 pl-1 pr-3 text-xs font-medium shadow-xs backdrop-blur transition hover:border-primary/40">
+          <span className="rounded-full bg-gradient-to-r from-brand-from to-brand-to px-2 py-0.5 text-[11px] font-semibold text-white">MCP</span>
+          Plug it into Klyroe, Claude Code or Cursor
           <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
         </A>
-        <h1 className="mt-7 animate-rise text-[clamp(2.6rem,7vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.045em] [animation-delay:80ms]">
-          Ship the whole product,
-          <br />
-          <span className="font-display font-normal italic tracking-[-0.02em] text-gradient">not just the buttons.</span>
+        <h1 className="mx-auto mt-7 max-w-5xl animate-rise text-[clamp(2.7rem,7.4vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] [animation-delay:80ms]">
+          Your agent&rsquo;s <span className="font-display font-normal italic tracking-[-0.02em] text-gradient">favourite</span>
+          <br className="hidden sm:block" /> component library.
         </h1>
         <p className="mx-auto mt-6 max-w-2xl animate-rise text-lg leading-relaxed text-muted-foreground [animation-delay:160ms] sm:text-xl">
-          {total}+ accessible React components, layouts and full app blocks: sidebars, data grids, kanban, charts, CRM screens, landing pages. Built on React Aria and Tailwind. Made so you, and your coding agent, can build a great app in an afternoon.
+          Describe the app. Senova UI hands your coding agent {total}+ accessible components, layouts and full app blocks to assemble it from, plus {Object.keys(icons).length}+ animated icons. You get real software, not a pile of divs.
         </p>
-        <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
-          <LinkButton href="/components" size="xl" className="px-7">Browse components <ArrowRight /></LinkButton>
+        <div className="mt-8 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
+          <LinkButton href="/components" size="xl" className="px-7">Browse the library <ArrowRight /></LinkButton>
           <LinkButton href="/agents" size="xl" variant="outline" className="bg-background/70 px-7 backdrop-blur"><Bot /> Connect your agent</LinkButton>
         </div>
-        <div className="animate-rise [animation-delay:320ms]"><Install /></div>
-        <div className="mt-6 flex animate-rise flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground [animation-delay:400ms]">
-          {["React 19", "TypeScript", "React Aria", "Tailwind v4", "shadcn CLI compatible", "Dark mode", "RTL"].map((t) => (
-            <span key={t} className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-success" />{t}</span>
-          ))}
-        </div>
+        <div className="mt-5 animate-rise [animation-delay:300ms]"><Install /></div>
+        <div className="mt-14 animate-rise [animation-delay:380ms]"><Theater /></div>
       </div>
     </section>
   )
 }
 
-const WALL = [
-  ["date-range-picker", "calendar", "otp-field", "segmented-control"],
-  ["line-chart", "kanban", "color-picker", "rating"],
-  ["data-grid", "command", "slider", "tag-field"],
-  ["donut-chart", "stepper", "password-field", "switch"],
+type Tile = { slug: string; span: string; note: string }
+const BENTO: Tile[] = [
+  { slug: "kanban", span: "md:col-span-4 md:row-span-2", note: "Drag cards between columns, with keyboard too." },
+  { slug: "date-range-picker", span: "md:col-span-2 md:row-span-2", note: "Presets, two months, every locale." },
+  { slug: "line-chart", span: "md:col-span-3", note: "Hand-built SVG charts. Zero dependencies." },
+  { slug: "command", span: "md:col-span-3", note: "⌘K palette with groups and shortcuts." },
+  { slug: "otp-field", span: "md:col-span-2", note: "Paste a code, it just works." },
+  { slug: "color-picker", span: "md:col-span-2", note: "Area, hue, hex, swatches." },
+  { slug: "segmented-control", span: "md:col-span-2", note: "Animated selection pill." },
+  { slug: "data-grid", span: "md:col-span-6 md:row-span-2", note: "Search, sort, select, bulk actions, column visibility, pagination." },
 ]
 
-function Wall() {
-  const cols = WALL.map((col) => pick(components, col))
-  const fallback = components.filter((c) => !WALL.flat().includes(c.slug) && !["Hooks", "Utilities"].includes(c.meta.category)).slice(0, 16)
+function Bento() {
+  const fallback = components.filter((c) => !["Hooks", "Utilities", "Typography"].includes(c.meta.category))
   let fi = 0
-  const filled = cols.map((col) => { const out = [...col]; while (out.length < 3 && fi < fallback.length) out.push(fallback[fi++]!); return out })
+  const tiles = BENTO.map((t) => {
+    let e = components.find((c) => c.slug === t.slug)
+    while (!e && fi < fallback.length) { const f = fallback[fi++]!; if (!BENTO.some((b) => b.slug === f.slug)) e = f }
+    return e ? { ...t, e } : null
+  }).filter(Boolean) as (Tile & { e: Entry })[]
   return (
-    <section className="relative mx-auto max-w-[1400px] px-4 sm:px-6">
-      <div className="relative overflow-hidden rounded-[28px] border bg-muted/30 p-3 shadow-xl sm:p-4">
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-          {filled.map((col, i) => (
-            <div key={i} className={cn("flex flex-col gap-3 sm:gap-4", i % 2 === 1 && "xl:pt-10")}>
-              {col.map((e) => (
-                <div key={e.slug} className="group relative overflow-hidden rounded-2xl border bg-background p-5 shadow-xs">
-                  <A href={`/components/${e.slug}`} className="absolute right-3 top-3 z-10 rounded-full border bg-background/90 px-2 py-0.5 text-[10px] font-medium text-muted-foreground opacity-0 transition group-hover:opacity-100">{e.meta.title} →</A>
-                  <div className="flex min-h-36 items-center justify-center overflow-hidden [&>*]:max-w-full"><Render entry={e} /></div>
-                </div>
+    <section className="mx-auto mt-28 max-w-[1300px] px-4 sm:px-6">
+      <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="max-w-2xl">
+          <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">01 · The parts</div>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Every piece is <span className="font-display font-normal italic">live.</span></h2>
+          <p className="mt-4 text-lg text-muted-foreground">Not screenshots. Click, type, drag and tab through the real components below.</p>
+        </div>
+        <LinkButton href="/components" variant="outline">All {components.length} components <ArrowRight /></LinkButton>
+      </div>
+      <div className="mt-10 grid auto-rows-[minmax(210px,auto)] gap-3 md:grid-cols-6">
+        {tiles.map((t) => (
+          <div key={t.e.slug} className={cn("reveal-scale group relative flex flex-col overflow-hidden rounded-3xl border bg-card", t.span)}>
+            <div className="flex items-start justify-between gap-3 px-5 pt-4">
+              <div><div className="text-sm font-medium">{t.e.meta.title}</div><div className="text-xs text-muted-foreground">{t.note}</div></div>
+              <A href={`/components/${t.e.slug}`} className="rounded-full border px-2.5 py-0.5 text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground">Code</A>
+            </div>
+            <div className="flex flex-1 items-center justify-center overflow-hidden p-5 [&>*]:max-w-full"><Render entry={t.e} /></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const FEATURED_ICONS = ["bell", "heart", "settings", "sparkles", "arrow-right", "rocket", "trash-2", "check-circle-2", "search", "mail", "zap", "calendar-days"]
+
+function IconsShowcase() {
+  const names = Object.keys(icons)
+  const featured = FEATURED_ICONS.filter((n) => names.includes(n))
+  const grid = names.filter((n) => !featured.includes(n)).slice(0, 72)
+  return (
+    <section className="mx-auto mt-32 max-w-[1300px] px-4 sm:px-6">
+      <div className="noise relative overflow-hidden rounded-[32px] border bg-[oklch(0.17_0.01_60)] p-6 text-white sm:p-12">
+        <div aria-hidden className="absolute -right-32 -top-32 size-[520px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--color-brand-to)_45%,transparent),transparent)]" />
+        <div className="relative grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <div className="reveal">
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[oklch(0.78_0.14_35)]">03 · Senova Icons</div>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{names.length}+ icons that <span className="font-display font-normal italic">move.</span></h2>
+            <p className="mt-4 max-w-md text-lg text-white/65">Drawn from scratch on one grid. Outline and duotone. Every icon knows its own motion: bells ring, hearts beat, gears turn, arrows lean in, the rest draw themselves. Hover them.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {featured.slice(0, 6).map((n) => (
+                <span key={n} className="group flex size-16 items-center justify-center rounded-2xl bg-white/[0.06] text-[oklch(0.8_0.15_35)] ring-1 ring-white/10 transition hover:bg-white/10"><Ic name={n} size={30} variant="duotone" animate trigger="loop" /></span>
               ))}
             </div>
-          ))}
+            <div className="mt-8 flex gap-3">
+              <LinkButton href="/icons" className="bg-white text-[oklch(0.2_0.01_60)] data-[hovered]:bg-white/90">Browse icons <ArrowRight /></LinkButton>
+              <span className="self-center font-mono text-xs text-white/50">{"<Bell animate />"}</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9">
+            {grid.map((n) => (
+              <A key={n} href={`/icons?q=${n}`} title={n} className="group flex aspect-square items-center justify-center rounded-xl text-white/70 ring-1 ring-white/[0.06] transition hover:bg-white/[0.08] hover:text-white">
+                <Ic name={n} size={22} strokeWidth={1.6} animate />
+              </A>
+            ))}
+          </div>
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
-      <p className="mt-4 text-center text-xs text-muted-foreground"><MousePointerClick className="mr-1 inline size-3.5" />Everything above is live. Click, type, drag, tab through it.</p>
     </section>
   )
 }
@@ -127,10 +179,10 @@ function Stats() {
     { n: THEMES.length, s: "", label: "Themes, light and dark" },
   ]
   return (
-    <section className="mx-auto mt-28 max-w-6xl px-4 sm:px-6">
-      <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl border bg-card md:grid-cols-4 md:divide-x">
+    <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-4 sm:px-6">
+      <div className="grid grid-cols-2 divide-border shadow-lg overflow-hidden rounded-3xl border bg-card md:grid-cols-4 md:divide-x">
         {stats.map((s, i) => (
-          <div key={s.label} className={cn("p-8 text-center", i < 2 && "border-b md:border-b-0", i % 2 === 0 && "border-r md:border-r-0")}>
+          <div key={s.label} className={cn("p-8 text-center", i < 2 && "border-b md:border-b-0", i % 2 === 0 && "border-r")}>
             <div className="text-5xl font-semibold tracking-tighter"><Counter to={s.n} suffix={s.s} /></div>
             <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
           </div>
@@ -187,10 +239,10 @@ function Agents() {
     { icon: Terminal, title: "shadcn-compatible registry", body: "npx shadcn add <url>. Dependencies resolve automatically. The code lands in your repo, yours to change.", href: "/docs/installation" },
   ]
   return (
-    <section className="mx-auto mt-32 max-w-[1400px] px-4 sm:px-6">
+    <section className="reveal mx-auto mt-32 max-w-[1400px] px-4 sm:px-6">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Bot className="size-3.5" />Agent native</div>
+          <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">02 · Agent native</div>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">The library your coding agent <span className="font-display font-normal italic">already knows.</span></h2>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">Klyroe, Claude Code, Cursor, any MCP client. Point it at Senova UI and it composes production screens from tested, accessible parts, not a pile of one-off divs.</p>
           <div className="mt-8 grid gap-3">
@@ -229,7 +281,8 @@ function Showcase() {
   return (
     <section className="mx-auto mt-32 max-w-[1400px] px-4 sm:px-6">
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Whole screens, ready to ship.</h2>
+        <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">04 · Blocks and templates</div>
+        <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Whole screens, ready to <span className="font-display font-normal italic">ship.</span></h2>
         <p className="mt-4 text-lg text-muted-foreground">{blockCount} blocks: landing sections, app shells, dashboards, CRM, settings, commerce, auth and AI, plus complete app templates. Responsive from 390px up.</p>
       </div>
       <div className="mt-10 flex flex-wrap justify-center gap-2">
@@ -354,9 +407,10 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Wall />
       <Stats />
+      <Bento />
       <Agents />
+      <IconsShowcase />
       <Showcase />
       <Included />
       <A11y />

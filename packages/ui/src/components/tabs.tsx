@@ -46,10 +46,10 @@ export function Tabs({ variant = "underline", className, orientation, ...props }
 export const tabListVariants = cva("relative flex outline-none", {
   variants: {
     variant: {
-      underline: "items-center gap-1 border-b",
+      underline: "items-center gap-1 shadow-[inset_0_-1px_0_var(--color-border)]",
       pills: "items-center gap-1",
       segment: "w-fit items-center rounded-lg bg-muted p-0.5",
-      vertical: "w-48 shrink-0 flex-col gap-0.5 border-l",
+      vertical: "w-48 shrink-0 flex-col gap-0.5 shadow-[inset_1px_0_0_var(--color-border)]",
     },
   },
   defaultVariants: { variant: "underline" },
@@ -80,7 +80,7 @@ export const tabVariants = cva(
         underline: "h-10 rounded-md px-3",
         pills: "h-8 rounded-full px-3.5",
         segment: "h-7 flex-1 justify-center rounded-md px-3",
-        vertical: "-ml-px h-8 rounded-r-md px-3",
+        vertical: "h-8 rounded-r-md px-3",
       },
     },
     defaultVariants: { variant: "underline" },
@@ -88,7 +88,7 @@ export const tabVariants = cva(
 )
 
 const indicator: Record<TabsVariant, string> = {
-  underline: "absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-primary",
+  underline: "absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary",
   pills: "absolute inset-0 -z-0 rounded-full bg-primary/10 ring-1 ring-primary/15",
   segment: "absolute inset-0 rounded-md bg-background shadow-sm ring-1 ring-black/5 dark:bg-accent dark:ring-white/10",
   vertical: "absolute inset-y-1 left-0 w-0.5 rounded-full bg-primary",

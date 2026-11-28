@@ -52,7 +52,7 @@ export interface ScatterChartProps extends Omit<React.ComponentProps<"div">, "ch
 }
 
 function Dots({ children, animate }: { children: React.ReactNode; animate: boolean }) {
-  const ref = useEnterAnimation<SVGGElement>([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 700 }, animate)
+  const ref = useEnterAnimation<SVGGElement>([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 500 }, animate)
   return <g ref={ref}>{children}</g>
 }
 

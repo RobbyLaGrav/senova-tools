@@ -16,7 +16,7 @@ const review =
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div className="rounded-xl border bg-card p-5 shadow-xs">
         <div className="mb-2 flex items-center justify-between text-sm">
           <span className="font-semibold">Renata Silva · Head of Support, Halcyon</span>
@@ -24,7 +24,7 @@ export default function Example() {
         </div>
         <Truncate lines={3}>{review}</Truncate>
       </div>
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs">
+      <div className="flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs">
         <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Recent files</p>
         {[
           "Q4-board-update-final-v3-with-appendix-and-financial-model.pdf",

@@ -26,7 +26,7 @@ export default function Example() {
           { label: "Cold start", node: <NumberTicker value={42} from={400} />, suffix: "ms" },
         ].map((s) => (
           <div key={s.label} className="bg-card px-6 py-6 text-center">
-            <div className="text-4xl font-semibold tracking-tight">{s.node}<span className="text-2xl text-muted-foreground">{s.suffix}</span></div>
+            <div className="whitespace-nowrap text-4xl font-semibold tracking-tight">{s.node}<span className="text-2xl text-muted-foreground">{s.suffix}</span></div>
             <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
           </div>
         ))}

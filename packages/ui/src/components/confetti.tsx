@@ -22,7 +22,7 @@ export interface ConfettiOptions {
   ticks?: number
   /** Launch point as a fraction of the viewport. Default { x: 0.5, y: 0.6 }. */
   origin?: { x: number; y: number }
-  /** CSS colours. Default: the theme's chart and brand tokens. */
+  /** CSS colours or token vars ("var(--primary)"). Default: the theme's chart and brand tokens. */
   colors?: string[]
   /** Piece shapes. Default all three. */
   shapes?: ("square" | "circle" | "strip")[]
@@ -48,6 +48,12 @@ function themeColors() {
   const vars = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--brand-from", "--brand-to"]
   const out = vars.map((v) => cs.getPropertyValue(v).trim()).filter(Boolean)
   return out.length ? out : ["currentColor"]
+}
+
+/** Resolve "var(--token)" to its computed colour so canvas can paint it. */
+function resolveColor(c: string, cs: CSSStyleDeclaration) {
+  const m = /^var\((--[\w-]+)\)$/.exec(c.trim())
+  return m ? cs.getPropertyValue(m[1]!).trim() || c : c
 }
 
 function ensureCanvas(zIndex: number) {
@@ -128,6 +134,8 @@ export function fire(options: ConfettiOptions = {}): Promise<void> {
     origin = { x: 0.5, y: 0.6 }, colors = themeColors(), shapes = ["square", "circle", "strip"], scalar = 1, zIndex = 100,
   } = options
   ensureCanvas(zIndex)
+  const cs = getComputedStyle(document.documentElement)
+  const palette = colors.map((c) => resolveColor(c, cs))
   const x0 = origin.x * window.innerWidth
   const y0 = origin.y * window.innerHeight
   for (let i = 0; i < particleCount; i++) {
@@ -137,7 +145,7 @@ export function fire(options: ConfettiOptions = {}): Promise<void> {
       x: x0, y: y0, vx: Math.cos(a) * v, vy: -Math.sin(a) * v,
       tilt: Math.random() * Math.PI, tiltSpeed: (Math.random() - 0.5) * 0.3,
       wobble: Math.random() * 10, wobbleSpeed: 0.05 + Math.random() * 0.1,
-      color: colors[Math.floor(Math.random() * colors.length)]!, shape: shapes[Math.floor(Math.random() * shapes.length)]!,
+      color: palette[Math.floor(Math.random() * palette.length)]!, shape: shapes[Math.floor(Math.random() * shapes.length)]!,
       tick: 0, ticks: ticks * (0.8 + Math.random() * 0.4), decay, gravity: gravity * 0.6, drift, size: (6 + Math.random() * 5) * scalar,
     })
   }

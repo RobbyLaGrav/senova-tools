@@ -81,7 +81,7 @@ export default function CtaAppDownload() {
           </div>
         </div>
 
-        <div className="relative mx-auto h-[380px] w-[260px] sm:h-[460px] lg:mt-14 lg:h-[520px]">
+        <div className="relative mx-auto h-[380px] w-[260px] self-end sm:h-[440px] lg:h-[500px]">
           <div aria-hidden className="absolute inset-x-0 top-20 -z-10 h-72 rounded-full bg-gradient-to-br from-brand-from to-brand-to opacity-30 blur-3xl" />
           <div className="absolute inset-x-0 top-0 h-[540px] rounded-[2.75rem] border-[10px] border-foreground bg-card shadow-2xl">
             <div className="mx-auto mt-2 h-6 w-24 rounded-full bg-foreground" />

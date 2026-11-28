@@ -24,7 +24,7 @@ export interface FunnelChartProps extends Omit<React.ComponentProps<"div">, "chi
 }
 
 function Bars({ children, animate }: { children: React.ReactNode; animate: boolean }) {
-  const ref = useEnterAnimation<SVGGElement>([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 900 }, animate)
+  const ref = useEnterAnimation<SVGGElement>([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 650 }, animate)
   return (
     <g ref={ref} className="origin-bottom [transform-box:fill-box]">
       {children}
@@ -45,7 +45,7 @@ export function FunnelChart({ data, height = 280, color = "var(--color-chart-1)"
   const top = 58
   const bottom = 4
   const geo = (width: number) => {
-    const band = bandScale(data.length, [0, width], 0.18, 0)
+    const band = bandScale(data.length, [0, width], 0.32, 0)
     const y = (v: number) => height - bottom - (v / max) * (height - top - bottom)
     return { band, y }
   }

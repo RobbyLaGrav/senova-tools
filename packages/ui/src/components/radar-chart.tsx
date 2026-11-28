@@ -45,13 +45,13 @@ function Shape({ points, color, cx, cy, animate, delay, dim, showDots }: { point
       { transform: "scale(0.2)", opacity: 0 },
       { transform: "scale(1)", opacity: 1 },
     ],
-    { duration: 900, delay },
+    { duration: 650, delay },
     animate,
   )
   const d = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`).join("") + "Z"
   return (
     <g ref={ref} style={{ transformOrigin: `${cx}px ${cy}px` }} className={cn("transition-opacity duration-200", dim && "opacity-20")}>
-      <path d={d} fill={color} fillOpacity={0.14} stroke={color} strokeWidth={2} strokeLinejoin="round" className="transition-[d] duration-500 ease-out-expo" />
+      <path d={d} fill={color} fillOpacity={0.1} stroke={color} strokeWidth={2} strokeLinejoin="round" className="transition-[d] duration-500 ease-out-expo" />
       {showDots ? points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={color} className="stroke-card" strokeWidth={1.5} />) : null}
     </g>
   )
@@ -157,7 +157,7 @@ export function RadarChart({
                 return <line key={i} x1={cx} y1={cy} x2={x} y2={y} className={cn(active === i && "stroke-foreground/30")} />
               })}
             </g>
-            {Array.from({ length: rings }, (_, k) => {
+            {Array.from({ length: rings - 1 }, (_, k) => {
               const v = (max * (k + 1)) / rings
               return (
                 <text key={k} x={cx + 4} y={cy - (r * (k + 1)) / rings} dy="-0.25em" className="fill-muted-foreground/80 text-[10px] tabular-nums" aria-hidden>
@@ -173,7 +173,7 @@ export function RadarChart({
                 cx={cx}
                 cy={cy}
                 animate={animate}
-                delay={si * 120}
+                delay={si * 60}
                 dim={hoverKey != null && hoverKey !== s.key}
                 showDots={showDots}
               />
@@ -188,8 +188,8 @@ export function RadarChart({
               const a = angle(i)
               const sin = Math.sin(a)
               const cos = Math.cos(a)
-              const x = cx + (r + 12) * sin
-              const y = cy - (r + 12) * cos
+              const x = cx + (r + 14) * sin
+              const y = cy - (r + 14) * cos
               return (
                 <text
                   key={i}

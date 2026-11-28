@@ -19,7 +19,7 @@ const BORDER_MASK = "linear-gradient(black, black) content-box exclude, linear-g
  * A card with a soft radial glow (and border highlight) that follows the pointer. Pure CSS variables, no re-renders.
  * Use in feature grids; content goes in children. Touch devices simply show the card.
  */
-export function SpotlightCard({ size = 360, color = "var(--color-primary)", border = true, className, style, children, onPointerMove, ...props }: SpotlightCardProps) {
+export function SpotlightCard({ size = 360, color = "var(--primary)", border = true, className, style, children, onPointerMove, ...props }: SpotlightCardProps) {
   const ref = React.useRef<HTMLDivElement>(null)
   const move = (e: React.PointerEvent<HTMLDivElement>) => {
     onPointerMove?.(e)

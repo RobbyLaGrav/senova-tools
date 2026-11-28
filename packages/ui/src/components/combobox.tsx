@@ -35,7 +35,7 @@ export interface ComboBoxProps<T extends object> extends Omit<AriaComboBoxProps<
 }
 
 /**
- * A text input that filters a list of options as you type. Children are ComboBoxItem elements (or pass `items` + a render function).
+ * A text input that filters a list of options as you type. Children are ComboBoxItem elements (or pass `items` + a render function; they are filtered for you unless you control `inputValue`).
  * Use `allowsCustomValue` for free text, `emptyState` for a friendly no-results message.
  */
 export function ComboBox<T extends object>({ label, description, errorMessage, placeholder, icon, emptyState, popoverClassName, items, children, className, ...props }: ComboBoxProps<T>) {
@@ -45,7 +45,8 @@ export function ComboBox<T extends object>({ label, description, errorMessage, p
     <AriaComboBox
       allowsEmptyCollection
       {...props}
-      items={items}
+      // Uncontrolled input: let React Aria filter `items`. Controlled input: `items` are used as given (filter them yourself).
+      {...(props.inputValue === undefined ? { defaultItems: items ?? props.defaultItems } : { items })}
       onInputChange={(v) => {
         setInput(v)
         props.onInputChange?.(v)
@@ -64,7 +65,6 @@ export function ComboBox<T extends object>({ label, description, errorMessage, p
       <FieldError>{errorMessage}</FieldError>
       <PopoverSurface className={cn("w-[var(--trigger-width)] min-w-56", popoverClassName)}>
         <ListBox
-          items={items}
           renderEmptyState={() => (
             <div className="flex flex-col items-center gap-1.5 px-3 py-6 text-center text-sm text-muted-foreground">
               {typeof emptyState === "function" ? (

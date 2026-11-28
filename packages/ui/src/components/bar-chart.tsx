@@ -64,7 +64,7 @@ export interface BarChartProps extends Omit<React.ComponentProps<"div">, "childr
 function GrowGroup({ animate, delay, horizontal, children, className }: { animate: boolean; delay: number; horizontal: boolean; children: React.ReactNode; className?: string }) {
   const ref = useEnterAnimation<SVGGElement>(
     horizontal ? [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }] : [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }],
-    { duration: 900, delay },
+    { duration: 650, delay },
     animate,
   )
   return (
@@ -258,7 +258,7 @@ export function BarChart({
             {visible.map((s, si) => {
               const dimSeries = hoverKey != null && hoverKey !== s.key
               return (
-                <GrowGroup key={s.key} animate={animate} delay={si * 80} horizontal={horizontal} className={cn("transition-opacity duration-200", dimSeries && "opacity-25")}>
+                <GrowGroup key={s.key} animate={animate} delay={si * 50} horizontal={horizontal} className={cn("transition-opacity duration-200", dimSeries && "opacity-25")}>
                   {data.map((_, i) => {
                     const [from, to] = segments[i]![si]!
                     if (to === from) return null

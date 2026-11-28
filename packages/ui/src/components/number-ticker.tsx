@@ -21,6 +21,12 @@ export interface NumberTickerProps extends Omit<React.ComponentProps<"span">, "c
   startOnView?: boolean
 }
 
+const decimalsOf = (n: number) => {
+  const s = String(n)
+  if (s.includes("e-")) return Math.min(20, Number(s.split("e-")[1]))
+  return s.includes(".") ? s.split(".")[1]!.length : 0
+}
+
 const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
 
 /**
@@ -54,8 +60,9 @@ export function NumberTicker({ value, from = 0, duration = 1800, delay = 0, form
     return () => { clearTimeout(timer); cancelAnimationFrame(frame) }
   }, [active, value, duration, delay, from])
 
-  const decimals = fmt.resolvedOptions().maximumFractionDigits ?? 0
-  const shown = display === value ? value : Number(display.toFixed(Math.max(decimals, 0)))
+  // Round in-between frames to the precision of the target so "1,675.079" never flashes by.
+  const places = Math.min(format?.maximumFractionDigits ?? decimalsOf(value), 20)
+  const shown = display === value ? value : Number(display.toFixed(places))
   return (
     <span ref={ref} data-slot="number-ticker" className={cn("inline-block tabular-nums tracking-tight", className)} {...props}>
       <span aria-hidden>{fmt.format(shown)}</span>

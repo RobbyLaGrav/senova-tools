@@ -249,3 +249,6 @@ export function Cell({ align = "start", className, ...props }: CellProps) {
     />
   )
 }
+
+/** Alias of TableCheckbox for other collections (GridList, Tree) that expose a `selection` checkbox slot. */
+export { TableCheckbox as SelectionCheckbox }

@@ -27,13 +27,11 @@ export function Meteors({ count = 16, angle = 215, speed = [3, 9], tail = 70, cl
   const [meteors, setMeteors] = React.useState<Meteor[]>([])
   React.useEffect(() => {
     setMeteors(
-      Array.from({ length: count }, () => ({
-        left: Math.random() * 120 - 5,
-        top: Math.random() * 40 - 20,
-        delay: Math.random() * 6,
-        duration: speed[0] + Math.random() * (speed[1] - speed[0]),
-        scale: 0.6 + Math.random() * 0.6,
-      })),
+      Array.from({ length: count }, () => {
+        const duration = speed[0] + Math.random() * (speed[1] - speed[0])
+        // Negative delays start each meteor mid-flight, so the sky is never empty on mount.
+        return { left: Math.random() * 120 - 5, top: Math.random() * 50 - 25, delay: -Math.random() * duration * 1.5, duration, scale: 0.6 + Math.random() * 0.6 }
+      }),
     )
   }, [count, speed[0], speed[1]]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -43,7 +41,7 @@ export function Meteors({ count = 16, angle = 215, speed = [3, 9], tail = 70, cl
       {meteors.map((m, i) => (
         <span
           key={i}
-          className="absolute size-[3px] rounded-full bg-foreground/80 shadow-[0_0_0_1px_color-mix(in_oklch,var(--color-foreground)_8%,transparent),0_0_10px_1px_color-mix(in_oklch,var(--color-foreground)_35%,transparent)]"
+          className="absolute size-[3px] rounded-full bg-foreground/80 shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_8%,transparent),0_0_10px_1px_color-mix(in_oklch,var(--foreground)_35%,transparent)]"
           style={{ left: `${m.left}%`, top: `${m.top}%`, opacity: 0, animation: `senova-meteor ${m.duration}s linear ${m.delay}s infinite`, scale: m.scale } as React.CSSProperties}
         >
           <span className="absolute left-1/2 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-foreground/60 to-transparent" style={{ width: tail }} />
