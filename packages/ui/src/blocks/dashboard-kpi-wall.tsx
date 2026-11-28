@@ -41,6 +41,8 @@ const TILES: Tile[] = [
   { label: "Deploys today", value: "23", delta: 9.5, spark: [14, 16, 15, 18, 19, 17, 20, 21, 19, 22, 21, 23], color: "var(--color-chart-3)" },
   { label: "Pipeline", value: "$2.8M", delta: 6.7, target: "$3M", pct: 93, spark: [2.1, 2.2, 2.2, 2.3, 2.4, 2.4, 2.5, 2.6, 2.6, 2.7, 2.7, 2.8], color: "var(--color-chart-4)" },
   { label: "Win rate", value: "31%", delta: -1.2, spark: [33, 34, 33, 32, 33, 32, 32, 31, 32, 31, 31, 31], color: "var(--color-chart-1)" },
+  { label: "Daily active", value: "28.4k", delta: 5.1, spark: [24, 25, 24, 26, 26, 27, 26, 27, 28, 27, 28, 28.4], color: "var(--color-chart-3)" },
+  { label: "Gross margin", value: "78.4%", delta: 1.6, target: "80%", pct: 98, spark: [75, 75, 76, 76, 77, 77, 77, 78, 78, 78, 78, 78.4], color: "var(--color-chart-5)" },
   { label: "Cash runway", value: "38 mo", delta: 2.7, spark: [34, 34, 35, 35, 35, 36, 36, 37, 37, 37, 38, 38], color: "var(--color-chart-2)" },
 ]
 

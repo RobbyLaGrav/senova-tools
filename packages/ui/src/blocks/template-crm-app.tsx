@@ -294,6 +294,7 @@ function ContactsScreen({ onOpen }: { onOpen: (c: Client) => void }) {
         columns={columns}
         rows={rows}
         searchable
+        aria-label="Clients"
         searchPlaceholder="Search clients…"
         selectionMode="multiple"
         defaultPageSize={8}
