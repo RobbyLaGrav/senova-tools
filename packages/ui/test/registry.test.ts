@@ -97,3 +97,9 @@ test("components export something and interactive ones are marked use client", (
   }
   assert.deepEqual(problems, [])
 })
+
+test("site/src/generated/meta.json is up to date (run: npm run registry)", () => {
+  const gen = JSON.parse(readFileSync(join(root, "site", "src", "generated", "meta.json"), "utf8")) as { examples: Record<string, unknown>; blocks: Record<string, unknown> }
+  assert.deepEqual(Object.keys(gen.blocks).sort(), files("blocks").map(slug).sort())
+  assert.deepEqual(Object.keys(gen.examples).sort(), files("examples").map(slug).filter((s) => components.has(s) || hooks.has(s)).sort())
+})
