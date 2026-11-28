@@ -1,6 +1,6 @@
-# Publishes the Senova UI docs site, registry, llms.txt and catalog to GitHub Pages.
-# One-time setup: Settings > Pages > Source: "GitHub Actions". For a custom domain, set it there and
-# change SITE_URL / BASE_PATH below (BASE_PATH "/" for a domain of its own).
+# Publishes the Senova UI docs site, registry, llms.txt and catalog to GitHub Pages
+# (https://robbylagrav.github.io/senova-tools/) by pushing the build to the gh-pages branch, which Pages serves.
+# For a custom domain, set it in Settings > Pages and change SITE_URL / BASE_PATH below ("/" for its own domain).
 name: Senova UI site
 
 on:
@@ -10,16 +10,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     env:
       SITE_URL: https://robbylagrav.github.io/senova-tools
@@ -34,19 +32,15 @@ jobs:
       - run: npm ci
       - run: npm run build
         working-directory: packages/ui
-      # Single-page app: unknown paths (deep links) fall back to the app shell.
-      - run: cp packages/ui/dist/site/index.html packages/ui/dist/site/404.html
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: packages/ui/dist/site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Single-page app: unknown paths (deep links) fall back to the app shell. .nojekyll serves files as they are.
+      - run: cp index.html 404.html && touch .nojekyll
+        working-directory: packages/ui/dist/site
+      - name: Push the build to gh-pages
+        working-directory: packages/ui/dist/site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Senova UI site from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
