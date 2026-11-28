@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "enterprise", "contact sales", "b2b", "plans"],
   agent: "Use for B2B pricing with self-serve tiers plus a sales-led tier. Edit TIERS, ENTERPRISE_POINTS and LOGOS; wire 'Contact sales'.",
-  height: 920,
+  height: 1120,
 } satisfies Meta
 
 const TIERS = [

@@ -11,7 +11,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonials", "reviews", "grid", "bento", "social proof", "quotes"],
   agent: "Use mid-page on a landing page. Edit FEATURED and QUOTES (keep 5 for a tidy grid). Rating summary in the header is static copy.",
-  height: 900,
+  height: 850,
 } satisfies Meta
 
 const FEATURED = {

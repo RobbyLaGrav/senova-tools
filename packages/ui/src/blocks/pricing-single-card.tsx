@@ -11,7 +11,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "single plan", "one price", "lifetime", "card"],
   agent: "Use when there is a single price (lifetime deal, one plan). Edit INCLUDED and the price panel copy.",
-  height: 680,
+  height: 870,
 } satisfies Meta
 
 const INCLUDED = [

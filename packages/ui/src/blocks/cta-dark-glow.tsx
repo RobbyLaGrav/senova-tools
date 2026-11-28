@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "dark", "glow", "developer", "cli", "install"],
   agent: "Use as the final CTA on developer-tool landing pages. Always dark (scoped .dark tokens). Edit the heading and INSTALL command.",
-  height: 680,
+  height: 670,
 } satisfies Meta
 
 const INSTALL = "npm create nebula@latest"

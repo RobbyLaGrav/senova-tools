@@ -12,7 +12,7 @@ export const meta = {
   category: "Marketing",
   tags: ["faq", "accordion", "questions", "disclosure", "help"],
   agent: "Use on landing and pricing pages. Edit FAQS. Built on React Aria DisclosureGroup (one open at a time; set allowsMultipleExpanded to change).",
-  height: 820,
+  height: 1020,
 } satisfies Meta
 
 const FAQS = [

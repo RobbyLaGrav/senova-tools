@@ -9,8 +9,8 @@ export default {
     "minus": { tags: ["subtract", "remove", "less", "dash", "collapse"], body: '<path d="M5 12h14"/>' },
     "more-horizontal": { tags: ["menu", "options", "overflow", "dots", "ellipsis"], body: '<circle data-fill cx="5.5" cy="12" r="1.6"/><circle data-fill cx="12" cy="12" r="1.6"/><circle data-fill cx="18.5" cy="12" r="1.6"/>' },
     "more-vertical": { tags: ["menu", "options", "overflow", "kebab", "dots"], body: '<circle data-fill cx="12" cy="5.5" r="1.6"/><circle data-fill cx="12" cy="12" r="1.6"/><circle data-fill cx="12" cy="18.5" r="1.6"/>' },
-    "ellipsis": { tags: ["more", "dots", "truncate", "continue", "loading"], body: '<path d="M6 12h.01M12 12h.01M18 12h.01"/>' },
-    "ellipsis-vertical": { tags: ["more", "dots", "kebab", "options"], body: '<path d="M12 6h.01M12 12h.01M12 18h.01"/>' },
+    "ellipsis": { tags: ["more", "dots", "truncate", "continue", "loading"], body: '<circle data-fill cx="6" cy="12" r="1.15"/><circle data-fill cx="12" cy="12" r="1.15"/><circle data-fill cx="18" cy="12" r="1.15"/>' },
+    "ellipsis-vertical": { tags: ["more", "dots", "kebab", "options"], body: '<circle data-fill cx="12" cy="6" r="1.15"/><circle data-fill cx="12" cy="12" r="1.15"/><circle data-fill cx="12" cy="18" r="1.15"/>' },
     "menu": { tags: ["hamburger", "navigation", "lines", "drawer", "bars"], body: '<path d="M4 6.5h16"/><path d="M4 12h16"/><path d="M4 17.5h16"/>' },
     "grip-vertical": { tags: ["drag", "handle", "reorder", "dots", "move"], body: '<circle data-fill cx="9" cy="6" r="1.3"/><circle data-fill cx="15" cy="6" r="1.3"/><circle data-fill cx="9" cy="12" r="1.3"/><circle data-fill cx="15" cy="12" r="1.3"/><circle data-fill cx="9" cy="18" r="1.3"/><circle data-fill cx="15" cy="18" r="1.3"/>' },
     "grip-horizontal": { tags: ["drag", "handle", "reorder", "dots", "resize"], body: '<circle data-fill cx="6" cy="9" r="1.3"/><circle data-fill cx="12" cy="9" r="1.3"/><circle data-fill cx="18" cy="9" r="1.3"/><circle data-fill cx="6" cy="15" r="1.3"/><circle data-fill cx="12" cy="15" r="1.3"/><circle data-fill cx="18" cy="15" r="1.3"/>' },
@@ -43,7 +43,7 @@ export default {
     "square-plus": { tags: ["add", "new", "create", "plus box"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/>' },
     "square-minus": { tags: ["remove", "collapse", "minus box", "indeterminate"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12h8"/>' },
     "square-check": { tags: ["checkbox", "checked", "done", "task", "selected"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/>' },
-    "check-check": { tags: ["read", "seen", "delivered", "done all", "double check"], body: '<path d="m2.5 12.5 4.3 4.3L15.5 8"/><path d="m12 16 .8.8L21.5 8"/>' },
+    "check-check": { tags: ["read", "seen", "delivered", "done all", "double check"], body: '<path d="m2.5 12.5 4.3 4.3L16 7.5"/><path d="m11.5 15.2 1.6 1.6L21.5 7.5"/>' },
 
     // Keys
     "command": { tags: ["cmd", "mac", "shortcut", "keyboard", "key"], body: '<path d="M9 6.5A2.5 2.5 0 1 0 6.5 9h11A2.5 2.5 0 1 0 15 6.5v11a2.5 2.5 0 1 0 2.5-2.5h-11A2.5 2.5 0 1 0 9 17.5z"/>' },
@@ -55,7 +55,7 @@ export default {
 
     // Pointer and hand
     "mouse-pointer": { tags: ["cursor", "select", "arrow", "pointer", "click"], body: '<path data-duo d="M5 4.5 18.5 10l-5.7 2.3-2.3 5.7z"/><path d="M5 4.5 18.5 10l-5.7 2.3-2.3 5.7z"/><path d="m12.8 12.3 6 6"/>' },
-    "mouse-pointer-click": { tags: ["click", "cursor", "select", "tap", "interact"], body: '<path data-duo d="M9 9l11 4.3-4.8 1.9-1.9 4.8z"/><path d="M9 9l11 4.3-4.8 1.9-1.9 4.8z"/><path d="M9 3.5v2M3.5 9h2M5.1 5.1l1.4 1.4M13 5l-1.4 1.4M5 13l1.4-1.4"/>' },
+    "mouse-pointer-click": { tags: ["click", "cursor", "select", "tap", "interact"], body: '<path data-duo d="M9 9l11 4.3-4.8 1.9-1.9 4.8z"/><path d="M9 9l11 4.3-4.8 1.9-1.9 4.8z"/><path d="M9 3.5V6M3.5 9H6M5.1 5.1l1.6 1.6"/>' },
     "hand": { tags: ["grab", "pan", "stop", "wave", "palm"], body: '<path data-duo d="M8 14V7a1.5 1.5 0 0 1 3 0V5.5a1.5 1.5 0 0 1 3 0V7a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v5c0 3.6-2.9 6.5-6.5 6.5h-1c-2.2 0-3.6-.9-4.9-2.6l-3.2-3.4a1.5 1.5 0 0 1 2.2-2z"/><path d="M8 14V7a1.5 1.5 0 0 1 3 0V5.5a1.5 1.5 0 0 1 3 0V7a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v5c0 3.6-2.9 6.5-6.5 6.5h-1c-2.2 0-3.6-.9-4.9-2.6l-3.2-3.4a1.5 1.5 0 0 1 2.2-2z"/><path d="M11 7v4.5M14 7v4.5M17 9v3"/>' },
 
     // Time and progress

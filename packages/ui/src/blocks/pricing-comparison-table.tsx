@@ -15,7 +15,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "comparison", "feature matrix", "table", "compare plans"],
   agent: "Place below pricing cards on /pricing. Edit PLANS and GROUPS; a cell is true (check), false (dash) or a string. The header sticks while scrolling.",
-  height: 1100,
+  height: 1400,
 } satisfies Meta
 
 type PlanId = "hobby" | "team" | "business" | "enterprise"

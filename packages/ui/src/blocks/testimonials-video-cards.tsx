@@ -14,7 +14,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonials", "video", "play button", "modal", "customer stories"],
   agent: "Use for video case studies. Edit VIDEOS; replace the player mockup inside the modal with your <video> or embed.",
-  height: 820,
+  height: 720,
 } satisfies Meta
 
 const VIDEOS = [

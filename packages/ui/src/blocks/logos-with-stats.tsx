@@ -37,7 +37,7 @@ export default function LogosWithStats() {
             ))}
           </dl>
         </div>
-        <ul className="divide-y border-y">
+        <ul className="divide-y self-start border-y">
           {CUSTOMERS.map((c, i) => (
             <li key={c.logo}>
               <a href="#" className="group grid grid-cols-[1fr_auto] items-center gap-4 py-6 sm:grid-cols-[1.1fr_1fr_auto] sm:gap-8">

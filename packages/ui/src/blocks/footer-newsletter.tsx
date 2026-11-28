@@ -15,7 +15,7 @@ export const meta = {
   category: "Marketing",
   tags: ["footer", "newsletter", "subscribe", "email", "links"],
   agent: "Use on content-heavy or e-commerce sites. Replace the onSubmit handler with your ESP call; edit COLUMNS.",
-  height: 460,
+  height: 430,
 } satisfies Meta
 
 const COLUMNS = [

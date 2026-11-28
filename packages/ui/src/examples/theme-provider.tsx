@@ -84,7 +84,7 @@ function Controls() {
 export default function Example() {
   return (
     <div className="w-full max-w-md overflow-hidden rounded-2xl border shadow-lg">
-      <ThemeProvider scoped modeStorageKey="senova-demo-mode" themeStorageKey="senova-demo-theme" defaultMode="light">
+      <ThemeProvider scoped modeStorageKey="senova-demo-mode" themeStorageKey="senova-demo-theme" defaultMode="system">
         <Controls />
       </ThemeProvider>
     </div>

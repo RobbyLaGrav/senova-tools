@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["faq", "two column", "grid", "questions", "open"],
   agent: "Use when answers are short and should be scannable without clicking. Edit FAQS (even count looks best).",
-  height: 760,
+  height: 710,
 } satisfies Meta
 
 const FAQS = [

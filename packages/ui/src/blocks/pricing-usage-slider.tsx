@@ -15,7 +15,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "usage based", "slider", "calculator", "metered", "api"],
   agent: "Use for metered/usage-based products. Edit STEPS (volumes the slider snaps to) and TIERS (graduated per-1k rates); priceFor() does the maths.",
-  height: 760,
+  height: 690,
 } satisfies Meta
 
 const STEPS = [10_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 2_500_000, 5_000_000, 10_000_000]

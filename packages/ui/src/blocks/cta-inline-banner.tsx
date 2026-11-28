@@ -12,7 +12,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "banner", "inline", "migration", "dismissible", "promo"],
   agent: "Drop between content sections or inside docs/blog pages. Edit the copy and SOURCES. Dismissal is local state; persist it if needed.",
-  height: 380,
+  height: 410,
 } satisfies Meta
 
 const SOURCES = ["Jira", "Asana", "Trello"]

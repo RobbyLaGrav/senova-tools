@@ -55,7 +55,7 @@ export function MediaSlider({ value, max, onChange, onChangeEnd, label, buffered
             </div>
             <SliderThumb
               aria-valuetext={valueText}
-              className="top-1/2 size-3.5 rounded-full bg-white shadow-md outline-none ring-black/20 transition-transform data-[dragging]:scale-125 data-[focus-visible]:ring-4 data-[focus-visible]:ring-white/50 scale-0 group-data-[hovered]/slider:scale-100 data-[focus-visible]:scale-100 data-[dragging]:scale-125"
+              className="top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-white shadow-md outline-none ring-black/20 transition-transform data-[dragging]:scale-125 data-[focus-visible]:ring-4 data-[focus-visible]:ring-white/50 scale-0 group-data-[hovered]/slider:scale-100 data-[focus-visible]:scale-100"
             />
           </>
         )}

@@ -13,7 +13,7 @@ export const meta = {
   category: "Marketing",
   tags: ["faq", "contact", "support", "accordion", "help"],
   agent: "Use at the bottom of product or pricing pages. Edit FAQS and TEAM; wire the chat/email buttons to your support tool.",
-  height: 760,
+  height: 810,
 } satisfies Meta
 
 const FAQS = [

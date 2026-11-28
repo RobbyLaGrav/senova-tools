@@ -13,7 +13,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonials", "metrics", "case study", "results", "tabs", "roi"],
   agent: "Use on B2B landing pages to prove ROI. Edit STORIES (quote + 3 metrics each). Tabs are React Aria (arrow-key navigation).",
-  height: 700,
+  height: 730,
 } satisfies Meta
 
 const STORIES = [

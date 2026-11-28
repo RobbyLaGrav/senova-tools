@@ -15,7 +15,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "plans", "billing toggle", "tiers", "saas"],
   agent: "Use on a /pricing page for SaaS with 3 plans. Edit PLANS (monthly price; yearly is derived from YEARLY_DISCOUNT) and wire each CTA's onPress.",
-  height: 860,
+  height: 1180,
 } satisfies Meta
 
 type Billing = "monthly" | "yearly"

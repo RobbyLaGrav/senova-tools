@@ -14,7 +14,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonials", "masonry", "wall of love", "reviews", "columns"],
   agent: "Use on a landing page or /customers page. Edit WALL; wrap phrases in **double asterisks** to highlight them. Show more expands the clipped wall.",
-  height: 980,
+  height: 1070,
 } satisfies Meta
 
 const WALL = [

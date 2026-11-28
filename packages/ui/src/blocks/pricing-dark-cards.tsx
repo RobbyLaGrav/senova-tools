@@ -11,7 +11,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "dark", "gpu", "infrastructure", "developer", "glow"],
   agent: "Use for developer/infra products with per-hour or per-unit pricing. Always dark (forces the .dark token scope). Edit GPUS.",
-  height: 820,
+  height: 940,
 } satisfies Meta
 
 const GPUS = [

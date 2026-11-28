@@ -16,7 +16,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "newsletter", "email", "subscribe", "form"],
   agent: "Use on blogs and content sites. Replace onSubmit with your ESP call (ConvertKit, Resend, Beehiiv). Edit ISSUES for the preview cards.",
-  height: 600,
+  height: 620,
 } satisfies Meta
 
 const ISSUES = [

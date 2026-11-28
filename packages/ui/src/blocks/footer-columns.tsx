@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["footer", "columns", "links", "sitemap", "status"],
   agent: "Default footer for marketing sites. Edit COLUMNS, SOCIALS and the status pill (link it to your status page).",
-  height: 440,
+  height: 430,
 } satisfies Meta
 
 const COLUMNS = [

@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Senova Systems LLC and contributors
+import { ColorSwatch } from "@/components/ui/color-swatch"
+import type { Meta } from "@/lib/meta"
+
+export const meta = {
+  title: "Color Swatch",
+  description: "A colour preview with alpha checkerboard, five sizes, three shapes and a spoken colour name.",
+  category: "Pickers",
+  tags: ["color", "swatch", "palette", "preview", "chip"],
+  agent: "Use to display a colour (palettes, tokens, product variants). Props: color (string or Color), size xs-xl, shape circle|square|rounded, colorName for a custom spoken name. To let users pick one use ColorSwatchPicker.",
+} satisfies Meta
+
+const PALETTE = [
+  { name: "Ember", scale: ["#fff1eb", "#ffd3c0", "#ffa585", "#f9734a", "#e2522a", "#b83d1d", "#8a2f18"] },
+  { name: "Lagoon", scale: ["#e9f7fb", "#c4ebf4", "#8dd7ea", "#4dbbd9", "#2299bd", "#1b7899", "#195e77"] },
+  { name: "Moss", scale: ["#eef7ec", "#d3ecce", "#a9d9a0", "#76c06a", "#52a246", "#3f8136", "#33652e"] },
+]
+
+export default function Example() {
+  return (
+    <div className="flex flex-col items-center gap-8">
+      <div className="flex flex-col gap-3">
+        {PALETTE.map((p) => (
+          <div key={p.name} className="flex items-center gap-4">
+            <span className="w-14 text-sm font-medium">{p.name}</span>
+            <div className="flex gap-1.5">
+              {p.scale.map((c, i) => (
+                <div key={c} className="flex flex-col items-center gap-1">
+                  <ColorSwatch color={c} size="lg" />
+                  <span className="font-mono text-[10px] text-muted-foreground">{(i + 1) * 100}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-end gap-4">
+        <ColorSwatch color="#6d5dfc" size="xs" shape="circle" />
+        <ColorSwatch color="#6d5dfc" size="sm" shape="circle" />
+        <ColorSwatch color="#6d5dfc" size="md" shape="circle" />
+        <ColorSwatch color="#6d5dfc" size="lg" shape="square" />
+        <ColorSwatch color="rgba(109, 93, 252, 0.45)" size="xl" colorName="Iris at 45% opacity" />
+        <ColorSwatch color="hsla(150, 70%, 45%, 0.2)" size="xl" shape="circle" />
+      </div>
+    </div>
+  )
+}

@@ -2,10 +2,12 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Button as AriaButton, DropZone, FileTrigger, ProgressBar, Text, isFileDropItem, type DropEvent } from "react-aria-components"
+import { Button as AriaButton, DropZone, FileTrigger, ProgressBar, Text, isFileDropItem, type DropZoneProps } from "react-aria-components"
 import { AlertCircle, CheckCircle2, File as FileIcon, FileArchive, FileImage, FileSpreadsheet, FileText, FileVideo, UploadCloud, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
+
+type DropEvent = Parameters<NonNullable<DropZoneProps["onDrop"]>>[0]
 
 export interface UploadItem {
   id: string

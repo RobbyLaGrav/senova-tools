@@ -2,11 +2,13 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Button as AriaButton, DropZone, FileTrigger, isFileDropItem, type DropEvent } from "react-aria-components"
+import { Button as AriaButton, DropZone, FileTrigger, isFileDropItem, type DropZoneProps } from "react-aria-components"
 import { Camera, Trash2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { colorFor, initials } from "@/components/ui/avatar"
+
+type DropEvent = Parameters<NonNullable<DropZoneProps["onDrop"]>>[0]
 
 const sizes = { sm: "size-14 text-base", md: "size-20 text-xl", lg: "size-28 text-3xl" }
 

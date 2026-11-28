@@ -16,7 +16,7 @@ export const meta = {
   category: "Marketing",
   tags: ["footer", "dark", "language", "theme switcher", "developer", "links"],
   agent: "Use on developer/infra sites. Always dark (scoped .dark tokens, including the picker popover). Wire LANGUAGES and the theme switch to your i18n/theme state.",
-  height: 480,
+  height: 380,
 } satisfies Meta
 
 const COLUMNS = [

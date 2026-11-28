@@ -14,7 +14,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "credits", "packs", "prepaid", "ai", "top up"],
   agent: "Use for pay-as-you-go/credit products (AI generation, SMS). Edit PACKS and COSTS. Selection is a React Aria RadioGroup; wire the checkout button.",
-  height: 780,
+  height: 960,
 } satisfies Meta
 
 const PACKS = [

@@ -33,7 +33,7 @@ export function RatingDisplay({ value, max = 5, size = "md", showValue, classNam
           const fill = Math.max(0, Math.min(1, value - i))
           return (
             <span key={i} className="relative inline-flex" aria-hidden>
-              <Star className={cn(starSize[size], "fill-muted text-muted")} strokeWidth={1.5} />
+              <Star className={cn(starSize[size], "fill-muted-foreground/20 text-transparent")} strokeWidth={1.5} />
               <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
                 <Star className={cn(starSize[size], "fill-warning text-warning")} strokeWidth={1.5} />
               </span>
@@ -80,7 +80,7 @@ export function Rating({ value, defaultValue, onChange, max = 5, size = "md", la
                 <RadioButton
                   aria-label={labels?.[i] ? `${n} star${n > 1 ? "s" : ""}, ${labels[i]}` : `${n} star${n > 1 ? "s" : ""}`}
                   onHoverStart={() => setHover(n)}
-                  className="group/star cursor-default rounded-md p-0.5 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring data-[disabled]:opacity-50"
+                  className="group/star flex cursor-default rounded-md p-0.5 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring data-[disabled]:opacity-50"
                 >
                   <Star
                     aria-hidden

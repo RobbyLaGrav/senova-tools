@@ -25,7 +25,7 @@ export default function Example() {
   const [key, setKey] = React.useState(0)
   React.useEffect(() => {
     setSrc(undefined)
-    const id = window.setTimeout(() => setSrc(scene(205, "Lake Tekapo")), 1400)
+    const id = window.setTimeout(() => setSrc(scene(205, "Lake Tekapo")), 1100)
     return () => window.clearTimeout(id)
   }, [key])
   return (

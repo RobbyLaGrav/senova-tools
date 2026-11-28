@@ -12,7 +12,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "split", "mockup", "product", "screenshot", "kanban"],
   agent: "Use as a closing CTA that shows the product. Edit copy and COLUMNS (the mockup data). The mockup is pure CSS, no images.",
-  height: 620,
+  height: 720,
 } satisfies Meta
 
 const COLUMNS = [

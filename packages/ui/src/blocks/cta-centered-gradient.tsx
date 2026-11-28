@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "call to action", "gradient", "centered", "signup"],
   agent: "Use as the closing section of a landing page. Edit the heading, copy and the two LinkButton hrefs. Gradient follows the theme's brand-from/brand-to.",
-  height: 560,
+  height: 770,
 } satisfies Meta
 
 export default function CtaCenteredGradient() {

@@ -7,7 +7,7 @@ import { useInView } from "@/hooks/use-in-view"
 import { cn } from "@/lib/utils"
 
 export const highlightVariants = cva(
-  "rounded-[0.2em] bg-transparent bg-no-repeat px-[0.12em] text-inherit transition-[background-size] ease-out-expo",
+  "-mx-[0.1em] rounded-[0.2em] bg-transparent bg-no-repeat px-[0.1em] text-inherit transition-[background-size] ease-out-expo",
   {
     variants: {
       color: {

@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "two cards", "developers", "sales", "demo", "docs"],
   agent: "Use when the page serves two audiences (builders vs buyers). Edit each card's copy, SNIPPET and SLOTS; wire the hrefs.",
-  height: 620,
+  height: 720,
 } satisfies Meta
 
 const SNIPPET = [

@@ -11,7 +11,7 @@ export const meta = {
   category: "Marketing",
   tags: ["footer", "sitemap", "mega footer", "many columns", "enterprise", "links"],
   agent: "Use on large product/company sites with many sections. Edit SITEMAP. On small screens each column becomes an accessible Disclosure.",
-  height: 640,
+  height: 450,
 } satisfies Meta
 
 const SITEMAP = [

@@ -11,7 +11,7 @@ export default {
     "maximize": { tags: ["fullscreen", "expand", "corners", "fit"], body: '<path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/>' },
     "minimize": { tags: ["exit fullscreen", "collapse", "corners", "reduce"], body: '<path d="M9 4v2.5A2.5 2.5 0 0 1 6.5 9H4M15 4v2.5A2.5 2.5 0 0 0 17.5 9H20M9 20v-2.5A2.5 2.5 0 0 0 6.5 15H4M15 20v-2.5a2.5 2.5 0 0 1 2.5-2.5H20"/>' },
     "expand": { tags: ["enlarge", "fullscreen", "grow", "scale"], body: '<path d="M15 4h5v5M20 4l-5 5"/><path d="M9 4H4v5M4 4l5 5"/><path d="M15 20h5v-5M20 20l-5-5"/><path d="M9 20H4v-5M4 20l5-5"/>' },
-    "shrink": { tags: ["reduce", "compress", "collapse", "scale"], body: '<path d="M14.5 5v4.5H19M14.5 9.5 20 4"/><path d="M9.5 5v4.5H5M9.5 9.5 4 4"/><path d="M14.5 19v-4.5H19M14.5 14.5 20 20"/><path d="M9.5 19v-4.5H5M9.5 14.5 4 20"/>' },
+    "shrink": { tags: ["reduce", "compress", "collapse", "scale"], body: '<path d="M14.5 6v3.5H18M14.5 9.5 20 4"/><path d="M9.5 6v3.5H6M9.5 9.5 4 4"/><path d="M14.5 18v-3.5H18M14.5 14.5 20 20"/><path d="M9.5 18v-3.5H6M9.5 14.5 4 20"/>' },
 
     // Page layouts
     "layout-dashboard": { tags: ["dashboard", "overview", "widgets", "panels", "home"], body: '<rect data-duo x="3.5" y="3.5" width="7" height="9" rx="2"/><rect data-duo x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/>' },
@@ -38,7 +38,7 @@ export default {
     "columns-3": { tags: ["columns", "three", "layout", "board"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17"/>' },
     "rows-2": { tags: ["rows", "split", "stack", "horizontal"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 12h17"/>' },
     "rows-3": { tags: ["rows", "three", "stack", "list"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9.2h17M3.5 14.8h17"/>' },
-    "kanban-square": { tags: ["kanban", "board", "tasks", "project", "columns"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 7.5v8M12 7.5V12M16 7.5v6"/>' },
+    "kanban-square": { tags: ["kanban", "board", "tasks", "project", "columns"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 7.5v9M12 7.5v5M16 7.5v7"/>' },
     "table-2": { tags: ["table", "spreadsheet", "data", "grid", "rows"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9.5h17M3.5 15h17M10 3.5v17"/>' },
     "layers": { tags: ["stack", "levels", "depth", "overlay", "arrange"], body: '<path data-duo d="M12 3.5 20.5 8 12 12.5 3.5 8z"/><path d="M12 3.5 20.5 8 12 12.5 3.5 8z"/><path d="M3.5 12 12 16.5 20.5 12"/><path d="M3.5 16 12 20.5 20.5 16"/>' },
     "list": { tags: ["bullets", "items", "unordered", "lines"], body: '<circle data-fill cx="4.8" cy="6" r="1.2"/><circle data-fill cx="4.8" cy="12" r="1.2"/><circle data-fill cx="4.8" cy="18" r="1.2"/><path d="M9 6h11M9 12h11M9 18h11"/>' },

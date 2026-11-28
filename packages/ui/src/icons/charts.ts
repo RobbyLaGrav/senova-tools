@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Senova Systems LLC and contributors
+import type { IconSet } from "./types.ts"
+
+export default {
+  category: "Charts",
+  icons: {
+    "bar-chart": { tags: ["chart", "stats", "analytics", "graph", "metrics"], body: '<path d="M6 19.5v-5M12 19.5v-10M18 19.5V4.5"/>' },
+    "bar-chart-2": { tags: ["chart", "stats", "analytics", "graph", "levels"], body: '<path d="M6 19.5v-7M12 19.5V4.5M18 19.5v-10"/>' },
+    "bar-chart-3": { tags: ["chart", "report", "analytics", "dashboard", "graph"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path d="M9 16v-5M13.5 16V6M18 16V9.5"/>' },
+    "bar-chart-horizontal": { tags: ["horizontal bars", "ranking", "comparison", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path d="M8 7.5h6M8 11.5h11M8 15.5h3.5"/>' },
+    "chart-column": { tags: ["columns", "bars", "chart", "histogram"], body: '<rect data-duo x="3.5" y="12" width="3.5" height="8" rx="1.25"/><rect x="3.5" y="12" width="3.5" height="8" rx="1.25"/><rect data-duo x="10.25" y="4.5" width="3.5" height="15.5" rx="1.25"/><rect x="10.25" y="4.5" width="3.5" height="15.5" rx="1.25"/><rect data-duo x="17" y="8.5" width="3.5" height="11.5" rx="1.25"/><rect x="17" y="8.5" width="3.5" height="11.5" rx="1.25"/>' },
+    "chart-column-stacked": { tags: ["stacked bars", "segments", "composition", "chart"], body: '<rect data-duo x="4.5" y="9" width="6" height="11.5" rx="2"/><rect x="4.5" y="9" width="6" height="11.5" rx="2"/><rect data-duo x="13.5" y="3.5" width="6" height="17" rx="2"/><rect x="13.5" y="3.5" width="6" height="17" rx="2"/><path d="M4.5 14.5h6M13.5 11h6"/>' },
+    "chart-column-increasing": { tags: ["growth", "increase", "rising", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path d="M9 16v-3M13.5 16V9.5M18 16V6"/>' },
+    "chart-column-decreasing": { tags: ["decline", "decrease", "falling", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path d="M9 16V6M13.5 16V9.5M18 16v-3"/>' },
+    "line-chart": { tags: ["chart", "trend", "graph", "analytics", "time series"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path d="m7.5 14 3.5-4.5 3 3 5.5-6.5"/>' },
+    "chart-spline": { tags: ["curve", "smooth line", "trend", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path d="M7.5 15.5C9.5 9 11.5 9 13 12.5s3.5 3 6.5-5.5"/>' },
+    "area-chart": { tags: ["area", "volume", "trend", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><path data-duo d="M7.5 16.5V13l3.5-4 3 3 5-5v9.5z"/><path d="M7.5 16.5V13l3.5-4 3 3 5-5v9.5z"/>' },
+    "scatter-chart": { tags: ["scatter plot", "correlation", "dots", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><circle data-fill cx="9" cy="14.5" r="1.3"/><circle data-fill cx="11.5" cy="9" r="1.3"/><circle data-fill cx="15" cy="12.5" r="1.3"/><circle data-fill cx="18" cy="6.5" r="1.3"/>' },
+    "bubble-chart": { tags: ["bubbles", "scatter", "weight", "chart"], body: '<path d="M4 4v14.5A1.5 1.5 0 0 0 5.5 20H20"/><circle data-duo cx="10" cy="12.75" r="2"/><circle cx="10" cy="12.75" r="2"/><circle data-duo cx="16" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="16.75" cy="15" r="1.25"/>' },
+    "pie-chart": { tags: ["pie", "share", "proportion", "breakdown", "chart"], body: '<path data-duo d="M11 5a8 8 0 1 0 8 8h-8z"/><path d="M11 5a8 8 0 1 0 8 8h-8z"/><path d="M12.5 3.5a8 8 0 0 1 8 8h-8z"/>' },
+    "donut-chart": { tags: ["donut", "ring chart", "proportion", "breakdown"], body: '<path data-duo d="M12 3.5a8.5 8.5 0 0 1 7.36 12.75L15.46 14A4 4 0 0 0 12 8z"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5V8M15.46 14l3.9 2.25M8.54 14l-3.9 2.25"/>' },
+    "radar-chart": { tags: ["spider chart", "skills", "polygon", "comparison"], body: '<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/><path data-duo d="M12 8l3.8 3-1.5 5-4.8-.5-1.5-4z"/><path d="M12 8l3.8 3-1.5 5-4.8-.5-1.5-4z"/>' },
+    "candlestick-chart": { tags: ["stocks", "trading", "market", "finance", "ohlc"], body: '<rect data-duo x="5" y="8" width="4" height="8" rx="1.25"/><rect x="5" y="8" width="4" height="8" rx="1.25"/><rect data-duo x="15" y="6" width="4" height="9" rx="1.25"/><rect x="15" y="6" width="4" height="9" rx="1.25"/><path d="M7 4.5V8M7 16v3.5M17 3.5V6M17 15v5"/>' },
+    "gauge": { tags: ["speedometer", "meter", "performance", "kpi", "dial"], body: '<path d="M4.64 18.25A8.5 8.5 0 1 1 19.36 18.25"/><path d="M12 14l3.5-4"/><circle data-fill cx="12" cy="14" r="1.6"/>' },
+    "activity": { tags: ["pulse", "heartbeat", "health", "monitor", "live"], body: '<path d="M3 12h3.5L9 5.5l4.5 13L16 12h5"/>' },
+    "trending-up": { tags: ["growth", "increase", "rising", "gain", "uptrend"], body: '<path d="M3.5 17.5 9 12l3.5 3.5L20 8M15 8h5v5"/>' },
+    "trending-down": { tags: ["decline", "decrease", "falling", "loss", "downtrend"], body: '<path d="M3.5 6.5 9 12l3.5-3.5L20 16M15 16h5v-5"/>' },
+    "presentation": { tags: ["slides", "deck", "meeting", "pitch", "whiteboard"], body: '<rect data-duo x="3.5" y="4" width="17" height="11.5" rx="2.5"/><rect x="3.5" y="4" width="17" height="11.5" rx="2.5"/><path d="m7.5 12 3-3 2.5 2 3.5-3.5"/><path d="M12 15.5V18M8.5 20.5l3.5-2.5 3.5 2.5"/>' },
+    "table": { tags: ["grid", "data", "rows", "spreadsheet", "records"], body: '<rect data-duo x="3.5" y="4" width="17" height="16" rx="2.5"/><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.75h17M10 9.5V20"/>' },
+    "table-columns": { tags: ["columns", "layout", "grid", "fields"], body: '<rect data-duo x="3.5" y="4" width="17" height="16" rx="2.5"/><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.25 4v16M14.75 4v16"/>' },
+    "table-rows": { tags: ["rows", "records", "list", "entries"], body: '<rect data-duo x="3.5" y="4" width="17" height="16" rx="2.5"/><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.25h17M3.5 14.75h17"/>' },
+    "sheet": { tags: ["spreadsheet", "cells", "grid", "excel", "csv"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9.17h17M3.5 14.83h17M9.17 3.5v17M14.83 3.5v17"/>' },
+    "kanban": { tags: ["board", "columns", "pipeline", "tasks", "agile"], body: '<rect data-duo x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8v6M12 8v3.5M16 8v8"/>' },
+    "gantt-chart": { tags: ["timeline", "schedule", "roadmap", "project plan"], body: '<path d="M3.5 3.5v17M7 7h7M11 12h9M8.5 17h6"/>' },
+    "funnel": { tags: ["filter", "conversion", "pipeline", "sales funnel"], body: '<path data-duo d="M3.5 5A1.5 1.5 0 0 1 5 3.5h14A1.5 1.5 0 0 1 20.5 5v.6a2 2 0 0 1-.6 1.4l-5.4 5.6V19l-5 2v-8.4L4.1 7a2 2 0 0 1-.6-1.4z"/><path d="M3.5 5A1.5 1.5 0 0 1 5 3.5h14A1.5 1.5 0 0 1 20.5 5v.6a2 2 0 0 1-.6 1.4l-5.4 5.6V19l-5 2v-8.4L4.1 7a2 2 0 0 1-.6-1.4z"/>' },
+    "sigma": { tags: ["sum", "total", "math", "aggregate"], body: '<path d="M17.5 6.5v-2h-11l6 7.5-6 7.5h11v-2"/>' },
+    "percent": { tags: ["percentage", "rate", "discount", "ratio"], body: '<path d="M18.5 5.5 5.5 18.5"/><circle data-duo cx="7.5" cy="7.5" r="2.25"/><circle cx="7.5" cy="7.5" r="2.25"/><circle data-duo cx="16.5" cy="16.5" r="2.25"/><circle cx="16.5" cy="16.5" r="2.25"/>' },
+    "calculator": { tags: ["math", "compute", "accounting", "numbers"], body: '<rect data-duo x="5" y="3" width="14" height="18" rx="2.5"/><rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx="1"/><path d="M9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01"/>' },
+  },
+} satisfies IconSet

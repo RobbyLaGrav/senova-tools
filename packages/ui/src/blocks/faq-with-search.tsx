@@ -14,7 +14,7 @@ export const meta = {
   category: "Marketing",
   tags: ["faq", "search", "filter", "help center", "accordion"],
   agent: "Use when you have 8+ questions. Edit FAQS (tag is shown as a badge). Filtering is client-side on question + answer text.",
-  height: 860,
+  height: 930,
 } satisfies Meta
 
 const FAQS = [

@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonial", "quote", "case study", "editorial", "portrait", "large"],
   agent: "Use for one flagship customer story. Edit QUOTE; the portrait is a CSS illustration with initials (swap for an <img> if you have one).",
-  height: 720,
+  height: 670,
 } satisfies Meta
 
 const QUOTE = {

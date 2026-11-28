@@ -44,11 +44,11 @@ export function DeviceFrame({ device = "phone", width, statusBar, screenClassNam
     const w = width ?? 640
     return (
       <div {...props} className={cn("relative mx-auto flex flex-col items-center", className)} style={{ width: w, maxWidth: "100%", ...style }}>
-        <div className="relative w-[84%] rounded-t-[clamp(10px,2.4cqw,20px)] border border-foreground/15 bg-foreground p-[1.6%] pb-[2.4%] shadow-xl ring-1 ring-black/5 [container-type:inline-size] dark:border-white/10 dark:bg-muted">
+        <div style={{ borderTopLeftRadius: w * 0.03, borderTopRightRadius: w * 0.03 }} className="relative w-[84%] border border-foreground/15 bg-foreground p-[1.6%] pb-[2.4%] shadow-xl ring-1 ring-black/5 [container-type:inline-size] dark:border-white/10 dark:bg-muted">
           <span aria-hidden className="absolute left-1/2 top-[0.7%] size-[0.9%] min-h-1 min-w-1 -translate-x-1/2 rounded-full bg-background/25" />
           <div className={cn("relative aspect-[16/10] w-full overflow-hidden rounded-[3px] bg-background", screenClassName)}>{children}</div>
         </div>
-        <div aria-hidden className="relative h-[clamp(8px,2.2cqw,16px)] w-full rounded-b-[40%_100%] rounded-t-[2px] bg-gradient-to-b from-border to-muted-foreground/45 shadow-md dark:from-muted-foreground/40 dark:to-muted">
+        <div aria-hidden style={{ height: Math.max(8, w * 0.024) }} className="relative w-full rounded-b-[40%_100%] rounded-t-[2px] bg-gradient-to-b from-border to-muted-foreground/45 shadow-md dark:from-muted-foreground/40 dark:to-muted">
           <span className="absolute left-1/2 top-0 h-[45%] w-[16%] -translate-x-1/2 rounded-b-lg bg-foreground/15" />
         </div>
       </div>
@@ -61,10 +61,10 @@ export function DeviceFrame({ device = "phone", width, statusBar, screenClassNam
       {...props}
       className={cn(
         "relative mx-auto shrink-0 bg-foreground shadow-xl ring-1 ring-black/10 [container-type:inline-size] dark:bg-muted dark:ring-white/10",
-        isPhone ? "aspect-[9/19.5] rounded-[16cqw] p-[3.2%]" : "aspect-[3/4] rounded-[7cqw] p-[3.6%]",
+        isPhone ? "aspect-[9/19.5] p-[3.2%]" : "aspect-[3/4] p-[3.6%]",
         className,
       )}
-      style={{ width: w, maxWidth: "100%", ...style }}
+      style={{ width: w, maxWidth: "100%", borderRadius: w * (isPhone ? 0.16 : 0.07), ...style }}
     >
       {/* side buttons */}
       {isPhone ? (
@@ -74,7 +74,7 @@ export function DeviceFrame({ device = "phone", width, statusBar, screenClassNam
           <span aria-hidden className="absolute -right-[1.2%] top-[24%] h-[13%] w-[1.2%] rounded-r-sm bg-foreground/80 dark:bg-muted" />
         </>
       ) : null}
-      <div className={cn("relative size-full overflow-hidden bg-background [container-type:inline-size]", isPhone ? "rounded-[13cqw]" : "rounded-[4cqw]", screenClassName)}>
+      <div className={cn("relative size-full overflow-hidden bg-background [container-type:inline-size]", screenClassName)} style={{ borderRadius: w * (isPhone ? 0.125 : 0.04) }}>
         {isPhone ? <span aria-hidden className="absolute left-1/2 top-[1.6%] z-30 h-[3.4%] w-[32%] -translate-x-1/2 rounded-full bg-foreground dark:bg-background" /> : null}
         {(statusBar ?? isPhone) ? <StatusBar /> : null}
         {children}

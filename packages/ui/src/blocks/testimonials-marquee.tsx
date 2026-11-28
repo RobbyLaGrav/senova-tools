@@ -12,7 +12,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonials", "marquee", "scrolling", "carousel", "reviews", "animated"],
   agent: "Use as a lively social-proof strip. Edit ROW_A and ROW_B (6+ each so the loop is seamless). Animation pauses on hover and respects reduced motion.",
-  height: 640,
+  height: 740,
 } satisfies Meta
 
 type Review = { name: string; role: string; text: string }

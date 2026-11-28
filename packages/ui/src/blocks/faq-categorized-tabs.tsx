@@ -12,7 +12,7 @@ export const meta = {
   category: "Marketing",
   tags: ["faq", "tabs", "categories", "help center", "accordion", "ecommerce"],
   agent: "Use for larger FAQs on e-commerce/support pages. Edit CATEGORIES. Tabs become a horizontal scroller on small screens; both Tabs and Disclosure are React Aria.",
-  height: 760,
+  height: 750,
 } satisfies Meta
 
 const CATEGORIES: { id: string; label: string; icon: LucideIcon; items: { q: string; a: string }[] }[] = [

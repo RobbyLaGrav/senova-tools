@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "two plans", "free", "pro", "consumer"],
   agent: "Use when you sell exactly two plans (free + paid). Edit FREE and PRO; the pro card is inverted (bg-foreground) so it reads in both themes.",
-  height: 760,
+  height: 840,
 } satisfies Meta
 
 const FREE = {

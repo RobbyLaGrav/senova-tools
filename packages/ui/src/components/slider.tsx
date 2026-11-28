@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/field"
 
 /** Thumb styles shared by Slider and RangeSlider. */
 export const sliderThumbStyles = cn(
-  "top-1/2 size-5 -translate-y-1/2 rounded-full border-2 border-primary bg-background shadow-md outline-none",
+  "top-1/2 size-5 rounded-full border-2 border-primary bg-background shadow-md outline-none",
   "transition-[box-shadow,scale] duration-150",
   "data-[hovered]:ring-[6px] data-[hovered]:ring-primary/12 data-[dragging]:scale-110 data-[dragging]:ring-[8px] data-[dragging]:ring-primary/15",
   "data-[focus-visible]:ring-[6px] data-[focus-visible]:ring-ring/50",

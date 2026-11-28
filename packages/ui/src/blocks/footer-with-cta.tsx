@@ -11,7 +11,7 @@ export const meta = {
   category: "Marketing",
   tags: ["footer", "cta", "call to action", "overlap", "links"],
   agent: "Use as the last section of a landing page to combine the final CTA and footer. Edit the CTA copy and COLUMNS. The card overlaps via negative margin.",
-  height: 680,
+  height: 520,
 } satisfies Meta
 
 const COLUMNS = [

@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "minimal", "list", "editorial", "licenses", "serif"],
   agent: "Use for studios, type foundries and creative products that want a quiet, editorial price list. Edit LICENSES.",
-  height: 760,
+  height: 960,
 } satisfies Meta
 
 const LICENSES = [

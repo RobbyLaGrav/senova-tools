@@ -26,7 +26,7 @@ function Row({ items, reverse, duration }: { items: Chip[]; reverse?: boolean; d
   return (
     <div className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <ul className={cn("flex w-max animate-marquee gap-4 py-1 [--marquee-gap:1rem] group-hover:[animation-play-state:paused]", reverse && "[animation-direction:reverse]")} style={{ ["--marquee-duration" as string]: duration }}>
-        {[...items, ...items].map((c, i) => (
+        {[...items, ...items, ...items, ...items].map((c, i) => (
           <li key={i} aria-hidden={i >= items.length || undefined} className="flex shrink-0 items-center gap-3 rounded-full border bg-card py-2 pl-2 pr-5 shadow-xs">
             <span className="grid size-8 place-items-center rounded-full text-sm font-bold" style={{ background: `oklch(0.92 0.06 ${c.hue})`, color: `oklch(0.4 0.13 ${c.hue})` }}>{c.m}</span>
             <span className="font-semibold tracking-tight">{c.name}</span>
@@ -45,8 +45,8 @@ export default function LogosMarquee() {
         <p className="mt-2 text-sm text-muted-foreground">And sleep fine on Saturdays.</p>
       </div>
       <div className="grid gap-4">
-        <Row items={ROW_A} duration="42s" />
-        <Row items={ROW_B} duration="50s" reverse />
+        <Row items={ROW_A} duration="80s" />
+        <Row items={ROW_B} duration="96s" reverse />
       </div>
     </section>
   )

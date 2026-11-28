@@ -40,7 +40,7 @@ export default {
     "chevrons-up": { tags: ["top", "collapse all", "double", "priority"], body: '<path d="m6.5 18 5.5-5.5 5.5 5.5"/><path d="M6.5 11.5 12 6l5.5 5.5"/>' },
     "chevrons-down": { tags: ["bottom", "expand all", "double", "scroll"], body: '<path d="m6.5 6 5.5 5.5L17.5 6"/><path d="m6.5 12.5 5.5 5.5 5.5-5.5"/>' },
     "chevrons-up-down": { tags: ["select", "sort", "dropdown", "combobox", "expand"], body: '<path d="M7.5 9 12 4.5 16.5 9"/><path d="m7.5 15 4.5 4.5 4.5-4.5"/>' },
-    "chevrons-down-up": { tags: ["collapse", "fold", "compress", "vertical"], body: '<path d="M7.5 4.5 12 9l4.5-4.5"/><path d="M7.5 19.5 12 15l4.5 4.5"/>' },
+    "chevrons-down-up": { tags: ["collapse", "fold", "compress", "vertical"], body: '<path d="M7.5 4 12 8l4.5-4"/><path d="M7.5 20 12 16l4.5 4"/><path d="M5 12h14"/>' },
     "chevrons-left-right": { tags: ["horizontal", "code", "expand", "resize"], body: '<path d="M9 7.5 4.5 12 9 16.5"/><path d="m15 7.5 4.5 4.5-4.5 4.5"/>' },
     "chevron-first": { tags: ["first", "start", "beginning", "pagination"], body: '<path d="m16.5 6-6 6 6 6"/><path d="M7.5 6v12"/>' },
     "chevron-last": { tags: ["last", "end", "pagination"], body: '<path d="m7.5 6 6 6-6 6"/><path d="M16.5 6v12"/>' },
@@ -70,7 +70,7 @@ export default {
     "repeat-2": { tags: ["loop", "retweet", "repost", "cycle", "recur"], body: '<path d="M4 17v-7a3 3 0 0 1 3-3h10"/><path d="m14 4 3 3-3 3"/><path d="M20 7v7a3 3 0 0 1-3 3H7"/><path d="m10 20-3-3 3-3"/>' },
 
     // Flow
-    "split": { tags: ["fork", "branch", "diverge", "separate"], body: '<path d="M12 19v-7.5"/><path d="M12 11.5 6 5.5M12 11.5l6-6"/><path d="M6 10V5.5h4.5M13.5 5.5H18V10"/>' },
-    "merge": { tags: ["join", "combine", "converge", "unite"], body: '<path d="M12 5v7.5"/><path d="M8.5 8.5 12 5l3.5 3.5"/><path d="M12 12.5 6 18.5M12 12.5l6 6"/>' },
+    "split": { tags: ["fork", "branch", "diverge", "separate"], body: '<path d="M4 12h4.8a4 4 0 0 0 3.2-1.6l1.8-2.3A4 4 0 0 1 17 6.5h3M8.8 12a4 4 0 0 1 3.2 1.6l1.8 2.3a4 4 0 0 0 3.2 1.6h3"/><path d="m17 3.5 3 3-3 3M17 14.5l3 3-3 3"/>' },
+    "merge": { tags: ["join", "combine", "converge", "unite"], body: '<path d="M4 6.5h3a4 4 0 0 1 3.2 1.6l1.8 2.3a4 4 0 0 0 3.2 1.6H20M4 17.5h3a4 4 0 0 0 3.2-1.6l1.8-2.3a4 4 0 0 1 3.2-1.6"/><path d="m16.5 8.5 3.5 3.5-3.5 3.5"/>' },
   },
 } satisfies IconSet

@@ -13,7 +13,7 @@ export const meta = {
   category: "Marketing",
   tags: ["pricing", "faq", "accordion", "billing questions", "plans"],
   agent: "Use as a complete /pricing page section. Edit PLANS and FAQS. The accordion is a React Aria DisclosureGroup (keyboard accessible).",
-  height: 1080,
+  height: 1150,
 } satisfies Meta
 
 const PLANS = [

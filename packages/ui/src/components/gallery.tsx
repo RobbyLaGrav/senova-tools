@@ -80,16 +80,15 @@ export function Gallery({ items, columns = 3, layout = "grid", className, ...pro
         className="fixed inset-0 z-50 flex bg-black/90 backdrop-blur-sm data-[entering]:animate-fade-in data-[exiting]:animate-fade-out"
       >
         <Modal className="flex size-full outline-none data-[entering]:animate-zoom-in data-[exiting]:animate-zoom-out">
-          <Dialog
-            aria-label="Image viewer"
-            className="relative flex size-full flex-col outline-none"
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") go(1)
-              else if (e.key === "ArrowLeft") go(-1)
-            }}
-          >
+          <Dialog aria-label="Image viewer" className="relative size-full outline-none">
             {current ? (
-              <>
+              <div
+                className="flex size-full flex-col"
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") go(1)
+                  else if (e.key === "ArrowLeft") go(-1)
+                }}
+              >
                 <div className="flex items-center justify-between gap-4 p-4 text-white">
                   <Heading slot="title" className="truncate text-sm font-medium">
                     {current.caption ?? current.alt}
@@ -129,7 +128,7 @@ export function Gallery({ items, columns = 3, layout = "grid", className, ...pro
                     </AriaButton>
                   ))}
                 </div>
-              </>
+              </div>
             ) : null}
           </Dialog>
         </Modal>

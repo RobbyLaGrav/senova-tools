@@ -11,10 +11,10 @@ export interface SparklineProps extends Omit<React.ComponentProps<"span">, "chil
   dataKey?: string
   /** "line" (default), "area" or "bar". */
   type?: "line" | "area" | "bar"
-  /** CSS width in px. Default 120. Use className="w-full" to fill the parent. */
-  width?: number
-  /** Height in px. Default 32. */
-  height?: number
+  /** Width: px number or any CSS length ("100%" fills the parent). Default 120. */
+  width?: number | string
+  /** Height: px number or CSS length. Default 32. */
+  height?: number | string
   /** Any CSS colour or token var. "trend" picks success/destructive by first vs last value. Default chart-1. */
   color?: string | "trend"
   curve?: Curve

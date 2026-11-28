@@ -14,7 +14,7 @@ export const meta = {
   category: "Marketing",
   tags: ["testimonials", "carousel", "slider", "quotes", "prev next"],
   agent: "Use when you have 3-6 strong quotes and limited space. Edit SLIDES. Arrow keys work when the carousel has focus; announcements use aria-live.",
-  height: 640,
+  height: 630,
 } satisfies Meta
 
 const SLIDES = [

@@ -10,7 +10,7 @@ export const meta = {
   category: "Marketing",
   tags: ["cta", "app download", "mobile", "app store", "google play", "qr code", "phone"],
   agent: "Use on mobile-app landing pages. Replace the badge hrefs and the QR pattern (generated) with your real links/QR. Phone content is a CSS mockup.",
-  height: 680,
+  height: 740,
 } satisfies Meta
 
 /** Deterministic pseudo-QR pattern (decorative). Replace with a real QR SVG. */
