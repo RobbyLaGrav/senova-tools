@@ -6,7 +6,7 @@ import { Render, Code } from "@site/parts/preview"
 import { cn } from "@/lib/utils"
 
 const PRESETS: Record<string, { h: number; c: number; l: number }> = {
-  senova: { h: 33, c: 0.2, l: 0.63 }, ocean: { h: 250, c: 0.17, l: 0.58 }, forest: { h: 155, c: 0.13, l: 0.55 },
+  senova: { h: 18, c: 0.2, l: 0.54 }, ocean: { h: 250, c: 0.17, l: 0.58 }, forest: { h: 155, c: 0.13, l: 0.55 },
   violet: { h: 290, c: 0.22, l: 0.56 }, rose: { h: 5, c: 0.21, l: 0.6 }, amber: { h: 70, c: 0.16, l: 0.75 }, ink: { h: 60, c: 0.01, l: 0.22 },
 }
 const PREVIEW = ["button", "badge", "card", "text-field", "select", "switch", "slider", "checkbox", "tabs", "progress", "avatar", "segmented-control"]

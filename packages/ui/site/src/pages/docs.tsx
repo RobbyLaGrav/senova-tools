@@ -77,7 +77,7 @@ const CONTENT: Record<string, () => React.ReactNode> = {
   contributing: () => (
     <>
       <P>Components, examples and blocks follow one contract, documented in <a className="text-primary" href="https://github.com/RobbyLaGrav/senova-tools/blob/main/packages/ui/BUILDING.md">BUILDING.md</a>: where files go, the meta every example exports, allowed dependencies, tokens and the quality bar. Adding a file is all it takes to publish it on the site, in the registry and in llms.txt.</P>
-      <Code className="mt-4" code={"cd packages/ui\nnpm run dev            # docs site with every component\nnpm run smoke          # render everything in Chromium, report errors\nnode --test test/      # contract tests"} />
+      <Code className="mt-4" code={"cd packages/ui\nnpm run dev            # docs site with every component\nnpm run smoke          # render everything in Chromium, report errors\nnode --test test/registry.test.ts  # contract tests"} />
     </>
   ),
 }

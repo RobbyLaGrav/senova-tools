@@ -85,7 +85,7 @@ npm run dev                  # docs site: landing, components, blocks, templates
 npm run registry             # public/r/*.json, catalog.json, llms.txt, src/index.ts
 node scripts/build-icons.ts  # compile src/icons/*.ts into components/icons.tsx
 npm run smoke                # render every item in Chromium, report runtime errors
-node --test test/            # contract tests over every source file
+node --test test/registry.test.ts  # contract tests over every source file
 npm run build                # registry + static site in dist/site
 ```
 
