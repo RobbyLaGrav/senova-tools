@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
@@ -83,8 +83,8 @@ export default function HeroTerminal() {
 
         <div className="dark relative">
           <div aria-hidden className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-brand-from/30 to-chart-2/30 blur-2xl" />
-          <div className="overflow-hidden rounded-xl border bg-background text-foreground shadow-xl ring-1 ring-white/5">
-            <div className="flex items-center gap-2 border-b px-4 py-3">
+          <div className="overflow-hidden rounded-xl border border-border bg-background text-foreground shadow-xl ring-1 ring-white/5">
+            <div className="flex items-center gap-2 border-b border-border px-4 py-3">
               <span className="size-3 rounded-full bg-[#ff5f57]" /><span className="size-3 rounded-full bg-[#febc2e]" /><span className="size-3 rounded-full bg-[#28c840]" />
               <span className="mx-auto font-mono text-xs text-muted-foreground">~/acme-web — zsh</span>
             </div>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { ArrowRight } from "lucide-react"
 import { LinkButton } from "@/components/ui/button"
@@ -36,17 +36,18 @@ function MeridianLogo() {
 
 export default function TestimonialsSingleLarge() {
   return (
-    <section className="bg-background py-20 sm:py-28">
+    <section className="overflow-hidden bg-background py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[22rem_1fr] lg:gap-20">
         <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden className="absolute -inset-4 -z-0 rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-from/25 to-brand-to/25" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-[oklch(0.82_0.08_40)] to-[oklch(0.55_0.14_20)] shadow-xl">
-            <div aria-hidden className="absolute left-1/2 top-[22%] size-36 -translate-x-1/2 rounded-full bg-[oklch(0.42_0.08_40)]" />
-            <div aria-hidden className="absolute -bottom-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[oklch(0.3_0.05_260)]" />
-            <div aria-hidden className="absolute left-1/2 top-[19%] h-20 w-40 -translate-x-1/2 rounded-t-full bg-[oklch(0.2_0.02_40)]" />
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-black/30 p-4 text-white backdrop-blur-md">
+          <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-from to-brand-to shadow-xl">
+            <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-64 rounded-full border-[28px] border-white/10" />
+            <div aria-hidden className="absolute -bottom-24 -left-10 -z-10 size-72 rounded-full bg-black/15 blur-2xl" />
+            <div aria-hidden className="absolute inset-0 -z-10 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]" />
+            <span aria-hidden className="absolute left-7 top-5 font-display text-[9rem] leading-none text-white/95">{QUOTE.initials}</span>
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-white/15 p-4 text-white">
               <p className="text-3xl font-semibold tracking-tight">{QUOTE.stat}</p>
-              <p className="text-sm text-white/80">{QUOTE.statLabel}</p>
+              <p className="text-sm text-white/85">{QUOTE.statLabel}</p>
             </div>
             <span className="sr-only">Portrait of {QUOTE.name}</span>
           </div>

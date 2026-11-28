@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
@@ -61,9 +61,10 @@ export default function TestimonialsCarousel() {
                 aria-hidden={i !== index}
                 className={cn("relative grid w-full shrink-0 gap-8 bg-gradient-to-br to-transparent p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-end", sl.hue)}
               >
-                <blockquote className="text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl">"{sl.quote}"</blockquote>
+                <span aria-hidden className="pointer-events-none absolute left-5 top-0 font-display text-[9rem] leading-none text-primary/15 sm:left-8">“</span>
+                <blockquote className="relative pt-6 text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl">{sl.quote}</blockquote>
                 <figcaption className="flex items-center gap-4 md:flex-col md:items-end md:text-right">
-                  <Avatar name={sl.name} size="xl" className="ring-4 ring-background" />
+                  <Avatar name={sl.name} size="xl" className="rounded-full ring-4 ring-background" />
                   <div>
                     <p className="font-semibold">{sl.name}</p>
                     <p className="text-sm text-muted-foreground">{sl.role}</p>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { ArrowRight, Building2, Check, Globe, Lock, Headset } from "lucide-react"
 import { Button } from "@/components/ui/button"

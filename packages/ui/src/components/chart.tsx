@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
@@ -272,7 +272,7 @@ export function barPath(x: number, y: number, w: number, h: number, r: number, e
 }
 
 /** SVG arc segment (donut slice) from angle a0 to a1 in radians, 0 at 12 o'clock, clockwise. */
-export function arcPath(cx: number, cy: number, r0: number, r1: number, a0: number, a1: number) {
+export function arcPath(cx: number, cy: number, r0: number, r1: number, a0: number, a1: number): string {
   const span = a1 - a0
   if (span <= 0) return ""
   if (span >= Math.PI * 2 - 1e-6) {

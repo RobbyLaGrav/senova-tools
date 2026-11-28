@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Senova Systems LLC and contributors
+import * as React from "react"
+import { ArrowUpRight, Bell, Building2, ChevronsUpDown, CircleDollarSign, Contact, LayoutDashboard, LineChart, Plus, Settings, Sparkles } from "lucide-react"
+import { AppShell, AppShellSearch } from "@/components/ui/app-shell"
+import {
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar"
+import { Breadcrumbs } from "@/components/ui/breadcrumbs"
+import { Button } from "@/components/ui/button"
+import { Avatar } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import type { Meta } from "@/lib/meta"
+
+export const meta = {
+  title: "App Shell",
+  description: "Opinionated application layout: inset sidebar, sticky header with breadcrumbs, search and actions, and a scrollable main area.",
+  category: "Layout",
+  tags: ["layout", "app", "shell", "dashboard", "sidebar", "header", "scaffold"],
+  agent: "Use as the root of any app page (CRM, dashboard, settings). Slots: `sidebar` (SidebarHeader/SidebarContent/SidebarFooter from sidebar), `breadcrumbs`, `search` (AppShellSearch with onPress), `actions`, children = page. `sidebarProps` sets variant/collapsible; `defaultOpen`/`onOpenChange` persist state; pass a height class via className when embedding (default h-svh). Build from Sidebar primitives directly for unusual layouts.",
+} satisfies Meta
+
+const NAV = [
+  { label: "Overview", icon: <LayoutDashboard /> },
+  { label: "Pipeline", icon: <CircleDollarSign />, badge: 8 },
+  { label: "Companies", icon: <Building2 /> },
+  { label: "Contacts", icon: <Contact /> },
+  { label: "Reports", icon: <LineChart /> },
+]
+
+const DEALS = [
+  { company: "Northwind Traders", owner: "Priya Raman", stage: "Negotiation", value: "$48,000", tone: "warning" as const },
+  { company: "Lumen Health", owner: "Theo Lindqvist", stage: "Proposal", value: "$22,500", tone: "info" as const },
+  { company: "Fieldnote", owner: "Maya Okafor", stage: "Won", value: "$61,200", tone: "success" as const },
+  { company: "Orbit Logistics", owner: "Daniel Cho", stage: "Discovery", value: "$15,000", tone: "secondary" as const },
+]
+
+export default function Example() {
+  const [active, setActive] = React.useState("Pipeline")
+  return (
+    <div className="w-full max-w-5xl overflow-hidden rounded-xl border shadow-sm">
+      <AppShell
+        className="h-[600px]"
+        sidebar={
+          <>
+            <SidebarHeader>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton size="lg" tooltip="Acme Sales">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">A</span>
+                    <span className="grid flex-1 leading-tight">
+                      <span className="truncate font-semibold text-sidebar-foreground">Acme Sales</span>
+                      <span className="truncate text-xs text-sidebar-foreground/60">Pro plan</span>
+                    </span>
+                    <ChevronsUpDown className="size-4 text-sidebar-foreground/50" />
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupLabel>CRM</SidebarGroupLabel>
+                <SidebarMenu>
+                  {NAV.map((n) => (
+                    <SidebarMenuItem key={n.label}>
+                      <SidebarMenuButton icon={n.icon} badge={n.badge} isActive={active === n.label} onPress={() => setActive(n.label)}>
+                        {n.label}
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroup>
+              <SidebarGroup>
+                <SidebarGroupLabel>Account</SidebarGroupLabel>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton icon={<Settings />} isActive={active === "Settings"} onPress={() => setActive("Settings")}>Settings</SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroup>
+            </SidebarContent>
+            <SidebarFooter>
+              <div className="rounded-xl border border-sidebar-border bg-background p-3 text-xs group-data-[collapsible=icon]/sidebar:hidden">
+                <div className="flex items-center gap-1.5 font-medium text-sidebar-foreground"><Sparkles className="size-3.5 text-primary" /> Forecasting is here</div>
+                <p className="mt-1 text-sidebar-foreground/60">Predict quarter-end revenue from your live pipeline.</p>
+              </div>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton size="lg" tooltip="Jordan Reyes">
+                    <Avatar name="Jordan Reyes" size="sm" status="online" />
+                    <span className="grid flex-1 leading-tight">
+                      <span className="truncate font-medium text-sidebar-foreground">Jordan Reyes</span>
+                      <span className="truncate text-xs text-sidebar-foreground/60">Account executive</span>
+                    </span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarFooter>
+          </>
+        }
+        breadcrumbs={<Breadcrumbs items={[{ label: "Acme Sales", href: "#acme" }, { label: active }]} />}
+        search={<AppShellSearch placeholder="Search deals, people…" onPress={() => {}} />}
+        actions={
+          <>
+            <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell /></Button>
+            <Button size="sm" className="hidden sm:inline-flex"><Plus /> New deal</Button>
+          </>
+        }
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">{active}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Q4 · 37 open deals worth $1.2M</p>
+          </div>
+          <Badge variant="soft">Forecast $864k</Badge>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            ["Win rate", "32.4%", "+2.1 pts"],
+            ["Avg. deal size", "$31.8k", "+$1.2k"],
+            ["Sales cycle", "41 days", "−3 days"],
+          ].map(([k, v, d]) => (
+            <div key={k} className="rounded-xl border bg-card p-4">
+              <div className="text-xs text-muted-foreground">{k}</div>
+              <div className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{v}</div>
+              <div className="mt-1 flex items-center gap-1 text-xs text-success"><ArrowUpRight className="size-3" />{d}</div>
+            </div>
+          ))}
+        </div>
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <div className="border-b px-4 py-3 text-sm font-medium">Deals closing this month</div>
+          {DEALS.map((d) => (
+            <div key={d.company} className="flex items-center gap-3 border-b px-4 py-3 text-sm last:border-0">
+              <Avatar name={d.company} size="sm" shape="square" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-medium">{d.company}</div>
+                <div className="truncate text-xs text-muted-foreground">{d.owner}</div>
+              </div>
+              <Badge variant={d.tone} className="hidden sm:inline-flex">{d.stage}</Badge>
+              <div className="w-20 text-right font-medium tabular-nums">{d.value}</div>
+            </div>
+          ))}
+        </div>
+      </AppShell>
+    </div>
+  )
+}

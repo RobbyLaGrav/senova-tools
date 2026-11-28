@@ -1,9 +1,8 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
 import { ToggleButton, type ToggleButtonProps } from "react-aria-components"
-import { useControlledState } from "react-stately"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Heart } from "lucide-react"
 import { cn, formatCompact } from "@/lib/utils"
@@ -48,7 +47,9 @@ const PARTICLES = 8
  * Control with `isSelected` / `onChange`; pass `count` as likes from others (the user's own like is added on top).
  */
 export function LikeButton({ count, hideCount, variant, size, className, isSelected, defaultSelected = false, onChange, "aria-label": ariaLabel = "Like", ...props }: LikeButtonProps) {
-  const [liked, setLiked] = useControlledState(isSelected, defaultSelected, onChange)
+  const [uncontrolled, setUncontrolled] = React.useState(defaultSelected)
+  const liked = isSelected ?? uncontrolled
+  const setLiked = (v: boolean) => { if (isSelected === undefined) setUncontrolled(v); onChange?.(v) }
   const heartRef = React.useRef<HTMLSpanElement>(null)
   const burstRef = React.useRef<HTMLSpanElement>(null)
   const [dir, setDir] = React.useState<"up" | "down">("up")

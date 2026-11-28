@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
@@ -46,13 +46,11 @@ export default function HeroLogoMarquee() {
       <div className="mt-20">
         <p className="mb-6 text-center text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Answering 9 million customers a month for</p>
         <div className="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          {[0, 1].map((dup) => (
-            <ul key={dup} aria-hidden={dup === 1} className="flex shrink-0 animate-marquee items-center gap-14 pr-14 [--marquee-duration:36s] [--marquee-gap:0px] group-hover:[animation-play-state:paused]">
-              {LOGOS.map((l) => (
-                <li key={l.name} className={cn("flex shrink-0 items-center gap-2 text-xl text-muted-foreground/80 transition-colors hover:text-foreground", l.className)}>{l.glyph}{l.name}</li>
-              ))}
-            </ul>
-          ))}
+          <ul className="flex w-max animate-marquee items-center gap-14 [--marquee-duration:36s] [--marquee-gap:3.5rem] group-hover:[animation-play-state:paused]">
+            {[...LOGOS, ...LOGOS].map((l, i) => (
+              <li key={i} aria-hidden={i >= LOGOS.length || undefined} className={cn("flex shrink-0 items-center gap-2 text-xl text-muted-foreground/80 transition-colors hover:text-foreground", l.className)}>{l.glyph}{l.name}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

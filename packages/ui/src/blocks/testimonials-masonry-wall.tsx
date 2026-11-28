@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
@@ -45,7 +45,7 @@ function Rich({ text }: { text: string }) {
 export default function TestimonialsMasonryWall() {
   const [open, setOpen] = React.useState(false)
   return (
-    <section className="bg-muted/40 py-20 sm:py-28">
+    <section className="bg-muted py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Wall of love</p>

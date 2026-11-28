@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
 import { CalendarClock, FileText, GitMerge, GitPullRequestArrow, Rocket, Save, Send, Trash2 } from "lucide-react"
