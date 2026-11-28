@@ -149,7 +149,7 @@ export default function NavbarMegaMenu() {
       </header>
 
       <div className="relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0 -z-0 bg-[linear-gradient(115deg,transparent_40%,color-mix(in_oklch,var(--color-brand-from)_18%,transparent)_55%,color-mix(in_oklch,var(--color-brand-to)_18%,transparent)_70%,transparent_85%)]" />
+        <div aria-hidden className="absolute inset-0 -z-0 [mask-image:linear-gradient(to_bottom,black_50%,transparent)] bg-[linear-gradient(115deg,transparent_40%,color-mix(in_oklch,var(--color-brand-from)_18%,transparent)_55%,color-mix(in_oklch,var(--color-brand-to)_18%,transparent)_70%,transparent_85%)]" />
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Financial infrastructure to grow your revenue</h1>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">Join millions of businesses that use Tillpoint to accept payments, send payouts and manage money online.</p>

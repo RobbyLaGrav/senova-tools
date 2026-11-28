@@ -13,14 +13,14 @@ import type { Meta } from "@/lib/meta"
 
 export const meta = {
   title: "Waitlist: invite code or join the line",
-  description: "Private-beta gate on a dark aurora backdrop: redeem an 8-character invite code, or join the waitlist and see your position with a referral link to skip ahead.",
+  description: "Private-beta gate on a dark aurora backdrop: redeem a 6-character invite code, or join the waitlist and see your position with a referral link to skip ahead.",
   category: "Auth",
   tags: ["waitlist", "invite code", "beta", "early access", "referral"],
   agent: "Use as the entry page of an invite-only beta. Replace VALID_CODE with a server check and the waitlist submit with your signup API.",
   height: 760,
 } satisfies Meta
 
-const VALID_CODE = "NOVA2026"
+const VALID_CODE = "NOVA26"
 const EARLY = ["Ari Cohen", "Bea Santos", "Chen Wu", "Dara Nwosu", "Eli Park", "Fay Lin"]
 
 export default function AuthWaitlistInvite() {
@@ -52,17 +52,17 @@ export default function AuthWaitlistInvite() {
               <div className="flex items-center gap-2 text-sm font-medium"><Ticket className="size-4 text-brand-to" /> Have an invite code?</div>
               <OtpField
                 aria-label="Invite code"
-                length={8}
-                groupSize={4}
+                length={6}
+                groupSize={3}
                 charset="alphanumeric"
                 value={code}
                 onChange={(v) => { setCode(v); setError(false) }}
                 onComplete={redeem}
                 isInvalid={error}
                 errorMessage="That code isn't valid or was already used."
-                className="[&_span[data-filled]]:border-white/30 max-[400px]:[&_.h-11]:w-8"
+               
               />
-              <Button type="submit" variant="gradient" size="lg" className="w-full" isDisabled={code.length < 8} isPending={pending}>Unlock access <ArrowRight /></Button>
+              <Button type="submit" variant="gradient" size="lg" className="w-full" isDisabled={code.length < 6} isPending={pending}>Unlock access <ArrowRight /></Button>
               <p className="text-center text-sm text-white/60">No code? <Button variant="link" className="text-sm text-white" onPress={() => setMode("wait")}>Join the waitlist</Button></p>
             </Form>
           ) : mode === "wait" ? (

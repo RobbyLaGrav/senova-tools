@@ -261,8 +261,8 @@ export function DataGrid<T extends object>({
 
       <TableContainer maxHeight={maxHeight}>
         <Table
-          // RAC memoises on the column list; remount when its shape changes (column visibility).
-          key={visibleCols.map((c) => c.id).join("|")}
+          // RAC memoises on the column list; remount when its shape changes (visibility, loading drops the checkbox column).
+          key={visibleCols.map((c) => c.id).join("|") + (isLoading ? ":loading" : "")}
           aria-label={props["aria-label"]}
           dense={dense}
           selectionMode={isLoading ? "none" : selectionMode}

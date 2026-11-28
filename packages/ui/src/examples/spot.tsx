@@ -56,11 +56,11 @@ export default function Example() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
+      <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
         {names.map((n) => (
-          <figure key={n} className="flex flex-col items-center gap-1.5 rounded-xl border bg-card px-1 pb-2.5 pt-3">
+          <figure key={n} className="flex flex-col items-center gap-1.5 rounded-xl border bg-card px-0.5 pb-2.5 pt-3">
             <Spot name={n} size={88} tone={tone} />
-            <figcaption className="max-w-full truncate font-mono text-[10px] text-muted-foreground">{n}</figcaption>
+            <figcaption className="max-w-full truncate font-mono text-[9.5px] tracking-tight text-muted-foreground">{n}</figcaption>
           </figure>
         ))}
       </div>

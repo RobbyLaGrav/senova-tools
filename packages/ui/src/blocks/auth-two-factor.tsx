@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button"
 import { OtpField } from "@/components/ui/otp-field"
 import { TextField } from "@/components/ui/text-field"
 import { Checkbox } from "@/components/ui/checkbox"
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { useInterval } from "@/hooks/use-interval"
-import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -63,21 +63,9 @@ export default function AuthTwoFactor() {
 
             {mode === "otp" ? (
               <>
-                <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1" role="radiogroup" aria-label="Verification method">
-                  {METHODS.map((x) => (
-                    <Button
-                      key={x.id}
-                      role="radio"
-                      aria-checked={method === x.id}
-                      variant="ghost"
-                      size="sm"
-                      onPress={() => { setMethod(x.id); setCode(""); setState("idle"); if (x.id === "sms") setLeft(30) }}
-                      className={cn("h-9 text-muted-foreground", method === x.id && "bg-background text-foreground shadow-sm data-[hovered]:bg-background")}
-                    >
-                      <x.icon /> <span className="truncate">{x.id === "app" ? "App" : "SMS"}</span>
-                    </Button>
-                  ))}
-                </div>
+                <SegmentedControl aria-label="Verification method" fullWidth value={method} onChange={(v) => { const id = v as "app" | "sms"; setMethod(id); setCode(""); setState("idle"); if (id === "sms") setLeft(30) }} className="mt-6">
+                  {METHODS.map((x) => <SegmentedControlItem key={x.id} value={x.id} icon={<x.icon />}>{x.id === "app" ? "Authenticator" : "SMS"}</SegmentedControlItem>)}
+                </SegmentedControl>
                 <Form className="mt-7 grid gap-5" onSubmit={(e) => { e.preventDefault(); verify(code) }}>
                   <OtpField
                     aria-label="Verification code"

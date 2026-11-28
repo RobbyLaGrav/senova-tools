@@ -31,7 +31,7 @@ export default function NavbarDarkGlass() {
   return (
     <div className="dark relative isolate min-h-[460px] overflow-hidden bg-background text-foreground">
       <div aria-hidden className="absolute -top-40 left-1/2 -z-10 h-96 w-[60rem] max-w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--color-primary)_45%,transparent),transparent)]" />
-      <div aria-hidden className="absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(to_right,var(--color-border)_1px,transparent_1px)] [background-size:80px_100%] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 opacity-70 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px)] [background-size:80px_100%] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
 
       <header className="sticky top-0 z-20 border-b border-white/10 bg-background/40 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
@@ -65,6 +65,10 @@ export default function NavbarDarkGlass() {
         <p className="mx-auto w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-muted-foreground">v5.0 · streaming SSR at the edge</p>
         <h1 className="mt-6 text-balance bg-gradient-to-b from-foreground to-foreground/55 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-6xl">The framework for instant web apps</h1>
         <p className="mx-auto mt-5 max-w-lg text-muted-foreground">Ship full-stack apps that render in under 50ms, everywhere. Open source, MIT licensed.</p>
+        <div className="mt-8 flex justify-center gap-3">
+          <LinkButton href="#" size="lg">Get started</LinkButton>
+          <LinkButton href="#" size="lg" variant="outline" className="border-white/15 bg-white/5 font-mono text-xs">npx create-nebula</LinkButton>
+        </div>
       </div>
     </div>
   )

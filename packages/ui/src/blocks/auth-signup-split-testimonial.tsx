@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Form } from "react-aria-components"
+import { Form, ToggleButton } from "react-aria-components"
 import { ArrowRight, Star } from "lucide-react"
 import { GoogleIcon } from "@/components/ui/brand-icons"
 import { Button, LinkButton } from "@/components/ui/button"
@@ -75,9 +75,9 @@ export default function AuthSignupSplitTestimonial() {
               <div><p className="font-medium">{t.name}</p><p className="text-sm text-white/60">{t.role}</p></div>
             </div>
           </div>
-          <div className="mt-10 flex items-center gap-2" role="tablist" aria-label="Testimonials">
+          <div className="mt-10 flex items-center gap-2" aria-label="Testimonials" role="group">
             {TESTIMONIALS.map((x, k) => (
-              <Button key={x.name} role="tab" aria-selected={k === i} aria-label={`Show quote from ${x.name}`} onPress={() => setI(k)} variant="ghost" className={cn("h-1.5 rounded-full p-0 transition-all data-[hovered]:bg-white/60", k === i ? "w-10 bg-white" : "w-4 bg-white/30")} />
+              <ToggleButton key={x.name} isSelected={k === i} aria-label={`Show quote from ${x.name}`} onChange={() => setI(k)} className={cn("h-1.5 rounded-full outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-white data-[hovered]:bg-white/60", k === i ? "w-10 bg-white" : "w-4 bg-white/30")} />
             ))}
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-sm font-semibold tracking-tight text-white/40">
