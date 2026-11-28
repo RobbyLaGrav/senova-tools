@@ -42,22 +42,33 @@ const PALETTES: Record<string, string[][]> = {
   neon: [["#ec4899", "#7e22ce", "#020617"], ["#f472b6", "#4c1d95", "#0f172a"], ["#22d3ee", "#9333ea", "#020617"], ["#fb7185", "#6d28d9", "#030712"]],
 }
 
+function ridge(seed: number, base: number, amp: number) {
+  const pts = Array.from({ length: 9 }, (_, i) => {
+    const y = base - amp * (0.4 + 0.6 * Math.abs(Math.sin(seed * 1.7 + i * 1.3)))
+    return `${i * 12.5},${y.toFixed(1)}`
+  })
+  return `M0,100 L${pts.join(" L")} L100,100 Z`
+}
+
 function Art({ colors, seed }: { colors: string[]; seed: number }) {
   const [a, b, c] = colors
-  const x = 20 + ((seed * 37) % 60)
-  const y = 25 + ((seed * 53) % 50)
+  const sx = 25 + ((seed * 37) % 50)
+  const sy = 30 + ((seed * 13) % 20)
+  const id = `art${seed}`
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
       <defs>
-        <radialGradient id={`g${seed}`} cx={`${x}%`} cy={`${y}%`} r="75%"><stop offset="0" stopColor={a} /><stop offset="0.5" stopColor={b} /><stop offset="1" stopColor={c} /></radialGradient>
-        <filter id={`b${seed}`}><feGaussianBlur stdDeviation="6" /></filter>
+        <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c} /><stop offset="0.55" stopColor={b} /><stop offset="1" stopColor={a} /></linearGradient>
+        <radialGradient id={`${id}g`}><stop offset="0" stopColor={a} stopOpacity="1" /><stop offset="1" stopColor={a} stopOpacity="0" /></radialGradient>
+        <linearGradient id={`${id}m`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c} stopOpacity="0.55" /><stop offset="1" stopColor={c} /></linearGradient>
       </defs>
-      <rect width="100" height="100" fill={`url(#g${seed})`} />
-      <g filter={`url(#b${seed})`} opacity="0.75">
-        <circle cx={100 - x} cy={y + 20} r="18" fill={a} />
-        <ellipse cx="50" cy="92" rx="70" ry="16" fill={c} />
-      </g>
-      <path d={`M0 ${70 + (seed % 10)} Q 30 ${55 + (seed % 15)} 55 ${68} T 100 ${60 + (seed % 12)} V100 H0Z`} fill={c} opacity="0.55" />
+      <rect width="100" height="100" fill={`url(#${id}s)`} />
+      <circle cx={sx} cy={sy} r="26" fill={`url(#${id}g)`} opacity="0.8" />
+      <circle cx={sx} cy={sy} r="7" fill={a} />
+      <path d={ridge(seed, 72, 26)} fill={b} opacity="0.55" />
+      <path d={ridge(seed + 3, 82, 22)} fill={`url(#${id}m)`} opacity="0.8" />
+      <path d={ridge(seed + 7, 94, 14)} fill={c} />
+      <rect y="0" width="100" height="100" fill={a} opacity="0.06" />
     </svg>
   )
 }

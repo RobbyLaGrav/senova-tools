@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge"
 import { Spinner } from "@/components/ui/spinner"
 import { Progress } from "@/components/ui/progress"
 import { Markdown } from "@/components/ui/markdown"
-import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -57,9 +56,9 @@ Accounting automation and spend management are leading growth. One valuation con
 type Status = "done" | "running" | "pending"
 
 export default function AiAgentRun() {
-  const [cursor, setCursor] = React.useState(1)
+  const [cursor, setCursor] = React.useState(2)
   const [paused, setPaused] = React.useState(false)
-  const [elapsed, setElapsed] = React.useState(38)
+  const [elapsed, setElapsed] = React.useState(64)
   const finished = cursor >= STEPS.length
 
   React.useEffect(() => {
@@ -128,9 +127,11 @@ export default function AiAgentRun() {
                                 <span className="ml-auto text-xs tabular-nums text-muted-foreground">{st === "running" && k === s.calls.length - 1 ? "running" : `${(c.ms / 1000).toFixed(2)}s`}</span>
                               </AriaButton>
                             </Heading>
-                            <DisclosurePanel className="grid gap-2 px-3 pb-3 text-xs">
+                            <DisclosurePanel>
+                              <div className="grid gap-2 px-3 pb-3 text-xs">
                               <div><p className="mb-1 font-medium text-muted-foreground">Input</p><pre className="overflow-x-auto rounded-lg bg-muted px-3 py-2 font-mono">{c.input}</pre></div>
                               <div><p className="mb-1 font-medium text-muted-foreground">Output</p><pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-muted px-3 py-2 font-mono">{c.output}</pre></div>
+                              </div>
                             </DisclosurePanel>
                           </Disclosure>
                         ))}
@@ -144,37 +145,37 @@ export default function AiAgentRun() {
         </section>
 
         <section aria-label="Output" className="flex min-w-0 flex-col gap-6">
-          <Tabs variant="pills" defaultSelectedKey="result" className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
-            <TabList aria-label="Run output">
-              <Tab id="result">Result</Tab>
-              <Tab id="logs" count={logs.length}>Logs</Tab>
-            </TabList>
-            <TabPanel id="result" className="outline-none">
-              {finished ? (
-                <div className="animate-fade-in">
-                  <Markdown size="sm" className="max-w-none [&_table]:text-xs">{RESULT}</Markdown>
-                  <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                    {[{ n: "EU fintech brief.docx", i: FileText }, { n: "growth-scores.csv", i: FileSpreadsheet }].map((a) => (
-                      <div key={a.n} className="flex items-center gap-2.5 rounded-xl border p-2.5 text-sm"><span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary"><a.i className="size-4" /></span><span className="truncate font-medium">{a.n}</span></div>
-                    ))}
-                  </div>
+          <div className="overflow-hidden rounded-2xl border bg-zinc-950 shadow-xs">
+            <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-xs text-zinc-400">
+              <Terminal className="size-3.5" /> Live console
+              <span className="ml-auto flex items-center gap-1.5">{!finished && !paused ? <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" /> : null}{logs.length} events</span>
+            </div>
+            <div className="h-56 overflow-y-auto p-4 font-mono text-xs leading-6 text-zinc-300">
+              {logs.map(({ l, i }, k) => (
+                <div key={k} className="flex gap-3"><span className="select-none text-zinc-600">{String(k + 1).padStart(2, "0")}</span><span className={cn(i === cursor && "text-sky-300")}>{l}</span></div>
+              ))}
+              {!finished ? <span className="inline-block h-3.5 w-2 animate-blink bg-zinc-400" /> : null}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border bg-card p-5 shadow-xs">
+            <div className="mb-4 flex items-center justify-between"><h2 className="font-semibold tracking-tight">Result</h2>{finished ? <Badge variant="success" size="sm">Ready</Badge> : <Badge variant="secondary" size="sm">Pending</Badge>}</div>
+            {finished ? (
+              <div className="animate-fade-in">
+                <Markdown size="sm" className="max-w-none [&_table]:text-xs">{RESULT}</Markdown>
+                <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  {[{ n: "EU fintech brief.docx", i: FileText }, { n: "growth-scores.csv", i: FileSpreadsheet }].map((a) => (
+                    <div key={a.n} className="flex items-center gap-2.5 rounded-xl border p-2.5 text-sm"><span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary"><a.i className="size-4" /></span><span className="truncate font-medium">{a.n}</span></div>
+                  ))}
                 </div>
-              ) : (
-                <div className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
-                  <Spinner className="size-5" />
-                  <p>The agent is still working. The result appears here when every step finishes.</p>
-                </div>
-              )}
-            </TabPanel>
-            <TabPanel id="logs" className="outline-none">
-              <div className="max-h-80 overflow-y-auto rounded-xl bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-300">
-                {logs.map(({ l, i }, k) => (
-                  <div key={k} className="flex gap-3"><span className="select-none text-zinc-600">{String(k + 1).padStart(2, "0")}</span><span className={cn(i === cursor && "text-sky-300")}>{l}</span></div>
-                ))}
-                {!finished ? <span className="inline-block h-3.5 w-2 animate-blink bg-zinc-400" /> : null}
               </div>
-            </TabPanel>
-          </Tabs>
+            ) : (
+              <div className="grid gap-2.5" aria-label="Result pending">
+                {["w-3/4", "w-full", "w-5/6", "w-2/3"].map((w, k) => <span key={k} className={cn("h-3 animate-pulse rounded bg-muted", w)} />)}
+                <p className="mt-2 text-xs text-muted-foreground">The final answer and files appear here when every step finishes.</p>
+              </div>
+            )}
+          </div>
 
           <div className="grid grid-cols-3 gap-3">
             {[{ k: "Tool calls", v: STEPS.slice(0, cursor + 1).reduce((n, s) => n + s.calls.length, 0) }, { k: "Sources", v: finished ? 14 : 3 + cursor * 2 }, { k: "Cost", v: `$${(0.04 + cursor * 0.031).toFixed(2)}` }].map((m) => (

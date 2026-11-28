@@ -4,7 +4,7 @@
 import * as React from "react"
 import { FileTrigger } from "react-aria-components"
 import {
-  ArrowUp, Check, ChevronDown, Copy, FileText, Globe, MessageSquare, MoreHorizontal, Paperclip, PenSquare, RefreshCw,
+  ArrowUp, Check, ChevronDown, Copy, FileText, Globe, MoreHorizontal, Paperclip, PenSquare, RefreshCw,
   Search, Share, Sparkles, Square, ThumbsDown, ThumbsUp, X, Zap, Brain, Code2, Lightbulb, ChartLine,
 } from "lucide-react"
 import {
@@ -312,7 +312,6 @@ export default function AiChatInterface() {
                 <Button variant="ghost" size="icon-sm" aria-label="Attach files" className="rounded-full"><Paperclip /></Button>
               </FileTrigger>
               <Button variant="ghost" size="sm" className={cn("rounded-full", web && "bg-primary/10 text-primary data-[hovered]:bg-primary/15")} onPress={() => setWeb(!web)} aria-pressed={web}><Globe /> Search</Button>
-              {files.length === 0 && !input ? <Button variant="ghost" size="sm" className="hidden rounded-full sm:inline-flex" onPress={() => setFiles(["Q3-metrics.pdf"])}><MessageSquare /> Try attachment</Button> : null}
               <span className="ml-auto hidden text-xs text-muted-foreground sm:block">Shift + Enter for new line</span>
               {streaming ? (
                 <Button size="icon-sm" aria-label="Stop generating" className="ml-2 rounded-full" onPress={stop}><Square className="fill-current !size-3" /></Button>
