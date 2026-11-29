@@ -4,7 +4,7 @@
 
 export const COMPONENT_CATEGORIES = [
   "Actions", "Inputs", "Pickers", "Forms", "Overlays", "Navigation", "Data Display", "Feedback",
-  "Layout", "Charts", "Media", "Typography", "Motion", "Utilities", "Hooks",
+  "Layout", "Charts", "Media", "Typography", "Motion", "AI", "Collaboration", "Signature", "Utilities", "Hooks",
 ] as const
 
 export const BLOCK_CATEGORIES = [
