@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils"
 // The binary trail as a fixed layer behind the whole page, following the mouse
 // anywhere in the window. Touch devices never get pointer moves of type
 // "mouse", so they see a clean page.
-/** Surfaces the cursor trail stays out of. Add `data-no-trail` to opt anything else out. */
-const NO_TRAIL = "[data-no-trail], iframe, pre, .bg-dots, .bg-card, .bg-background, .bg-popover, [class~='border'][class*='rounded-']"
+/** Surfaces the trail only ghosts across (cards, previews, code). Add `data-no-trail` to mark anything else. */
+const SURFACES = "[data-no-trail], iframe, pre, .bg-dots, .bg-card, .bg-background, .bg-popover, [class~='border'][class*='rounded-']"
 
 export function SiteBinaryField() {
   const x = useMotionValue(-9999)
@@ -21,11 +21,8 @@ export function SiteBinaryField() {
   React.useEffect(() => {
     function move(event: PointerEvent) {
       if (event.pointerType !== "mouse") return
-      // The trail belongs to the open page, not to the things on it: over a card, preview, code block or any other
-      // framed surface it parks (and the lit cells fade), so it never crawls through a component.
-      const over = event.target instanceof Element ? event.target.closest(NO_TRAIL) : null
-      x.set(over ? -9999 : event.clientX)
-      y.set(over ? -9999 : event.clientY)
+      x.set(event.clientX)
+      y.set(event.clientY)
     }
     function leave(event: MouseEvent) {
       // relatedTarget is null when the mouse leaves the window itself.
@@ -42,8 +39,9 @@ export function SiteBinaryField() {
     }
   }, [x, y])
 
-  // z -1: above page backdrops (z -2), below content (see the site layout).
-  return <BinaryField x={x} y={y} className="fixed inset-0 z-[-1]" />
+  // Drawn above the content (pointer-events: none) so it can pass over components, but faint: barely-there on the
+  // page and a ghost over cards and previews. Below the header (z-50), menus and dialogs.
+  return <BinaryField x={x} y={y} opacity={0.42} surfaces={SURFACES} surfaceOpacity={0.12} className="fixed inset-0 z-40" />
 }
 
 // A grid of 0s and 1s that lights up where the cursor passes and fades out
@@ -56,9 +54,17 @@ export function BinaryField({
   cell = 10,
   radius = 70,
   fade = 0.93,
+  opacity = 0.9,
+  surfaces,
+  surfaceOpacity = 0.15,
   className,
 }: {
   className?: string
+  /** Brightest a character gets (0-1). */
+  opacity?: number
+  /** Selector for surfaces the trail only ghosts across (drawn at `surfaceOpacity` of `opacity`). */
+  surfaces?: string
+  surfaceOpacity?: number
   x: MotionValue<number>
   y: MotionValue<number>
   /** Spacing between characters in px. */
@@ -86,6 +92,37 @@ export function BinaryField({
     let lastX = -9999
     let lastY = -9999
     let active = false
+    // 1 where a cell sits on a surface. Surface rects are kept in page coordinates, so scrolling only shifts them;
+    // the DOM is re-read at most once a second while the trail is drawing.
+    let mask = new Uint8Array(0)
+    let rects: { l: number; t: number; r: number; b: number }[] = []
+    let rectsAt = -Infinity
+    let maskKey = ""
+    function readSurfaces() {
+      rectsAt = performance.now()
+      if (!surfaces) return
+      const out: typeof rects = []
+      for (const el of document.querySelectorAll(surfaces)) {
+        if (el.parentElement?.closest(surfaces)) continue // the outermost surface covers its children
+        const b = el.getBoundingClientRect()
+        if (b.width && b.height) out.push({ l: b.left + scrollX, t: b.top + scrollY, r: b.right + scrollX, b: b.bottom + scrollY })
+      }
+      rects = out
+      maskKey = ""
+    }
+    function updateMask() {
+      if (!surfaces) return
+      if (performance.now() - rectsAt > 1000) readSurfaces()
+      const key = `${scrollX},${scrollY},${cols},${rows},${rects.length}`
+      if (key === maskKey) return
+      maskKey = key
+      mask = new Uint8Array(cols * rows)
+      for (const q of rects) {
+        const c0 = Math.max(0, Math.floor((q.l - scrollX) / cell)), c1 = Math.min(cols - 1, Math.floor((q.r - scrollX) / cell))
+        const r0 = Math.max(0, Math.floor((q.t - scrollY) / cell)), r1 = Math.min(rows - 1, Math.floor((q.b - scrollY) / cell))
+        for (let r = r0; r <= r1; r++) mask.fill(1, r * cols + c0, r * cols + c1 + 1)
+      }
+    }
 
     function resize() {
       // Capped: 3x phones would otherwise triple the pixels for no visible gain.
@@ -100,6 +137,7 @@ export function BinaryField({
       rows = Math.ceil(height / cell)
       bits = Uint8Array.from({ length: cols * rows }, () => (Math.random() < 0.5 ? 0 : 1))
       energy = new Float32Array(cols * rows)
+      maskKey = ""
     }
 
     // Light up every cell near the point (px, py).
@@ -166,6 +204,7 @@ export function BinaryField({
 
       if (!active) return
 
+      updateMask()
       ctx!.clearRect(0, 0, width, height)
       ctx!.font = font
       ctx!.textAlign = "center"
@@ -182,7 +221,7 @@ export function BinaryField({
         any = true
         if (!reduce && Math.random() < e * e * 0.1) bits[i] ^= 1
         ctx!.fillStyle = e > 0.65 ? accent : ink
-        ctx!.globalAlpha = e ** 1.2 * 0.9
+        ctx!.globalAlpha = e ** 1.2 * opacity * (mask[i] ? surfaceOpacity : 1)
         ctx!.fillText(bits[i] ? "1" : "0", (i % cols) * cell + cell / 2, Math.floor(i / cols) * cell + cell / 2)
         energy[i] = e * fade
       }
@@ -205,7 +244,7 @@ export function BinaryField({
       themeObserver.disconnect()
       unsubscribe.forEach((stop) => stop())
     }
-  }, [x, y, cell, radius, fade, reduce])
+  }, [x, y, cell, radius, fade, reduce, opacity, surfaces, surfaceOpacity])
 
   return (
     <canvas
