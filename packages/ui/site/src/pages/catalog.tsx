@@ -2,7 +2,8 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Monitor, Tablet, Smartphone, ExternalLink, Search } from "@/components/ui/icons"
-import { components, blocks, installCommand, type Entry } from "@site/registry"
+import { components, blocks, installCommand, REGISTRY_URL, GITHUB_TREE, type Entry } from "@site/registry"
+import { SectionHeading, Lead, Prose, Steps, Step, MetaChips, Chip, PrevNext, OnThisPage, idOf } from "@site/parts/doc"
 import { COMPONENT_SECTIONS, ORDERED_COMPONENT_SLUGS, BLOCK_SECTIONS, placeOf, blockGroup, blockGroupOrder } from "@site/taxonomy"
 import { A } from "@site/router"
 import { withBase } from "@site/router"
@@ -161,74 +162,132 @@ function Install({ slug }: { slug: string }) {
   )
 }
 
-/** "On this page" for long detail pages, shown beside the content on wide screens. */
-function OnThisPage({ items }: { items: string[] }) {
-  return (
-    <aside className="sticky top-20 hidden h-fit w-44 shrink-0 py-10 xl:block">
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">On this page</div>
-      {items.map((t) => (
-        <a key={t} href={`#${slugId(t)}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(slugId(t))?.scrollIntoView({ behavior: "smooth", block: "start" }) }} className="block py-1 text-sm text-muted-foreground transition hover:text-foreground">{t}</a>
-      ))}
-    </aside>
-  )
-}
-
-function H2({ children }: { children: string }) {
-  return <h2 id={slugId(children)} className="mt-12 scroll-mt-24 text-xl font-semibold tracking-tight">{children}</h2>
-}
+const titleOf = (slug: string) => bySlug.get(slug)?.meta.title ?? slug.replace(/(^|-)(\w)/g, (_, d: string, c: string) => (d ? " " : "") + c.toUpperCase())
 
 export function ComponentPage({ slug }: { slug: string }) {
   const e = components.find((c) => c.slug === slug)
   const [tab, setTab] = React.useState("Preview")
+  const [how, setHow] = React.useState("CLI")
   const example = useRaw(e?.example)
   const source = useRaw(e?.sources[0]?.load)
   if (!e) return <NotFound />
+  const m = e.meta
   const place = placeOf(slug)
   const i = ORDERED.indexOf(e)
   const prev = ORDERED[i - 1], next = ORDERED[i + 1]
   const related = place ? entriesOf(place.group).filter((x) => x.slug !== slug) : []
-  const sections = ["Preview", "Installation", ...(e.meta.agent ? ["Usage guidance"] : []), ...(source ? ["Source"] : []), ...(related.length ? ["Related"] : [])]
+  const isHook = m.category === "Hooks"
+  const importPath = isHook ? `@/hooks/${slug}` : `@/components/ui/${slug}`
+  const exportsList = (m.exports ?? []).filter((x) => !/^[a-z]+Variants$|Styles$|^[a-z]/.test(x.name) || isHook)
+  const helpers = (m.exports ?? []).filter((x) => !exportsList.includes(x))
+  const importLine = exportsList.length ? `import { ${exportsList.slice(0, 6).map((x) => x.name).join(", ")} } from "${importPath}"` : ""
+  const uses = (m.uses ?? []).filter((u) => u !== slug)
+  const sections: string[] = ["Preview", "Installation", ...(importLine ? ["Usage"] : []), ...(m.agent ? ["When to use"] : []), ...(m.aria ? ["Accessibility"] : []), ...((m.exports ?? []).length ? ["API reference"] : []), ...(uses.length || (m.npm ?? []).length ? ["Dependencies"] : []), ...(related.length ? ["Related"] : [])]
+  const n = (title: string) => sections.indexOf(title) + 1
   return (
     <div className="mx-auto flex max-w-[1400px] gap-10 px-4 sm:px-6">
       <Sidebar current={slug} />
-      <main className="min-w-0 flex-1 py-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <A href="/components" className="hover:text-foreground">Components</A>
-          {place ? <> / <a href={withBase(`/components#${slugId(place.section.name)}`)} className="hover:text-foreground">{place.section.name}</a>{place.section.groups.length > 1 ? <> / {place.group.name}</> : null}</> : <> / {e.meta.category}</>}
+      <main className="min-w-0 max-w-[52rem] flex-1 py-10">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
+          <A href="/components" className="hover:text-foreground">Components</A><span aria-hidden>/</span>
+          {place ? <><a href={withBase(`/components#${slugId(place.section.name)}`)} className="hover:text-foreground">{place.section.name}</a>{place.section.groups.length > 1 ? <><span aria-hidden>/</span><span>{place.group.name}</span></> : null}</> : <span>{m.category}</span>}
         </nav>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{e.meta.title}</h1>
-        <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{e.meta.description}</p>
-        <div id="preview" className="mt-8 flex scroll-mt-24 items-center justify-between gap-4">
+        <h1 className="mt-3 text-[2.5rem] font-semibold leading-tight tracking-tight">{m.title}</h1>
+        <Lead>{m.description}</Lead>
+        <MetaChips>
+          {m.aria ? <Chip tone="primary">React Aria</Chip> : null}
+          {isHook ? <Chip>Hook</Chip> : <Chip>{m.file?.endsWith(".ts") ? "TypeScript" : "React + TypeScript"}</Chip>}
+          {m.file ? <Chip href={`${GITHUB_TREE}/${m.file}`} external>Source <ExternalLink className="size-3" /></Chip> : null}
+          <Chip href={`${REGISTRY_URL}/${slug}.json`} external>Registry JSON <ExternalLink className="size-3" /></Chip>
+        </MetaChips>
+
+        <SectionHeading index={n("Preview")}>Preview</SectionHeading>
+        <div className="mt-5 flex items-center justify-between gap-4">
           <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
-          <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open <ExternalLink className="size-3" /></a>
+          <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open in new tab <ExternalLink className="size-3" /></a>
         </div>
         <div className="mt-3">
           {tab === "Preview" ? (
-            <div className="flex min-h-[380px] items-center justify-center rounded-2xl border bg-dots p-10"><div className="w-full flex justify-center"><Render entry={e} /></div></div>
-          ) : <Code code={stripHeader(example)} />}
+            <div className="flex min-h-[380px] items-center justify-center rounded-2xl border bg-dots p-10"><div className="flex w-full justify-center"><Render entry={e} /></div></div>
+          ) : <Code code={stripHeader(example)} title={`examples/${slug}.tsx`} />}
         </div>
-        <H2>Installation</H2>
-        <div className="mt-3"><Install slug={slug} /></div>
-        {e.meta.agent ? (
+
+        <SectionHeading index={n("Installation")}>Installation</SectionHeading>
+        <div className="mt-5"><Tabs tabs={["CLI", "Manual"]} value={how} onChange={setHow} /></div>
+        {how === "CLI" ? (
+          <div className="mt-3"><Install slug={slug} /><Prose className="text-sm">Adds the file{uses.length ? `, the ${uses.length} part${uses.length === 1 ? "" : "s"} it uses` : ""} and its npm packages. First time? Install the theme once: <code>npx shadcn@latest add {REGISTRY_URL}/theme.json</code>.</Prose></div>
+        ) : (
+          <Steps>
+            {(m.npm ?? []).length ? <Step title="Install the packages it needs"><Code className="mt-1" code={`npm install ${(m.npm ?? []).join(" ")}`} /></Step> : null}
+            {uses.length ? <Step title="Add the parts it builds on">{uses.map((u, k) => <React.Fragment key={u}>{k ? ", " : ""}{bySlug.has(u) ? <A href={`/components/${u}`} className="text-primary underline-offset-4 hover:underline">{titleOf(u)}</A> : <span className="text-foreground">{titleOf(u)}</span>}</React.Fragment>)}. The CLI adds them for you.</Step> : null}
+            <Step title={`Copy the source into ${isHook ? "hooks" : "components/ui"}/${m.file?.split("/").pop() ?? slug + ".tsx"}`}>{source ? <Code className="mt-1" title={m.file} code={stripHeader(source)} /> : null}</Step>
+            <Step title="Check the import paths">Imports use <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">@/lib/utils</code> and <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">@/components/ui/…</code>, the same aliases as a shadcn project.</Step>
+          </Steps>
+        )}
+
+        {importLine ? (
           <>
-            <H2>Usage guidance</H2>
-            <div className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm leading-relaxed"><span className="mr-2 rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-primary">for agents</span>{e.meta.agent}</div>
+            <SectionHeading index={n("Usage")}>Usage</SectionHeading>
+            <Code className="mt-5" code={importLine} />
+            <Prose className="text-sm">The full working example is under <button onClick={() => { setTab("Code"); document.getElementById("preview")?.scrollIntoView({ behavior: "smooth" }) }} className="font-medium text-foreground underline underline-offset-4">Code</button> in the preview above.</Prose>
           </>
         ) : null}
-        {source ? (
+
+        {m.agent ? (
           <>
-            <H2>Source</H2>
-            <p className="mt-1 text-sm text-muted-foreground">Copy it into your project and make it yours.</p>
-            <Code className="mt-3" title={e.sources[0].name} code={stripHeader(source)} />
+            <SectionHeading index={n("When to use")}>When to use</SectionHeading>
+            <div className="mt-5 rounded-xl border-l-2 border-primary bg-primary/[0.04] px-5 py-4 text-[15px] leading-relaxed">{m.agent}</div>
+            <p className="mt-2 font-hand text-base text-muted-foreground">coding agents read this note too</p>
           </>
         ) : null}
+
+        {m.aria ? (
+          <>
+            <SectionHeading index={n("Accessibility")}>Accessibility</SectionHeading>
+            <ul className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+              {["Built on React Aria: roles, labels and states follow WAI-ARIA patterns.", "Full keyboard support, with focus rings shown only for keyboard users.", "Works with screen readers, touch and pen, and in right-to-left layouts.", "Give it a visible label or an aria-label; icon-only buttons need aria-label."].map((t) => (
+                <li key={t} className="flex gap-2.5 rounded-lg border bg-card px-3.5 py-2.5"><span aria-hidden className="mt-0.5 text-primary">✓</span>{t}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {(m.exports ?? []).length ? (
+          <>
+            <SectionHeading index={n("API reference")}>API reference</SectionHeading>
+            <div className="mt-5 overflow-hidden rounded-xl border">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-muted/50 text-xs text-muted-foreground"><tr><th className="px-4 py-2.5 font-medium">Export</th><th className="px-4 py-2.5 font-medium">What it is</th></tr></thead>
+                <tbody>
+                  {[...exportsList, ...helpers].map((x) => (
+                    <tr key={x.name} className="border-t align-top">
+                      <td className="whitespace-nowrap px-4 py-2.5"><code className="font-mono text-[13px] text-foreground">{x.name}</code>{helpers.includes(x) ? <span className="ml-2 text-[11px] text-muted-foreground">helper</span> : null}</td>
+                      <td className="px-4 py-2.5 text-muted-foreground">{x.doc || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Prose className="text-sm">Every component also accepts <code>className</code> and the props of the element or React Aria component it wraps.</Prose>
+          </>
+        ) : null}
+
+        {uses.length || (m.npm ?? []).length ? (
+          <>
+            <SectionHeading index={n("Dependencies")}>Dependencies</SectionHeading>
+            <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+              {uses.length ? <div><dt className="text-xs font-medium text-muted-foreground">Built on</dt><dd className="mt-2 flex flex-wrap gap-1.5">{uses.map((u) => <Chip key={u} href={bySlug.has(u) ? `/components/${u}` : undefined}>{titleOf(u)}</Chip>)}</dd></div> : null}
+              {(m.npm ?? []).length ? <div><dt className="text-xs font-medium text-muted-foreground">npm packages</dt><dd className="mt-2 flex flex-wrap gap-1.5">{(m.npm ?? []).map((p) => <Chip key={p} href={`https://www.npmjs.com/package/${p}`} external>{p}</Chip>)}</dd></div> : null}
+            </dl>
+          </>
+        ) : null}
+
         {related.length ? (
           <>
-            <H2>Related</H2>
-            <p className="mt-1 text-sm text-muted-foreground">More in {place!.group.name.toLowerCase()}.</p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            <SectionHeading index={n("Related")}>Related</SectionHeading>
+            <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {related.map((r) => (
-                <A key={r.slug} href={`/components/${r.slug}`} className="rounded-xl border bg-card px-4 py-3 transition hover:border-primary/40 hover:shadow-sm">
+                <A key={r.slug} href={`/components/${r.slug}`} className="rounded-xl border bg-card px-4 py-3 transition hover:border-foreground/25">
                   <div className="text-sm font-medium">{r.meta.title}</div>
                   <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{r.meta.description}</div>
                 </A>
@@ -236,12 +295,10 @@ export function ComponentPage({ slug }: { slug: string }) {
             </div>
           </>
         ) : null}
-        <div className="mt-16 flex justify-between gap-4 border-t pt-6 text-sm">
-          {prev ? <A href={`/components/${prev.slug}`} className="text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Previous</span>← {prev.meta.title}</A> : <span />}
-          {next ? <A href={`/components/${next.slug}`} className="text-right text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Next</span>{next.meta.title} →</A> : <span />}
-        </div>
+
+        <PrevNext prev={prev ? { href: `/components/${prev.slug}`, title: prev.meta.title } : undefined} next={next ? { href: `/components/${next.slug}`, title: next.meta.title } : undefined} />
       </main>
-      <OnThisPage items={sections} />
+      <OnThisPage items={sections.map((t) => ({ id: idOf(t), text: t }))} />
     </div>
   )
 }

@@ -9,7 +9,7 @@
 //   src/index.ts           the package barrel
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { join, basename } from "node:path"
-import { parseMeta, parseImports, parseExports, parseTypeExports, stripHeader, firstDoc, type ParsedMeta } from "./registry-lib.ts"
+import { parseMeta, parseImports, parseExports, parseExportDocs, parseTypeExports, stripHeader, firstDoc, type ParsedMeta } from "./registry-lib.ts"
 
 const root = new URL("..", import.meta.url).pathname
 const SITE = process.env.SITE_URL ?? "https://robbylagrav.github.io/senova-tools"
@@ -165,7 +165,11 @@ const full = intro + "\n" + items.map((i) => {
 writeFileSync(join(root, "public", "llms-full.txt"), full)
 
 // site metadata (lets the docs site code-split: components load only when shown)
-const siteMeta = { examples: Object.fromEntries(items.filter((i) => i.kind !== "block" && i.example).map((i) => [i.name, i.meta])), blocks: Object.fromEntries(blocks.map((i) => [i.name, i.meta])) }
+const siteMeta = {
+  examples: Object.fromEntries(items.filter((i) => i.kind !== "block" && i.example).map((i) => {
+    const d = deps(i.code)
+    return [i.name, { ...i.meta, file: i.file, exports: parseExportDocs(i.code), npm: d.dependencies, uses: d.registryDependencies.map((u) => u.split("/").pop()!.replace(/\.json$/, "")).filter((n) => n !== "utils" && n !== "theme"), aria: d.dependencies.some((n) => n.startsWith("react-aria") || n === "react-stately") }]
+  })), blocks: Object.fromEntries(blocks.map((i) => [i.name, i.meta])) }
 mkdirSync(join(root, "site", "src", "generated"), { recursive: true })
 writeFileSync(join(root, "site", "src", "generated", "meta.json"), JSON.stringify(siteMeta))
 

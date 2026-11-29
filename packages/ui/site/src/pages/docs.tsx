@@ -4,6 +4,7 @@ import * as React from "react"
 import { A, withBase } from "@site/router"
 import { COMPONENT_SECTIONS, BLOCK_SECTIONS } from "@site/taxonomy"
 import { Code } from "@site/parts/preview"
+import { SectionHeading, Steps, Step, PrevNext, OnThisPage, idOf } from "@site/parts/doc"
 import { components, blocks, REGISTRY_URL } from "@site/registry"
 import { cn } from "@/lib/utils"
 
@@ -15,8 +16,7 @@ const PAGE_GROUPS: { name: string; pages: [string, string][] }[] = [
 const PAGES = PAGE_GROUPS.flatMap((g) => g.pages)
 const hrefOf = (k: string) => (k === "introduction" ? "/docs" : `/docs/${k}`)
 
-const idOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-function H2({ children }: { children: React.ReactNode }) { const id = typeof children === "string" ? idOf(children) : undefined; return <h2 id={id} className="mt-12 scroll-mt-24 text-2xl font-semibold tracking-tight">{children}</h2> }
+function H2({ children }: { children: string }) { return <SectionHeading>{children}</SectionHeading> }
 function P({ children }: { children: React.ReactNode }) { return <p className="mt-4 leading-7 text-muted-foreground">{children}</p> }
 function C({ children }: { children: React.ReactNode }) { return <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">{children}</code> }
 
@@ -59,15 +59,15 @@ const CONTENT: Record<string, () => React.ReactNode> = {
   ),
   installation: () => (
     <>
-      <P>You need React 19, TypeScript, Tailwind CSS v4 and an <C>@/*</C> import alias. Vite and Next.js both work. If the project is not set up for shadcn yet, run its init first.</P>
-      <H2>1. Initialise (new projects)</H2>
-      <Code className="mt-4" code="npx shadcn@latest init" />
-      <H2>2. Add the Senova theme</H2>
-      <Code className="mt-4" code={`npx shadcn@latest add ${REGISTRY_URL}/theme.json`} />
-      <P>Then import it after Tailwind in your global stylesheet:</P>
-      <Code className="mt-4" title="app.css" code={'@import "tailwindcss";\n@import "./styles/senova.css";'} />
-      <P>For the default typefaces add Geist, Geist Mono and Instrument Serif from Google Fonts, or set <C>--font-sans</C> to your own.</P>
-      <H2>3. Add components and blocks</H2>
+      <P>You need React 19, TypeScript, Tailwind CSS v4 and an <C>@/*</C> import alias. Vite and Next.js both work.</P>
+      <H2>Set up</H2>
+      <Steps>
+        <Step title="Initialise the project (new projects only)"><Code className="mt-1" code="npx shadcn@latest init" /></Step>
+        <Step title="Add the Senova theme"><Code className="mt-1" code={`npx shadcn@latest add ${REGISTRY_URL}/theme.json`} /></Step>
+        <Step title="Import it after Tailwind in your global stylesheet"><Code className="mt-1" title="app.css" code={'@import "tailwindcss";\n@import "./styles/senova.css";'} /></Step>
+        <Step title="Add the fonts (optional)">Geist, Geist Mono and Instrument Serif from Google Fonts, or set <C>--font-sans</C> to your own.</Step>
+      </Steps>
+      <H2>Add components and blocks</H2>
       <Code className="mt-4" code={`npx shadcn@latest add ${REGISTRY_URL}/button.json\nnpx shadcn@latest add ${REGISTRY_URL}/data-grid.json ${REGISTRY_URL}/sidebar.json`} />
       <P>Dependencies (other components and npm packages) are installed for you. Files land in <C>components/ui</C>, <C>components/blocks</C> and <C>hooks</C>.</P>
       <H2>Next.js</H2>
@@ -113,18 +113,12 @@ const CONTENT: Record<string, () => React.ReactNode> = {
   ),
 }
 
-function OnThisPage({ page }: { page: string }) {
+function useHeadings(page: string) {
   const [heads, setHeads] = React.useState<{ id: string; text: string }[]>([])
   React.useEffect(() => {
-    setHeads([...document.querySelectorAll<HTMLHeadingElement>("[data-docs] h2[id]")].map((h) => ({ id: h.id, text: h.textContent ?? "" })))
+    setHeads([...document.querySelectorAll<HTMLHeadingElement>("[data-docs] h2[id]")].map((h) => ({ id: h.id, text: h.textContent?.replace(/^\d+/, "").trim() ?? "" })))
   }, [page])
-  if (heads.length < 2) return <div className="hidden w-44 shrink-0 xl:block" />
-  return (
-    <aside className="sticky top-20 hidden h-fit w-44 shrink-0 py-12 xl:block">
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">On this page</div>
-      {heads.map((h) => <a key={h.id} href={`#${h.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth", block: "start" }) }} className="block py-1 text-sm text-muted-foreground transition hover:text-foreground">{h.text}</a>)}
-    </aside>
-  )
+  return heads
 }
 
 export default function Docs({ page = "introduction" }: { page?: string }) {
@@ -134,6 +128,7 @@ export default function Docs({ page = "introduction" }: { page?: string }) {
   const group = PAGE_GROUPS.find((g) => g.pages.some(([k]) => k === key))!
   const prev = PAGES[i - 1], next = PAGES[i + 1]
   const Body = CONTENT[key]!
+  const heads = useHeadings(key)
   return (
     <div className="mx-auto flex max-w-[1240px] gap-12 px-4 sm:px-6">
       <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-52 shrink-0 overflow-y-auto py-10 md:block">
@@ -146,16 +141,13 @@ export default function Docs({ page = "introduction" }: { page?: string }) {
         <div className="mb-2 mt-6 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">Browse</div>
         {[["/components", "Components"], ["/blocks", "Blocks"], ["/templates", "Templates"], ["/icons", "Icons"], ["/themes", "Themes"], ["/agents", "For agents"]].map(([h, t]) => <A key={h} href={h} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">{t}</A>)}
       </aside>
-      <main data-docs className="min-w-0 max-w-3xl flex-1 py-12">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><A href="/docs" className="hover:text-foreground">Docs</A> / {group.name}</nav>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{title}</h1>
+      <main data-docs className="min-w-0 max-w-[48rem] flex-1 py-10">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-muted-foreground"><A href="/docs" className="hover:text-foreground">Docs</A><span aria-hidden>/</span><span>{group.name}</span></nav>
+        <h1 className="mt-3 text-[2.5rem] font-semibold leading-tight tracking-tight">{title}</h1>
         <Body />
-        <div className="mt-16 flex justify-between gap-4 border-t pt-6 text-sm">
-          {prev ? <A href={hrefOf(prev[0])} className="text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Previous</span>← {prev[1]}</A> : <span />}
-          {next ? <A href={hrefOf(next[0])} className="text-right text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Next</span>{next[1]} →</A> : <A href="/components" className="text-right text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Next</span>Browse components →</A>}
-        </div>
+        <PrevNext prev={prev ? { href: hrefOf(prev[0]), title: prev[1] } : undefined} next={next ? { href: hrefOf(next[0]), title: next[1] } : { href: "/components", title: "Browse components" }} />
       </main>
-      <OnThisPage page={key} />
+      <OnThisPage items={heads} />
     </div>
   )
 }
