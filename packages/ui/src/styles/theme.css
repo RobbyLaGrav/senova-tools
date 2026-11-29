@@ -103,6 +103,37 @@
 [data-theme="rose"] { --primary: oklch(0.6 0.21 5); --ring: oklch(0.6 0.21 5 / 0.5); --brand-from: oklch(0.68 0.2 10); --brand-to: oklch(0.58 0.22 340); --chart-1: oklch(0.6 0.21 5); }
 [data-theme="amber"] { --primary: oklch(0.75 0.16 70); --primary-foreground: oklch(0.22 0.04 60); --ring: oklch(0.75 0.16 70 / 0.55); --brand-from: oklch(0.82 0.16 85); --brand-to: oklch(0.68 0.19 45); --chart-1: oklch(0.72 0.16 65); }
 
+/* Daylight: a complete surface theme (not just a hue). Warm daylight neutrals, ink as the primary action, green for
+   done, blue for the assistant, and Fraunces for display type. Pairs with real photography. */
+[data-theme="daylight"] {
+  --background: oklch(0.972 0.006 85); --foreground: oklch(0.19 0.01 80);
+  --card: oklch(1 0 0); --popover: oklch(1 0 0);
+  --primary: oklch(0.19 0.01 80); --primary-foreground: oklch(0.99 0.003 85);
+  --secondary: oklch(0.95 0.009 85); --secondary-foreground: oklch(0.25 0.01 80);
+  --muted: oklch(0.948 0.009 85); --muted-foreground: oklch(0.5 0.012 80);
+  --accent: oklch(0.958 0.008 85); --accent-foreground: oklch(0.19 0.01 80);
+  --success: oklch(0.47 0.075 160); --warning: oklch(0.56 0.16 45); --warning-foreground: oklch(0.99 0 0);
+  --info: oklch(0.5 0.2 266);
+  --border: oklch(0.912 0.011 85); --input: oklch(0.865 0.014 85); --ring: oklch(0.19 0.01 80 / 0.35);
+  --chart-1: oklch(0.19 0.01 80); --chart-2: oklch(0.5 0.2 266); --chart-3: oklch(0.47 0.075 160); --chart-4: oklch(0.56 0.16 45); --chart-5: oklch(0.62 0.013 80);
+  --sidebar: oklch(0.972 0.006 85); --sidebar-accent: oklch(1 0 0);
+  --brand-from: oklch(0.3 0.02 70); --brand-to: oklch(0.19 0.01 80);
+  --shadow-color: 35 25% 12%;
+}
+[data-theme="daylight"].dark, .dark [data-theme="daylight"] {
+  --background: oklch(0.17 0.008 80); --foreground: oklch(0.95 0.006 85);
+  --card: oklch(0.205 0.008 80); --popover: oklch(0.215 0.008 80);
+  --primary: oklch(0.95 0.006 85); --primary-foreground: oklch(0.18 0.01 80);
+  --secondary: oklch(0.25 0.009 80); --secondary-foreground: oklch(0.95 0.006 85);
+  --muted: oklch(0.235 0.008 80); --muted-foreground: oklch(0.7 0.012 85);
+  --accent: oklch(0.255 0.009 80); --accent-foreground: oklch(0.95 0.006 85);
+  --success: oklch(0.7 0.11 160); --warning: oklch(0.74 0.15 55); --info: oklch(0.72 0.14 266);
+  --border: oklch(0.29 0.009 80); --input: oklch(0.34 0.01 80); --ring: oklch(0.95 0.006 85 / 0.35);
+  --sidebar: oklch(0.17 0.008 80); --sidebar-accent: oklch(0.235 0.008 80);
+  --shadow-color: 0 0% 0%;
+}
+[data-theme="daylight"] .font-display, [data-theme="daylight"].font-display { font-family: "Fraunces", "Instrument Serif", Georgia, serif; font-variation-settings: "opsz" 144, "SOFT" 30; letter-spacing: -0.02em; }
+
 @theme inline {
   --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;

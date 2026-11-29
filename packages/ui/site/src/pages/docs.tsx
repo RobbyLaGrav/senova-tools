@@ -78,8 +78,12 @@ const CONTENT: Record<string, () => React.ReactNode> = {
     <>
       <P>All colour comes from CSS variables in OKLCH, with the same names shadcn/ui uses (<C>--primary</C>, <C>--muted-foreground</C>, <C>--border</C>...) plus <C>--success</C>, <C>--warning</C>, <C>--info</C>, <C>--chart-1..5</C>, <C>--sidebar-*</C> and a brand gradient <C>--brand-from</C> / <C>--brand-to</C>.</P>
       <H2>Built-in themes</H2>
-      <P>Set <C>data-theme</C> on the html element: <C>ink</C>, <C>ocean</C>, <C>forest</C>, <C>violet</C>, <C>rose</C>, <C>amber</C>. Leave it off for the default Senova coral.</P>
+      <P>Set <C>data-theme</C> on the html element: <C>ink</C>, <C>ocean</C>, <C>forest</C>, <C>violet</C>, <C>rose</C>, <C>amber</C>, and the full surface theme <C>daylight</C>. Leave it off for the default Senova coral.</P>
       <Code className="mt-4" code={'<html data-theme="ocean" class="dark">'} />
+      <H2>Daylight</H2>
+      <P><C>daylight</C> is a full surface theme, not just a hue: warm daylight neutrals, ink as the primary action, green for done, blue for the assistant, and Fraunces for <C>font-display</C> headings (load it alongside Geist). It works on the html element or on any section, so one screen can use it inside another theme, and it has a dark version.</P>
+      <P>It is designed to pair with real photography. The <A href="/templates/template-daylight-crm" className="text-primary">Daylight CRM</A> and <A href="/templates/template-daylight-site" className="text-primary">Daylight site</A> templates load photos from <C>/photos/daylight</C>. Those photos come from Wikimedia Commons under CC BY and CC BY-SA, not MIT, so keep <C>CREDITS.md</C> with them or use your own.</P>
+      <Code className="mt-4" code={'<section data-theme="daylight">…</section>'} />
       <H2>Your own</H2>
       <P>Override any token in <C>:root</C> and <C>.dark</C>. The <A href="/themes" className="text-primary">theme builder</A> generates the block for you. Radius scales from one variable, <C>--radius</C>.</P>
     </>
