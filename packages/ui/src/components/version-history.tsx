@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
+import { AssistantMark } from "@/components/ui/provenance-tag"
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import { GridList, GridListHeader, GridListItem, GridListSection, Text, type Key } from "react-aria-components"
@@ -74,15 +75,6 @@ export function diffWords(before: string, after: string): DiffToken[] {
 const countWords = (s: string) => s.match(/\S+/g)?.length ?? 0
 
 /* ---------------------------------------------------------------- parts */
-
-/** The assistant's mark: an info-coloured disc, so automated saves never read as a person. */
-function AssistantMark({ size = 24 }: { size?: number }) {
-  return (
-    <span aria-label="Assistant" role="img" style={{ width: size, height: size }} className="grid shrink-0 place-items-center rounded-full bg-info text-info-foreground">
-      <svg viewBox="0 0 16 16" width={size * 0.55} height={size * 0.55} aria-hidden><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4Z" fill="currentColor" /></svg>
-    </span>
-  )
-}
 
 function Author({ v, size = "xs" }: { v: DocumentVersion; size?: "xs" | "sm" }) {
   if (v.automated || !v.author) return <AssistantMark size={size === "xs" ? 24 : 32} />

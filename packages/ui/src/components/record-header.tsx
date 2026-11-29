@@ -162,7 +162,7 @@ export function RecordHeader({ variant = "plain", title, kicker, facts, photo, m
           {photo ? (
             <img src={photo.src} alt={photo.alt ?? ""} draggable={false} className="absolute inset-0 -z-10 size-full object-cover" style={{ objectPosition: photo.position }} />
           ) : null}
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/0" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/50 to-black/5" />
           <div className="flex min-h-[inherit] flex-col justify-end gap-4 p-4 @lg:p-7 @2xl:flex-row @2xl:items-end @2xl:justify-between @2xl:gap-6">
             <div className="min-w-0">
               {kicker ? <p className="text-[13px] opacity-90">{kicker}</p> : null}
