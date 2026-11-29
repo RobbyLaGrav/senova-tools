@@ -1,0 +1,195 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Senova Systems LLC and contributors */
+/* Field Notes: software that feels handmade again. Every rule is scoped under .dir-field-notes. */
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/caveat/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+
+.dir-field-notes {
+  --fn-paper: #f4efe6;
+  --fn-paper-hi: #fbf8f2;
+  --fn-sand: #e8dfcf;
+  --fn-sand-2: #ddd2be;
+  --fn-sand-3: #d2c5ad;
+  --fn-ink: #1f1a17;
+  --fn-ink-2: #5a4f47;
+  --fn-ink-3: #6e6157;
+  --fn-rule: rgba(31, 26, 23, 0.075);
+  --fn-hair: rgba(31, 26, 23, 0.14);
+  --fn-clay: #9c4426;
+  --fn-clay-soft: rgba(156, 68, 38, 0.1);
+  --fn-sage: #4a6547;
+  --fn-sage-soft: #dfe5d4;
+  --fn-hl: rgba(247, 214, 72, 0.62);
+  --fn-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --fn-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --fn-hand: "Caveat Variable", "Bradley Hand", cursive;
+  --fn-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --fn-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--fn-paper);
+  color: var(--fn-ink);
+  font-family: var(--fn-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Paper grain: fractal noise baked into a data-URI, multiplied very lightly over everything. */
+.dir-field-notes::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.dir-field-notes ::selection { background: var(--fn-hl); color: var(--fn-ink); }
+
+.dir-field-notes .fn-serif { font-family: var(--fn-serif); font-weight: 400; letter-spacing: -0.012em; }
+.dir-field-notes .fn-hand { font-family: var(--fn-hand); font-weight: 520; letter-spacing: 0.005em; }
+.dir-field-notes .fn-mono { font-family: var(--fn-mono); font-size: 11px; letter-spacing: 0.02em; font-feature-settings: "tnum"; }
+.dir-field-notes .fn-num { font-feature-settings: "tnum", "lnum"; }
+
+/* Focus: a soft ink ring with a highlighter halo, visible on every surface. */
+.dir-field-notes :focus-visible {
+  outline: 2px solid var(--fn-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--fn-hl);
+  border-radius: 6px;
+}
+
+/* Highlighter swipe behind key numbers: a translucent band that sweeps in left to right. */
+.dir-field-notes .fn-hl {
+  background-image: linear-gradient(100deg, transparent 0 1%, var(--fn-hl) 3% 96%, transparent 99%);
+  background-repeat: no-repeat;
+  background-position: 0 78%;
+  background-size: 100% 62%;
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  border-radius: 0.2em 0.35em 0.25em 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: fn-swipe 760ms var(--fn-ease) both;
+  animation-delay: var(--fn-delay, 0ms);
+}
+@keyframes fn-swipe { from { background-size: 0% 62%; } to { background-size: 100% 62%; } }
+
+/* The notebook page: faint ruled lines and a clay margin rule. */
+.dir-field-notes .fn-page {
+  background-color: var(--fn-paper);
+  background-image:
+    linear-gradient(90deg, transparent 0 calc(var(--fn-margin, 0px) - 1px), rgba(156, 68, 38, 0.16) calc(var(--fn-margin, 0px) - 1px) var(--fn-margin, 0px), transparent var(--fn-margin, 0px)),
+    repeating-linear-gradient(180deg, transparent 0 31px, var(--fn-rule) 31px 32px);
+}
+.dir-field-notes .fn-ruled {
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, var(--fn-rule) 31px 32px);
+}
+
+/* Index cards: lighter stock, a faint header rule, a soft shadow that lifts on hover. */
+.dir-field-notes .fn-card {
+  background: var(--fn-paper-hi);
+  background-image: linear-gradient(180deg, transparent 0 38px, rgba(156, 68, 38, 0.22) 38px 39px, transparent 39px);
+  border: 1px solid rgba(31, 26, 23, 0.1);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(31, 26, 23, 0.05), 0 10px 18px -14px rgba(31, 26, 23, 0.35);
+  transition: box-shadow 260ms var(--fn-ease);
+}
+.dir-field-notes .fn-card:hover { box-shadow: 0 1px 0 rgba(31, 26, 23, 0.06), 0 16px 26px -16px rgba(31, 26, 23, 0.45); }
+
+/* Rubber stamps: double border, small caps tracking, slightly uneven ink. */
+.dir-field-notes .fn-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--fn-sans);
+  font-weight: 650;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 7px 12px 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--fn-paper-hi), inset 0 0 0 3px currentColor;
+  background: var(--fn-paper-hi);
+  transition: transform 180ms var(--fn-ease), background-color 180ms, color 180ms;
+  cursor: pointer;
+}
+.dir-field-notes .fn-stamp:hover { transform: rotate(0deg) scale(1.03) !important; }
+.dir-field-notes .fn-stamp:active { transform: scale(0.96) !important; }
+.dir-field-notes .fn-stamp-solid { background: var(--fn-ink); color: var(--fn-paper-hi); border-color: var(--fn-ink); box-shadow: inset 0 0 0 2px var(--fn-ink), inset 0 0 0 3px rgba(251, 248, 242, 0.55); }
+
+/* Buttons for the product site */
+.dir-field-notes .fn-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 46px; padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 600; font-size: 15px; letter-spacing: -0.005em;
+  transition: transform 200ms var(--fn-ease), background-color 200ms, box-shadow 200ms;
+}
+.dir-field-notes .fn-btn-ink { background: var(--fn-ink); color: var(--fn-paper-hi); box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 10px 20px -12px rgba(31,26,23,.6); }
+.dir-field-notes .fn-btn-ink:hover { background: #3a302a; transform: translateY(-1px); }
+.dir-field-notes .fn-btn-line { color: var(--fn-ink); box-shadow: inset 0 0 0 1.5px var(--fn-ink); }
+.dir-field-notes .fn-btn-line:hover { background: rgba(31,26,23,.05); }
+
+/* Divider tabs on the notebook's left edge */
+.dir-field-notes .fn-tab {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 12px 14px 12px 16px;
+  border-radius: 12px 0 0 12px;
+  background: var(--fn-tab, var(--fn-sand-2));
+  color: var(--fn-ink-2);
+  font-weight: 560; font-size: 13.5px;
+  box-shadow: inset 0 -1px 0 rgba(31,26,23,.08), -2px 2px 0 rgba(31,26,23,.04);
+  transition: transform 220ms var(--fn-ease), background-color 220ms, color 220ms;
+  text-align: left;
+}
+.dir-field-notes .fn-tab:hover { transform: translateX(-4px); color: var(--fn-ink); }
+.dir-field-notes .fn-tab[aria-current="page"] { background: var(--fn-paper); color: var(--fn-ink); transform: translateX(-8px); margin-right: -1px; box-shadow: -3px 3px 0 rgba(31,26,23,.05); }
+
+@media (max-width: 1023px) {
+  .dir-field-notes .fn-tab { border-radius: 10px 10px 0 0; width: auto; padding: 9px 12px; white-space: nowrap; }
+  .dir-field-notes .fn-tab:hover { transform: translateY(-2px); }
+  .dir-field-notes .fn-tab[aria-current="page"] { transform: translateY(-4px); margin-right: 0; }
+}
+
+/* Toggle (specimen) */
+.dir-field-notes .fn-toggle { position: relative; width: 52px; height: 30px; border-radius: 999px; background: var(--fn-sand-2); box-shadow: inset 0 0 0 1.5px var(--fn-ink); transition: background-color 240ms var(--fn-ease); }
+.dir-field-notes .fn-toggle[aria-checked="true"] { background: var(--fn-sage-soft); }
+.dir-field-notes .fn-toggle-knob { position: absolute; top: 5px; left: 5px; width: 20px; height: 20px; border-radius: 999px; background: var(--fn-ink); transition: transform 280ms var(--fn-ease), background-color 240ms; }
+.dir-field-notes .fn-toggle[aria-checked="true"] .fn-toggle-knob { transform: translateX(22px); background: var(--fn-sage); }
+
+/* Ruled-line text input */
+.dir-field-notes .fn-line-input {
+  width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid var(--fn-ink);
+  padding: 8px 2px 7px; font-size: 16px; color: var(--fn-ink); border-radius: 0;
+}
+.dir-field-notes .fn-line-input::placeholder { color: var(--fn-ink-3); }
+.dir-field-notes .fn-line-input:focus-visible { outline: none; box-shadow: 0 2px 0 0 var(--fn-ink), 0 10px 0 -4px var(--fn-hl); border-radius: 0; }
+
+/* Spot illustration line drawing */
+.dir-field-notes .fn-draw path.d, .dir-field-notes .fn-draw line.d, .dir-field-notes .fn-draw ellipse.d, .dir-field-notes .fn-draw rect.d {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: fn-draw 1.4s var(--fn-ease) forwards;
+  animation-delay: var(--fn-d, 0s);
+}
+@keyframes fn-draw { to { stroke-dashoffset: 0; } }
+.dir-field-notes .fn-fade-in { opacity: 0; animation: fn-fade 700ms var(--fn-ease) forwards; animation-delay: var(--fn-d, 0s); }
+@keyframes fn-fade { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dir-field-notes .fn-hl { animation: none; }
+  .dir-field-notes .fn-draw path.d, .dir-field-notes .fn-draw line.d, .dir-field-notes .fn-draw ellipse.d, .dir-field-notes .fn-draw rect.d { animation: none; stroke-dashoffset: 0; }
+  .dir-field-notes .fn-fade-in { animation: none; opacity: 1; }
+  .dir-field-notes .fn-tab, .dir-field-notes .fn-stamp, .dir-field-notes .fn-btn, .dir-field-notes .fn-card { transition: none; }
+}

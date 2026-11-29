@@ -66,7 +66,7 @@ function HeroDevice() {
       <div className="ins-device__main">
         <div className="ins-screen ins-device__screen">
           <div className="ins-screen__row"><span>PIPELINE · OPEN + WON</span><span>09:12</span></div>
-          <div className="ins-device__big"><DotDigits text="$312k" pitch={11} ghost={0.1} /></div>
+          <div className="ins-device__big"><DotDigits text="$149k" pitch={11} ghost={0.1} /></div>
           <div className="ins-screen__row ins-screen__row--dim"><span>WIN RATE 34%</span><span>CYCLE 21D</span></div>
           <Scope />
         </div>

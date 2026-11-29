@@ -41,7 +41,7 @@ export const NOTES: Note[] = [
 ]
 
 export const METRICS = [
-  { label: "Pipeline", value: 312000, display: "$312k", trend: [5, 6, 6, 8, 7, 9, 10] },
+  { label: "Pipeline", value: 148650, display: "$149k", trend: [5, 6, 6, 8, 7, 9, 10] },
   { label: "Win rate", value: 34, display: "34%", trend: [30, 31, 29, 33, 32, 34, 34] },
   { label: "Sales cycle", value: 21, display: "21 days", trend: [30, 28, 27, 25, 24, 22, 21] },
 ]
