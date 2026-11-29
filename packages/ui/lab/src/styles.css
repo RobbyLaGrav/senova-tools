@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Senova Systems LLC and contributors */
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/roboto-flex/full.css";
+@import "@fontsource-variable/geist-mono/index.css";
+
+/* Living Ink tokens. Paper is calm and warm; ink is alive; one signal colour means "now". */
+@theme {
+  --color-paper: oklch(0.975 0.007 85);
+  --color-paper-2: oklch(0.953 0.01 82);
+  --color-paper-3: oklch(0.925 0.012 80);
+  --color-ink: oklch(0.2 0.018 265);
+  --color-ink-2: oklch(0.42 0.015 265);
+  --color-ink-3: oklch(0.6 0.012 265);
+  --color-hair: oklch(0.885 0.01 80);
+  --color-signal: oklch(0.64 0.24 28);
+  --color-signal-soft: oklch(0.64 0.24 28 / 0.1);
+  --color-calm: oklch(0.62 0.12 165);
+  --font-ui: "Roboto Flex Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-numeral: "Fraunces Variable", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+@supports (color: color(display-p3 1 0 0)) {
+  @theme { --color-signal: oklch(0.65 0.27 28); }
+}
+
+html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+body { font-variation-settings: "opsz" 14, "GRAD" 0; }
+::selection { background: var(--color-signal); color: white; }
+
+/* Type that breathes: the grade axis thickens ink without moving a single pixel of layout. */
+.breathe { font-variation-settings: "GRAD" 0; transition: font-variation-settings 260ms var(--ease-settle), color 200ms; }
+.breathe:hover, .group:hover .breathe { font-variation-settings: "GRAD" 150; }
+
+/* Editorial numerals: soft, slightly wonky optical serif for the numbers that matter. */
+.numeral { font-family: var(--font-numeral); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-feature-settings: "lnum"; letter-spacing: -0.03em; }
+
+/* Light, not shadow: a soft light follows the pointer across the surface, and its rim catches the signal. */
+.lit { position: relative; isolation: isolate; --mx: 50%; --my: -40%; background: var(--color-paper); border-radius: 18px; }
+.lit::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), oklch(1 0 0 / 0.95), transparent 60%), var(--color-paper-2); }
+.lit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), oklch(0.65 0.27 28 / 0.55), var(--color-hair) 70%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); -webkit-mask-composite: xor; }
+
+/* Ghost layer: what an agent proposes, drawn in place, dashed and breathing until you accept or dismiss it. */
+.ghost { border: 1.5px dashed oklch(0.42 0.015 265 / 0.35); background: repeating-linear-gradient(-45deg, transparent 0 7px, oklch(0.42 0.015 265 / 0.035) 7px 8px); animation: ghost-breathe 3.2s ease-in-out infinite; }
+@keyframes ghost-breathe { 50% { border-color: oklch(0.65 0.27 28 / 0.55); } }
+
+/* Visible structure: hairline grid you can feel but barely see. */
+.grid-hair { background-image: linear-gradient(var(--color-hair) 1px, transparent 1px), linear-gradient(90deg, var(--color-hair) 1px, transparent 1px); background-size: 96px 96px; background-position: -1px -1px; }
+
+/* The live "now" pulse: the only thing that animates on its own. */
+.now-dot { position: relative; }
+.now-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1.5px solid var(--color-signal); animation: now 2.4s var(--ease-settle) infinite; }
+@keyframes now { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.8); opacity: 0; } }
+
+/* Rolling numerals */
+.roll { display: inline-flex; overflow: hidden; height: 1em; line-height: 1em; }
+.roll > span { display: flex; flex-direction: column; transition: transform 900ms var(--ease-settle); }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
