@@ -32,6 +32,18 @@ const SEEDS: Seed[] = [
   [-8, 15, "Webinar: AI in sales", "violet"],
   [12, 14, "Quarterly planning", "primary"],
   [-12, null, "Payroll", "neutral"],
+  // Spread across a few weeks either side of today so the whole month has events, whatever the date.
+  [-25, 10, "Tidal kickoff", "info"],
+  [-23, 14, "Pricing review", "primary"],
+  [-20, null, "Sales kickoff", "success"],
+  [-18, 9, "Hiring sync", "neutral"],
+  [-15, 11, "Orbit demo", "violet"],
+  [-10, 16, "Forecast call", "primary"],
+  [15, 11, "Advisory board", "info"],
+  [17, null, "Payroll", "neutral"],
+  [19, 15, "Renewal: Halcyon", "warning"],
+  [22, 10, "Pipeline review", "primary"],
+  [25, 13, "Team lunch", "success"],
 ]
 
 export default function Example() {

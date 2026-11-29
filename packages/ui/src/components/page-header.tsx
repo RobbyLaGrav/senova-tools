@@ -29,8 +29,9 @@ export function PageHeader({ title, description, breadcrumbs, actions, media, me
   return (
     <header data-slot="page-header" className={cn("flex flex-col gap-4", showBorder && "border-b pb-5", className)} {...props}>
       {breadcrumbs ? <div className="min-w-0">{breadcrumbs}</div> : null}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex min-w-0 items-start gap-4">
+      {/* Wraps by available width (not viewport) so the actions drop below the title in a narrow column instead of squeezing it. */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 flex-[1_1_18rem] items-start gap-4">
           {media ? <div className="shrink-0">{media}</div> : null}
           <div className="flex min-w-0 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">

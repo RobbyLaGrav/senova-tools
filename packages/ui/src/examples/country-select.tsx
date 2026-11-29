@@ -19,7 +19,7 @@ export default function Example() {
   const [country, setCountry] = React.useState<Key | null>("DE")
   const dial = COUNTRIES.find((c) => c.code === country)?.dial ?? "+"
   return (
-    <div className="grid w-full max-w-2xl gap-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-6 @md:grid-cols-2">
       <CountrySelect label="Country of residence" selectedKey={country} onSelectionChange={setCountry} description="Determines tax and currency." />
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="phone">Phone number</Label>

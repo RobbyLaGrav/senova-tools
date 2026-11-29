@@ -32,6 +32,33 @@ export function CommandBar({ selectedCount, isOpen, onClear, children, label = "
   React.useEffect(() => {
     if (selectedCount > 0) setShown(selectedCount)
   }, [selectedCount])
+  // Actions scroll on narrow screens; fade the edge that has more so it's clear there is more to reach.
+  const scrollRef = React.useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = React.useState({ start: false, end: false })
+  const measure = React.useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const start = el.scrollLeft > 1
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+    setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
+  }, [])
+  React.useEffect(() => {
+    const el = scrollRef.current
+    if (!el || typeof ResizeObserver === "undefined") return
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    for (const child of Array.from(el.children)) ro.observe(child)
+    return () => ro.disconnect()
+  }, [measure, children])
+  const mask =
+    edges.start && edges.end
+      ? "[mask-image:linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%-1.5rem),transparent)]"
+      : edges.end
+        ? "[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]"
+        : edges.start
+          ? "[mask-image:linear-gradient(to_right,transparent,black_2rem)]"
+          : ""
   return (
     <div
       className={cn(
@@ -52,14 +79,16 @@ export function CommandBar({ selectedCount, isOpen, onClear, children, label = "
     >
       <Toolbar
         aria-label="Bulk actions"
-        className="flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-white/10 bg-foreground p-1.5 text-background shadow-xl [scrollbar-width:none]"
+        className="flex max-w-full items-center gap-1 rounded-2xl border border-white/10 bg-foreground p-1.5 text-background shadow-xl"
       >
         <div aria-live="polite" className="flex shrink-0 items-center gap-2 py-1 pl-2.5 pr-2 text-sm font-medium">
           <span className="flex h-6 min-w-6 items-center justify-center rounded-md bg-background/15 px-1.5 text-xs tabular-nums">{shown}</span>
           <span className="whitespace-nowrap">{label}</span>
         </div>
         <CommandBarSeparator />
-        {children}
+        <div ref={scrollRef} onScroll={measure} className={cn("-my-1 flex min-w-0 items-center gap-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", mask)}>
+          {children}
+        </div>
         <CommandBarSeparator />
         <AriaButton
           aria-label="Clear selection"

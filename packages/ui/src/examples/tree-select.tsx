@@ -79,7 +79,7 @@ export default function Example() {
         </div>
         <Badge variant="outline" className="shrink-0">Draft</Badge>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @3xl:grid-cols-2">
         <TreeSelect
           label="Assign to team"
           items={TEAMS}

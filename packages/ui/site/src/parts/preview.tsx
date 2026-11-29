@@ -103,10 +103,17 @@ export function Code({ code, className, title, lang }: { code: string; className
 /** Narrowest width a preview is ever laid out at; narrower boxes get a scaled-down copy instead of a squeezed one. */
 export const MIN_LAYOUT_WIDTH = 360
 
-export function Fit({ children, mode = "contain", className, minHeight = 0, minLayoutWidth = MIN_LAYOUT_WIDTH }: { children: React.ReactNode; mode?: "contain" | "width"; className?: string; minHeight?: number; minLayoutWidth?: number }) {
+/**
+ * Scales content into a box. `contain` fits both ways; `width` fits the width and grows in height. With `minScale`,
+ * contain never shrinks below that scale: tall content is then shown from the top (cropped at the bottom, `cropped`
+ * tells the caller so it can fade the edge) instead of becoming an unreadable sliver.
+ */
+export function Fit({ children, mode = "contain", className, minHeight = 0, minLayoutWidth = MIN_LAYOUT_WIDTH, minScale = 0, onCropChange }: { children: React.ReactNode; mode?: "contain" | "width"; className?: string; minHeight?: number; minLayoutWidth?: number; minScale?: number; onCropChange?: (cropped: boolean) => void }) {
   const outer = React.useRef<HTMLDivElement>(null)
   const inner = React.useRef<HTMLDivElement>(null)
   const [box, setBox] = React.useState({ s: 1, x: 0, y: 0, h: 0, w: 0 })
+  const onCrop = React.useRef(onCropChange)
+  onCrop.current = onCropChange
   React.useLayoutEffect(() => {
     const o = outer.current, i = inner.current
     if (!o || !i) return
@@ -123,8 +130,11 @@ export function Fit({ children, mode = "contain", className, minHeight = 0, minL
           const s = Math.min(1, cw / sw)
           setBox({ s, x: (cw - sw * s) / 2, y: 0, h: Math.max(minHeight, sh * s), w })
         } else {
-          const s = Math.min(1, cw / sw, ch / sh)
-          setBox({ s, x: (cw - sw * s) / 2, y: (ch - sh * s) / 2, h: 0, w })
+          const fitBoth = Math.min(1, cw / sw, ch / sh)
+          const s = Math.min(Math.min(1, cw / sw), Math.max(fitBoth, minScale))
+          const cropped = sh * s > ch + 1
+          onCrop.current?.(cropped)
+          setBox({ s, x: (cw - sw * s) / 2, y: cropped ? 0 : (ch - sh * s) / 2, h: 0, w })
         }
       })
     }
@@ -134,7 +144,7 @@ export function Fit({ children, mode = "contain", className, minHeight = 0, minL
     mo.observe(i, { childList: true, subtree: true })
     measure()
     return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf) }
-  }, [mode, minHeight, minLayoutWidth])
+  }, [mode, minHeight, minLayoutWidth, minScale])
   return (
     <div ref={outer} className={cn("relative overflow-hidden", className)} style={mode === "width" ? { height: box.h || undefined, minHeight } : undefined}>
       <div ref={inner} className={cn("absolute left-0 top-0", mode === "contain" && "flex min-h-full items-center justify-center")} style={{ transform: `translate(${box.x}px, ${box.y}px) scale(${box.s})`, transformOrigin: "0 0" }}>

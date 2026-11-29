@@ -15,7 +15,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-[860px] max-w-full grid-cols-[1.5fr_1fr] gap-6">
+    <div className="grid w-[860px] max-w-full grid-cols-1 gap-6 @2xl:grid-cols-[1.5fr_1fr]">
       <div className="flex flex-col gap-5">
         <DescriptionList layout="grid" columns={3}>
           <DescriptionItem term="Lifetime value">$84,210</DescriptionItem>

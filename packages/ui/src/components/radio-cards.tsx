@@ -16,7 +16,9 @@ export interface RadioCardsProps extends Omit<RadioGroupProps, "children"> {
   children: React.ReactNode
 }
 
-const cols = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" }
+// Columns follow the width the group actually gets (container queries), not the viewport, so a narrow
+// card or sidebar never squeezes three columns into a few hundred pixels.
+const cols = { 1: "", 2: "@sm:grid-cols-2", 3: "@lg:grid-cols-3", 4: "@md:grid-cols-2 @2xl:grid-cols-4" }
 
 /**
  * A single-choice group rendered as cards (plan pickers, delivery options). Arrow keys move the selection.
@@ -24,7 +26,7 @@ const cols = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4:
  */
 export function RadioCards({ label, description, errorMessage, columns = 3, className, children, ...props }: RadioCardsProps) {
   return (
-    <RadioGroup {...props} className={composeRenderProps(className, (c) => cn("flex w-full flex-col gap-2", c))}>
+    <RadioGroup {...props} className={composeRenderProps(className, (c) => cn("@container flex w-full flex-col gap-2", c))}>
       {label ? <Label>{label}</Label> : null}
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <div className={cn("mt-1 grid grid-cols-1 gap-3", cols[columns])}>{children}</div>

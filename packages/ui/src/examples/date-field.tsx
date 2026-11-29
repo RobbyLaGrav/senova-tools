@@ -15,7 +15,7 @@ export const meta = {
 export default function Example() {
   const now = today(getLocalTimeZone())
   return (
-    <div className="grid w-full max-w-xl gap-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-xl gap-6 @md:grid-cols-2">
       <DateField label="Date of birth" defaultValue={new CalendarDate(1992, 3, 14)} description="Used to verify your identity." />
       <DateField label="Start date" placeholderValue={now} isRequired description="Type or use the arrow keys." />
       <DateField label="Meeting" granularity="minute" defaultValue={new CalendarDateTime(now.year, now.month, now.day, 14, 30)} />

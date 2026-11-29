@@ -60,7 +60,7 @@ export default function Example() {
       </div>
       <div className="grid gap-3 rounded-2xl border bg-card p-5 shadow-xs *:min-w-0">
         <p className="text-xs font-medium text-muted-foreground">Closed deals</p>
-        <DealStageStepper stages={STAGES} stage="negotiation" status="won" closedDetail="34 days · $2,150/mo" />
+        <DealStageStepper stages={STAGES} stage="negotiation" status="won" closedDetail="Closed in 34 days" />
         <DealStageStepper stages={STAGES} stage="walkthrough" status="lost" closedDetail="Went with in-house" />
       </div>
       <Toaster />

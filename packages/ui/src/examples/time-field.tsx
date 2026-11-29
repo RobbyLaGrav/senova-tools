@@ -20,11 +20,11 @@ export default function Example() {
   const hours = Math.max(0, minutes / 60)
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @md:grid-cols-2">
         <TimeField label="Opens" value={start} onChange={setStart} />
         <TimeField label="Closes" value={end} onChange={setEnd} minValue={start ?? undefined} errorMessage="Must be after opening time." validationBehavior="aria" />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @md:grid-cols-2">
         <TimeField label="24-hour, with seconds" hourCycle={24} granularity="second" defaultValue={new Time(23, 45, 10)} />
         <TimeField label="No icon" showIcon={false} defaultValue={new Time(7, 15)} isDisabled description="Disabled" />
       </div>

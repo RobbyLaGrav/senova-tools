@@ -17,7 +17,7 @@ export default function Example() {
   const now = today(getLocalTimeZone())
   const [period, setPeriod] = React.useState<CalendarDate | null>(new CalendarDate(now.year, now.month, 1))
   return (
-    <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start">
+    <div className="flex flex-col items-center gap-8 @xl:flex-row @xl:items-start">
       <div className="rounded-2xl border bg-card p-4 shadow-sm">
         <MonthGrid aria-label="Report month" value={period} onChange={setPeriod} maxValue={now} />
       </div>

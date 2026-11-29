@@ -171,6 +171,16 @@ export const COMPONENT_SECTIONS: Section[] = [
     ],
   },
   {
+    name: "Mobile",
+    blurb: "Phone app patterns: large-title bars, sheets with detents, swipe rows, pull to refresh, settings lists and wheel pickers.",
+    groups: [
+      { name: "Screens and navigation", items: ["app-bar", "grouped-list"] },
+      { name: "Sheets", items: ["bottom-sheet"] },
+      { name: "Gestures", items: ["swipe-row", "pull-to-refresh"] },
+      { name: "Pickers", items: ["wheel-picker"] },
+    ],
+  },
+  {
     name: "Utilities",
     blurb: "Plumbing for themes, portals and accessibility.",
     groups: [{ name: "Utilities", items: ["theme-provider", "portal", "client-only", "visually-hidden"] }],
@@ -199,6 +209,7 @@ export const BLOCK_SECTIONS: { name: string; blurb: string }[] = [
   { name: "Communication", blurb: "Mail, chat, calls, comments and notifications." },
   { name: "Productivity", blurb: "Boards, calendars, notes, files and planning." },
   { name: "Content", blurb: "About, blog, docs, help centre and status pages." },
+  { name: "Mobile apps", blurb: "Complete phone apps with tab bars, pushed screens and sheets, shown in a device frame." },
 ]
 
 /** Sub-groups for blocks, read from the slug's first word (hero-…, pricing-…). Categories without a match stay whole. */

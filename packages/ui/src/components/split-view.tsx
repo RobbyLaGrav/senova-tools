@@ -23,7 +23,7 @@ export interface SplitViewProps extends React.ComponentProps<"div"> {
 
 /**
  * Master-detail layout (mail, inbox, CRM records): list on the left, detail on the right. Responsive to its own width
- * (container queries), so below ~768px the detail replaces the list and SplitViewBackButton returns. Give it a height.
+ * (container queries), so below ~672px the detail replaces the list and SplitViewBackButton returns. Give it a height.
  */
 export function SplitView({ hasSelection, onBack, listWidth = "22rem", className, style, children, ...props }: SplitViewProps) {
   return (
@@ -42,7 +42,7 @@ export function SplitViewList({ className, ...props }: React.ComponentProps<"div
     <div
       data-slot="split-view-list"
       className={cn(
-        "min-h-0 w-full flex-col overflow-y-auto @3xl/split:flex @3xl/split:w-(--split-list) @3xl/split:shrink-0 @3xl/split:border-r",
+        "min-h-0 w-full flex-col overflow-y-auto @2xl/split:flex @2xl/split:w-(--split-list) @2xl/split:shrink-0 @2xl/split:border-r",
         hasSelection ? "hidden" : "flex",
         className,
       )}
@@ -58,8 +58,8 @@ export function SplitViewDetail({ className, ...props }: React.ComponentProps<"d
     <div
       data-slot="split-view-detail"
       className={cn(
-        "min-h-0 min-w-0 flex-1 flex-col overflow-y-auto @3xl/split:flex",
-        hasSelection ? "flex animate-slide-in-bottom @3xl/split:animate-none" : "hidden",
+        "min-h-0 min-w-0 flex-1 flex-col overflow-y-auto @2xl/split:flex",
+        hasSelection ? "flex animate-slide-in-bottom @2xl/split:animate-none" : "hidden",
         className,
       )}
       {...props}
@@ -79,7 +79,7 @@ export function SplitViewBackButton({ className, children = "Back", onPress, ...
       }}
       className={composeRenderProps(className, (c) =>
         cn(
-          "-ml-1.5 inline-flex h-8 items-center gap-0.5 rounded-md pl-1 pr-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors @3xl/split:hidden",
+          "-ml-1.5 inline-flex h-8 items-center gap-0.5 rounded-md pl-1 pr-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors @2xl/split:hidden",
           "data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
           c,
         ),

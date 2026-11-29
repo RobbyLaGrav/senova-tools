@@ -13,11 +13,28 @@ export const meta = {
 
 export default function Example() {
   return (
-    <Select label="Status" placeholder="Choose a status" defaultSelectedKey="active" className="w-64">
-      <SelectItem id="lead">Lead</SelectItem>
-      <SelectItem id="active">Active customer</SelectItem>
-      <SelectItem id="churned">Churned</SelectItem>
-      <SelectItem id="partner">Partner</SelectItem>
-    </Select>
+    <div className="grid w-full max-w-xl gap-x-6 gap-y-5 @md:grid-cols-2">
+      <Select label="Status" defaultSelectedKey="active" description="Shown on the customer’s profile.">
+        <SelectItem id="lead">Lead</SelectItem>
+        <SelectItem id="active">Active customer</SelectItem>
+        <SelectItem id="churned">Churned</SelectItem>
+        <SelectItem id="partner">Partner</SelectItem>
+      </Select>
+      <Select label="Account owner" placeholder="Choose an owner">
+        <SelectItem id="maya">Maya Okafor</SelectItem>
+        <SelectItem id="diego">Diego Alvarez</SelectItem>
+        <SelectItem id="priya">Priya Raman</SelectItem>
+        <SelectItem id="sam">Sam Whitaker</SelectItem>
+      </Select>
+      <Select label="Renewal term" placeholder="Choose a term" isRequired isInvalid errorMessage="Pick a term before you save.">
+        <SelectItem id="monthly">Monthly</SelectItem>
+        <SelectItem id="annual">Annual</SelectItem>
+        <SelectItem id="biennial">Two years</SelectItem>
+      </Select>
+      <Select label="Data region" defaultSelectedKey="eu" isDisabled description="Set by your workspace admin.">
+        <SelectItem id="us">United States</SelectItem>
+        <SelectItem id="eu">European Union</SelectItem>
+      </Select>
+    </div>
   )
 }

@@ -30,7 +30,7 @@ export default function Example() {
   const [cpu, setCpu] = React.useState(64)
   return (
     <div className="flex w-full max-w-3xl flex-col items-center gap-6">
-      <div className="grid w-full items-end justify-items-center gap-8 sm:grid-cols-3">
+      <div className="grid w-full items-end justify-items-center gap-8 @xl:grid-cols-3">
         <Gauge value={cpu} thresholds={LOAD} label="CPU load" valueFormat="percent" />
         <Gauge value={42} min={-100} max={100} thresholds={NPS} variant="needle" label="NPS" size={200} />
         <Gauge value={99.2} min={95} max={100} label="Uptime SLO" valueFormat="percent" size={180} thresholds={[{ value: 99, color: "var(--color-warning)", label: "At risk" }, { value: 100, color: "var(--color-chart-1)", label: "On target" }]} />

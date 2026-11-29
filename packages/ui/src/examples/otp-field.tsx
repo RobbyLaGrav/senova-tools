@@ -18,8 +18,8 @@ export default function Example() {
   const [code, setCode] = useState("")
   const [verified, setVerified] = useState(false)
   return (
-    <div className="flex max-w-full flex-wrap items-start justify-center gap-10">
-      <div className="flex w-[360px] max-w-full flex-col items-center gap-5 rounded-2xl border bg-card p-6 text-center shadow-xs">
+    <div className="grid w-full max-w-2xl grid-cols-[minmax(0,1fr)] items-center justify-items-center gap-8 @2xl:grid-cols-[344px_auto] @2xl:justify-items-start">
+      <div className="flex w-full max-w-[360px] flex-col items-center gap-5 rounded-2xl border bg-card p-5 text-center shadow-xs">
         <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
           {verified ? <CheckCircle2 className="size-5" /> : <ShieldCheck className="size-5" />}
         </span>
@@ -38,7 +38,7 @@ export default function Example() {
         <p className="text-xs text-muted-foreground">Didn’t get it? <span className="font-medium text-foreground">Resend in 0:24</span></p>
       </div>
       <div className="flex min-w-0 max-w-full flex-col gap-6">
-        <OtpField label="Recovery code" length={8} groupSize={4} charset="alphanumeric" defaultValue="K7PQ2" />
+        <OtpField label="Recovery code" length={6} groupSize={3} charset="alphanumeric" defaultValue="K7PQ" />
         <OtpField label="Email code" length={4} groupSize={0} defaultValue="9051" isInvalid errorMessage="That code has expired." size="lg" />
       </div>
     </div>

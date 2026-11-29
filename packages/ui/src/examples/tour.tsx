@@ -39,7 +39,7 @@ export default function Example() {
             <Button size="sm" onPress={() => toast.success("Project created", { description: "“Untitled project” was added to your workspace." })}><Plus /> New project</Button>
           </div>
         </div>
-        <div className="grid gap-4 p-4 sm:grid-cols-[1fr_1.4fr]">
+        <div className="grid gap-4 p-4 @xl:grid-cols-[1fr_1.4fr]">
           <div className="flex flex-col gap-2">
             {["Website refresh", "Q3 planning", "Mobile onboarding"].map((p, i) => (
               <div key={p} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">

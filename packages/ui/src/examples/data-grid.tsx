@@ -71,7 +71,7 @@ const columns: DataGridColumn<Customer>[] = [
     header: "Customer",
     sortable: true,
     hideable: false,
-    width: 260,
+    width: 228,
     value: (c) => `${c.name} ${c.email}`,
     cell: (c) => (
       <div className="flex min-w-0 items-center gap-3">
@@ -83,7 +83,7 @@ const columns: DataGridColumn<Customer>[] = [
       </div>
     ),
   },
-  { id: "company", header: "Company", sortable: true, cell: (c) => <span className="text-foreground/90">{c.company}</span> },
+  { id: "company", header: "Company", sortable: true, cell: (c) => <span className="whitespace-nowrap text-foreground/90">{c.company}</span> },
   { id: "plan", header: "Plan", sortable: true, defaultHidden: false, cell: (c) => <span className="text-muted-foreground">{c.plan}</span> },
   {
     id: "status",
@@ -96,7 +96,7 @@ const columns: DataGridColumn<Customer>[] = [
     ),
   },
   { id: "mrr", header: "MRR", sortable: true, align: "end", cell: (c) => <span className="font-medium tabular-nums">{c.mrr ? formatCurrency(c.mrr) : <span className="text-muted-foreground">—</span>}</span> },
-  { id: "lastSeen", header: "Last seen", sortable: true, align: "end", searchable: false, cell: (c) => <span className="text-muted-foreground">{ago(c.lastSeen)}</span> },
+  { id: "lastSeen", header: "Last seen", sortable: true, align: "end", searchable: false, cell: (c) => <span className="whitespace-nowrap text-muted-foreground">{ago(c.lastSeen)}</span> },
 ]
 
 export default function Example() {

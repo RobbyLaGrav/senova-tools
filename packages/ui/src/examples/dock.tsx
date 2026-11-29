@@ -27,11 +27,22 @@ const APPS = [
 export default function Example() {
   const [running, setRunning] = React.useState(new Set(["finder", "mail", "messages"]))
   const open = (id: string) => setRunning((s) => new Set(s).add(id))
+  // On a narrow preview the full dock doesn't fit: show smaller tiles and the first five apps, like a phone-width dock.
+  const box = React.useRef<HTMLDivElement>(null)
+  const [narrow, setNarrow] = React.useState(false)
+  React.useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setNarrow(el.clientWidth < 560))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const apps = narrow ? APPS.slice(0, 5) : APPS
   return (
-    <div className="relative flex h-[300px] w-full max-w-4xl items-end justify-center overflow-hidden rounded-2xl border bg-gradient-to-br from-brand-from/30 via-chart-5/20 to-chart-2/30 pb-4">
+    <div ref={box} className="relative flex h-[300px] w-full max-w-4xl items-end justify-center overflow-hidden rounded-2xl border bg-gradient-to-br from-brand-from/30 via-chart-5/20 to-chart-2/30 pb-4">
       <div className="absolute left-6 top-5 text-sm font-medium text-foreground/70">Hover the dock · click an app to launch it</div>
-      <Dock>
-        {APPS.map(({ id, label, icon: Icon, tile, badge }) => (
+      <Dock size={narrow ? 30 : 44} magnification={narrow ? 48 : 72}>
+        {apps.map(({ id, label, icon: Icon, tile, badge }) => (
           <DockItem key={id} label={label} isActive={running.has(id)} badge={badge} onPress={() => open(id)} className={`bg-gradient-to-br ${tile} text-white shadow-md`}>
             <Icon />
           </DockItem>

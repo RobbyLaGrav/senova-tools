@@ -14,7 +14,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl items-start gap-8 md:grid-cols-2">
+    <div className="grid w-full max-w-4xl items-start gap-8 @2xl:grid-cols-2">
       <div className="flex flex-col gap-8">
         <Accordion defaultExpandedKeys={["trial"]}>
           <AccordionItem id="trial" title="How long is the free trial?">

@@ -101,9 +101,13 @@ export function TabsOverflow({
     if (!row || !ruler) return
     const measure = () => {
       const kids = Array.from(ruler.children) as HTMLElement[]
-      const widths = kids.slice(0, -1).map((k) => k.getBoundingClientRect().width)
-      const more = kids[kids.length - 1]?.getBoundingClientRect().width ?? 0
       const width = row.clientWidth
+      // getBoundingClientRect is in screen pixels, clientWidth in layout pixels: undo any CSS scale on an ancestor
+      // (a zoomed preview, a scaled card) so the tab widths and the row width are compared in the same unit.
+      const rect = row.getBoundingClientRect().width
+      const scale = width > 0 && rect > 0 ? rect / width : 1
+      const widths = kids.slice(0, -1).map((k) => k.getBoundingClientRect().width / scale)
+      const more = (kids[kids.length - 1]?.getBoundingClientRect().width ?? 0) / scale
       setM((prev) =>
         prev && prev.width === width && prev.more === more && prev.widths.length === widths.length && prev.widths.every((w, i) => w === widths[i]) ? prev : { widths, more, width },
       )

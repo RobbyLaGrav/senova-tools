@@ -20,7 +20,7 @@ export default function Example() {
     <div className="flex w-full max-w-lg flex-col gap-7">
       <TagField
         label="Invite teammates"
-        placeholder="Add emails, separated by commas"
+        placeholder="Add an email…"
         value={emails}
         onChange={setEmails}
         validateTag={(t) => (EMAIL.test(t) ? null : `“${t}” isn’t a valid email`)}

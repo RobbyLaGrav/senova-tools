@@ -40,8 +40,8 @@ const REGIONS = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-x-10 gap-y-8 md:grid-cols-2">
-      <div className="md:col-span-2">
+    <div className="grid w-full max-w-4xl gap-x-10 gap-y-8 @2xl:grid-cols-2">
+      <div className="@2xl:col-span-2">
         <h3 className="mb-1 text-sm font-medium">Net new ARR by quarter</h3>
         <BarChart
           data={QUARTERS}

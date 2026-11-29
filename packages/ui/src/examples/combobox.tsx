@@ -34,7 +34,7 @@ const people = [
 export default function Example() {
   const teams = ["Product", "Growth", "Engineering"]
   return (
-    <div className="grid w-full max-w-2xl gap-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-6 @md:grid-cols-2">
       <ComboBox label="Project" placeholder="Search projects…" icon={<Search />} defaultSelectedKey="dash" description="Grouped by team.">
         {teams.map((team) => (
           <ComboBoxSection key={team} id={team}>

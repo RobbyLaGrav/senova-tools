@@ -16,12 +16,12 @@ export const meta = {
 export default function Example() {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-3">
-      <div className="flex min-h-14 flex-wrap items-center gap-x-6 gap-y-1 rounded-xl border bg-background px-4 py-2 shadow-xs sm:flex-nowrap sm:py-0">
+      <div className="flex min-h-14 flex-wrap items-center gap-x-6 gap-y-1 rounded-xl border bg-background px-4 py-2 shadow-xs @xl:flex-nowrap @xl:py-0">
         <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <span className="flex size-7 items-center justify-center rounded-lg bg-foreground text-background"><Boxes className="size-4" /></span>
           Northwind
         </span>
-        <MegaMenu className="order-last -mx-2 w-full sm:order-none sm:mx-0 sm:w-auto [&>ul]:flex-wrap">
+        <MegaMenu className="order-last -mx-2 w-full @xl:order-none @xl:mx-0 @xl:w-auto [&>ul]:flex-wrap">
           <MegaMenuItem label="Product" width="xl">
             <MegaMenuGrid columns={3}>
               <MegaMenuSection title="Platform">

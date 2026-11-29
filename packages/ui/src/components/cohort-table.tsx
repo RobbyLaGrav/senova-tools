@@ -23,7 +23,7 @@ export interface CohortTableProps extends Omit<React.ComponentProps<"div">, "chi
   cohorts: Cohort[]
   /** Number of period columns. Defaults to the longest cohort. */
   periods?: number
-  /** Column heading for period i. Default "Month i" (shortened to "Mi" on phones). */
+  /** Column heading for period i. Default "Month i" (shortened to "Mi" when the table is narrow). */
   periodLabel?: (i: number) => string
   /** Short heading for phones. Default "Mi". */
   periodShortLabel?: (i: number) => string
@@ -134,8 +134,8 @@ export function CohortTable({
     // Phones get "1.2k" so five-digit counts still fit a narrow cell.
     return (
       <>
-        <span className="sm:hidden">{u >= 1000 ? `${(u / 1000).toFixed(1)}k` : u}</span>
-        <span className="max-sm:hidden">{compact(u)}</span>
+        <span className="@xl:hidden">{u >= 1000 ? `${(u / 1000).toFixed(1)}k` : u}</span>
+        <span className="@max-xl:hidden">{compact(u)}</span>
       </>
     )
   }
@@ -173,7 +173,7 @@ export function CohortTable({
     return <ChartTooltip x={active.x} y={active.y} containerWidth={w} containerHeight={h} title={title} items={items} />
   })()
 
-  const headCls = "px-0 pb-1.5 sm:px-1 text-center text-[11px] font-medium text-muted-foreground outline-none data-[focus-visible]:rounded-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"
+  const headCls = "px-0 pb-1.5 @xl:px-1 text-center text-[11px] font-medium text-muted-foreground outline-none data-[focus-visible]:rounded-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"
   const dataCell = (row: number, col: number, pct: number | null, users: number | null, srText: string) => {
     const empty = pct == null || users == null
     return (
@@ -183,7 +183,7 @@ export function CohortTable({
         data-cell={`${row}:${col}`}
         style={empty ? undefined : ({ "--cell": fill(color, pct / 100), background: "var(--cell)", color: INK } as React.CSSProperties)}
         className={cn(
-          "h-8 rounded-md px-0 text-center text-[11px] font-medium sm:h-9 sm:px-1 sm:text-xs tabular-nums outline-none transition-[background-color,box-shadow] duration-300",
+          "h-8 rounded-md px-0 text-center text-[11px] font-medium @xl:h-9 @xl:px-1 @xl:text-xs tabular-nums outline-none transition-[background-color,box-shadow] duration-300",
           "data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring data-[focus-visible]:ring-offset-1 data-[focus-visible]:ring-offset-card",
           "data-[hovered]:ring-2 data-[hovered]:ring-foreground/25",
           empty ? "bg-muted/40 text-transparent [background-image:repeating-linear-gradient(135deg,transparent_0_5px,var(--color-border)_5px_6px)] opacity-60" : "",
@@ -216,7 +216,7 @@ export function CohortTable({
 
       <div
         ref={wrapRef}
-        className="relative"
+        className="relative @container"
         onPointerLeave={() => setActive(null)}
         onPointerOver={(e) => fromEvent(e.target)}
         onFocus={(e) => fromEvent(e.target)}
@@ -225,15 +225,15 @@ export function CohortTable({
         }}
       >
         <div className="overflow-x-auto [scrollbar-width:thin]" onScroll={() => setActive(null)}>
-          <Table aria-label={label} className="w-full border-separate border-spacing-0.5 text-sm sm:border-spacing-[3px]">
+          <Table aria-label={label} className="w-full border-separate border-spacing-0.5 text-sm @xl:border-spacing-[3px]">
             <TableHeader>
               <Column isRowHeader id="cohort" className={cn(headCls, "sticky left-0 z-[1] w-px bg-card text-left")}>
                 Cohort
               </Column>
               {cols.map((i) => (
                 <Column key={i} id={`p${i}`} className={headCls}>
-                  <span className="hidden whitespace-nowrap sm:inline">{periodLabel(i)}</span>
-                  <span className="sm:hidden" aria-hidden>
+                  <span className="hidden whitespace-nowrap @xl:inline">{periodLabel(i)}</span>
+                  <span className="@xl:hidden" aria-hidden>
                     {periodShortLabel(i)}
                   </span>
                 </Column>
@@ -242,10 +242,10 @@ export function CohortTable({
             <TableBody>
               {cohorts.map((c, r) => (
                 <Row key={c.label} id={c.label} className="group outline-none data-[focus-visible]:[&>*]:ring-1 data-[focus-visible]:[&>*]:ring-ring/50">
-                  <Cell className="sticky left-0 z-[1] whitespace-nowrap bg-card py-1 pr-2 text-left sm:pr-3 outline-none data-[focus-visible]:rounded-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+                  <Cell className="sticky left-0 z-[1] whitespace-nowrap bg-card py-1 pr-2 text-left @xl:pr-3 outline-none data-[focus-visible]:rounded-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                     <span className="block text-xs font-medium text-foreground">{c.label}</span>
                     <span className="block text-[11px] tabular-nums text-muted-foreground">
-                      {count.format(c.size)} <span className="max-sm:sr-only">{unit}</span>
+                      {count.format(c.size)} <span className="@max-xl:sr-only">{unit}</span>
                     </span>
                   </Cell>
                   {cols.map((i) => {
@@ -256,7 +256,7 @@ export function CohortTable({
               ))}
               {showAverage ? (
                 <Row id="__average" className="group outline-none">
-                  <Cell className="sticky left-0 z-[1] whitespace-nowrap bg-card py-1 pr-2 text-left sm:pr-3 outline-none data-[focus-visible]:rounded-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+                  <Cell className="sticky left-0 z-[1] whitespace-nowrap bg-card py-1 pr-2 text-left @xl:pr-3 outline-none data-[focus-visible]:rounded-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                     <span className="block text-xs font-semibold text-foreground">Average</span>
                     <span className="block text-[11px] text-muted-foreground">{mode === "percent" ? "weighted" : "per cohort"}</span>
                   </Cell>

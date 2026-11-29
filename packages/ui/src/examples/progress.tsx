@@ -19,18 +19,20 @@ export default function Example() {
     return () => window.clearInterval(t)
   }, [])
   return (
-    <div className="grid w-[680px] max-w-full grid-cols-2 gap-x-10 gap-y-7">
+    <div className="grid w-[680px] max-w-full grid-cols-1 gap-x-10 gap-y-6 @xl:grid-cols-2 @xl:gap-y-7">
       <Progress label="Importing contacts" value={value} description={`${Math.round(value * 124.8).toLocaleString()} of 12,480 rows`} />
       <Progress label="Syncing with Salesforce" isIndeterminate tone="info" description="Waiting for the remote API…" />
       <Progress label="Profile completeness" value={80} tone="success" size="lg" />
       <Progress label="Storage" value={92} tone="warning" valueLabel="9.2 of 10 GB" />
       <Progress label="Failed checks" value={3} maxValue={12} tone="destructive" valueLabel="3 of 12" size="sm" />
       <Progress label="Quarterly goal" value={64} tone="gradient" />
-      <div className="col-span-2 grid grid-cols-4 gap-6">
-        <Progress aria-label="Extra small" value={40} size="xs" />
-        <Progress aria-label="Small" value={55} size="sm" />
-        <Progress aria-label="Medium" value={70} size="md" />
-        <Progress aria-label="Large" value={85} size="lg" tone="neutral" />
+      <div className="grid grid-cols-4 items-end gap-4 @xl:col-span-2 @xl:gap-6">
+        {([["xs", 40], ["sm", 55], ["md", 70], ["lg", 85]] as const).map(([size, v]) => (
+          <div key={size} className="flex flex-col gap-1.5">
+            <Progress aria-label={`Size ${size}`} value={v} size={size} tone={size === "lg" ? "neutral" : undefined} />
+            <span className="font-mono text-[11px] text-muted-foreground">{size}</span>
+          </div>
+        ))}
       </div>
     </div>
   )

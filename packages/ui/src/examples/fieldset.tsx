@@ -37,7 +37,7 @@ const channels = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-2">
+    <div className="grid w-full max-w-3xl gap-6 @xl:grid-cols-2">
       <Fieldset variant="card" legend="Notifications" description="Choose where we reach you." action={<Badge variant="soft" size="sm">Recommended</Badge>}>
         {channels.map((c) => (
           <Checkbox key={c.id} name="channels" value={c.id} defaultSelected={c.id !== "sms"} className="group flex cursor-default items-start gap-3 outline-none">
@@ -75,7 +75,7 @@ export default function Example() {
           </RadioGroup>
         </Fieldset>
         <Fieldset legend="Shipping address" description="Locked while an order is in transit." disabled>
-          <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+          <div className="grid gap-3 @xl:grid-cols-[2fr_1fr]">
             <TextField aria-label="Street" defaultValue="Rua Augusta 112" isDisabled />
             <TextField aria-label="Postcode" defaultValue="1100-053" isDisabled />
           </div>

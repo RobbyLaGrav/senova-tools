@@ -40,7 +40,7 @@ export default function Example() {
   }
 
   return (
-    <Form onSubmit={onSubmit} validationErrors={serverErrors} className="w-full max-w-3xl rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+    <Form onSubmit={onSubmit} validationErrors={serverErrors} className="w-full max-w-3xl rounded-2xl border bg-card p-6 shadow-sm @xl:p-8">
       <FormSection title="Profile" description="How you appear to teammates in comments and mentions.">
         <FormGrid>
           <TextField name="name" label="Full name" defaultValue="Ada Okafor" isRequired autoComplete="name" />
@@ -66,14 +66,14 @@ export default function Example() {
             <SelectItem id="product">Product</SelectItem>
             <SelectItem id="ops">Operations</SelectItem>
           </Select>
-          <TextField name="password" type="password" label="New password" minLength={8} autoComplete="new-password" placeholder="Leave blank to keep" description="At least 8 characters." className="sm:col-span-2" />
+          <TextField name="password" type="password" label="New password" minLength={8} autoComplete="new-password" placeholder="Leave blank to keep" description="At least 8 characters." className="@xl:col-span-2" />
         </FormGrid>
       </FormSection>
       <FormActions align="between">
         <p className="flex h-5 items-center gap-1.5 text-sm text-success" aria-live="polite">
           {saved !== null ? <><CheckCircle2 className="size-4" /> Saved changes for {saved}</> : null}
         </p>
-        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+        <div className="flex flex-col-reverse gap-2 @xl:flex-row">
           <Button type="reset" variant="outline" onPress={() => { setServerErrors({}); setSaved(null) }}>Reset</Button>
           <Button type="submit" isPending={pending}>Save changes</Button>
         </div>

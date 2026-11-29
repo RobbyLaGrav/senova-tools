@@ -18,7 +18,7 @@ export default function Example() {
   const [hsl, setHsl] = useState(parseColor("hsla(18, 92%, 58%, 0.85)"))
   const [rgb, setRgb] = useState(parseColor("rgb(56, 132, 255)"))
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-[1fr_1fr_auto]">
+    <div className="grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-[1fr_1fr_auto]">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <ColorSwatch color={hsl} size="lg" shape="rounded" />
@@ -41,9 +41,12 @@ export default function Example() {
         <ColorSlider label="Green" channel="green" value={rgb} onChange={setRgb} />
         <ColorSlider label="Blue" channel="blue" value={rgb} onChange={setRgb} />
       </div>
-      <div className="flex gap-4 justify-self-center">
-        <ColorSlider aria-label="Hue" channel="hue" orientation="vertical" defaultValue="hsl(280, 80%, 55%)" showValue={false} />
-        <ColorSlider aria-label="Opacity" channel="alpha" orientation="vertical" defaultValue="hsla(280, 80%, 55%, 0.6)" showValue={false} />
+      <div className="flex flex-col items-center gap-2 justify-self-center">
+        <div className="flex gap-4">
+          <ColorSlider aria-label="Hue" channel="hue" orientation="vertical" defaultValue="hsl(280, 80%, 55%)" showValue={false} />
+          <ColorSlider aria-label="Opacity" channel="alpha" orientation="vertical" defaultValue="hsla(280, 80%, 55%, 0.6)" showValue={false} />
+        </div>
+        <span className="text-xs text-muted-foreground">Vertical</span>
       </div>
     </div>
   )

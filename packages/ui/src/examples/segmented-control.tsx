@@ -13,7 +13,8 @@ export const meta = {
   agent: "Use to switch views or modes with 2-5 short options (Day/Week/Month, List/Board). It's a radio group: value/onChange, arrow keys. Children: SegmentedControlItem (value, icon). Props: size, fullWidth. For page sections with panels use Tabs; for formatting toggles use ToggleGroup.",
 } satisfies Meta
 
-const RANGE_LABEL: Record<string, string> = { day: "Thursday, Nov 28", week: "Nov 24 – 30", month: "November 2026" }
+const RANGE_LABEL: Record<string, string> = { day: "Friday, Nov 27", week: "Nov 23 – 29", month: "November 2026" }
+const WEEK = ["M", "T", "W", "T", "F", "S", "S"]
 
 export default function Example() {
   const [range, setRange] = useState("week")
@@ -28,11 +29,28 @@ export default function Example() {
             <SegmentedControlItem value="month">Month</SegmentedControlItem>
           </SegmentedControl>
         </div>
-        <div className="grid h-16 grid-cols-7 gap-1">
-          {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} className={`rounded-md ${i === 4 ? "bg-primary/15" : "bg-muted"}`} />
-          ))}
-        </div>
+        {range === "day" ? (
+          <div className="flex h-16 flex-col justify-center gap-1.5 text-xs">
+            <div className="rounded-md bg-muted px-2.5 py-1.5"><span className="tabular-nums text-muted-foreground">9:30</span> Standup</div>
+            <div className="rounded-md bg-primary/15 px-2.5 py-1.5 text-primary"><span className="tabular-nums">14:00</span> Design review</div>
+          </div>
+        ) : range === "week" ? (
+          <div className="grid h-16 grid-cols-7 gap-1">
+            {WEEK.map((d, i) => (
+              <div key={i} className={`flex flex-col items-center justify-center rounded-md text-xs ${i === 4 ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>
+                <span>{d}</span>
+                <span className="font-medium tabular-nums text-foreground">{23 + i}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid h-16 grid-cols-7 gap-0.5">
+            {Array.from({ length: 42 }, (_, i) => {
+              const day = i - 5
+              return <div key={i} className={`rounded-sm ${day === 27 ? "bg-primary/60" : day >= 1 && day <= 30 ? "bg-muted" : ""}`} />
+            })}
+          </div>
+        )}
       </div>
       <SegmentedControl aria-label="Layout" defaultValue="board">
         <SegmentedControlItem value="list" icon={<List />}>List</SegmentedControlItem>

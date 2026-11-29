@@ -21,7 +21,7 @@ const SERVICES = [
 
 export default function Example() {
   return (
-    <div className="grid w-[720px] max-w-full grid-cols-1 gap-6 sm:grid-cols-[1.3fr_1fr]">
+    <div className="grid w-[720px] max-w-full grid-cols-1 gap-6 @xl:grid-cols-[1.3fr_1fr]">
       <div className="rounded-xl border bg-card shadow-xs">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <span className="text-sm font-semibold tracking-tight">System status</span>
@@ -38,12 +38,14 @@ export default function Example() {
           ))}
         </ul>
       </div>
-      <div className="flex flex-col items-start justify-center gap-4">
+      <div className="flex flex-col items-start gap-4 rounded-xl border bg-card p-4 shadow-xs">
+        <span className="text-xs font-medium text-muted-foreground">With labels</span>
         <StatusDot tone="destructive" pulse label="Recording" pill />
         <StatusDot tone="success" pulse label="Live · 1,284 viewers" />
         <StatusDot tone="primary" pulse label="Deploying build #4821" />
         <StatusDot tone="neutral" label="Offline since 09:42" />
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <div className="mt-auto flex w-full items-center gap-3 border-t pt-3 text-xs text-muted-foreground">
+          <span className="mr-auto font-medium">Sizes</span>
           <StatusDot size="sm" tone="info" aria-label="Small" /> sm
           <StatusDot size="md" tone="info" aria-label="Medium" /> md
           <StatusDot size="lg" tone="info" aria-label="Large" /> lg

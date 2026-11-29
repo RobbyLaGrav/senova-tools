@@ -47,7 +47,7 @@ export default function Example() {
           <SegmentedControlItem value="chips">Chips</SegmentedControlItem>
         </SegmentedControl>
       </div>
-      {variant === "cards" ? <SuggestionChips variant="cards" suggestions={CARDS} onSelect={fill} /> : <SuggestionChips suggestions={CHIPS} onSelect={fill} />}
+      {variant === "cards" ? <SuggestionChips variant="cards" suggestions={CARDS} onSelect={fill} className="sm:grid-cols-1 @lg:grid-cols-2" /> : <SuggestionChips suggestions={CHIPS} onSelect={fill} />}
       <PromptInput
         value={text}
         onChange={setText}

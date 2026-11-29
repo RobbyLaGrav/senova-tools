@@ -180,8 +180,17 @@ export function DiffViewer({ oldValue, newValue, filename, language, mode: modeP
         ) : null}
       </div>
       <div className="overflow-auto [scrollbar-width:thin]" style={{ maxHeight }}>
-        <table className="w-full border-collapse font-mono text-[12.5px] leading-6">
+        {/* Split view: fixed layout so both sides stay half the width however long a line is; long lines wrap. */}
+        <table className={cn("w-full border-collapse font-mono text-[12.5px] leading-6", mode === "split" && "table-fixed")}>
           <caption className="sr-only">{`Diff of ${filename ?? "file"}: ${adds} additions, ${dels} deletions`}</caption>
+          {mode === "split" ? (
+            <colgroup>
+              <col className="w-10" />
+              <col />
+              <col className="w-10" />
+              <col />
+            </colgroup>
+          ) : null}
           <tbody>
             {mode === "unified"
               ? rows.map((r, i) =>
@@ -205,11 +214,11 @@ export function DiffViewer({ oldValue, newValue, filename, language, mode: modeP
                   ) : r.kind === "pair" ? (
                     <tr key={i}>
                       <td className={cn(cellNo, r.left ? gutterTone[r.left.op] : "bg-muted/40")}>{r.left?.oldNo ?? ""}</td>
-                      <td className={cn(cellCode, "w-1/2 border-r", r.left ? rowTone[r.left.op] : "bg-muted/40")}>
+                      <td className={cn(cellCode, "w-1/2 whitespace-pre-wrap [overflow-wrap:anywhere] border-r", r.left ? rowTone[r.left.op] : "bg-muted/40")}>
                         {r.left ? <>{r.left.op === "remove" ? <span className="sr-only">removed: </span> : null}{content(r.left)}</> : null}
                       </td>
                       <td className={cn(cellNo, r.right ? gutterTone[r.right.op] : "bg-muted/40")}>{r.right?.newNo ?? ""}</td>
-                      <td className={cn(cellCode, "w-1/2", r.right ? rowTone[r.right.op] : "bg-muted/40")}>
+                      <td className={cn(cellCode, "w-1/2 whitespace-pre-wrap [overflow-wrap:anywhere]", r.right ? rowTone[r.right.op] : "bg-muted/40")}>
                         {r.right ? <>{r.right.op === "add" ? <span className="sr-only">added: </span> : null}{content(r.right)}</> : null}
                       </td>
                     </tr>

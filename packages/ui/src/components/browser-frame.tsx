@@ -40,7 +40,7 @@ export function BrowserFrame({ url = "senova.app", tabs, activeTab = 0, variant,
     </div>
   )
   return (
-    <div {...props} className={cn("flex w-full flex-col overflow-hidden rounded-xl border bg-card shadow-lg", className)}>
+    <div {...props} className={cn("@container flex w-full flex-col overflow-hidden rounded-xl border bg-card shadow-lg", className)}>
       <div aria-hidden className="border-b bg-muted/70">
         {style === "chrome" && tabs?.length ? (
           <>
@@ -75,12 +75,12 @@ export function BrowserFrame({ url = "senova.app", tabs, activeTab = 0, variant,
         ) : (
           <div className="flex items-center gap-4 px-3 py-2">
             <TrafficLights />
-            <div className="hidden items-center gap-2 text-muted-foreground sm:flex">
+            <div className="hidden items-center gap-2 text-muted-foreground @md:flex">
               <ChevronLeft className="size-4" />
               <ChevronRight className="size-4 opacity-40" />
             </div>
             {urlBar}
-            <div className="hidden w-[68px] sm:block" />
+            <div className="hidden w-[68px] @md:block" />
           </div>
         )}
       </div>

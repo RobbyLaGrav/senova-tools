@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
+    <div className="grid w-full max-w-4xl gap-6 @2xl:grid-cols-2">
       <div className="flex flex-col justify-center rounded-2xl border bg-card p-8 shadow-xs">
         <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">On view</p>
         <WordReveal className="mt-3 text-3xl font-semibold leading-tight tracking-tight">

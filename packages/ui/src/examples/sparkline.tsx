@@ -55,7 +55,7 @@ export default function Example() {
             {STOCKS.map((s) => (
               <tr key={s.symbol} className="border-t">
                 <td className="px-4 py-2.5">
-                  <span className="font-medium">{s.symbol}</span> <span className="text-muted-foreground">{s.name}</span>
+                  <span className="font-medium">{s.symbol}</span> <span className="hidden text-muted-foreground @xl:inline">{s.name}</span>
                 </td>
                 <td className="px-4 py-2.5 text-right tabular-nums">{s.price}</td>
                 <td className={"px-4 py-2.5 text-right tabular-nums " + (s.change >= 0 ? "text-success" : "text-destructive")}>

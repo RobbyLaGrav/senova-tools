@@ -28,7 +28,7 @@ export default function Example() {
   const names = all ? (Object.keys(spots) as SpotName[]) : FEATURED
   return (
     <div className="flex w-[880px] max-w-full flex-col gap-6">
-      <div className="grid items-center gap-6 rounded-2xl border bg-card p-6 sm:grid-cols-[auto_1fr]">
+      <div className="grid items-center gap-6 rounded-2xl border bg-card p-6 @xl:grid-cols-[auto_1fr]">
         <Spot name="no-tasks" size={150} tone={tone} className="mx-auto" />
         <div className="flex flex-col gap-3">
           <div>
@@ -45,7 +45,7 @@ export default function Example() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="-mx-1 max-w-full overflow-x-auto px-1 py-1 [scrollbar-width:none]">
+        <div className="-mx-1 max-w-full overflow-x-auto px-1 py-1 [scrollbar-width:none] @max-xl:[mask-image:linear-gradient(to_right,black_80%,transparent)]">
         <SegmentedControl aria-label="Tone" size="sm" value={tone} onChange={(v) => setTone(v as SpotTone)}>
           {TONES.map((t) => (
             <SegmentedControlItem key={t} value={t}>
@@ -59,9 +59,9 @@ export default function Example() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
-        {names.map((n) => (
-          <figure key={n} className="flex flex-col items-center gap-1.5 rounded-xl border bg-card px-0.5 pb-2.5 pt-3">
+      <div className="grid grid-cols-4 gap-2.5 @xl:grid-cols-8">
+        {names.map((n, i) => (
+          <figure key={n} className={(!all && i >= 8 ? "hidden @xl:flex" : "flex") + " flex-col items-center gap-1.5 rounded-xl border bg-card px-0.5 pb-2.5 pt-3"}>
             <Spot name={n} size={88} tone={tone} />
             <figcaption className="max-w-full truncate font-mono text-[9.5px] tracking-tight text-muted-foreground">{n}</figcaption>
           </figure>

@@ -23,8 +23,9 @@ const QUOTES = [
 ]
 
 export default function Example() {
+  // A column width instead of breakpoints: as many ~10.5rem columns as the frame fits, so it reflows in any container.
   return (
-    <Masonry className="w-full max-w-4xl" columns={{ base: 1, sm: 2, md: 3 }} gap={4}>
+    <Masonry className="w-full max-w-4xl columns-[10.5rem]" columns={1} gap={4}>
       {QUOTES.map(([name, role, quote]) => (
         <figure key={name} className="rounded-xl border bg-card p-5 shadow-xs">
           <div className="flex gap-0.5 text-warning" aria-label="5 out of 5 stars">

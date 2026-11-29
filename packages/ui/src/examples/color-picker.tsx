@@ -19,7 +19,7 @@ export default function Example() {
   const [surface, setSurface] = useState<Color>(parseColor("#FFF8F3"))
   const [highlight, setHighlight] = useState<Color>(parseColor("hsla(48, 100%, 60%, 0.6)"))
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-2">
       <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs">
         <p className="font-semibold tracking-tight">Brand theme</p>
         <div className="flex items-center justify-between gap-4">

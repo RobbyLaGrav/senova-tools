@@ -21,14 +21,14 @@ export default function Example() {
         <ResizablePanelGroup direction="horizontal" onLayout={setLayout}>
           <ResizablePanel defaultSize={24} minSize={15} maxSize={40} className="bg-muted/30">
             <div className="p-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">Files</div>
-            {["app", "components", "lib"].map((f) => <div key={f} className="flex items-center gap-2 px-3 py-1.5 text-sm"><Folder className="size-4 text-muted-foreground" />{f}</div>)}
-            {["sidebar.tsx", "app-shell.tsx"].map((f, i) => <div key={f} className={`mx-1.5 flex items-center gap-2 rounded-md px-1.5 py-1.5 text-sm ${i === 0 ? "bg-primary/10 font-medium" : ""}`}><FileCode2 className="size-4 text-muted-foreground" />{f}</div>)}
+            {["app", "components", "lib"].map((f) => <div key={f} className="flex min-w-0 items-center gap-2 px-3 py-1.5 text-sm"><Folder className="size-4 shrink-0 text-muted-foreground" /><span className="truncate">{f}</span></div>)}
+            {["sidebar.tsx", "app-shell.tsx"].map((f, i) => <div key={f} className={`mx-1.5 flex min-w-0 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm ${i === 0 ? "bg-primary/10 font-medium" : ""}`}><FileCode2 className="size-4 shrink-0 text-muted-foreground" /><span className="truncate">{f}</span></div>)}
           </ResizablePanel>
           <ResizableHandle withHandle aria-label="Resize file tree" />
           <ResizablePanel>
             <ResizablePanelGroup direction="vertical">
               <ResizablePanel defaultSize={68} minSize={30}>
-                <pre className="p-4 font-mono text-[12.5px] leading-6 text-muted-foreground">
+                <pre className="h-full overflow-auto p-4 font-mono text-[12.5px] leading-6 text-muted-foreground">
                   <span className="text-primary">export function</span> <span className="text-foreground">Sidebar</span>({"{"} variant, collapsible {"}"}) {"{\n"}
                   {"  "}<span className="text-primary">const</span> {"{"} state, isMobile {"}"} = useSidebar(){"\n"}
                   {"  "}<span className="text-primary">if</span> (isMobile) <span className="text-primary">return</span> {"<Sheet />\n"}

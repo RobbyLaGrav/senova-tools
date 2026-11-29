@@ -14,7 +14,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-2xl gap-x-8 gap-y-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-x-8 gap-y-6 @xl:grid-cols-2">
       <NumberField label="Quantity" defaultValue={2} minValue={1} maxValue={20} description="Max 20 per order." className="sm:max-w-40" />
       <NumberField
         label="Unit price"
@@ -27,7 +27,7 @@ export default function Example() {
       <NumberField label="Discount" variant="stacked" defaultValue={0.15} minValue={0} maxValue={1} step={0.05} formatOptions={{ style: "percent" }} />
       <NumberField label="Height" variant="stacked" prefix={<Ruler />} defaultValue={182} minValue={50} maxValue={250} formatOptions={{ style: "unit", unit: "centimeter" }} />
       <NumberField label="Distance" defaultValue={42.2} step={0.1} formatOptions={{ style: "unit", unit: "kilometer", maximumFractionDigits: 1 }} size="lg" />
-      <NumberField label="Seats" defaultValue={3} minValue={5} isInvalid errorMessage="Business plans start at 5 seats." variant="stacked" />
+      <NumberField label="Guests" defaultValue={12} minValue={1} maxValue={40} isInvalid errorMessage="The Garden Room seats 10. Pick a larger room." variant="stacked" />
     </div>
   )
 }

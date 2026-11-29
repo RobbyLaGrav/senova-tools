@@ -143,7 +143,7 @@ export function DonutChart({
   const shell = (
     <ChartShell
       {...(legendPosition === "right" ? {} : props)}
-      className={cn(legendPosition === "right" ? "flex-1" : className)}
+      className={cn(legendPosition === "right" ? "w-full min-w-40 flex-1" : className)}
       height={height}
       summary={summary}
       table={{ caption: label, columns: ["Category", "Value", "Share"], rows: slices.map((s) => [s.name, formatValue(s.value, valueFormat), formatValue(pct(s.value), "percent")]) }}
@@ -260,9 +260,12 @@ export function DonutChart({
 
   if (legendPosition === "bottom") return shell
   return (
-    <div {...props} className={cn("flex w-full flex-col items-center gap-6 sm:flex-row sm:gap-8", className)}>
-      {shell}
-      {legend}
+    <div {...props} className={cn("@container w-full", className)}>
+      {/* Legend moves beside the chart only when the chart itself is wide enough, not the window. */}
+      <div className="flex w-full flex-col items-center gap-6 @sm:flex-row @sm:gap-8">
+        {shell}
+        {legend}
+      </div>
     </div>
   )
 }

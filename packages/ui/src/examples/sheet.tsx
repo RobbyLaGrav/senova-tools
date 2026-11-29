@@ -65,28 +65,31 @@ export default function Example() {
           )}
         </SheetContent>
       </Sheet>
-      <div className="flex flex-wrap justify-center gap-2">
-        {sides.map((s) => (
-          <Sheet key={s.side}>
-            <Button variant="outline" size="sm">{s.icon} {s.label}</Button>
-            <SheetContent side={s.side} size="sm">
-              {({ close }) => (
-                <>
-                  <SheetHeader>
-                    <SheetTitle>Slides from the {s.side}</SheetTitle>
-                    <SheetDescription>Escape, the close button or a click outside dismisses it.</SheetDescription>
-                  </SheetHeader>
-                  <SheetBody>
-                    <p className="text-sm leading-relaxed text-muted-foreground">Focus is trapped inside while it is open and returns to the button that opened it.</p>
-                  </SheetBody>
-                  <SheetFooter>
-                    <Button onPress={close}>Done</Button>
-                  </SheetFooter>
-                </>
-              )}
-            </SheetContent>
-          </Sheet>
-        ))}
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-xs text-muted-foreground">Or open one from any side</span>
+        <div className="flex flex-wrap justify-center gap-2">
+          {sides.map((s) => (
+            <Sheet key={s.side}>
+              <Button variant="outline" size="sm">{s.icon} {s.label}</Button>
+              <SheetContent side={s.side} size="sm">
+                {({ close }) => (
+                  <>
+                    <SheetHeader>
+                      <SheetTitle>Slides from the {s.side}</SheetTitle>
+                      <SheetDescription>Escape, the close button or a click outside dismisses it.</SheetDescription>
+                    </SheetHeader>
+                    <SheetBody>
+                      <p className="text-sm leading-relaxed text-muted-foreground">Focus is trapped inside while it is open and returns to the button that opened it.</p>
+                    </SheetBody>
+                    <SheetFooter>
+                      <Button onPress={close}>Done</Button>
+                    </SheetFooter>
+                  </>
+                )}
+              </SheetContent>
+            </Sheet>
+          ))}
+        </div>
       </div>
     </div>
   )

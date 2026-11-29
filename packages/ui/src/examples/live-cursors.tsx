@@ -23,8 +23,8 @@ const PATHS: Path[] = [
 ]
 
 const CARDS = [
-  { icon: Croissant, title: "Almond croissant", price: "$4.25", tint: "from-chart-4/30 to-chart-1/20", x: "left-[6%]", y: "top-[18%]" },
-  { icon: Coffee, title: "Oat flat white", price: "$5.00", tint: "from-chart-2/25 to-chart-5/20", x: "left-[38%]", y: "top-[30%]" },
+  { icon: Croissant, title: "Almond croissant", price: "$4.25", tint: "from-chart-4/30 to-chart-1/20", x: "left-[4%] @2xl:left-[6%]", y: "top-[18%]" },
+  { icon: Coffee, title: "Oat flat white", price: "$5.00", tint: "from-chart-2/25 to-chart-5/20", x: "left-[36%] @2xl:left-[38%]", y: "top-[30%]" },
   { icon: Cake, title: "Rhubarb tart", price: "$6.50", tint: "from-chart-1/25 to-chart-3/20", x: "left-[68%]", y: "top-[14%]" },
 ]
 
@@ -54,13 +54,13 @@ export default function Example() {
           <span className="size-2 rounded-full bg-success" /> Fernhill Bakery · Spring menu board
         </div>
         {CARDS.map((c) => (
-          <div key={c.title} className={`absolute ${c.x} ${c.y} w-44 rounded-xl border bg-background p-2 shadow-sm`}>
-            <div className={`flex h-20 items-center justify-center rounded-lg bg-gradient-to-br ${c.tint}`}>
+          <div key={c.title} className={`absolute ${c.x} ${c.y} w-[28%] rounded-xl border bg-background p-1.5 shadow-sm @2xl:w-44 @2xl:p-2`}>
+            <div className={`flex h-14 items-center @2xl:h-20 justify-center rounded-lg bg-gradient-to-br ${c.tint}`}>
               <c.icon className="size-8 text-foreground/60" />
             </div>
-            <div className="flex items-baseline justify-between px-1 pb-0.5 pt-2">
-              <p className="text-sm font-medium">{c.title}</p>
-              <p className="text-xs tabular-nums text-muted-foreground">{c.price}</p>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 px-1 pb-0.5 pt-1.5 @2xl:pt-2">
+              <p className="truncate text-xs font-medium @2xl:text-sm">{c.title}</p>
+              <p className="text-[11px] tabular-nums text-muted-foreground @2xl:text-xs">{c.price}</p>
             </div>
           </div>
         ))}

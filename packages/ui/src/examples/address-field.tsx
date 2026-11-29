@@ -53,7 +53,7 @@ export default function Example() {
 
   return (
     <div className="grid w-[820px] max-w-full grid-cols-1 items-start gap-5 @3xl:grid-cols-[minmax(0,1fr)_15rem]">
-      <section className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
+      <section className="rounded-2xl border bg-card p-4 shadow-xs @xl:p-5">
         <AddressField
           label="Shipping address"
           value={address}

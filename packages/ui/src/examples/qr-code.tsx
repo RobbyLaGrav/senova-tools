@@ -21,7 +21,7 @@ export default function Example() {
   const [style, setStyle] = React.useState<QrModuleStyle>("rounded")
   const [level, setLevel] = React.useState<QrErrorLevel>("H")
   return (
-    <div className="grid w-full max-w-2xl items-center gap-8 rounded-2xl border bg-card p-6 shadow-xs sm:grid-cols-[auto_1fr]">
+    <div className="grid w-full max-w-2xl items-center gap-8 rounded-2xl border bg-card p-6 shadow-xs @xl:grid-cols-[auto_1fr]">
       <div className="flex flex-col items-center gap-3">
         <QrCode value={value} size={200} moduleStyle={style} level={level} logo={level === "H" || level === "Q" ? <span className="flex size-full items-center justify-center bg-primary text-primary-foreground"><Sparkles /></span> : undefined} className="shadow-sm ring-1 ring-border" />
         <div className="flex items-center gap-1 text-xs text-muted-foreground">

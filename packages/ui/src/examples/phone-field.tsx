@@ -15,12 +15,13 @@ export const meta = {
 export default function Example() {
   const [phone, setPhone] = useState<PhoneValue | null>(null)
   return (
-    <div className="grid w-full max-w-2xl items-start gap-x-8 gap-y-6 sm:grid-cols-2">
-      <div className="flex flex-col gap-3">
+    <div className="grid w-full max-w-2xl items-start gap-x-8 gap-y-6 @xl:grid-cols-2">
+      <div className="flex flex-col gap-1.5">
         <PhoneField label="Mobile number" defaultValue="4155550142" onChange={setPhone} description="We’ll text a code to verify it." />
-        <div className="rounded-lg border bg-muted/40 px-3 py-2 font-mono text-xs text-muted-foreground">
-          e164: <span className="text-foreground">{phone?.e164 ?? "+14155550142"}</span> · complete: {String(phone?.isComplete ?? true)}
-        </div>
+        <p className="text-xs text-muted-foreground" aria-live="polite">
+          Saved as <span className="font-mono text-foreground">{phone?.e164 || "+14155550142"}</span>
+          {(phone?.isComplete ?? true) ? " · ready to verify" : " · keep typing"}
+        </p>
       </div>
       <PhoneField label="Work phone" defaultCountry="GB" defaultValue="2079460958" />
       <PhoneField label="WhatsApp" defaultCountry="BR" />

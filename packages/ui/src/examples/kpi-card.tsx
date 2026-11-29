@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useEffect, useRef, useState } from "react"
-import { CircleDollarSign, Clock, ShoppingCart, Users, UserMinus, Zap } from "@/components/ui/icons"
+import { CircleDollarSign, Clock, ShoppingCart, UserMinus, Zap } from "@/components/ui/icons"
 import { KpiCard } from "@/components/ui/kpi-card"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import type { Meta } from "@/lib/meta"
@@ -83,28 +83,26 @@ export default function Example() {
         </SegmentedControl>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-[1.4fr_1fr]">
         <KpiCard
-          label="Revenue"
+          size="lg"
+          label="Revenue against plan"
           icon={<CircleDollarSign />}
           format="currency"
           value={d.revenue.value}
           previous={d.revenue.previous}
+          target={d.revenue.target}
           trend={d.revenue.trend}
           comparisonLabel={compare}
-          info="Recognised revenue from paid invoices, net of refunds."
+          info="The sales plan for this period, set in Planning."
           loading={loading}
         />
-        <KpiCard
-          label="New customers"
-          icon={<Users />}
-          value={d.customers.value}
-          previous={d.customers.previous}
-          trend={d.customers.trend}
-          comparisonLabel={compare}
-          info="Accounts that made their first payment in this period."
-          loading={loading}
-        />
+        <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @2xl:grid-cols-1">
+          <KpiCard size="sm" label="Orders" icon={<ShoppingCart />} value={d.orders.value} previous={d.orders.previous} trend={d.orders.trend} loading={loading} />
+          <KpiCard size="sm" label="Credit usage" icon={<Zap />} format="percent" deltaMode="absolute" goodDirection="neutral" value={d.credits.value} previous={d.credits.previous} trend={d.credits.trend} loading={loading} />
+        </div>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-3 @md:grid-cols-2">
         <KpiCard
           label="Churn rate"
           icon={<UserMinus />}
@@ -132,24 +130,6 @@ export default function Example() {
         />
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 @2xl:grid-cols-[1.4fr_1fr]">
-        <KpiCard
-          size="lg"
-          label="Revenue against plan"
-          format="currency"
-          value={d.revenue.value}
-          previous={d.revenue.previous}
-          target={d.revenue.target}
-          trend={d.revenue.trend}
-          comparisonLabel={compare}
-          info="The sales plan for this period, set in Planning."
-          loading={loading}
-        />
-        <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @2xl:grid-cols-1">
-          <KpiCard size="sm" label="Orders" icon={<ShoppingCart />} value={d.orders.value} previous={d.orders.previous} trend={d.orders.trend} loading={loading} />
-          <KpiCard size="sm" label="Credit usage" icon={<Zap />} format="percent" deltaMode="absolute" goodDirection="neutral" value={d.credits.value} previous={d.credits.previous} trend={d.credits.trend} loading={loading} />
-        </div>
-      </div>
     </div>
   )
 }

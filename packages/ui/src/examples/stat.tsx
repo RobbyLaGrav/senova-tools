@@ -15,7 +15,7 @@ export const meta = {
 export default function Example() {
   return (
     <div className="grid w-[880px] max-w-full gap-4">
-      <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @3xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
         <Stat
           label="Monthly recurring revenue"
           value="$184,320"
@@ -41,15 +41,13 @@ export default function Example() {
           icon={<Users />}
           footnote="182 created this week · 23 upgraded to Scale"
         />
+        <Stat variant="accent" label="Credits used" value="8.2M" delta="+1.1M" trend="up" deltaLabel="today" icon={<Zap />} footnote="Resets Dec 1 · 61% of the monthly pool" />
       </div>
-      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[2fr_1fr]">
-        <StatGroup>
-          <Stat variant="plain" label="Net revenue retention" value="118%" delta={2.3} />
-          <Stat variant="plain" label="Logo churn" value="1.9%" delta={0.4} invertTrend />
-          <Stat variant="plain" label="Avg. deal size" value="$14.2k" delta={0} footnote="Flat month over month" />
-        </StatGroup>
-        <Stat variant="accent" label="Credits used" value="8.2M" delta="+1.1M" trend="up" deltaLabel="today" icon={<Zap />} />
-      </div>
+      <StatGroup>
+        <Stat variant="plain" label="Net revenue retention" value="118%" delta={2.3} />
+        <Stat variant="plain" label="Logo churn" value="1.9%" delta={0.4} invertTrend />
+        <Stat variant="plain" label="Avg. deal size" value="$14.2k" delta={0} footnote="Flat month over month" />
+      </StatGroup>
     </div>
   )
 }

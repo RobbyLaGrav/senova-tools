@@ -35,8 +35,8 @@ function Quote({ q }: { q: (typeof quotes)[number] }) {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl items-center gap-8 @4xl:grid-cols-[minmax(0,1fr)_280px]">
-      <div className="flex min-w-0 flex-col gap-4">
+    <div className="grid w-full max-w-4xl items-center gap-6 @2xl:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="flex min-w-0 flex-col gap-4 overflow-hidden py-1">
         <p className="text-center text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Trusted by teams at</p>
         <Marquee duration={30} gap="3rem">
           {logos.map((l) => (
@@ -53,7 +53,7 @@ export default function Example() {
           {[...quotes].reverse().map((q) => <Quote key={q.name} q={q} />)}
         </Marquee>
       </div>
-      <Marquee vertical duration={25} className="h-[340px] w-full max-w-[280px] justify-self-center">
+      <Marquee vertical duration={25} className="h-[240px] w-full max-w-[280px] justify-self-center @2xl:h-[340px]">
         {quotes.map((q) => <Quote key={q.name} q={q} />)}
       </Marquee>
     </div>

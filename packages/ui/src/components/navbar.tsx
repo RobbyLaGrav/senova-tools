@@ -52,7 +52,7 @@ export function NavbarLink({ isActive, className, ...props }: AriaLinkProps & { 
 
 /**
  * Responsive top navigation for marketing sites and apps: logo, links with active state, actions, and a mobile menu sheet
- * (React Aria Modal) below md. Pass `links` or a custom `nav` (e.g. MegaMenu).
+ * (React Aria Modal) below md, or when the bar itself is narrower than 42rem. Pass `links` or a custom `nav` (e.g. MegaMenu).
  */
 export function Navbar({ logo, links = [], nav, actions, mobileActions, variant = "default", sticky = true, maxWidth = "max-w-6xl", className, ...props }: NavbarProps) {
   const floating = variant === "floating"
@@ -60,7 +60,8 @@ export function Navbar({ logo, links = [], nav, actions, mobileActions, variant 
     <header
       data-slot="navbar"
       className={cn(
-        "z-40 w-full",
+        // A container, so the bar also collapses to the menu button when it sits in a narrow column on a wide screen.
+        "@container z-40 w-full",
         sticky && "sticky top-0",
         variant === "default" && "border-b bg-background/80 backdrop-blur-lg",
         floating && "px-3 pt-3",
@@ -76,7 +77,7 @@ export function Navbar({ logo, links = [], nav, actions, mobileActions, variant 
         )}
       >
         <div className="flex shrink-0 items-center">{logo}</div>
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-0.5 md:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-0.5 md:@2xl:flex">
           {nav ??
             links.map((l) => (
               <NavbarLink key={l.href} href={l.href} isActive={l.isActive} className={variant !== "default" && l.isActive ? "bg-accent" : undefined}>
@@ -86,8 +87,8 @@ export function Navbar({ logo, links = [], nav, actions, mobileActions, variant 
               </NavbarLink>
             ))}
         </nav>
-        <div className="ml-auto hidden items-center gap-2 md:flex">{actions}</div>
-        <div className="ml-auto md:hidden">
+        <div className="ml-auto hidden items-center gap-2 md:@2xl:flex">{actions}</div>
+        <div className="ml-auto md:@2xl:hidden">
           <DialogTrigger>
             <AriaButton
               aria-label="Open menu"

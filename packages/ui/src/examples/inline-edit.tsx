@@ -20,7 +20,7 @@ export default function Example() {
       <InlineEdit
         aria-label="Project name"
         defaultValue="Halcyon onboarding revamp"
-        textClassName="text-2xl font-semibold leading-9 tracking-tight"
+        textClassName="text-xl font-semibold leading-8 tracking-tight @md:text-2xl @md:leading-9"
         validate={(v) => (v.length < 3 ? "Name must be at least 3 characters." : null)}
         onSave={() => wait(600)}
         className="mt-1"

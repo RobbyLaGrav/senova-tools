@@ -23,7 +23,7 @@ const BREAKDOWN = [
 export default function Example() {
   const [score, setScore] = useState(0)
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-2">
       <div className="rounded-xl border bg-card p-5 shadow-xs">
         <p className="text-sm text-muted-foreground">Fieldnote for iPad</p>
         <div className="mt-1 flex items-end gap-3">

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
 import { Toaster, toast } from "@/components/ui/toast"
-import { AtSign, Mail, RefreshCw, Search } from "@/components/ui/icons"
+import { Mail, RefreshCw } from "@/components/ui/icons"
 import { InputAddon, InputAddonButton, InputAddonSelect, InputGroup } from "@/components/ui/input-group"
 import { CopyButton } from "@/components/ui/copy-button"
 import type { Meta } from "@/lib/meta"
@@ -31,7 +31,7 @@ export default function Example() {
   }
   const couponError = checked && !checked.ok && checked.code === coupon.trim().toUpperCase() ? (checked.code === "WINTER23" ? "This code expired on March 31." : "We couldn't find that code.") : undefined
   return (
-    <div className="grid w-full max-w-2xl gap-x-8 gap-y-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-x-8 gap-y-5 @xl:grid-cols-2 @xl:gap-y-6">
       <InputGroup label="Website" placeholder="acme.com" leading={<InputAddon variant="text">https://</InputAddon>} />
       <InputGroup label="Email" placeholder="you@company.com" leading={<InputAddon><Mail /></InputAddon>} type="email" />
       <InputGroup
@@ -41,7 +41,6 @@ export default function Example() {
         leading={<InputAddonSelect aria-label="Protocol" items={PROTOCOLS} defaultSelectedKey="https" />}
         trailing={<InputAddonSelect aria-label="Top-level domain" side="end" items={DOMAINS} defaultSelectedKey="dev" />}
       />
-      <InputGroup label="Username" placeholder="handle" defaultValue="maya" leading={<InputAddon><AtSign /></InputAddon>} trailing={<InputAddon variant="text" side="end">.lumen.app</InputAddon>} />
       <InputGroup
         label="Share link"
         value={`fieldnote.so/s/${slug}`}
@@ -53,12 +52,6 @@ export default function Example() {
             <div className="flex h-full items-center border-l px-1"><CopyButton value={`https://fieldnote.so/s/${slug}`} size="icon-xs" /></div>
           </>
         }
-      />
-      <InputGroup
-        label="Search"
-        placeholder="Search invoices"
-        leading={<InputAddon><Search /></InputAddon>}
-        trailing={<InputAddon variant="text" side="end" className="bg-transparent text-xs">128 results</InputAddon>}
       />
       <InputGroup label="Weight" placeholder="0" defaultValue="72.5" inputMode="decimal" trailing={<InputAddon variant="text" side="end">kg</InputAddon>} />
       <InputGroup

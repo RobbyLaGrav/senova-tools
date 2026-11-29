@@ -21,7 +21,7 @@ export default function Example() {
   const [langs, setLangs] = React.useState<Selection>(new Set(["TypeScript", "Rust"]))
   const count = langs === "all" ? languages.length : langs.size
   return (
-    <div className="flex flex-col items-start gap-6 sm:flex-row">
+    <div className="flex flex-col items-start gap-6 @lg:flex-row">
       <div className="w-60 rounded-xl border bg-card shadow-xs">
         <ListBox aria-label="Settings" selectionMode="single" disallowEmptySelection selectedKeys={page} onSelectionChange={setPage} className="max-h-none">
           <ListBoxSection>

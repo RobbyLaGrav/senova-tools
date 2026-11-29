@@ -21,7 +21,7 @@ const Box = ({ children, className = "" }: { children: React.ReactNode; classNam
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
+    <div className="grid w-full max-w-4xl gap-6 @2xl:grid-cols-2">
       <VStack gap={3} className="rounded-xl border bg-card p-5">
         <div className="text-xs font-medium text-muted-foreground">VStack gap=3</div>
         <Box>Account details</Box>
@@ -46,11 +46,14 @@ export default function Example() {
           <Button size="sm" onPress={() => toast.success("Published", { description: "Your post is live for the whole workspace." })}>Publish</Button>
         </HStack>
       </VStack>
-      <Stack direction="responsive" gap={3} align="stretch" className="rounded-xl border bg-card p-5 md:col-span-2">
-        <Box className="flex-1">direction=&quot;responsive&quot;</Box>
-        <Box className="flex-1">column on mobile</Box>
-        <Box className="flex-1">row from sm</Box>
-      </Stack>
+      <VStack gap={3} className="rounded-xl border bg-card p-5 @2xl:col-span-2">
+        <div className="text-xs font-medium text-muted-foreground">Stack direction=&quot;responsive&quot; · column on phones, row from sm</div>
+        <Stack direction="responsive" gap={3} align="stretch">
+          <Box className="flex-1">Starter · $0</Box>
+          <Box className="flex-1">Team · $12 per seat</Box>
+          <Box className="flex-1">Business · $24 per seat</Box>
+        </Stack>
+      </VStack>
       <Toaster />
     </div>
   )

@@ -4,12 +4,12 @@
 
 export const COMPONENT_CATEGORIES = [
   "Actions", "Inputs", "Pickers", "Forms", "Overlays", "Navigation", "Data Display", "Feedback",
-  "Layout", "Charts", "Media", "Typography", "Motion", "AI", "Collaboration", "Signature", "Utilities", "Hooks",
+  "Layout", "Charts", "Media", "Typography", "Motion", "AI", "Collaboration", "Signature", "Mobile", "Utilities", "Hooks",
 ] as const
 
 export const BLOCK_CATEGORIES = [
   "Marketing", "Application Shells", "Dashboard", "CRM", "Auth", "Settings", "E-commerce", "AI",
-  "Communication", "Productivity", "Content", "Templates",
+  "Communication", "Productivity", "Content", "Mobile apps", "Templates",
 ] as const
 
 export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number]

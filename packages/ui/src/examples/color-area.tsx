@@ -18,7 +18,7 @@ export const meta = {
 export default function Example() {
   const [color, setColor] = useState(parseColor("hsb(219, 72%, 86%)"))
   return (
-    <div className="flex flex-wrap items-start justify-center gap-10">
+    <div className="flex flex-wrap items-center justify-center gap-10">
       <div className="flex w-64 flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm">
         <ColorArea value={color} onChange={setColor} xChannel="saturation" yChannel="brightness" className="h-44 w-full" />
         <ColorSlider aria-label="Hue" channel="hue" value={color} onChange={setColor} showValue={false} />
@@ -32,7 +32,7 @@ export default function Example() {
       </div>
       <div className="flex flex-col items-center gap-2">
         <ColorArea defaultValue="rgb(120, 80, 220)" xChannel="red" yChannel="blue" className="size-40 rounded-full" aria-label="Red and blue" />
-        <span className="text-xs text-muted-foreground">Red × Blue, circular</span>
+        <span className="text-xs text-muted-foreground">Circular · red × blue channels</span>
       </div>
     </div>
   )

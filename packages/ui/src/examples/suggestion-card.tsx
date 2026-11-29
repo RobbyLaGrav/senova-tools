@@ -82,7 +82,7 @@ export default function Example() {
   return (
     <div className="flex w-full min-w-0 max-w-4xl flex-col gap-5">
       {/* Deal */}
-      <div className="grid items-start gap-4 @2xl:grid-cols-[minmax(0,1fr)_14.5rem]">
+      <div className="grid items-start gap-4 @2xl:grid-cols-[minmax(0,1fr)_16rem]">
         {dealStatus === "open" ? (
           <SuggestionCard
             key={keys.deal}
@@ -116,7 +116,7 @@ export default function Example() {
       </div>
 
       {/* Calendar clash */}
-      <div className="grid items-start gap-4 @2xl:grid-cols-[minmax(0,1fr)_14.5rem]">
+      <div className="grid items-start gap-4 @2xl:grid-cols-[minmax(0,1fr)_16rem]">
         {calStatus === "open" ? (
           <SuggestionCard
             key={keys.cal}

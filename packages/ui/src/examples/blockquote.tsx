@@ -17,7 +17,7 @@ export default function Example() {
       <Blockquote variant="pull" author="Maya Okafor" source="Head of Design, Lumen">
         The best interface is the one that gets out of the way the moment you know what you want.
       </Blockquote>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 @2xl:grid-cols-2">
         <Blockquote variant="card" author="Daniel Brooks" source="CTO, Northwind">
           We replaced three internal dashboards in a week. Our support team noticed before engineering did.
         </Blockquote>

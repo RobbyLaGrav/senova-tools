@@ -39,7 +39,7 @@ export default function Example() {
 
   const thinking = count <= LIVE.length
   return (
-    <div className="grid w-full max-w-3xl gap-5 md:grid-cols-2">
+    <div className="grid w-full max-w-3xl gap-5 @2xl:grid-cols-2">
       <div className="rounded-2xl border bg-card p-4 shadow-xs">
         <p className="mb-2 text-xs font-medium text-muted-foreground">Live</p>
         <ReasoningTrace key={run} steps={LIVE.slice(0, Math.min(count, LIVE.length))} thinking={thinking} durationSec={thinking ? undefined : 7} defaultExpanded />

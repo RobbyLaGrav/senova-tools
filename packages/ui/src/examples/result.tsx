@@ -27,7 +27,7 @@ export default function Example() {
     }, 1300)
   }
   return (
-    <div className="grid w-[860px] max-w-full grid-cols-2 gap-5">
+    <div className="grid w-[860px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-2">
       <Result
         variant="card"
         status="success"

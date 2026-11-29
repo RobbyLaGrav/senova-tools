@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-[820px] max-w-full grid-cols-[1fr_1.2fr] gap-5">
+    <div className="grid w-[820px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-[1fr_1.2fr]">
       <SkeletonCard />
       <div className="flex flex-col gap-5">
         <div role="status" aria-label="Loading contacts" className="divide-y rounded-xl border bg-card shadow-xs">

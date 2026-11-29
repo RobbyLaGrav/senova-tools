@@ -43,7 +43,7 @@ export default function Example() {
         <div className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary"><FileText className="size-4" /></span>
           <div className="min-w-0 flex-1 basis-48 leading-tight">
-            <p className="truncate text-sm font-semibold">Harbor View Dental · cleaning proposal</p>
+            <p className="truncate text-sm font-semibold">Harbor View Dental proposal</p>
             <p className="text-xs text-muted-foreground">Brightside Cleaning Co. · edited just now</p>
           </div>
           <PresenceAvatars users={users} max={4} showTyping={false} onUserPress={(u) => setFollowed(u.name)} />

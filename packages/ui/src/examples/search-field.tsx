@@ -18,7 +18,7 @@ export default function Example() {
   const [q, setQ] = useState("")
   const results = useMemo(() => PEOPLE.filter((p) => p.toLowerCase().includes(q.toLowerCase())), [q])
   return (
-    <div className="grid w-full max-w-2xl gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-8 @xl:grid-cols-2 @xl:gap-10">
       <div className="flex flex-col gap-3">
         <SearchField label="Team members" placeholder="Filter by name" value={q} onChange={setQ} shortcut="mod+k" />
         <ul className="flex flex-col divide-y rounded-lg border bg-card text-sm">

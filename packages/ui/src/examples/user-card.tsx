@@ -52,9 +52,8 @@ export default function Example() {
         stats={[{ label: "Accounts", value: 21 }, { label: "CSAT", value: "4.9" }]}
         actions={<Button size="sm" variant={following ? "secondary" : "outline"} aria-pressed={following} onPress={() => setFollowing((f) => !f)}><UserPlus /> {following ? "Following" : "Follow"}</Button>}
       />
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-3 @xl:col-span-2 @lg:grid-cols-2 @4xl:col-span-1 @4xl:grid-cols-1">
         <UserCard variant="horizontal" name="Priya Patel" role="Account Executive" status="online" tags={<Badge variant="success" size="sm">On target</Badge>} actions={<Button size="xs" variant="outline" onPress={() => view("Priya Patel")}>View</Button>} />
-        <UserCard variant="horizontal" name="Theo Garcia" role="SDR · joined Oct" status="offline" actions={<Button size="xs" variant="outline" onPress={() => view("Theo Garcia")}>View</Button>} />
         <UserCard variant="horizontal" name="Elena Rossi" role="Customer Success" status="busy" tags={<Badge variant="warning" size="sm">3 at-risk</Badge>} actions={<Button size="xs" variant="outline" onPress={() => view("Elena Rossi")}>View</Button>} />
       </div>
       <Toaster />

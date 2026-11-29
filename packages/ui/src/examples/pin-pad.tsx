@@ -80,7 +80,7 @@ function AmountDemo() {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-xl items-start gap-6 @lg:grid-cols-2">
       <div className="flex justify-center rounded-2xl border bg-card p-6 shadow-xs">
         <UnlockDemo />
       </div>

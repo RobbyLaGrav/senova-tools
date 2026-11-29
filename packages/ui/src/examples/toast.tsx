@@ -17,7 +17,7 @@ const wait = (ms: number, fail = false) => new Promise<number>((res, rej) => set
 export default function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-lg flex-wrap justify-center gap-2">
+      <div className="flex max-w-2xl flex-wrap justify-center gap-2">
         <Button variant="outline" onPress={() => toast("Draft saved", { description: "Last edited just now." })}>Default</Button>
         <Button variant="outline" onPress={() => toast.success("Invoice sent", { description: "INV-2041 to finance@northwind.com" })}>Success</Button>
         <Button variant="outline" onPress={() => toast.error("Payment failed", { description: "Your card was declined.", action: { label: "Retry", onAction: () => toast.success("Payment received") } })}>Error with action</Button>

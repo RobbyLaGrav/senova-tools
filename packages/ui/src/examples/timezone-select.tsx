@@ -20,7 +20,7 @@ export default function Example() {
     setZone(detected === "Etc/UTC" ? "UTC" : detected)
   }, [])
   return (
-    <div className="grid w-full max-w-2xl gap-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-6 @md:grid-cols-2">
       <TimeZoneSelect label="Your time zone" selectedKey={zone} onSelectionChange={setZone} description="Detected from your browser. Meetings are shown in this zone." />
       <TimeZoneSelect label="Team default" defaultSelectedKey="America/New_York" showLocalTime={false} description="Used for digests and reminders." />
     </div>

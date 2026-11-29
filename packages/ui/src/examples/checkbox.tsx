@@ -19,7 +19,7 @@ export default function Example() {
   const all = selected.length === CHANNELS.length
   const some = selected.length > 0 && !all
   return (
-    <div className="grid w-full max-w-2xl gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-10 @xl:grid-cols-2">
       <div className="flex flex-col gap-5">
         <Checkbox defaultSelected description="We’ll email you a receipt and nothing else.">Send me order updates</Checkbox>
         <Checkbox description="Includes early access to Lumen beta features.">Join the product newsletter</Checkbox>

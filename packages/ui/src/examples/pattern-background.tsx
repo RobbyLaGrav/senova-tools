@@ -20,7 +20,7 @@ const variants: { v: PatternVariant; fade: "radial" | "top" | "bottom" | "edges"
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-4 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-full max-w-4xl gap-4 @2xl:grid-cols-[1.4fr_1fr]">
       <div className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-2xl border bg-card px-6 text-center">
         <PatternBackground variant="grid" size={32} animated />
         <div className="relative">

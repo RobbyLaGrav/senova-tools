@@ -13,9 +13,10 @@ export const meta = {
 } satisfies Meta
 
 export default function Example() {
+  // Phones: the 16/9 video spans the row and the two smaller tiles sit side by side under it.
   return (
-    <div className="grid w-full max-w-4xl items-start gap-5 sm:grid-cols-[2fr_1fr_1fr]">
-      <figure className="flex flex-col gap-2">
+    <div className="grid w-full max-w-4xl grid-cols-2 items-start gap-4 @xl:grid-cols-[2fr_1fr_1fr] @xl:gap-5">
+      <figure className="col-span-2 flex flex-col gap-2 @xl:col-span-1">
         <AspectRatio ratio={16 / 9} className="rounded-xl border bg-gradient-to-br from-brand-from via-brand-to to-chart-2">
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="flex size-14 items-center justify-center rounded-full bg-white/90 text-black shadow-lg"><Play className="size-6 translate-x-0.5" /></span>

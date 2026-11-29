@@ -17,7 +17,7 @@ export default function Example() {
   const now = today(getLocalTimeZone())
   const { locale } = useLocale()
   return (
-    <div className="grid w-full max-w-xl gap-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-xl gap-6 @md:grid-cols-2">
       <DatePicker label="Due date" defaultValue={now.add({ days: 7 })} description="We'll remind the assignee a day before." />
       <DatePicker
         label="Delivery day"

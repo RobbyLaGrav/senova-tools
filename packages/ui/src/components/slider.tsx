@@ -83,7 +83,8 @@ export function SliderBody({
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-5">
           {normalized.map((m) =>
             m.label != null ? (
-              <span key={m.value} className="absolute top-1 -translate-x-1/2 whitespace-nowrap text-xs text-muted-foreground tabular-nums" style={{ left: `${pct(m.value)}%` }}>
+              // Edge labels hug the track ends instead of centring past them.
+              <span key={m.value} className={cn("absolute top-1 whitespace-nowrap text-xs text-muted-foreground tabular-nums", pct(m.value) <= 0 ? "translate-x-0" : pct(m.value) >= 100 ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${pct(m.value)}%` }}>
                 {m.label}
               </span>
             ) : null,
