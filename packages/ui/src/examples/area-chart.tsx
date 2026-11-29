@@ -27,8 +27,8 @@ const DATA = [
 ]
 
 const TYPES = [
-  { id: "stacked", label: "Stacked" },
   { id: "default", label: "Overlap" },
+  { id: "stacked", label: "Stacked" },
   { id: "percent", label: "100%" },
 ] as const
 

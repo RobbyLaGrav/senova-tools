@@ -11,6 +11,9 @@ import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { Timeline, TimelineItem } from "@/components/ui/timeline"
 import { MenuTrigger, MenuPopover, Menu, MenuItem, MenuSeparator } from "@/components/ui/menu"
 import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { AlertDialog } from "@/components/ui/alert-dialog"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -73,6 +76,21 @@ export default function CrmContactDetail() {
     { id: "n2", author: "Diego Alvarez", time: "Oct 30", text: "Key fob for 410 Congress is in the lockbox, code changes monthly — ask Harriet on the 1st.", pinned: false },
   ])
   const [draft, setDraft] = React.useState("")
+  const [activity, setActivity] = React.useState(ACTIVITY)
+  const [emails, setEmails] = React.useState(EMAILS)
+  const [tab, setTab] = React.useState<React.Key>("activity")
+  const [compose, setCompose] = React.useState<null | { kind: "email" | "text"; subject: string }>(null)
+  const [body, setBody] = React.useState("")
+  const [deleteOpen, setDeleteOpen] = React.useState(false)
+  const [deleted, setDeleted] = React.useState(false)
+  const first = CONTACT.name.split(" ")[0]
+  const log = (kind: ActivityKind, title: React.ReactNode, body?: React.ReactNode) => { setActivity((a) => [{ id: `a${Date.now()}`, kind, title, time: "Just now", body }, ...a]); setTab("activity") }
+  const quick = (label: string) => {
+    if (label === "Email") { setBody(""); setCompose({ kind: "email", subject: "" }) }
+    else if (label === "Text") { setBody(""); setCompose({ kind: "text", subject: "" }) }
+    else if (label === "Call") { log("call", <>Called {first} · {CONTACT.phone}</>); toast.success(`Calling ${first}…`, { description: CONTACT.phone }) }
+    else { log("meeting", <>Meeting invite sent to {first}</>, "Pricing review · Tue, Dec 8, 10:00–10:30"); toast.success("Meeting invite sent", { description: "Pricing review · Tue, Dec 8, 10:00" }) }
+  }
 
   return (
     <div className="min-h-[860px] bg-background text-foreground">
@@ -109,7 +127,7 @@ export default function CrmContactDetail() {
               { label: "Text", icon: <MessageSquare /> },
               { label: "Meet", icon: <CalendarPlus /> },
             ].map((a) => (
-              <Button key={a.label} variant="outline" className="h-auto flex-col gap-1 py-2.5 text-xs">
+              <Button key={a.label} variant="outline" className="h-auto flex-col gap-1 py-2.5 text-xs" onPress={() => quick(a.label)}>
                 {a.icon}
                 {a.label}
               </Button>
@@ -154,33 +172,42 @@ export default function CrmContactDetail() {
               ))}
             </div>
             <div className="flex items-center gap-2">
-              <Button size="sm"><Send /> Send proposal</Button>
+              <Button size="sm" onPress={() => { log("email", <>Sent <b className="font-medium text-foreground">Riverside expansion proposal</b> to {first}</>, "$18,400 / yr · 2 buildings from January"); toast.success("Proposal sent", { description: `To ${CONTACT.email}` }) }}><Send /> Send proposal</Button>
               <MenuTrigger>
                 <Button variant="outline" size="icon-sm" aria-label="More actions"><MoreHorizontal /></Button>
                 <MenuPopover placement="bottom end">
                   <Menu>
-                    <MenuItem>Merge with…</MenuItem>
-                    <MenuItem>Change owner</MenuItem>
-                    <MenuItem>Export record</MenuItem>
+                    <MenuItem onAction={() => toast("No duplicates found", { description: `No other contact matches ${CONTACT.email}.` })}>Merge with…</MenuItem>
+                    <MenuItem onAction={() => { log("note", <>Owner changed to Diego Alvarez</>); toast.success("Owner changed to Diego Alvarez") }}>Change owner</MenuItem>
+                    <MenuItem onAction={() => toast.success("Record exported", { description: `${CONTACT.name}.csv · ${activity.length} activities, ${notes.length} notes` })}>Export record</MenuItem>
                     <MenuSeparator />
-                    <MenuItem variant="destructive">Delete contact</MenuItem>
+                    <MenuItem variant="destructive" onAction={() => setDeleteOpen(true)}>Delete contact</MenuItem>
                   </Menu>
                 </MenuPopover>
               </MenuTrigger>
             </div>
           </div>
 
-          <Tabs className="mt-6">
+          <AlertDialog
+            isOpen={deleteOpen}
+            onOpenChange={setDeleteOpen}
+            title={`Delete ${CONTACT.name}?`}
+            description="Their notes, emails and activity are removed. Deals stay with Brightline Property Group."
+            confirmLabel="Delete contact"
+            onConfirm={() => { setDeleted(true); toast.success(`${CONTACT.name} deleted`, { action: { label: "Undo", onAction: () => setDeleted(false) } }) }}
+          />
+          {deleted ? <div className="mt-6 rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">This contact was deleted. <Button variant="link" size="sm" onPress={() => setDeleted(false)}>Restore</Button></div> : null}
+          <Tabs className={deleted ? "hidden" : "mt-6"} selectedKey={tab} onSelectionChange={setTab}>
             <TabList aria-label="Record sections">
               <Tab id="activity">Activity</Tab>
               <Tab id="deals" count={DEALS.length}>Deals</Tab>
               <Tab id="notes" count={notes.length}>Notes</Tab>
-              <Tab id="emails" count={EMAILS.length}>Emails</Tab>
+              <Tab id="emails" count={emails.length}>Emails</Tab>
             </TabList>
 
             <TabPanel id="activity" className="pt-2">
               <Timeline>
-                {ACTIVITY.map((a) => (
+                {activity.map((a) => (
                   <TimelineItem key={a.id} icon={KIND_ICON[a.kind].icon} tone={KIND_ICON[a.kind].tone} title={a.title} time={a.time}>
                     {a.body}
                   </TimelineItem>
@@ -231,7 +258,7 @@ export default function CrmContactDetail() {
 
             <TabPanel id="emails" className="pt-2">
               <ul className="divide-y rounded-xl border bg-card">
-                {EMAILS.map((m) => (
+                {emails.map((m) => (
                   <li key={m.subject} className="flex gap-3 p-4">
                     <Avatar name={m.from} size="sm" />
                     <div className="min-w-0 flex-1">
@@ -243,14 +270,47 @@ export default function CrmContactDetail() {
                       <div className="truncate text-sm">{m.subject}</div>
                       <div className="truncate text-sm text-muted-foreground">{m.preview}</div>
                     </div>
-                    <Button variant="ghost" size="icon-sm" aria-label="Reply"><Reply /></Button>
+                    <Button variant="ghost" size="icon-sm" aria-label="Reply" onPress={() => { setBody(""); setCompose({ kind: "email", subject: m.subject.startsWith("Re: ") ? m.subject : `Re: ${m.subject}` }) }}><Reply /></Button>
                   </li>
                 ))}
               </ul>
             </TabPanel>
           </Tabs>
+          <DialogContent size="md" isOpen={!!compose} onOpenChange={(o) => { if (!o) setCompose(null) }}>
+            {({ close }) => compose ? (
+              <form
+                className="flex flex-col gap-4"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!body.trim()) return
+                  if (compose.kind === "email") {
+                    const subject = compose.subject.trim() || "(no subject)"
+                    setEmails((m) => [{ from: "Maya Chen", subject, preview: body.trim(), time: "Just now", unread: false }, ...m])
+                    log("email", <>Emailed {first}: <b className="font-medium text-foreground">{subject}</b></>)
+                    toast.success("Email sent", { description: `To ${CONTACT.email}` })
+                  } else {
+                    log("note", <>Texted {first}</>, body.trim())
+                    toast.success("Text sent", { description: `To ${CONTACT.phone}` })
+                  }
+                  close()
+                }}
+              >
+                <DialogHeader>
+                  <DialogTitle>{compose.kind === "email" ? `Email ${first}` : `Text ${first}`}</DialogTitle>
+                  <DialogDescription>{compose.kind === "email" ? CONTACT.email : CONTACT.phone}</DialogDescription>
+                </DialogHeader>
+                {compose.kind === "email" ? <TextField label="Subject" value={compose.subject} onChange={(v) => setCompose({ ...compose, subject: v })} placeholder="Pricing review for January" /> : null}
+                <TextField label="Message" multiline rows={4} value={body} onChange={setBody} autoFocus placeholder={compose.kind === "email" ? `Hi ${first},` : "Running 10 min late to 410 Congress…"} />
+                <DialogFooter>
+                  <Button variant="outline" onPress={close}>Cancel</Button>
+                  <Button type="submit" isDisabled={!body.trim()}><Send /> Send</Button>
+                </DialogFooter>
+              </form>
+            ) : null}
+          </DialogContent>
         </main>
       </div>
+      <Toaster />
     </div>
   )
 }

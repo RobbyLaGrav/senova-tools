@@ -699,10 +699,10 @@ export function Spreadsheet({
                   const name = cellName(c, r)
                   const v = values[name] ?? null
                   const isErr = typeof v === "string" && v.startsWith("#")
-                  const fmt = fmtFor(c)
+                  // A typed percentage keeps showing as one whatever the column format.
+                  const fmt = /%\s*$/.test(cells[name] ?? "") ? "percent" : fmtFor(c)
                   const right = typeof v === "number" || typeof v === "boolean" || isErr
                   const sel = inRange(c, r)
-                  const isActive = c === active.col && r === active.row
                   return (
                     <div
                       key={c}
@@ -727,7 +727,6 @@ export function Spreadsheet({
                       style={{ width: w }}
                     >
                       <span className="truncate">{fmt === "text" && typeof v === "number" ? String(v) : formatCell(v, fmt)}</span>
-                      {isActive ? null : null}
                     </div>
                   )
                 })}
@@ -759,7 +758,7 @@ export function Spreadsheet({
               onBlur={(e) => {
                 // Clicking a cell to insert a reference keeps editing.
                 if (wantsRef && gridRef.current?.contains(e.relatedTarget as Node | null)) return
-                if (!e.relatedTarget || !gridRef.current?.parentElement?.parentElement?.contains(e.relatedTarget as Node)) commit()
+                commit()
               }}
               className="absolute z-[4] rounded-[2px] bg-background px-2 font-mono text-[13px] shadow-lg outline-none ring-2 ring-primary"
               style={{ left: lefts[active.col], top: HEAD_H + active.row * ROW_H, minWidth: widths[active.col]! + 1, width: Math.max(widths[active.col]! + 1, draft.length * 8 + 24), height: ROW_H + 1 }}

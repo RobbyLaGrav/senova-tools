@@ -3,6 +3,7 @@
 import { Sparkles } from "@/components/ui/icons"
 import { BorderBeam } from "@/components/ui/border-beam"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -27,7 +28,7 @@ export default function Example() {
           <li>Advanced automations</li>
           <li>Priority support, 4h response</li>
         </ul>
-        <Button className="mt-6 w-full">Upgrade to Pro</Button>
+        <Button className="mt-6 w-full" onPress={() => toast.success("You're on Pro", { description: "$24 per seat, billed monthly. Advanced automations are unlocked." })}>Upgrade to Pro</Button>
         <BorderBeam duration={8} size={120} />
         <BorderBeam duration={8} size={120} delay={-4} colorFrom="var(--chart-2)" colorTo="var(--chart-3)" />
       </div>
@@ -36,6 +37,7 @@ export default function Example() {
         Introducing Copilot for Sheets
         <BorderBeam size={40} duration={5} borderWidth={1.5} />
       </div>
+      <Toaster />
     </div>
   )
 }

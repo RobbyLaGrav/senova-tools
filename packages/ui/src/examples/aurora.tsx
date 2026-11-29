@@ -3,6 +3,7 @@
 import { ArrowRight } from "@/components/ui/icons"
 import { Aurora } from "@/components/ui/aurora"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -20,7 +21,7 @@ export default function Example() {
         <span className="rounded-full border bg-background/60 px-3 py-1 text-xs font-medium backdrop-blur">Orbit 3.0 is here</span>
         <h2 className="mt-5 max-w-md text-balance text-4xl font-semibold leading-tight tracking-tight">Plan, build and launch in one quiet place</h2>
         <p className="mt-3 max-w-sm text-muted-foreground">Roadmaps, docs and releases that stay in sync while you work.</p>
-        <Button className="mt-6">Get started <ArrowRight /></Button>
+        <Button className="mt-6" onPress={() => toast.success("Welcome to Orbit 3.0", { description: "Your workspace is ready. Start with a roadmap template." })}>Get started <ArrowRight /></Button>
       </Aurora>
       <div className="grid gap-4">
         <Aurora palette="brand" intensity={1} speed={14} className="rounded-2xl border" contentClassName="flex h-full min-h-[160px] items-end p-5">
@@ -30,6 +31,7 @@ export default function Example() {
           <p className="text-sm font-medium">palette="mono"</p>
         </Aurora>
       </div>
+      <Toaster />
     </div>
   )
 }
