@@ -374,33 +374,49 @@ export function BlockPage({ slug, base = "/blocks" }: { slug: string; base?: str
   const [width, setWidth] = React.useState("100%")
   const code = useRaw(e?.example)
   if (!e) return <NotFound />
+  // Every block and template gets a window-sized frame: you scroll inside the block, never the page.
+  return <AppPreviewPage e={e} base={base} tab={tab} setTab={setTab} width={width} setWidth={setWidth} code={code} />
+}
+
+const DEVICES: [string, typeof Monitor, string][] = [["100%", Monitor, "Desktop"], ["768px", Tablet, "Tablet"], ["390px", Smartphone, "Mobile"]]
+
+/** Template / app-shell page: one compact toolbar and a frame that fills the rest of the window. */
+function AppPreviewPage({ e, base, tab, setTab, width, setWidth, code }: { e: Entry; base: string; tab: string; setTab: (t: string) => void; width: string; setWidth: (w: string) => void; code: string }) {
+  const frameRef = React.useRef<HTMLDivElement>(null)
+  // Bring the frame to the top of the window on open, so the whole app is visible without scrolling the page.
+  React.useEffect(() => { requestAnimationFrame(() => frameRef.current?.scrollIntoView({ block: "start" })) }, [e.slug])
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><A href={base} className="hover:text-foreground">{base === "/templates" ? "Templates" : "Blocks"}</A>{base === "/templates" ? null : <> / <a href={withBase(`/blocks#${slugId(e.meta.category)}`)} className="hover:text-foreground">{e.meta.category}</a>{e.meta.category === "Marketing" ? <> / {blockGroup(e.slug, e.meta.category)}</> : null}</>}</nav>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">{e.meta.title}</h1>
-      <p className="mt-2 max-w-3xl text-muted-foreground">{e.meta.description}</p>
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
-        {tab === "Preview" ? (
-          <div className="inline-flex rounded-lg bg-muted p-0.5">
-            {[["100%", Monitor, "Desktop"], ["768px", Tablet, "Tablet"], ["390px", Smartphone, "Mobile"]].map(([w, I, l]) => {
-              const Icon = I as typeof Monitor
-              return <button key={w as string} aria-label={l as string} onClick={() => setWidth(w as string)} className={cn("rounded-md px-2.5 py-1.5", width === w ? "bg-background shadow-sm" : "text-muted-foreground")}><Icon className="size-4" /></button>
-            })}
-          </div>
-        ) : null}
-        <div className="ml-auto min-w-0 flex-1 sm:max-w-md"><Install slug={slug} /></div>
-        <a href={withBase(`/view/blocks/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Full screen <ExternalLink className="size-3" /></a>
+    <main className="mx-auto max-w-[1600px] px-3 pb-10 sm:px-5">
+      {/* Toolbar + frame share one window-height column, so however the toolbar wraps the frame never runs past the fold. */}
+      <div ref={frameRef} className="flex h-svh min-h-[520px] flex-col pb-3">
+      <div className="flex shrink-0 items-center gap-x-3 gap-y-2 py-2">
+        <A href={base === "/templates" ? base : `${base}#${slugId(e.meta.category)}`} className="shrink-0 text-sm text-muted-foreground hover:text-foreground">← {base === "/templates" ? "Templates" : e.meta.category}</A>
+        <h1 className="min-w-0 flex-1 truncate text-base font-semibold tracking-tight" title={e.meta.title}>{e.meta.title}</h1>
+        <div className="flex shrink-0 items-center gap-2">
+          <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
+          {tab === "Preview" ? (
+            <div className="hidden rounded-lg bg-muted p-0.5 sm:inline-flex">
+              {DEVICES.map(([w, Icon, l]) => <button key={w} aria-label={l} title={l} onClick={() => setWidth(w)} className={cn("rounded-md px-2.5 py-1.5", width === w ? "bg-background shadow-sm" : "text-muted-foreground")}><Icon className="size-4" /></button>)}
+            </div>
+          ) : null}
+          <CopyButton text={installCommand(e.slug)} className="size-8 rounded-lg border" />
+          <a href={withBase(`/view/blocks/${e.slug}`)} target="_blank" rel="noreferrer" aria-label="Full screen" className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs text-muted-foreground hover:text-foreground"><span className="hidden sm:inline">Full screen</span> <ExternalLink className="size-3" /></a>
+        </div>
       </div>
-      <div className="mt-4">
-        {tab === "Preview" ? (
-          <div className="flex justify-center rounded-2xl border bg-dots p-2">
-            <iframe title={e.meta.title} src={withBase(`/view/blocks/${slug}`)} style={{ width, height: e.meta.height ?? 720 }} className="max-w-full rounded-xl border bg-background transition-[width] duration-300" />
-          </div>
-        ) : <Code code={stripHeader(code)} />}
+      {tab === "Preview" ? (
+        <div className="flex min-h-0 flex-1 justify-center rounded-2xl border bg-dots p-1.5 sm:p-2">
+          <iframe title={e.meta.title} src={withBase(`/view/blocks/${e.slug}`)} style={{ width }} className="h-full max-w-full rounded-xl border bg-background transition-[width] duration-300" />
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 overflow-auto rounded-2xl"><Code code={stripHeader(code)} /></div>
+      )}
       </div>
-      {e.meta.agent ? <div className="mt-6 rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm"><span className="mr-2 rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-primary">for agents</span>{e.meta.agent}</div> : null}
-      <RelatedBlocks e={e} base={base} />
+      <div className="mx-auto mt-6 max-w-3xl">
+        <p className="text-muted-foreground">{e.meta.description}</p>
+        <div className="mt-4"><Install slug={e.slug} /></div>
+        {e.meta.agent ? <div className="mt-4 rounded-xl border-l-2 border-primary bg-primary/[0.04] px-5 py-4 text-sm leading-relaxed">{e.meta.agent}</div> : null}
+        {base === "/templates" ? null : <RelatedBlocks e={e} base={base} />}
+      </div>
     </main>
   )
 }

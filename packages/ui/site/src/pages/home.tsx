@@ -57,7 +57,7 @@ function Install() {
 
 function TheaterSection() {
   return (
-    <section id="theater" className="relative mx-auto mt-24 max-w-6xl scroll-mt-6 px-4 sm:px-6">
+    <section id="theater" className="relative mx-auto mt-24 max-w-6xl scroll-mt-6 overflow-x-clip px-4 sm:px-6">
       <div className="mb-10 text-center">
         <div className="font-hand text-xl text-primary">watch an agent build with it</div>
         <h2 className="mt-1 text-4xl font-bold tracking-[-0.035em] sm:text-5xl">Describe it. <span className="bg-gradient-to-r from-brand-from to-brand-to bg-clip-text text-transparent">It assembles.</span></h2>

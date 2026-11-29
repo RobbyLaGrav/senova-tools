@@ -17,7 +17,7 @@ import { Switch } from "@/components/ui/switch"
 import { Select, SelectItem } from "@/components/ui/select"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { TextField as UiTextField } from "@/components/ui/text-field"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -192,7 +192,7 @@ function ChatScreen({ convo, onSend, streamingId, onStop, model, setModel }: { c
   React.useEffect(() => {
     const end = endRef.current, box = end?.closest<HTMLElement>("[data-slot=sidebar-inset]")
     if (!end || !box) return
-    if (getComputedStyle(box).overflowY !== "visible") end.scrollIntoView({ block: "end" })
+    if (getComputedStyle(box).overflowY !== "visible") scrollWithin(end, "end")
     else window.scrollTo({ top: document.documentElement.scrollHeight })
   }, [last, convo?.id])
   if (!convo || convo.messages.length === 0)

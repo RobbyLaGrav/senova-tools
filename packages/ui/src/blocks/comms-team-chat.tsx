@@ -11,7 +11,7 @@ import { Popover } from "@/components/ui/popover"
 import { EmojiPicker } from "@/components/ui/emoji-picker"
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -103,7 +103,7 @@ export default function CommsTeamChat() {
     setMsgs((m) => [...m, { id: Date.now(), author: ME, time: "Now", text: [draft.trim(), ...files.map((f) => `📎 ${f}`)].filter(Boolean).join("  ") }])
     setDraft("")
     setFiles([])
-    setTimeout(() => end.current?.scrollIntoView({ block: "end" }), 0)
+    setTimeout(() => scrollWithin(end.current, "end"), 0)
   }
   const sendReply = () => {
     if (!threadDraft.trim() || !open) return
