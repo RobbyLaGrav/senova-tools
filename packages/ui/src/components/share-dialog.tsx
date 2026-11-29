@@ -96,6 +96,7 @@ export function ShareDialog({ itemName, value, defaultValue, onChange, orgName =
   const [inviteRole, setInviteRole] = React.useState<ShareGrantRole>("edit")
   const [copied, setCopied] = React.useState(false)
   const [announcement, setAnnouncement] = React.useState("")
+  const uid = React.useId()
   const copyTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   React.useEffect(() => () => clearTimeout(copyTimer.current), [])
 
@@ -187,8 +188,8 @@ export function ShareDialog({ itemName, value, defaultValue, onChange, orgName =
             ) : null}
           </div>
 
-          <section aria-labelledby="share-people-heading" className="flex flex-col gap-1">
-            <h3 id="share-people-heading" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <section aria-labelledby={`${uid}-people`} className="flex flex-col gap-1">
+            <h3 id={`${uid}-people`} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               People with access <span className="tabular-nums">· {state.people.length}</span>
             </h3>
             <ul className="-mx-2 flex max-h-64 flex-col overflow-y-auto">
@@ -234,8 +235,8 @@ export function ShareDialog({ itemName, value, defaultValue, onChange, orgName =
             </ul>
           </section>
 
-          <section aria-labelledby="share-general-heading" className="flex flex-col gap-2 border-t pt-4">
-            <h3 id="share-general-heading" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">General access</h3>
+          <section aria-labelledby={`${uid}-general`} className="flex flex-col gap-2 border-t pt-4">
+            <h3 id={`${uid}-general`} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">General access</h3>
             <div className="flex flex-wrap items-center gap-3">
               <span aria-hidden className={shareScopeIconVariants({ scope: state.access.scope })}>
                 <ScopeIcon />

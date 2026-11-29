@@ -144,6 +144,7 @@ export function VersionHistory({ versions, defaultVersions = [], onVersionsChang
   const list = versions ?? internal
   const [selected, setSelected] = React.useState<string | undefined>(list[1]?.id ?? list[0]?.id)
   const [announcement, setAnnouncement] = React.useState("")
+  const titleId = React.useId()
   const mountedAt = React.useRef<number | null>(null)
   React.useEffect(() => {
     mountedAt.current = Date.now()
@@ -214,11 +215,11 @@ export function VersionHistory({ versions, defaultVersions = [], onVersionsChang
       <div className="flex min-h-0 flex-col border-b @2xl:border-b-0 @2xl:border-r">
         <div className="flex items-center gap-2 border-b px-4 py-3">
           <History aria-hidden className="size-4 text-muted-foreground" />
-          <h3 id="version-history-title" className="text-sm font-semibold tracking-tight">Version history</h3>
+          <h3 id={titleId} className="text-sm font-semibold tracking-tight">Version history</h3>
           <span className="ml-auto text-xs tabular-nums text-muted-foreground">{list.length} versions</span>
         </div>
         <GridList
-          aria-labelledby="version-history-title"
+          aria-labelledby={titleId}
           selectionMode="single"
           selectionBehavior="replace"
           disallowEmptySelection

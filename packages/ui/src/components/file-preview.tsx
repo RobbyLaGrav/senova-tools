@@ -248,13 +248,11 @@ export function FilePreview({ file, onDownload, hideOpen, variant, className, ..
   return (
     <div data-slot="file-preview" className={cn(filePreviewVariants({ variant }), className)} {...props}>
       <FilePreviewThumb file={file} className="aspect-[16/10] border-b @[340px]/file:aspect-[2/1]" />
-      <div className="flex items-center gap-2.5 p-3">
-        <FileIcon name={file.name} size="sm" />
+      <div className="flex items-center gap-2 py-2.5 pl-3.5 pr-2">
         <div className="min-w-0 flex-1">
           <MiddleTruncate text={file.name} className="text-[13px] font-medium leading-tight text-foreground" />
           <p className="mt-0.5 truncate text-xs tabular-nums text-muted-foreground">
-            <span className="sr-only">{kindLabel[kind]}, </span>
-            {meta}
+            {kind === "unknown" ? "" : `${kindLabel[kind]} · `}{meta}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
