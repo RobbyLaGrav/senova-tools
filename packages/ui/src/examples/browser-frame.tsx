@@ -14,7 +14,7 @@ export const meta = {
 export default function Example() {
   return (
     <div className="grid w-full max-w-4xl items-start gap-6 @2xl:grid-cols-[1.4fr_1fr]">
-      <BrowserFrame url="app.orbit.dev/deploys" tabs={["Deploys · Orbit", "Pull request #482", "Docs"]}>
+      <BrowserFrame url="app.orbit.dev/deploys" tabs={["Deploys", "PR #482"]}>
         <div className="flex h-60 flex-col gap-3 p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold tracking-tight">Deploys</p>
@@ -22,15 +22,14 @@ export default function Example() {
           </div>
           {[
             ["main · a3f9c21", "Ready", "2m ago", "bg-success"],
-            ["feat/billing · 7d10e4b", "Building", "just now", "bg-warning"],
-            ["main · 19be0a6", "Ready", "1h ago", "bg-success"],
+            ["feat/billing · 7d10e4b", "Building", "now", "bg-warning"],
             ["fix/auth · c02e9f1", "Failed", "3h ago", "bg-destructive"],
           ].map(([ref, status, when, dot]) => (
             <div key={ref} className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2 text-xs">
               <span className={`size-2 rounded-full ${dot}`} />
-              <span className="font-mono">{ref}</span>
+              <span className="min-w-0 truncate font-mono">{ref}</span>
               <span className="text-muted-foreground">{status}</span>
-              <span className="ml-auto text-muted-foreground">{when}</span>
+              <span className="ml-auto shrink-0 text-muted-foreground">{when}</span>
             </div>
           ))}
         </div>

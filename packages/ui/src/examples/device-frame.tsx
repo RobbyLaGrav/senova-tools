@@ -42,10 +42,10 @@ function PhoneApp() {
 function LaptopApp() {
   return (
     <div className="flex size-full text-[9px]">
-      <div className="flex w-1/5 flex-col gap-1.5 border-r bg-muted/50 p-2.5">
+      <div className="hidden w-1/5 flex-col gap-1.5 border-r bg-muted/50 p-2.5 @md:flex">
         <div className="mb-1 h-2 w-3/4 rounded-full bg-gradient-to-r from-brand-from to-brand-to" />
         {["Overview", "Customers", "Billing", "Reports", "Settings"].map((l, i) => (
-          <span key={l} className={i === 0 ? "rounded bg-background px-1.5 py-1 font-medium shadow-xs" : "px-1.5 py-1 text-muted-foreground"}>{l}</span>
+          <span key={l} className={i === 0 ? "truncate rounded bg-background px-1.5 py-1 font-medium shadow-xs" : "truncate px-1.5 py-1 text-muted-foreground"}>{l}</span>
         ))}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3">
@@ -53,8 +53,8 @@ function LaptopApp() {
         <div className="grid grid-cols-3 gap-2">
           {[["MRR", "$84.2K"], ["Customers", "1,284"], ["Churn", "1.8%"]].map(([l, v]) => (
             <div key={l} className="rounded-md border bg-card p-2">
-              <p className="text-muted-foreground">{l}</p>
-              <p className="text-sm font-semibold tabular-nums">{v}</p>
+              <p className="truncate text-muted-foreground">{l}</p>
+              <p className="whitespace-nowrap text-sm font-semibold tabular-nums">{v}</p>
             </div>
           ))}
         </div>
@@ -68,11 +68,11 @@ function LaptopApp() {
 
 export default function Example() {
   return (
-    <div className="flex w-full max-w-4xl flex-wrap items-end justify-center gap-10">
-      <DeviceFrame device="laptop" width={520}>
+    <div className="flex w-full max-w-4xl flex-wrap items-end justify-center gap-8">
+      <DeviceFrame device="laptop" width={440}>
         <LaptopApp />
       </DeviceFrame>
-      <DeviceFrame device="phone" width={220}>
+      <DeviceFrame device="phone" width={200}>
         <PhoneApp />
       </DeviceFrame>
     </div>
