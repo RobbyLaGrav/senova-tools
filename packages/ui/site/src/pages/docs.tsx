@@ -1,21 +1,52 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { A } from "@site/router"
+import { A, withBase } from "@site/router"
+import { COMPONENT_SECTIONS, BLOCK_SECTIONS } from "@site/taxonomy"
 import { Code } from "@site/parts/preview"
 import { components, blocks, REGISTRY_URL } from "@site/registry"
 import { cn } from "@/lib/utils"
 
-const PAGES = [
-  ["introduction", "Introduction"], ["installation", "Installation"], ["theming", "Theming"], ["dark-mode", "Dark mode"],
-  ["accessibility", "Accessibility"], ["registry", "Registry and CLI"], ["contributing", "Contributing"],
-] as const
+const PAGE_GROUPS: { name: string; pages: [string, string][] }[] = [
+  { name: "Getting started", pages: [["introduction", "Introduction"], ["installation", "Installation"], ["organisation", "How it's organised"]] },
+  { name: "Customise", pages: [["theming", "Theming"], ["dark-mode", "Dark mode"]] },
+  { name: "Guides", pages: [["accessibility", "Accessibility"], ["registry", "Registry and CLI"], ["contributing", "Contributing"]] },
+]
+const PAGES = PAGE_GROUPS.flatMap((g) => g.pages)
+const hrefOf = (k: string) => (k === "introduction" ? "/docs" : `/docs/${k}`)
 
-function H2({ children }: { children: React.ReactNode }) { return <h2 className="mt-12 text-2xl font-semibold tracking-tight">{children}</h2> }
+const idOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+function H2({ children }: { children: React.ReactNode }) { const id = typeof children === "string" ? idOf(children) : undefined; return <h2 id={id} className="mt-12 scroll-mt-24 text-2xl font-semibold tracking-tight">{children}</h2> }
 function P({ children }: { children: React.ReactNode }) { return <p className="mt-4 leading-7 text-muted-foreground">{children}</p> }
 function C({ children }: { children: React.ReactNode }) { return <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">{children}</code> }
 
 const CONTENT: Record<string, () => React.ReactNode> = {
+  organisation: () => (
+    <>
+      <P>Components are grouped into sections, and each section into small groups of related parts, so you can find a picker next to the other pickers. Blocks are grouped by the kind of screen they make. The sidebar, the index pages and the Related links on every page all follow this map.</P>
+      <H2>Components</H2>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {COMPONENT_SECTIONS.map((sec) => (
+          <a key={sec.name} href={withBase(`/components#${idOf(sec.name)}`)} className="rounded-xl border bg-card p-4 transition hover:border-primary/40">
+            <div className="font-medium">{sec.name}</div>
+            <div className="mt-0.5 text-sm text-muted-foreground">{sec.blurb}</div>
+            <div className="mt-2 text-xs text-muted-foreground">{sec.groups.map((g) => g.name).join(" · ")}</div>
+          </a>
+        ))}
+      </div>
+      <H2>Blocks</H2>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {BLOCK_SECTIONS.map((sec) => (
+          <a key={sec.name} href={withBase(`/blocks#${idOf(sec.name)}`)} className="rounded-xl border bg-card p-4 transition hover:border-primary/40">
+            <div className="font-medium">{sec.name}</div>
+            <div className="mt-0.5 text-sm text-muted-foreground">{sec.blurb}</div>
+          </a>
+        ))}
+      </div>
+      <H2>Templates</H2>
+      <P>Complete multi-screen apps built from the blocks: start from one of the <A href="/templates" className="text-primary">templates</A> and change the data and copy.</P>
+    </>
+  ),
   introduction: () => (
     <>
       <P>Senova UI is an open-source library of {components.length} components and hooks and {blocks.length} blocks for React. It is not a package you install and fight with. Like shadcn/ui, each item is source code you add to your project and own. Unlike most copy-paste kits, every interactive component is built on <a className="text-primary underline-offset-4 hover:underline" href="https://react-spectrum.adobe.com/react-aria/">React Aria</a>, so keyboard, screen reader, touch and international behaviour are handled properly.</P>
@@ -82,22 +113,49 @@ const CONTENT: Record<string, () => React.ReactNode> = {
   ),
 }
 
-export default function Docs({ page = "introduction" }: { page?: string }) {
-  const title = PAGES.find(([k]) => k === page)?.[1] ?? "Introduction"
-  const Body = CONTENT[page] ?? CONTENT.introduction!
+function OnThisPage({ page }: { page: string }) {
+  const [heads, setHeads] = React.useState<{ id: string; text: string }[]>([])
+  React.useEffect(() => {
+    setHeads([...document.querySelectorAll<HTMLHeadingElement>("[data-docs] h2[id]")].map((h) => ({ id: h.id, text: h.textContent ?? "" })))
+  }, [page])
+  if (heads.length < 2) return <div className="hidden w-44 shrink-0 xl:block" />
   return (
-    <div className="mx-auto flex max-w-6xl gap-12 px-4 sm:px-6">
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-52 shrink-0 py-10 md:block">
-        <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">Getting started</div>
-        {PAGES.map(([k, t]) => <A key={k} href={k === "introduction" ? "/docs" : `/docs/${k}`} className={cn("block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground", page === k && "bg-accent font-medium text-foreground")}>{t}</A>)}
-        <div className="mb-2 mt-6 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">Explore</div>
-        {[["/components", "Components"], ["/blocks", "Blocks"], ["/templates", "Templates"], ["/agents", "For agents"]].map(([h, t]) => <A key={h} href={h} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">{t}</A>)}
+    <aside className="sticky top-20 hidden h-fit w-44 shrink-0 py-12 xl:block">
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">On this page</div>
+      {heads.map((h) => <a key={h.id} href={`#${h.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth", block: "start" }) }} className="block py-1 text-sm text-muted-foreground transition hover:text-foreground">{h.text}</a>)}
+    </aside>
+  )
+}
+
+export default function Docs({ page = "introduction" }: { page?: string }) {
+  const key = PAGES.some(([k]) => k === page) ? page : "introduction"
+  const i = PAGES.findIndex(([k]) => k === key)
+  const [, title] = PAGES[i]!
+  const group = PAGE_GROUPS.find((g) => g.pages.some(([k]) => k === key))!
+  const prev = PAGES[i - 1], next = PAGES[i + 1]
+  const Body = CONTENT[key]!
+  return (
+    <div className="mx-auto flex max-w-[1240px] gap-12 px-4 sm:px-6">
+      <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-52 shrink-0 overflow-y-auto py-10 md:block">
+        {PAGE_GROUPS.map((g, gi) => (
+          <div key={g.name} className={gi ? "mt-6" : undefined}>
+            <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g.name}</div>
+            {g.pages.map(([k, t]) => <A key={k} href={hrefOf(k)} aria-current={key === k ? "page" : undefined} className={cn("block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground", key === k && "bg-accent font-medium text-foreground")}>{t}</A>)}
+          </div>
+        ))}
+        <div className="mb-2 mt-6 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">Browse</div>
+        {[["/components", "Components"], ["/blocks", "Blocks"], ["/templates", "Templates"], ["/icons", "Icons"], ["/themes", "Themes"], ["/agents", "For agents"]].map(([h, t]) => <A key={h} href={h} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">{t}</A>)}
       </aside>
-      <main className="min-w-0 max-w-3xl flex-1 py-12">
-        <div className="text-sm text-muted-foreground">Docs</div>
+      <main data-docs className="min-w-0 max-w-3xl flex-1 py-12">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><A href="/docs" className="hover:text-foreground">Docs</A> / {group.name}</nav>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight">{title}</h1>
         <Body />
+        <div className="mt-16 flex justify-between gap-4 border-t pt-6 text-sm">
+          {prev ? <A href={hrefOf(prev[0])} className="text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Previous</span>← {prev[1]}</A> : <span />}
+          {next ? <A href={hrefOf(next[0])} className="text-right text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Next</span>{next[1]} →</A> : <A href="/components" className="text-right text-muted-foreground hover:text-foreground"><span className="block text-xs opacity-70">Next</span>Browse components →</A>}
+        </div>
       </main>
+      <OnThisPage page={key} />
     </div>
   )
 }

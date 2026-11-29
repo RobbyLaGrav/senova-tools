@@ -1,0 +1,187 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Senova Systems LLC and contributors
+//
+// How the docs site organises the library: sections (the component categories, in reading order) split into small
+// named groups of related items. The sidebar, the index pages, breadcrumbs, prev/next and "Related" all read this,
+// so one edit here reorganises the whole site. test/registry.test.ts checks that every example appears exactly once.
+// Plain data, no JSX: the node test imports it directly.
+
+export interface Group { name: string; items: string[] }
+export interface Section { name: string; blurb: string; groups: Group[] }
+
+export const COMPONENT_SECTIONS: Section[] = [
+  {
+    name: "Actions",
+    blurb: "Buttons and toggles that do something when pressed.",
+    groups: [
+      { name: "Buttons", items: ["button", "button-group", "split-button", "fab", "copy-button", "hold-button", "like-button"] },
+      { name: "Toggles", items: ["toggle-button", "toggle-group", "theme-toggle"] },
+    ],
+  },
+  {
+    name: "Inputs",
+    blurb: "Fields for typing, choosing and adjusting values.",
+    groups: [
+      { name: "Text", items: ["text-field", "textarea-autosize", "input-group", "search-field", "password-field", "otp-field", "tag-field", "mention-textarea", "inline-edit"] },
+      { name: "Numbers and ranges", items: ["number-field", "currency-field", "phone-field", "slider", "range-slider", "knob", "rating"] },
+      { name: "Choices", items: ["checkbox", "checkbox-group", "checkbox-cards", "radio-group", "radio-cards", "switch", "segmented-control"] },
+      { name: "Files and drawing", items: ["file-upload", "avatar-upload", "signature-pad"] },
+    ],
+  },
+  {
+    name: "Pickers",
+    blurb: "Choose from a list, a calendar or a colour space.",
+    groups: [
+      { name: "Lists", items: ["select", "combobox", "multi-select", "autocomplete", "list-box", "country-select", "timezone-select", "emoji-picker", "icon-picker"] },
+      { name: "Date and time", items: ["date-picker", "date-range-picker", "datetime-picker", "date-field", "time-field", "calendar", "range-calendar", "month-picker"] },
+      { name: "Colour", items: ["color-picker", "color-field", "color-area", "color-slider", "color-wheel", "color-swatch", "color-swatch-picker"] },
+    ],
+  },
+  {
+    name: "Forms",
+    blurb: "Structure, sections and validation for whole forms.",
+    groups: [{ name: "Form structure", items: ["form", "fieldset", "form-error-summary"] }],
+  },
+  {
+    name: "Overlays",
+    blurb: "Layers above the page: dialogs, menus, popovers and notifications.",
+    groups: [
+      { name: "Dialogs and panels", items: ["dialog", "alert-dialog", "wizard-dialog", "sheet", "drawer", "action-sheet", "lightbox"] },
+      { name: "Menus", items: ["menu", "context-menu", "menubar", "command"] },
+      { name: "Popovers", items: ["popover", "hover-card", "tooltip", "confirm-popover"] },
+      { name: "Notifications and guides", items: ["toast", "notification-center", "tour"] },
+    ],
+  },
+  {
+    name: "Navigation",
+    blurb: "Move around an app or a page.",
+    groups: [
+      { name: "App navigation", items: ["sidebar", "navbar", "mega-menu", "nav-rail", "bottom-nav", "dock", "workspace-switcher"] },
+      { name: "In-page navigation", items: ["tabs", "breadcrumbs", "pagination", "stepper", "tree", "table-of-contents", "link"] },
+      { name: "Action bars", items: ["command-bar", "filter-bar"] },
+      { name: "Helpers", items: ["back-to-top", "skip-link"] },
+    ],
+  },
+  {
+    name: "Layout",
+    blurb: "Page structure, grids and containers.",
+    groups: [
+      { name: "Page structure", items: ["app-shell", "page-header", "section-header", "container", "card", "split-view", "resizable"] },
+      { name: "Grids and stacks", items: ["stack", "auto-grid", "bento-grid", "masonry", "aspect-ratio"] },
+      { name: "Show and hide", items: ["accordion", "collapsible"] },
+      { name: "Details", items: ["separator", "scroll-area", "toolbar"] },
+    ],
+  },
+  {
+    name: "Data Display",
+    blurb: "Show records, schedules, people and code.",
+    groups: [
+      { name: "Tables and lists", items: ["table", "data-grid", "list", "grid-list", "virtual-list", "sortable-list", "description-list", "tag-group"] },
+      { name: "Boards and schedules", items: ["kanban", "calendar-view", "week-view", "gantt", "timeline", "activity-feed", "org-chart"] },
+      { name: "People and numbers", items: ["avatar", "user-card", "badge", "stat", "countdown"] },
+      { name: "Code and files", items: ["code-block", "json-viewer", "diff-viewer", "file-item"] },
+    ],
+  },
+  {
+    name: "Feedback",
+    blurb: "Status, progress and loading states.",
+    groups: [
+      { name: "Messages", items: ["alert", "banner", "callout", "result", "empty-state", "status-dot"] },
+      { name: "Progress", items: ["progress", "progress-circle", "meter", "usage-meter", "checklist"] },
+      { name: "Loading", items: ["spinner", "skeleton", "loading-overlay"] },
+    ],
+  },
+  {
+    name: "Charts",
+    blurb: "Hand-built SVG charts with tooltips, legends and keyboard access.",
+    groups: [
+      { name: "Trends", items: ["line-chart", "area-chart", "sparkline"] },
+      { name: "Comparisons", items: ["bar-chart", "bar-list", "funnel-chart", "radar-chart", "scatter-chart"] },
+      { name: "Parts of a whole", items: ["donut-chart", "pie-chart", "gauge"] },
+      { name: "Activity", items: ["heatmap", "tracker"] },
+      { name: "Building blocks", items: ["chart-card", "chart"] },
+    ],
+  },
+  {
+    name: "Media",
+    blurb: "Images, players, device frames, icons and illustrations.",
+    groups: [
+      { name: "Images", items: ["image", "gallery", "carousel", "image-compare"] },
+      { name: "Players", items: ["video-player", "audio-player"] },
+      { name: "Frames", items: ["browser-frame", "device-frame"] },
+      { name: "Icons and illustrations", items: ["icons", "spot"] },
+    ],
+  },
+  {
+    name: "Typography",
+    blurb: "Text styles and formatted values.",
+    groups: [
+      { name: "Text", items: ["typography", "prose", "markdown", "blockquote", "highlight", "gradient-text", "truncate"] },
+      { name: "Values", items: ["number", "relative-time", "kbd"] },
+    ],
+  },
+  {
+    name: "Motion",
+    blurb: "Tasteful animation that steps aside for reduced motion.",
+    groups: [
+      { name: "Text effects", items: ["text-rotate", "typewriter", "word-reveal", "shimmer-text", "number-ticker"] },
+      { name: "Surfaces", items: ["spotlight-card", "tilt-card", "border-beam", "magnetic"] },
+      { name: "Backgrounds", items: ["aurora", "pattern-background", "meteors", "orbit"] },
+      { name: "Sequences", items: ["marquee", "animated-list", "reveal", "confetti"] },
+    ],
+  },
+  {
+    name: "Utilities",
+    blurb: "Plumbing for themes, portals and accessibility.",
+    groups: [{ name: "Utilities", items: ["theme-provider", "portal", "client-only", "visually-hidden"] }],
+  },
+  {
+    name: "Hooks",
+    blurb: "Small React hooks the components use, ready for yours.",
+    groups: [
+      { name: "State", items: ["use-controllable-state", "use-disclosure", "use-local-storage", "use-debounce"] },
+      { name: "Browser", items: ["use-media-query", "use-in-view", "use-scroll-progress", "use-mouse-position", "use-hotkeys", "use-copy-to-clipboard"] },
+      { name: "Timers", items: ["use-interval", "use-countdown"] },
+    ],
+  },
+]
+
+/** Block sections: the block categories in reading order, with a one-line blurb. */
+export const BLOCK_SECTIONS: { name: string; blurb: string }[] = [
+  { name: "Marketing", blurb: "Landing-page sections: heroes, features, pricing, social proof and more." },
+  { name: "Application Shells", blurb: "The frame of an app: sidebars, headers and split panes." },
+  { name: "Dashboard", blurb: "Overview screens built from stats, charts and tables." },
+  { name: "CRM", blurb: "Contacts, pipelines, deals, scheduling and invoicing." },
+  { name: "E-commerce", blurb: "Storefronts, product pages, carts, checkout and admin." },
+  { name: "Auth", blurb: "Sign in, sign up, verification and onboarding." },
+  { name: "Settings", blurb: "Account, team, billing and preferences screens." },
+  { name: "AI", blurb: "Chat, agents, prompts and model tooling." },
+  { name: "Communication", blurb: "Mail, chat, calls, comments and notifications." },
+  { name: "Productivity", blurb: "Boards, calendars, notes, files and planning." },
+  { name: "Content", blurb: "About, blog, docs, help centre and status pages." },
+]
+
+/** Sub-groups for blocks, read from the slug's first word (hero-…, pricing-…). Categories without a match stay whole. */
+const BLOCK_KINDS: Record<string, string> = {
+  hero: "Heroes", features: "Features", logos: "Logo clouds", stats: "Stats", pricing: "Pricing", testimonials: "Testimonials",
+  cta: "Calls to action", faq: "FAQ", navbar: "Navbars", footer: "Footers",
+}
+const BLOCK_KIND_ORDER = Object.values(BLOCK_KINDS)
+
+export function blockGroup(slug: string, category: string): string {
+  if (category !== "Marketing") return category
+  return BLOCK_KINDS[slug.split("-")[0]!] ?? "More"
+}
+
+export function blockGroupOrder(group: string): number {
+  const i = BLOCK_KIND_ORDER.indexOf(group)
+  return i < 0 ? BLOCK_KIND_ORDER.length : i
+}
+
+/** Where a component sits: its section, group and position in reading order. */
+export interface Place { section: Section; group: Group; order: number }
+const places = new Map<string, Place>()
+let n = 0
+for (const section of COMPONENT_SECTIONS) for (const group of section.groups) for (const slug of group.items) places.set(slug, { section, group, order: n++ })
+export const placeOf = (slug: string): Place | undefined => places.get(slug)
+export const ORDERED_COMPONENT_SLUGS = [...places.keys()]
