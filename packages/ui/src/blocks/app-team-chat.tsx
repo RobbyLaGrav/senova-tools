@@ -481,7 +481,7 @@ function ChatsTab({ app, anim }: { app: ChatApp; anim?: string }) {
         <SearchField aria-label="Search chats" placeholder="Search messages and people" value={query} onChange={setQuery} className="[&_input]:h-10 [&_input]:rounded-xl [&_input]:border-transparent [&_input]:bg-muted" />
         <div role="group" aria-label="Filter" className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
           {([["all", "All"], ["unread", "Unread"], ["channels", "Channels"], ["dms", "Direct"]] as const).map(([k, label]) => (
-            <AriaButton key={k} aria-pressed={filter === k} onPress={() => setFilter(k)}
+            <AriaButton key={k} aria-pressed={filter === k} onPress={() => { if (filter === k) toast(`Showing ${label === "All" ? "all chats" : label.toLowerCase()}`, { description: "Already filtered; pick another to switch." }); setFilter(k) }}
               className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium", pressable, filter === k ? "bg-foreground text-background" : "border bg-card text-foreground/80")}>
               {label}{k === "unread" && app.unread ? <span className="ml-1 tabular-nums opacity-70">{app.convs.filter((c) => c.unread).length}</span> : null}
             </AriaButton>
