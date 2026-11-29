@@ -35,6 +35,19 @@ jobs:
       # Single-page app: unknown paths (deep links) fall back to the app shell. .nojekyll serves files as they are.
       - run: cp index.html 404.html && touch .nojekyll
         working-directory: packages/ui/dist/site
+      # Keep the previous deploy's code files for one more deploy. A tab opened (or cached) before this deploy still asks
+      # for the old hashed chunk names; deleting them makes every preview fail with "Failed to fetch dynamically
+      # imported module". assets.txt lists each build's own files so only one generation is carried, not all history.
+      - name: Carry over the previous build's assets
+        working-directory: packages/ui/dist/site
+        run: |
+          (cd assets && ls) > assets.txt
+          if git fetch -q --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>/dev/null; then
+            git --git-dir="$GITHUB_WORKSPACE/.git" show FETCH_HEAD:assets.txt 2>/dev/null > /tmp/prev.txt || true
+            while read -r f; do
+              [ -n "$f" ] && [ ! -e "assets/$f" ] && git --git-dir="$GITHUB_WORKSPACE/.git" show "FETCH_HEAD:assets/$f" > "assets/$f" 2>/dev/null || true
+            done < /tmp/prev.txt
+          fi
       - name: Push the build to gh-pages
         working-directory: packages/ui/dist/site
         env:

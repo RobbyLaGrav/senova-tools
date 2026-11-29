@@ -8,6 +8,7 @@ import { AppRouter, usePath } from "@site/router"
 import { Header, Footer } from "@site/parts/shell"
 import { SiteBinaryField } from "@site/brand/binary-field"
 import { SiteMotion } from "@site/brand/site-motion"
+import { reloadForNewBuild } from "@site/parts/preview"
 import { ComponentsIndex, ComponentPage, BlocksIndex, BlockPage, View, NotFound } from "@site/pages/catalog"
 
 const Home = React.lazy(() => import("@site/pages/home"))
@@ -47,6 +48,9 @@ function Routes() {
     </SiteMotion>
   )
 }
+
+// Vite fires this when a preloaded chunk 404s (the site was redeployed while the tab was open): reload once.
+window.addEventListener("vite:preloadError", (e) => { if (reloadForNewBuild()) e.preventDefault() })
 
 const container = document.getElementById("root")! as HTMLElement & { __root?: ReturnType<typeof createRoot> }
 // Reuse the root across hot reloads so Vite HMR never calls createRoot twice on one container.

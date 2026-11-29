@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils"
 // The binary trail as a fixed layer behind the whole page, following the mouse
 // anywhere in the window. Touch devices never get pointer moves of type
 // "mouse", so they see a clean page.
+/** Surfaces the cursor trail stays out of. Add `data-no-trail` to opt anything else out. */
+const NO_TRAIL = "[data-no-trail], iframe, pre, .bg-dots, .bg-card, .bg-background, .bg-popover, [class~='border'][class*='rounded-']"
+
 export function SiteBinaryField() {
   const x = useMotionValue(-9999)
   const y = useMotionValue(-9999)
@@ -18,8 +21,11 @@ export function SiteBinaryField() {
   React.useEffect(() => {
     function move(event: PointerEvent) {
       if (event.pointerType !== "mouse") return
-      x.set(event.clientX)
-      y.set(event.clientY)
+      // The trail belongs to the open page, not to the things on it: over a card, preview, code block or any other
+      // framed surface it parks (and the lit cells fade), so it never crawls through a component.
+      const over = event.target instanceof Element ? event.target.closest(NO_TRAIL) : null
+      x.set(over ? -9999 : event.clientX)
+      y.set(over ? -9999 : event.clientY)
     }
     function leave(event: MouseEvent) {
       // relatedTarget is null when the mouse leaves the window itself.
