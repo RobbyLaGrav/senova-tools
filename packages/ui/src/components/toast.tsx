@@ -47,7 +47,10 @@ export const toastQueue = new ToastQueue<ToastContent>({
   maxVisibleToasts: 5,
   wrapUpdate(fn) {
     if (typeof document !== "undefined" && "startViewTransition" in document) {
-      document.startViewTransition(() => flushSync(fn))
+      const t = document.startViewTransition(() => flushSync(fn))
+      // Another view transition (from the page) can interrupt this one; that rejects these promises but the update
+      // itself still happened, so swallow them instead of logging an uncaught error.
+      for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {})
     } else fn()
   },
 })

@@ -13,7 +13,7 @@ import { TextField } from "@/components/ui/text-field"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -64,7 +64,7 @@ function useScrollTo() {
   return (id: string) => {
     const el = document.getElementById(`mk-${id}`)
     if (!el) return
-    el.scrollIntoView({ behavior: "smooth", block: "start" })
+    scrollWithin(el, "start", "smooth")
     // Mark the section we jumped to so the navbar can highlight it and styles can react.
     el.setAttribute("data-arrived", "")
     setTimeout(() => el.removeAttribute("data-arrived"), 1200)

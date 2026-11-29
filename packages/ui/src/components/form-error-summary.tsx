@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { AlertCircle as CircleAlert } from "@/components/ui/icons"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 
 export interface FormError {
   /** The id of the field's input element, so the link can focus it. */
@@ -59,7 +59,7 @@ export function FormErrorSummary({ errors, title, autoFocus = true, className, .
                     const el = document.getElementById(e.fieldId)
                     if (!el) return
                     ev.preventDefault()
-                    el.scrollIntoView({ block: "center", behavior: "smooth" })
+                    scrollWithin(el, "nearest", "smooth")
                     el.focus({ preventScroll: true })
                   }}
                   className="rounded-sm text-foreground underline decoration-destructive/40 underline-offset-4 outline-none transition-colors hover:decoration-destructive focus-visible:ring-2 focus-visible:ring-ring"

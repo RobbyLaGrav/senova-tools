@@ -14,7 +14,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { Checkbox } from "@/components/ui/checkbox"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -78,7 +78,7 @@ export default function CrmCustomerPortal() {
   const messageUs = () => {
     setSent(false)
     setType("Something else")
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+    scrollWithin(formRef.current, "nearest", "smooth")
     window.setTimeout(() => formRef.current?.querySelector<HTMLInputElement>("input")?.focus(), 300)
   }
 
