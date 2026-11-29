@@ -18,7 +18,7 @@ export interface CheckboxCardsProps extends Omit<CheckboxGroupProps, "children">
 
 // Columns follow the width the group actually gets (container queries), not the viewport, so a narrow
 // card or sidebar never squeezes three columns into a few hundred pixels.
-const cols = { 1: "", 2: "@sm:grid-cols-2", 3: "@lg:grid-cols-3", 4: "@md:grid-cols-2 @2xl:grid-cols-4" }
+const cols = { 1: "", 2: "@sm:grid-cols-2", 3: "@2xs:grid-cols-2 @lg:grid-cols-3", 4: "@md:grid-cols-2 @2xl:grid-cols-4" }
 
 /**
  * A grid of selectable cards backed by a checkbox group (multi-select with icons and descriptions).

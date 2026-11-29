@@ -1137,7 +1137,7 @@ function ProfileScreen({ app, anim }: { app: HomeApp; anim?: string }) {
     <Screen title="Profile" anim={anim} back={{ label: "Account", onPress: app.pop }}
       actions={<AriaButton isDisabled={!dirty} onPress={save} className={cn("h-11 rounded-lg px-2 text-[16px] font-semibold text-primary data-[disabled]:opacity-40", pressable)}>Save</AriaButton>}>
       <div className="flex flex-col items-center pb-5 pt-2">
-        <Avatar name={form.name || "?"} size="xl" className="size-20 text-2xl" />
+        <Avatar name={form.name || "?"} size="xl" className="[&>span:first-child]:size-20 [&>span:first-child]:text-2xl" />
         <AriaButton onPress={() => toast("Choose a photo", { description: "Opens your camera roll on a phone." })} className={cn("mt-1 h-11 rounded-lg px-3 text-[15px] text-primary", pressable)}>Edit photo</AriaButton>
       </div>
       <form className="space-y-3 px-4 pb-8" onSubmit={(e) => { e.preventDefault(); if (dirty) save() }}>

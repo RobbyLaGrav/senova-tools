@@ -26,7 +26,8 @@ export default function Example() {
       <RadioCards label="Choose a plan" description="Billed monthly. Switch or cancel any time." value={plan} onChange={setPlan}>
         {PLANS.map((p) => (
           <RadioCard key={p.value} value={p.value} title={p.title} price={p.price} priceSuffix="/ seat / month" icon={p.icon} badge={p.badge} description={p.description}>
-            <ul className="flex flex-col gap-1.5 border-t pt-3">
+            {/* Feature lists only once the plans sit side by side; stacked plans stay compact. */}
+            <ul className="hidden flex-col gap-1.5 border-t pt-3 @lg:flex">
               {p.features.map((f) => (
                 <li key={f} className="flex items-center gap-2"><Check className="size-3.5 text-success" /> {f}</li>
               ))}

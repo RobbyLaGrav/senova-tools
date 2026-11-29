@@ -240,7 +240,7 @@ export function DataGrid<T extends object>({
         ) : (
           <>
             {searchable ? (
-              <SearchField aria-label="Search" value={query} onChange={(v) => { setQuery(v); setPage(1) }} className="group relative w-full max-w-72 flex-1">
+              <SearchField aria-label="Search" value={query} onChange={(v) => { setQuery(v); setPage(1) }} className="group relative w-full min-w-48 max-w-72 flex-1">
                 <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <AriaInput
                   placeholder={searchPlaceholder}

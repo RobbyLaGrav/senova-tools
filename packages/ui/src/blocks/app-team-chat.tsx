@@ -406,7 +406,7 @@ function PhoneApp({ app }: { app: ChatApp }) {
   const onCall = app.live && s.id !== "call"
   return (
     <UNSAFE_PortalProvider getContainer={() => portal.current}>
-      <div className="relative flex size-full flex-col overflow-hidden bg-muted/40 text-foreground">
+      <div className={cn("relative flex size-full flex-col overflow-hidden bg-muted/40 text-foreground transition-colors", s.id === "call" && "bg-gradient-to-b from-brand-from to-brand-to text-white")}>
         <StatusBar />
         {onCall ? (
           <AriaButton onPress={() => app.goto("calls", [{ id: "call" }])} className={cn("flex h-9 shrink-0 items-center justify-center gap-2 bg-success text-[13px] font-medium text-success-foreground", pressable, "data-[pressed]:scale-100 data-[focus-visible]:ring-inset")}>
@@ -419,7 +419,7 @@ function PhoneApp({ app }: { app: ChatApp }) {
             : app.tab === "activity" ? <ActivityTab key={key} app={app} anim={anim} />
             : <SettingsTab key={key} app={app} anim={anim} />}
         </div>
-        <div className={cn("shrink-0 bg-background/90 backdrop-blur-lg", !hideTabs && "border-t", s.id === "call" && "bg-transparent")}>
+        <div className={cn("shrink-0 bg-background/90 backdrop-blur-lg", !hideTabs && "border-t", s.id === "call" && "bg-transparent backdrop-blur-none [&_span]:bg-white/85")}>
           {hideTabs ? null : (
             <BottomNav
               position="static"
@@ -867,15 +867,15 @@ function CallScreen({ app, anim }: { app: ChatApp; anim?: string }) {
     { k: "video" as const, on: c.video, label: c.video ? "Camera on" : "Camera", icon: c.video ? <Video /> : <VideoOff /> },
   ]
   return (
-    <div className={cn("absolute inset-0 flex flex-col items-center bg-gradient-to-b from-brand-from to-brand-to px-6 pb-8 pt-4 text-white", anim)}
+    <div className={cn("absolute inset-0 flex flex-col items-center px-6 pb-8 pt-4 text-white", anim)}
       onKeyDown={(e) => { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); app.pop() } }}>
       <div className="flex w-full justify-start">
         <AriaButton autoFocus aria-label="Minimise call" onPress={app.pop} className={cn("grid size-11 place-items-center rounded-full bg-white/15", pressable)}><ChevronLeft className="size-6" /></AriaButton>
       </div>
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <span className="relative">
+        <span className="relative grid place-items-center">
           {!c.connectedAt ? <span className="absolute inset-0 animate-ping rounded-full bg-white/25" /> : null}
-          <Avatar name={p.name} size="xl" className="relative size-28 text-3xl ring-4 ring-white/25" />
+          <Avatar name={p.name} size="xl" className="rounded-full ring-4 ring-white/25 [&>span:first-child]:size-28 [&>span:first-child]:text-3xl" />
         </span>
         <h1 className="mt-5 text-[28px] font-semibold tracking-tight">{p.name}</h1>
         <p role="timer" aria-live="off" className="mt-1 text-[17px] tabular-nums opacity-85">{c.connectedAt ? clock((app.now - c.connectedAt) / 1000) : `${c.kind === "video" ? "Video" : "Voice"} calling…`}</p>
