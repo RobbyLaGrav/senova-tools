@@ -69,10 +69,13 @@ export function Code({ code, className, title, lang }: { code: string; className
  * centred. "width": scale down only if the content is wider than the frame, and let the frame grow to the scaled
  * height, so nothing is ever cut off or scrolls sideways.
  */
-export function Fit({ children, mode = "contain", className, minHeight = 0 }: { children: React.ReactNode; mode?: "contain" | "width"; className?: string; minHeight?: number }) {
+/** Narrowest width a preview is ever laid out at; narrower boxes get a scaled-down copy instead of a squeezed one. */
+export const MIN_LAYOUT_WIDTH = 360
+
+export function Fit({ children, mode = "contain", className, minHeight = 0, minLayoutWidth = MIN_LAYOUT_WIDTH }: { children: React.ReactNode; mode?: "contain" | "width"; className?: string; minHeight?: number; minLayoutWidth?: number }) {
   const outer = React.useRef<HTMLDivElement>(null)
   const inner = React.useRef<HTMLDivElement>(null)
-  const [box, setBox] = React.useState({ s: 1, x: 0, y: 0, h: 0 })
+  const [box, setBox] = React.useState({ s: 1, x: 0, y: 0, h: 0, w: 0 })
   React.useLayoutEffect(() => {
     const o = outer.current, i = inner.current
     if (!o || !i) return
@@ -81,13 +84,16 @@ export function Fit({ children, mode = "contain", className, minHeight = 0 }: { 
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const cw = o.clientWidth, ch = o.clientHeight
+        // Lay the content out at least minLayoutWidth wide, then scale it down to the box.
+        const w = Math.max(cw, minLayoutWidth)
+        if (i.style.width !== `${w}px`) { i.style.width = `${w}px`; measure(); return }
         const sw = Math.max(i.scrollWidth, 1), sh = Math.max(i.scrollHeight, 1)
         if (mode === "width") {
           const s = Math.min(1, cw / sw)
-          setBox({ s, x: (cw - sw * s) / 2, y: 0, h: Math.max(minHeight, sh * s) })
+          setBox({ s, x: (cw - sw * s) / 2, y: 0, h: Math.max(minHeight, sh * s), w })
         } else {
           const s = Math.min(1, cw / sw, ch / sh)
-          setBox({ s, x: (cw - sw * s) / 2, y: (ch - sh * s) / 2, h: 0 })
+          setBox({ s, x: (cw - sw * s) / 2, y: (ch - sh * s) / 2, h: 0, w })
         }
       })
     }
@@ -97,10 +103,10 @@ export function Fit({ children, mode = "contain", className, minHeight = 0 }: { 
     mo.observe(i, { childList: true, subtree: true })
     measure()
     return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf) }
-  }, [mode, minHeight])
+  }, [mode, minHeight, minLayoutWidth])
   return (
     <div ref={outer} className={cn("relative overflow-hidden", className)} style={mode === "width" ? { height: box.h || undefined, minHeight } : undefined}>
-      <div ref={inner} className={cn("absolute left-0 top-0 w-full", mode === "contain" && "flex min-h-full items-center justify-center")} style={{ transform: `translate(${box.x}px, ${box.y}px) scale(${box.s})`, transformOrigin: "0 0", width: mode === "contain" ? undefined : "100%" }}>
+      <div ref={inner} className={cn("absolute left-0 top-0", mode === "contain" && "flex min-h-full items-center justify-center")} style={{ transform: `translate(${box.x}px, ${box.y}px) scale(${box.s})`, transformOrigin: "0 0" }}>
         {children}
       </div>
     </div>
