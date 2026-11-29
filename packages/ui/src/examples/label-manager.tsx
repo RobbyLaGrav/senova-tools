@@ -39,7 +39,7 @@ export default function Example() {
     setAssigned((a) => Object.fromEntries(Object.entries(a).map(([k, ids]) => [k, ids.filter((id) => alive.has(id))])))
   }
   return (
-    <div className="grid w-full max-w-3xl gap-4 @2xl:grid-cols-[1fr_17rem]">
+    <div className="grid w-full max-w-3xl items-start gap-4 @2xl:grid-cols-[1fr_17rem]">
       <div className="flex flex-col rounded-2xl border bg-card shadow-xs">
         <div className="border-b px-4 py-3 text-sm font-semibold tracking-tight">Triage</div>
         <ul className="divide-y">

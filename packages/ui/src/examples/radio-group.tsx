@@ -15,7 +15,7 @@ export const meta = {
 export default function Example() {
   const [shipping, setShipping] = useState("standard")
   return (
-    <div className="grid w-full max-w-2xl gap-10 @xl:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-10 @xs:grid-cols-2">
       <div className="flex flex-col gap-4">
         <RadioGroup label="Shipping method" value={shipping} onChange={setShipping}>
           <Radio value="standard" description="4–6 business days · Free">Standard</Radio>

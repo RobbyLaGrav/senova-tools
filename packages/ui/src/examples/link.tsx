@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-2">
+    <div className="grid w-full max-w-3xl gap-6 @xl:grid-cols-2">
       <div className="flex flex-col gap-4 rounded-xl border bg-card p-6">
         <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Variants</div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">

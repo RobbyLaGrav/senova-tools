@@ -5,7 +5,7 @@ import * as React from "react"
 import { UNSAFE_PortalProvider, mergeProps, useLongPress, usePress } from "react-aria"
 import { Button as AriaButton, Dialog, Heading, Modal, ModalOverlay, RadioButton, RadioField, RadioGroup } from "react-aria-components"
 import {
-  AtSign, Bell, BellOff, ChevronLeft, ChevronRight, Copy, Hash, Info, LogOut, MessageCircle, Mic, MicOff, Moon, Phone, PhoneIncoming,
+  AtSign, Bell, BellOff, ChevronLeft, ChevronRight, Copy, Hash, LogOut, MessageCircle, Mic, MicOff, Moon, Phone, PhoneIncoming,
   PhoneMissed, PhoneOutgoing, Pin, Plus, Reply, Send, Settings, SmilePlus, SquarePen, Trash2, User, Users, Video, VideoOff, Volume2, X,
 } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
@@ -277,7 +277,7 @@ const pressable = "outline-none transition-transform duration-150 ease-out data-
 
 function StatusBar() {
   return (
-    <div aria-hidden className="relative z-20 flex h-11 shrink-0 items-center justify-between pl-8 pr-7 pt-1 text-[15px] font-semibold tabular-nums">
+    <div aria-hidden className="relative z-20 flex h-11 shrink-0 items-center justify-between pl-8 pr-7 pt-1 text-[15px] font-semibold tabular-nums max-sm:hidden">
       <span>9:41</span>
       <span className="flex items-center gap-1.5">
         <svg viewBox="0 0 18 12" className="h-[11px] fill-current">
@@ -297,7 +297,7 @@ function StatusBar() {
 }
 
 function HomeIndicator() {
-  return <div aria-hidden className="flex h-[22px] shrink-0 items-start justify-center pt-2"><span className="h-[5px] w-[134px] rounded-full bg-foreground/85" /></div>
+  return <div aria-hidden className="flex h-[22px] shrink-0 items-start justify-center pt-2 max-sm:hidden"><span className="h-[5px] w-[134px] rounded-full bg-foreground/85" /></div>
 }
 
 /** A screen: compact nav bar (back, centred title, actions), optional large title that hands over to the bar on scroll, a sticky footer. */
@@ -825,7 +825,7 @@ function CallsTab({ app, anim }: { app: ChatApp; anim?: string }) {
                 <span className="text-[12px] text-muted-foreground">{c.when.replace(/, .*/, "")}</span>
               </AriaButton>
               <AriaButton aria-label={`Message ${p.name}`} onPress={() => { const dm = app.convs.find((x) => x.kind === "dm" && x.members.includes(c.person)); if (dm) { app.openConv(dm.id); app.goto("chats", [{ id: "chat", conv: dm.id }]) } else toast(`No chat with ${first(p.name)} yet`, { description: "Start one from Chats › New message." }) }}
-                className={cn("grid size-11 shrink-0 place-items-center rounded-full text-primary mr-1.5", pressable)}><Info className="size-5" /></AriaButton>
+                className={cn("mr-1.5 grid size-11 shrink-0 place-items-center rounded-full text-primary", pressable)}><MessageCircle className="size-5" /></AriaButton>
             </li>
           )
         })}

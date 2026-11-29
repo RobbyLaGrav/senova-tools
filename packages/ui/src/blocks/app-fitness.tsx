@@ -295,7 +295,7 @@ const pressable = "outline-none transition-transform duration-150 ease-out data-
 
 function StatusBar() {
   return (
-    <div aria-hidden className="relative z-20 flex h-11 shrink-0 items-center justify-between pl-8 pr-7 pt-1 text-[15px] font-semibold tabular-nums">
+    <div aria-hidden className="relative z-20 flex h-11 shrink-0 items-center justify-between pl-8 pr-7 pt-1 text-[15px] font-semibold tabular-nums max-sm:hidden">
       <span>9:41</span>
       <span className="flex items-center gap-1.5">
         <svg viewBox="0 0 18 12" className="h-[11px] fill-current">
@@ -315,7 +315,7 @@ function StatusBar() {
 }
 
 function HomeIndicator() {
-  return <div aria-hidden className="flex h-[22px] shrink-0 items-start justify-center pt-2"><span className="h-[5px] w-[134px] rounded-full bg-foreground/85" /></div>
+  return <div aria-hidden className="flex h-[22px] shrink-0 items-start justify-center pt-2 max-sm:hidden"><span className="h-[5px] w-[134px] rounded-full bg-foreground/85" /></div>
 }
 
 /** A screen: compact nav bar (back, centred title, actions), optional large title that hands over to the bar on scroll, a sticky footer. */

@@ -13,7 +13,7 @@ export const meta = {
 } satisfies Meta
 
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+  <div className="flex flex-col gap-2 @md:flex-row @md:items-center @md:gap-6">
     <div className="w-28 shrink-0 text-xs font-medium text-muted-foreground">{label}</div>
     {children}
   </div>

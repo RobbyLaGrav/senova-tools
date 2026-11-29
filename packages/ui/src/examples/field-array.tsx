@@ -66,7 +66,7 @@ export default function Example() {
 
   return (
     <div className="flex w-[760px] max-w-full flex-col gap-4">
-      <section className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
+      <section className="rounded-2xl border bg-card p-4 shadow-xs @xl:p-5">
         <div className="mb-4 flex items-center gap-3">
           <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <Users className="size-4.5" />

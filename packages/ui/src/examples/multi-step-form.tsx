@@ -78,7 +78,7 @@ const STEPS: MultiStepFormStep<Quote>[] = [
           <RadioCard value="apartment" title="Apartment" description="Apartment or condo" icon={<Building />} />
           <RadioCard value="office" title="Small office" description="Up to 15 desks" icon={<Building2 />} />
         </RadioCards>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 @xl:grid-cols-2">
           <TextField label="ZIP code" inputMode="numeric" maxLength={5} placeholder="78205" value={form.values.zip} onChange={(v) => form.setValue("zip", v.replace(/\D/g, ""))} {...form.field("zip")} />
           <NumberField label="Square feet" placeholder="1,400" minValue={0} step={50} variant="stacked" value={form.values.sqft} onChange={(v) => form.setValue("sqft", v)} {...form.field("sqft")} />
           <NumberField label="Bedrooms" minValue={0} maxValue={8} value={form.values.bedrooms} onChange={(v) => form.setValue("bedrooms", v)} />
@@ -129,7 +129,7 @@ const STEPS: MultiStepFormStep<Quote>[] = [
       const tomorrow = today(getLocalTimeZone()).add({ days: 1 })
       return (
         <>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @xl:grid-cols-2">
             <DatePicker label="First visit" minValue={tomorrow} value={form.values.date ? parseDate(form.values.date) : null} onChange={(d) => form.setValue("date", d ? d.toString() : "")} {...form.field("date")} />
             <div className="flex flex-col gap-1.5" id={form.field("window").id}>
               <Label id="window-label">Arrival window</Label>
@@ -139,7 +139,7 @@ const STEPS: MultiStepFormStep<Quote>[] = [
               {form.error("window") ? <p className="text-xs text-destructive">{form.error("window")}</p> : null}
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @xl:grid-cols-2">
             <TextField label="Your name" autoComplete="name" value={form.values.name} onChange={(v) => form.setValue("name", v)} {...form.field("name")} />
             <TextField label="Email" type="email" autoComplete="email" value={form.values.email} onChange={(v) => form.setValue("email", v)} {...form.field("email")} />
           </div>

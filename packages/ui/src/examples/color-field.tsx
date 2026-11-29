@@ -17,7 +17,7 @@ export default function Example() {
   const [brand, setBrand] = useState<Color | null>(parseColor("#F26B3A"))
   const [hsl, setHsl] = useState<Color | null>(parseColor("hsl(220, 75%, 55%)"))
   return (
-    <div className="grid w-full max-w-2xl items-start gap-x-10 gap-y-6 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl items-start gap-x-10 gap-y-6 @xl:grid-cols-2">
       <div className="flex flex-col gap-3">
         <ColorField label="Brand colour" value={brand} onChange={setBrand} description="Used for buttons, links and focus rings." />
         <div className="flex items-center gap-3 rounded-xl border bg-card p-3 shadow-xs">

@@ -17,7 +17,7 @@ const LABELS: Record<string, string> = { read: "view", comment: "comment", edit:
 export default function Example() {
   const [perms, setPerms] = useState(["read", "comment"])
   return (
-    <div className="grid w-full max-w-2xl gap-10 @xl:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-10 @xs:grid-cols-2">
       <div className="flex flex-col gap-4">
         <CheckboxGroup label="Workspace permissions" description="What guests can do in Northwind." value={perms} onChange={setPerms}>
           <Checkbox value="read" description="Browse docs, boards and files.">View content</Checkbox>

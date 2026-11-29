@@ -80,7 +80,7 @@ function TopBar() {
         <span aria-hidden>/</span>
         <span className="font-medium text-foreground">Website relaunch</span>
       </nav>
-      <span className="ml-auto hidden text-xs text-muted-foreground sm:inline">
+      <span className="ml-auto hidden text-xs text-muted-foreground @xl:inline">
         Sidebar {state} · <kbd className="font-mono">⌘B</kbd>
       </span>
     </header>

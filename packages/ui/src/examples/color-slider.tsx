@@ -18,7 +18,7 @@ export default function Example() {
   const [hsl, setHsl] = useState(parseColor("hsla(18, 92%, 58%, 0.85)"))
   const [rgb, setRgb] = useState(parseColor("rgb(56, 132, 255)"))
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-[1fr_1fr_auto]">
+    <div className="grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-[1fr_1fr_auto]">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <ColorSwatch color={hsl} size="lg" shape="rounded" />

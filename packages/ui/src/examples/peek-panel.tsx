@@ -148,7 +148,7 @@ export default function Example() {
           <div className="flex h-full flex-col">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-3">
               <h2 className="text-sm font-semibold tracking-tight">Open deals <span className="font-normal tabular-nums text-muted-foreground">{deals.length}</span></h2>
-              <span className="hidden items-center gap-1 text-xs text-muted-foreground md:flex"><Kbd size="sm">↑</Kbd><Kbd size="sm">↓</Kbd> or <Kbd size="sm">J</Kbd><Kbd size="sm">K</Kbd> to move</span>
+              <span className="hidden items-center gap-1 text-xs text-muted-foreground @xl:flex"><Kbd size="sm">↑</Kbd><Kbd size="sm">↓</Kbd> or <Kbd size="sm">J</Kbd><Kbd size="sm">K</Kbd> to move</span>
               <SegmentedControl aria-label="Peek mode" size="sm" value={mode} onChange={(v) => setMode(v as "side" | "modal")} className="ml-auto">
                 <SegmentedControlItem value="side">Side panel</SegmentedControlItem>
                 <SegmentedControlItem value="modal">Modal</SegmentedControlItem>
@@ -188,7 +188,7 @@ export default function Example() {
                         <div className="truncate text-sm font-medium">{d.company}</div>
                         <div className="truncate text-xs text-muted-foreground">{d.contact} · closes {d.close}</div>
                       </div>
-                      <Badge variant={STAGE_TONE[d.stage]} size="sm" className="hidden sm:inline-flex">{d.stage}</Badge>
+                      <Badge variant={STAGE_TONE[d.stage]} size="sm" className="hidden @md:inline-flex">{d.stage}</Badge>
                       <span className="w-20 shrink-0 text-right text-sm font-medium tabular-nums">{money(d.amount)}</span>
                     </GridListItem>
                   )
