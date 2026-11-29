@@ -6,10 +6,31 @@ import { Check, Copy } from "@/components/ui/icons"
 import type { Entry } from "@site/registry"
 import { cn } from "@/lib/utils"
 
+const STALE = /dynamically imported module|Importing a module script failed|error loading dynamically|Unable to preload/i
+
+/** After a deploy, an open tab still asks for the old chunk names. Reload once (per 30 s) to pick up the new build. */
+export function reloadForNewBuild(): boolean {
+  try {
+    const last = Number(sessionStorage.getItem("senova-reload") ?? 0)
+    if (Date.now() - last < 30_000) return false
+    sessionStorage.setItem("senova-reload", String(Date.now()))
+  } catch { /* storage blocked: still reload once */ }
+  location.reload()
+  return true
+}
+
+/** Load a chunk, retrying once (a flaky network), then reloading the page if the build changed under us. */
+function withRetry<T>(load: () => Promise<T>): () => Promise<T> {
+  return () => load().catch((err) => new Promise<T>((resolve, reject) => setTimeout(() => load().then(resolve, (e) => {
+    if (STALE.test(String(e?.message ?? e)) && reloadForNewBuild()) return
+    reject(e ?? err)
+  }), 600)))
+}
+
 const lazyCache = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
 export function lazyOf(e: Entry) {
   const key = e.kind + ":" + e.slug
-  if (!lazyCache.has(key)) lazyCache.set(key, React.lazy(e.load))
+  if (!lazyCache.has(key)) lazyCache.set(key, React.lazy(withRetry(e.load)))
   return lazyCache.get(key)!
 }
 
@@ -18,7 +39,17 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode; 
   static getDerivedStateFromError(error: Error) { return { error } }
   override componentDidCatch(error: Error) { console.error("[preview-error]", this.props.name, error) }
   override render() {
-    if (this.state.error) return <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 font-mono text-xs text-destructive">Preview failed: {this.state.error.message}</div>
+    const error = this.state.error
+    if (error) {
+      // A stale build is not a bug in the component: say so plainly and offer the fix.
+      if (STALE.test(error.message)) return (
+        <div className="flex flex-col items-center gap-2 rounded-lg border bg-muted/40 p-4 text-center text-sm text-muted-foreground">
+          The site was just updated.
+          <button type="button" onClick={() => location.reload()} className="rounded-md border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-accent">Reload to see this preview</button>
+        </div>
+      )
+      return <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 font-mono text-xs text-destructive">Preview failed: {error.message}</div>
+    }
     return this.props.children
   }
 }
