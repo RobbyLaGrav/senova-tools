@@ -34,7 +34,7 @@ async function worker() {
         return els.length
       })
       const dead = []
-      for (let n = 0; n < Math.min(count, 30); n++) {
+      for (let n = 0; n < Math.min(count, Number(process.env.MAX_CONTROLS ?? 80)); n++) {
         const sel = `[data-audit="${n}"]`
         if (!(await page.$(sel))) continue
         const label = await page.$eval(sel, (el) => (el.getAttribute("aria-label") || el.textContent || el.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 60))

@@ -46,7 +46,7 @@ function inspect() {
   }
   for (const el of rootEl.querySelectorAll("*")) {
     const cs = getComputedStyle(el)
-    if (!/(hidden|clip)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || el.closest("[aria-hidden=true]")) continue
+    if (!/(hidden|clip)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || el.closest("[aria-hidden=true],.sr-only") || el.clientWidth <= 2 || cs.position === "absolute" && el.clientWidth <= 2) continue
     if (el.scrollWidth > el.clientWidth + 3 && el.clientWidth > 0 && (el.textContent ?? "").trim() && !el.querySelector("canvas,iframe,img,svg[width]")) {
       const lines = el.scrollWidth - el.clientWidth
       if (lines > 6) { problems.push(`clipped by ${lines}px: "${el.textContent.trim().slice(0, 30)}"`); if (problems.length > 12) break }
