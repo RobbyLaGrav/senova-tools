@@ -319,8 +319,8 @@ function HomeIndicator() {
 }
 
 /** A screen: compact nav bar (back, centred title, actions), optional large title that hands over to the bar on scroll, a sticky footer. */
-function Screen({ title, large, back, actions, footer, anim, children, scrollRef }: {
-  title: string; large?: boolean; back?: { label: string; onPress: () => void }; actions?: React.ReactNode; footer?: React.ReactNode
+function Screen({ title, titleNode, large, back, actions, footer, anim, children, scrollRef }: {
+  title: string; titleNode?: React.ReactNode; large?: boolean; back?: { label: string; onPress: () => void }; actions?: React.ReactNode; footer?: React.ReactNode
   anim?: string; children: React.ReactNode; scrollRef?: React.Ref<HTMLDivElement>
 }) {
   const [scrolled, setScrolled] = React.useState(false)
@@ -337,7 +337,7 @@ function Screen({ title, large, back, actions, footer, anim, children, scrollRef
             </AriaButton>
           ) : null}
         </div>
-        {large ? (
+        {titleNode ? <h1 className="min-w-0">{titleNode}</h1> : large ? (
           <span aria-hidden className={cn("max-w-[180px] truncate text-[16px] font-semibold transition-opacity duration-200", scrolled ? "opacity-100" : "opacity-0")}>{title}</span>
         ) : (
           <h1 className="max-w-[180px] truncate text-[16px] font-semibold">{title}</h1>
@@ -437,7 +437,7 @@ function PhoneApp({ app }: { app: FitApp }) {
               className={cn("flex h-12 w-full items-center gap-3 border-b bg-primary/8 px-4 text-left", pressable, "data-[pressed]:scale-100 data-[focus-visible]:ring-inset")}>
               <span className="relative grid size-2.5 place-items-center"><span className="absolute size-2.5 animate-ping rounded-full bg-primary/60" /><span className="size-2 rounded-full bg-primary" /></span>
               <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{workoutOf(app.active.workout).name}</span>
-              <span className="font-mono text-[14px] tabular-nums text-primary">{clock(app.elapsed)}</span>
+              <span className="text-[14px] font-semibold tabular-nums text-primary">{clock(app.elapsed)}</span>
               <ChevronRight className="size-4 text-muted-foreground" />
             </AriaButton>
           ) : null}
@@ -508,7 +508,7 @@ function TodayTab({ app, anim }: { app: FitApp; anim?: string }) {
         </div>
         <div className="mt-3 flex items-center gap-2 rounded-2xl bg-muted/60 px-3 py-2.5 text-[13px]">
           <Flame className="size-4 shrink-0 text-primary" />
-          <span className="min-w-0 flex-1">{left ? <>{left} more {left === 1 ? "habit" : "habits"} to close your ring</> : <b className="font-semibold">Habit ring closed. Nice work.</b>}</span>
+          <span className="min-w-0 flex-1">{left ? <>{left} {left === 1 ? "habit" : "habits"} to go</> : <b className="font-semibold">Habit ring closed. Nice work.</b>}</span>
           <span className="text-[12px] tabular-nums text-muted-foreground">Move {pct(r.move, app.goals.move)}%</span>
         </div>
       </div>
@@ -682,7 +682,7 @@ function ActiveWorkout({ app, anim }: { app: FitApp; anim?: string }) {
       }>
       <div className="px-4 text-center">
         <p className="text-[12.5px] font-medium uppercase tracking-wide text-muted-foreground">{paused ? "Paused" : "Elapsed"}</p>
-        <p role="timer" aria-label="Elapsed time" className={cn("font-mono text-[56px] font-semibold leading-none tracking-tight tabular-nums transition-opacity", paused && "animate-pulse opacity-60")}>{clock(app.elapsed)}</p>
+        <p role="timer" aria-label="Elapsed time" className={cn("text-[60px] font-bold leading-none tracking-tighter tabular-nums transition-opacity", paused && "animate-pulse opacity-60")}>{clock(app.elapsed)}</p>
         <div className="mx-auto mt-3 flex max-w-[240px] items-center gap-2">
           <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${(doneSets / total) * 100}%` }} /></span>
           <span className="text-[12px] tabular-nums text-muted-foreground">{doneSets}/{total} sets</span>
@@ -692,7 +692,7 @@ function ActiveWorkout({ app, anim }: { app: FitApp; anim?: string }) {
       {resting ? (
         <div className="mx-4 mt-4 flex items-center gap-4 rounded-3xl border border-success/30 bg-success/8 p-3.5 animate-zoom-in" aria-live="polite">
           <ProgressCircle aria-label="Rest left" value={(restLeft / a.restTotal) * 100} size={64} tone="success" showValue={false}>
-            <span className="font-mono text-[15px] font-semibold tabular-nums">{restLeft}</span>
+            <span className="text-[17px] font-bold tabular-nums">{restLeft}</span>
           </ProgressCircle>
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-semibold">Rest</span>

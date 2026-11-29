@@ -35,7 +35,7 @@ export default function Example() {
   return (
     <div ref={box} className="flex w-full min-w-0 flex-col items-center gap-4">
       <div className="rounded-2xl border bg-card p-4 shadow-sm">
-        <Calendar aria-label="Appointment date" visibleMonths={twoUp ? 2 : 1} defaultFocusedValue={now} value={value} onChange={setValue} minValue={now} isDateUnavailable={isUnavailable} />
+        <Calendar aria-label="Appointment date" visibleMonths={twoUp ? 2 : 1} defaultFocusedValue={value} value={value} onChange={setValue} minValue={now} isDateUnavailable={isUnavailable} />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
         <span aria-live="polite">Selected: <span className="font-medium text-foreground">{label}</span></span>

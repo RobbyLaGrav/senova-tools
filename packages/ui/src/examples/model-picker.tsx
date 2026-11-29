@@ -27,14 +27,16 @@ export default function Example() {
   const [batch, setBatch] = React.useState<Key | null>("nimbus-4")
   const current = MODELS.find((m) => m.id === batch)
   return (
-    <div className="grid w-full max-w-3xl items-stretch gap-6 md:grid-cols-2">
-      <div className="flex min-h-72 flex-col gap-2">
-        <p className="text-xs font-medium text-muted-foreground">In a composer (opens upward)</p>
-        <div className="mt-auto rounded-2xl border bg-card p-2 shadow-sm">
+    <div className="grid w-full max-w-3xl items-end gap-6 @2xl:grid-cols-[1fr_1.25fr]">
+      <div className="flex flex-col justify-end gap-2 @2xl:min-h-72">
+        <p className="px-1 text-xs font-medium text-muted-foreground">Chip in a composer, opens upward</p>
+        <div className="rounded-2xl border bg-card p-2 shadow-sm">
           <p className="px-2 pb-6 pt-1 text-sm text-muted-foreground">Summarise this week's support tickets…</p>
           <ModelPicker models={MODELS} selectedKey={chat} onSelectionChange={setChat} />
         </div>
       </div>
+      <div className="flex flex-col gap-2">
+      <p className="px-1 text-xs font-medium text-muted-foreground">Form field for a saved setting</p>
       <div className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-xs">
         <ModelPicker variant="field" label="Model for nightly report" models={MODELS} selectedKey={batch} onSelectionChange={setBatch} />
         {current ? (
@@ -43,6 +45,7 @@ export default function Example() {
             <p className="text-muted-foreground">{current.description}. Reads up to {formatContext(current.context)} tokens, about {Math.round(current.context / 650)} pages.</p>
           </div>
         ) : null}
+      </div>
       </div>
     </div>
   )

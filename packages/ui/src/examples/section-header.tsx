@@ -28,7 +28,7 @@ export default function Example() {
           </>
         }
       />
-      <div className="grid gap-10 border-t pt-10 md:grid-cols-2">
+      <div className="grid gap-10 border-t pt-10 @xl:grid-cols-2">
         <SectionHeader align="left" size="sm" eyebrowStyle="text" eyebrow="Security" title="Enterprise-grade from day one" description="SOC 2 Type II, SSO, SCIM and audit logs on every Business plan." />
         <SectionHeader align="left" size="sm" font="display" eyebrowStyle="gradient" eyebrow="Customer stories" title="Loved by 4,000 calm teams" description="From two-person studios to public companies." />
       </div>

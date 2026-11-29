@@ -258,6 +258,7 @@ export function SwipeRow({
                 "flex min-w-0 shrink basis-0 cursor-default flex-col items-center justify-center gap-1 overflow-hidden px-1 text-[11px] font-medium outline-none data-[pressed]:brightness-90 [&_svg]:size-5",
                 TONES[a.tone ?? "primary"],
                 armed && isPrimary && (where === "leading" ? "items-end pr-5" : "items-start pl-5"),
+                armed && !isPrimary && "px-0",
               )}
             >
               {a.icon ? <span aria-hidden className={cn("flex transition-transform duration-200 ease-spring", armed && isPrimary && "scale-125")}>{a.icon}</span> : null}

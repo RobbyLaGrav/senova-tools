@@ -18,7 +18,7 @@ export default function Example() {
   const [arr, setArr] = React.useState(2_480_000)
   return (
     <div className="flex w-full max-w-3xl flex-col items-center gap-8">
-      <div className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-4">
+      <div className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border @xl:grid-cols-4">
         {[
           { label: "Developers", node: <NumberTicker value={128400} format={{ notation: "compact", maximumFractionDigits: 1 }} /> },
           { label: "Uptime", node: <NumberTicker value={99.99} from={90} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} />, suffix: "%" },

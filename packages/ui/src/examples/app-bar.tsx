@@ -15,7 +15,7 @@ import type { Meta } from "@/lib/meta"
 export const meta = {
   title: "App Bar",
   description: "The top bar of a phone app screen: a large title that collapses into a compact one as its scroll container scrolls, a back button with the previous screen's label, action slots and a search field, in iOS and Material looks.",
-  category: "Navigation",
+  category: "Mobile",
   tags: ["mobile", "app bar", "navigation bar", "top app bar", "large title", "header", "toolbar", "ios", "material", "collapsing header", "phone"],
   agent: "Use as the header of a phone app screen (not a website navbar: use Navbar for that). Render <AppBar> as the first child of the screen's scroll container and pass that container as `scrollRef`; the bar sticks and `largeTitle` collapses as it scrolls. Props: `look` ('ios' centred | 'material' left-aligned with elevation), `backLabel` + `onBack`, `leading` / `trailing` (AppBarAction buttons, icon-only ones need aria-label), `search` (a SearchField under the large title). Shown here inside DeviceFrame.",
 } satisfies Meta

@@ -16,7 +16,7 @@ import type { Meta } from "@/lib/meta"
 export const meta = {
   title: "Bottom Sheet",
   description: "A draggable phone sheet with peek, half and full detents that snaps with velocity and drags down to dismiss; modal with a backdrop that dims as it rises, or non-modal over a map that stays usable. The handle cycles detents from the keyboard.",
-  category: "Overlays",
+  category: "Mobile",
   tags: ["mobile", "bottom sheet", "sheet", "drawer", "detents", "drag", "snap points", "map", "phone", "gesture", "non-modal"],
   agent: "Use for phone UIs: results over a map (modal={false}, isDismissable={false}) or a short task like Filters (modal). Props: `detents` ({ peek, half, full } as 0-1 fractions or px; pass only the ones you want), `detent`/`onDetentChange` (controlled), `isOpen`/`onOpenChange`, `isDismissable`, `modal`, `contained` (position inside the nearest positioned parent, e.g. a DeviceFrame screen, instead of the viewport), `title`, `description`, `actions`, `footer`. For desktop side panels use Sheet or PeekPanel; for a list of choices use ActionSheet.",
 } satisfies Meta

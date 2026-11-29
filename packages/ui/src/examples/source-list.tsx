@@ -52,7 +52,7 @@ export default function Example() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+    <div className="mx-auto grid w-full max-w-5xl gap-4 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @2xl:items-start">
       <AiSummaryCard
         subject="Halcyon Dental Group"
         points={points}
@@ -67,14 +67,17 @@ export default function Example() {
           scrollWithin(document.getElementById(`evidence-${s.id}`), "nearest", "smooth")
         }}
       />
-      <SourceList
-        sources={sources}
-        excluded={excluded}
-        onExcludedChange={setExcluded}
-        activeId={active}
-        idPrefix="evidence"
-        title="Sources for this summary"
-      />
+      {/* Its own scroll box keeps the pair compact; citation presses scroll only inside it. */}
+      <div className="max-h-[22rem] overflow-y-auto overscroll-contain pr-1 @2xl:max-h-[33rem]">
+        <SourceList
+          sources={sources}
+          excluded={excluded}
+          onExcludedChange={setExcluded}
+          activeId={active}
+          idPrefix="evidence"
+          title="Sources for this summary"
+        />
+      </div>
       <Toaster />
     </div>
   )

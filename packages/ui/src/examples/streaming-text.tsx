@@ -45,7 +45,7 @@ export default function Example() {
   }, [run])
 
   return (
-    <div className="grid w-full max-w-3xl gap-4 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-full max-w-3xl gap-4 @2xl:grid-cols-[1.4fr_1fr]">
       <div className="flex flex-col rounded-2xl border bg-card p-5 shadow-xs">
         <div className="mb-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <span className="flex size-5 items-center justify-center rounded-md bg-gradient-to-br from-brand-from to-brand-to text-white"><Sparkles className="size-3" /></span>

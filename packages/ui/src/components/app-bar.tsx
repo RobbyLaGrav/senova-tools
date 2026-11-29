@@ -37,7 +37,8 @@ export function useScrollOffset(scrollRef?: React.RefObject<HTMLElement | null>)
 export const appBarVariants = cva("sticky top-0 z-10 box-content flex h-12 items-center gap-1 px-2 transition-[background-color,box-shadow,border-color] duration-200", {
   variants: {
     look: {
-      ios: "border-b border-transparent data-[scrolled]:border-border data-[scrolled]:bg-background/80 data-[scrolled]:backdrop-blur-xl data-[scrolled]:backdrop-saturate-150",
+      // Three columns so a long title and a back label never overlap: the title takes what it needs (up to 60%), the sides share the rest.
+      ios: "grid grid-cols-[minmax(min-content,1fr)_fit-content(60%)_minmax(min-content,1fr)] border-b border-transparent data-[scrolled]:border-border data-[scrolled]:bg-background/80 data-[scrolled]:backdrop-blur-xl data-[scrolled]:backdrop-saturate-150",
       material: "h-14 gap-0.5 bg-background data-[scrolled]:bg-card data-[scrolled]:shadow-md dark:data-[scrolled]:bg-muted",
     },
   },
@@ -115,7 +116,7 @@ export function AppBar({
       aria-label={backLabel ? `Back to ${backLabel}` : "Back"}
       className={cn(
         "flex h-10 min-w-10 shrink-0 cursor-default items-center rounded-full outline-none transition-[background-color,opacity] data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
-        material ? "justify-center text-foreground data-[hovered]:bg-accent data-[pressed]:bg-accent [&_svg]:size-5" : "max-w-[40%] pr-2 text-primary data-[pressed]:opacity-50 [&_svg]:size-6",
+        material ? "justify-center text-foreground data-[hovered]:bg-accent data-[pressed]:bg-accent [&_svg]:size-5" : "min-w-0 pr-2 text-primary data-[pressed]:opacity-50 [&_svg]:size-6",
       )}
     >
       {material ? <ArrowLeft aria-hidden /> : <ChevronLeft aria-hidden strokeWidth={2.25} className="-mr-0.5 shrink-0" />}
@@ -129,7 +130,7 @@ export function AppBar({
       style={largeTitle ? { opacity: collapse, transform: `translateY(${(1 - collapse) * 6}px)` } : undefined}
       className={cn(
         "truncate font-semibold tracking-tight text-foreground",
-        material ? "min-w-0 flex-1 px-2 text-[20px] font-medium" : "pointer-events-none absolute inset-x-[28%] text-center text-[17px]",
+        material ? "min-w-0 flex-1 px-2 text-[20px] font-medium" : "pointer-events-none min-w-0 text-center text-[17px]",
       )}
     >
       {title}
@@ -145,10 +146,12 @@ export function AppBar({
         style={insetTop != null ? { paddingTop: insetTop, ...style } : style}
         className={cn(appBarVariants({ look }), className)}
       >
-        {back}
-        {leading ? <div className="flex shrink-0 items-center">{leading}</div> : null}
+        <div className={cn("flex items-center", material ? "shrink-0" : "min-w-0")}>
+          {back}
+          {leading ? <div className="flex shrink-0 items-center">{leading}</div> : null}
+        </div>
         {largeTitle ? compact : <H className={cn("contents")}>{compact}</H>}
-        <div className={cn("ml-auto flex shrink-0 items-center", material && "gap-0.5")}>{trailing}</div>
+        <div className={cn("flex shrink-0 items-center justify-end", material ? "ml-auto gap-0.5" : "min-w-0")}>{trailing}</div>
       </header>
       {largeTitle || search ? (
         <div ref={largeRef} className={cn("px-4 pb-2", material ? "pt-4" : "pt-0.5")}>

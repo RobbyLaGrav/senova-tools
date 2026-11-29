@@ -53,7 +53,7 @@ export default function Example() {
       <div className={cn("h-[380px] w-full overflow-hidden rounded-xl border bg-card shadow-xs transition-[max-width] duration-500 ease-out-expo", narrow ? "max-w-[360px]" : "max-w-4xl")}>
         <SplitView hasSelection={!!mail} onBack={() => setSelected(null)} listWidth="20rem">
           <SplitViewList>
-            <div className="flex items-center gap-2 border-b px-4 py-3 text-sm font-semibold"><Inbox className="size-4" /> Inbox <span className="ml-auto text-xs font-normal text-muted-foreground">{unread} unread</span></div>
+            <div className="flex h-12 shrink-0 items-center gap-2 border-b px-4 text-sm font-semibold"><Inbox className="size-4" /> Inbox <span className="ml-auto text-xs font-normal text-muted-foreground">{unread} unread</span></div>
             <ul aria-label="Messages">
               {mails.map((m) => (
                 <li key={m.id}>

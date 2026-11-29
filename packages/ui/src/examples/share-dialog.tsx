@@ -45,7 +45,7 @@ export default function Example() {
           <FileText className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-sm font-semibold tracking-tight">Harbor View Dental: cleaning proposal</h2>
+          <h2 className="line-clamp-2 text-sm font-semibold tracking-tight">Harbor View Dental: cleaning proposal</h2>
           <p className="truncate text-xs text-muted-foreground">Proposals · Edited 12 min ago by Rosa Delgado</p>
         </div>
         <ShareDialogTrigger
@@ -84,7 +84,7 @@ export default function Example() {
             </Badge>
           ) : null}
         </div>
-        <ul aria-label="Access by person" className="grid gap-2 sm:grid-cols-2">
+        <ul aria-label="Access by person" className="grid gap-2 @lg:grid-cols-2">
           {value.people.map((p) => (
             <li key={p.email} className="flex items-center justify-between gap-3 rounded-lg border bg-background px-3 py-2 text-sm">
               <span className="min-w-0 truncate">{p.name ?? p.email}</span>

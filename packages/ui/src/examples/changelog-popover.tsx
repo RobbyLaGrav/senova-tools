@@ -26,16 +26,16 @@ export default function Example() {
   const [read, setRead] = React.useState<string[]>(["r1"])
   const [opened, setOpened] = React.useState<string | null>(null)
   return (
-    <div className="flex min-h-[600px] w-full max-w-[860px] flex-col rounded-2xl border bg-card shadow-xs">
+    <div className="flex w-full max-w-xl flex-col rounded-2xl border bg-card shadow-xs">
       <header className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <span className="text-sm font-semibold tracking-tight">Brightside Ops</span>
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="ghost" isDisabled={read.length === 1} onPress={() => setRead(["r1"])}><RotateCcw /> Reset demo</Button>
-          <ChangelogPopover releases={RELEASES} readIds={read} onReadChange={setRead} changelogHref="#changelog" defaultOpen onOpenRelease={(r) => setOpened(r.title)} />
+          <Button size="sm" variant="ghost" isDisabled={read.length === 1} onPress={() => setRead(["r1"])} aria-label="Reset demo"><RotateCcw /><span className="hidden @md:inline">Reset demo</span></Button>
+          <ChangelogPopover releases={RELEASES} readIds={read} onReadChange={setRead} changelogHref="#changelog" onOpenRelease={(r) => setOpened(r.title)} />
         </div>
       </header>
       <p className="p-4 text-xs text-muted-foreground" aria-live="polite">
-        {RELEASES.length - read.length} unread{opened ? ` · last opened “${opened}”` : ""}
+        {RELEASES.length - read.length} unread. Open What's new to read them{opened ? ` · last opened “${opened}”` : "."}
       </p>
     </div>
   )

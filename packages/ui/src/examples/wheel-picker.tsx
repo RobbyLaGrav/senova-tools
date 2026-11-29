@@ -12,7 +12,7 @@ import type { Meta } from "@/lib/meta"
 export const meta = {
   title: "Wheel Picker",
   description: "Scroll-snap wheel pickers for phones, with tilted, fading rows, momentum and snap, mouse wheel and drag, and keyboard spinbutton columns, plus a ready-made TimeWheel.",
-  category: "Pickers",
+  category: "Mobile",
   tags: ["mobile", "ios", "picker", "time picker", "date wheel", "spinner", "drum", "scroll snap", "rolodex"],
   agent: "Use on phone screens for picking from an ordered list (time, date, count). <WheelPicker options value onChange label/> for one column, or WheelColumn children (each needs aria-label) for several; <TimeWheel value={{hour, minute}} onChange hourCycle={12|24} minuteStep minTime maxTime/> for times. rowHeight and visibleRows size it. On desktop forms prefer Select, TimeField or DatePicker.",
 } satisfies Meta

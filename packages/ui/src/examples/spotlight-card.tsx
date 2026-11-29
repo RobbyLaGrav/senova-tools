@@ -20,7 +20,7 @@ const features = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-4 md:grid-cols-3">
+    <div className="grid w-full max-w-4xl gap-4 @2xl:grid-cols-3">
       {features.map(({ icon: Icon, title, text, color }) => (
         <SpotlightCard key={title} color={color} className="p-6">
           <div className="flex size-10 items-center justify-center rounded-lg border bg-background shadow-xs">

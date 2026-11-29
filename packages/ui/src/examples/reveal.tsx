@@ -30,7 +30,7 @@ export default function Example() {
           <h2 className="text-3xl font-semibold tracking-tight">Everything your docs were missing</h2>
           <p className="mt-2 text-muted-foreground">Four small things that add up to a calmer week.</p>
         </Reveal>
-        <Reveal stagger={110} delay={250} className="grid w-full gap-3 sm:grid-cols-2">
+        <Reveal stagger={110} delay={250} className="grid w-full gap-3 @lg:grid-cols-2">
           {items.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex h-full gap-3 rounded-xl border bg-card p-4 shadow-xs">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="size-4" /></span>

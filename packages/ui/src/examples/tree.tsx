@@ -20,8 +20,8 @@ export default function Example() {
   const [selected, setSelected] = React.useState<Selection>(new Set(["button"]))
   const current = selected === "all" ? "all" : [...selected][0]
   return (
-    <div className="flex w-full max-w-2xl overflow-hidden rounded-xl border bg-card shadow-xs">
-      <div className="w-72 shrink-0 border-r bg-muted/30">
+    <div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border bg-card shadow-xs @md:flex-row">
+      <div className="shrink-0 border-b bg-muted/30 @md:w-72 @md:border-b-0 @md:border-r">
         <div className="flex items-center justify-between border-b px-3 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
           Explorer <span className="normal-case tracking-normal">senova-ui</span>
         </div>
@@ -55,7 +55,7 @@ export default function Example() {
           <TreeItem id="tsconfig" title="tsconfig.json" icon={<Settings2 />} />
         </Tree>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-5">
         <div className="text-xs text-muted-foreground">Selected</div>
         <div className="font-mono text-sm">{current ?? "—"}</div>
         <p className="mt-2 text-sm text-muted-foreground">Use ↑ ↓ to move, → to expand, ← to collapse, Enter or Space to select. Type to jump to a file.</p>

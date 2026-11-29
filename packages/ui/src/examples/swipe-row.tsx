@@ -17,7 +17,7 @@ import type { Meta } from "@/lib/meta"
 export const meta = {
   title: "Swipe Row",
   description: "A list row with swipe actions: swipe left for Archive and Delete, right for Pin and Mark read, or swipe all the way to fire the first action with an elastic stretch. Keyboard and screen-reader users get the same actions from a menu (Shift+F10 or the More button).",
-  category: "Data Display",
+  category: "Mobile",
   tags: ["mobile", "swipe", "swipe actions", "list row", "gesture", "inbox", "mail", "archive", "delete", "pin", "undo", "phone", "touch"],
   agent: "Use for phone lists where rows have 1-3 quick actions (mail, tasks, notifications). Wrap rows in SwipeRowList (one open at a time, tap elsewhere closes). Props: `leadingActions` / `trailingActions` ({ id, label, icon, tone, onAction }; the first is at the outer edge and fires on a full swipe), `onPress` for opening the row, `aria-label` (a summary of the row), `fullSwipe`, `showMoreButton`. Pair destructive actions with an Undo toast rather than a confirm. On desktop tables use row menus (DataGrid, Menu) instead.",
 } satisfies Meta
@@ -40,7 +40,7 @@ function MailRowContent({ m }: { m: Mail }) {
     <span className="flex min-w-0 flex-1 gap-3 py-3 pl-4">
       <span className="relative mt-0.5">
         <Avatar name={m.from} size="md" />
-        {m.unread ? <span aria-hidden className="absolute -left-2.5 top-3.5 size-2 rounded-full bg-primary" /> : null}
+        {m.unread ? <span aria-hidden className="absolute -left-3 top-3.5 size-2 rounded-full bg-primary" /> : null}
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
@@ -76,7 +76,7 @@ export default function Example() {
     const index = mail.findIndex((x) => x.id === m.id)
     setMail((list) => list.filter((x) => x.id !== m.id))
     if (reading === m.id) setReading(null)
-    notify(`${verb} “${m.subject}”`, () =>
+    notify(`${verb} 1 email`, () =>
       setMail((list) => (list.some((x) => x.id === m.id) ? list : [...list.slice(0, index), m, ...list.slice(index)])),
     )
   }
@@ -88,11 +88,11 @@ export default function Example() {
 
   const actionsFor = (m: Mail): { leading: SwipeAction[]; trailing: SwipeAction[] } => ({
     leading: [
-      { id: "read", label: m.unread ? "Read" : "Unread", icon: m.unread ? <MailOpen /> : <Mail />, tone: "info", onAction: () => patch(m.id, { unread: !m.unread }) },
+      { id: "read", label: m.unread ? "Mark read" : "Mark unread", icon: m.unread ? <MailOpen /> : <Mail />, tone: "info", onAction: () => patch(m.id, { unread: !m.unread }) },
       { id: "pin", label: m.pinned ? "Unpin" : "Pin", icon: m.pinned ? <PinOff /> : <Pin />, tone: "warning", onAction: () => togglePin(m) },
     ],
     trailing: [
-      { id: "archive", label: "Archive", icon: <Archive />, tone: "primary", onAction: () => remove(m, "Archived") },
+      { id: "archive", label: "Archive", icon: <Archive />, tone: "success", onAction: () => remove(m, "Archived") },
       { id: "delete", label: "Delete", icon: <Trash2 />, tone: "destructive", onAction: () => remove(m, "Deleted") },
     ],
   })
@@ -190,7 +190,7 @@ export default function Example() {
       <aside aria-label="How to use swipe rows" className="flex w-full max-w-[300px] flex-col gap-3 text-[13px] text-muted-foreground sm:w-60">
         <p className="text-xs font-medium text-foreground">Try it</p>
         <ul className="flex flex-col gap-2.5">
-          <li className="flex gap-2"><span className="mt-1 size-2 shrink-0 rounded-full bg-primary" /><span><span className="font-medium text-foreground">Swipe left</span> for Archive and Delete; keep going to archive in one move.</span></li>
+          <li className="flex gap-2"><span className="mt-1 size-2 shrink-0 rounded-full bg-success" /><span><span className="font-medium text-foreground">Swipe left</span> for Archive and Delete; keep going to archive in one move.</span></li>
           <li className="flex gap-2"><span className="mt-1 size-2 shrink-0 rounded-full bg-info" /><span><span className="font-medium text-foreground">Swipe right</span> to mark read or pin.</span></li>
           <li className="flex gap-2"><span className="mt-1 size-2 shrink-0 rounded-full bg-muted-foreground/50" /><span>Tab to a row and press <Kbd size="sm">⇧</Kbd> <Kbd size="sm">F10</Kbd>, or use <span className="font-medium text-foreground">⋯</span>, for the same actions.</span></li>
         </ul>

@@ -331,8 +331,8 @@ function HomeIndicator() {
 }
 
 /** A screen: compact nav bar (back, centred title, actions), optional large title that hands over to the bar on scroll, a sticky footer. */
-function Screen({ title, large, back, actions, footer, anim, children, scrollRef }: {
-  title: string; large?: boolean; back?: { label: string; onPress: () => void }; actions?: React.ReactNode; footer?: React.ReactNode
+function Screen({ title, titleNode, large, back, actions, footer, anim, children, scrollRef }: {
+  title: string; titleNode?: React.ReactNode; large?: boolean; back?: { label: string; onPress: () => void }; actions?: React.ReactNode; footer?: React.ReactNode
   anim?: string; children: React.ReactNode; scrollRef?: React.Ref<HTMLDivElement>
 }) {
   const [scrolled, setScrolled] = React.useState(false)
@@ -349,7 +349,7 @@ function Screen({ title, large, back, actions, footer, anim, children, scrollRef
             </AriaButton>
           ) : null}
         </div>
-        {large ? (
+        {titleNode ? <h1 className="min-w-0">{titleNode}</h1> : large ? (
           <span aria-hidden className={cn("max-w-[180px] truncate text-[16px] font-semibold transition-opacity duration-200", scrolled ? "opacity-100" : "opacity-0")}>{title}</span>
         ) : (
           <h1 className="max-w-[180px] truncate text-[16px] font-semibold">{title}</h1>

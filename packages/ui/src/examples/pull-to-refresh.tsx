@@ -13,7 +13,7 @@ import type { Meta } from "@/lib/meta"
 export const meta = {
   title: "Pull to Refresh",
   description: "Pull-down refresh for phone scroll views: a spinner that follows the pull with resistance, holds while loading and springs back, with a refresh button for desktop and keyboard users.",
-  category: "Navigation",
+  category: "Mobile",
   tags: ["mobile", "pull to refresh", "refresh", "feed", "gesture", "swipe down", "ios", "android"],
   agent: "Wrap a phone-style scrolling list (feed, inbox) in <PullToRefresh onRefresh={async () => ...}> and give the parent a fixed height. onRefresh returns a promise; the spinner holds until it settles. Put a nav bar in `header` with <PullToRefreshButton/> and set showButton='never', or keep the built-in floating button. Not for desktop pages: use a plain refresh Button there.",
 } satisfies Meta

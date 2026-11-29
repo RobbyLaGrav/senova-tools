@@ -125,7 +125,7 @@ export default function Example() {
         actions={
           <>
             <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast.info("2 new notifications", { description: "Northwind replied to your proposal · Fieldnote signed." })}><Bell /></Button>
-            <Button size="sm" onPress={addDeal}><Plus /> <span className="hidden sm:inline">New deal</span></Button>
+            <Button size="sm" aria-label="New deal" onPress={addDeal}><Plus /> <span className="hidden sm:inline">New deal</span></Button>
           </>
         }
       >
@@ -137,15 +137,15 @@ export default function Example() {
           </div>
           <Badge variant="soft">Forecast $864k</Badge>
         </div>
-        <div className="grid gap-4 @lg:grid-cols-3">
+        <div className="grid gap-3 @xs:grid-cols-3 @lg:gap-4">
           {[
             ["Win rate", "32.4%", "+2.1 pts"],
             ["Avg. deal size", "$31.8k", "+$1.2k"],
             ["Sales cycle", "41 days", "−3 days"],
           ].map(([k, v, d]) => (
-            <div key={k} className="rounded-xl border bg-card p-4">
-              <div className="text-xs text-muted-foreground">{k}</div>
-              <div className="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tabular-nums">{v}</div>
+            <div key={k} className="min-w-0 rounded-xl border bg-card p-3 @lg:p-4">
+              <div className="truncate text-xs text-muted-foreground">{k}</div>
+              <div className="mt-1 whitespace-nowrap text-xl font-semibold @lg:text-2xl tracking-tight tabular-nums">{v}</div>
               <div className="mt-1 flex items-center gap-1 text-xs text-success"><ArrowUpRight className="size-3" />{d}</div>
             </div>
           ))}

@@ -55,13 +55,52 @@ export const tabListVariants = cva("relative flex outline-none", {
   defaultVariants: { variant: "underline" },
 })
 
-/** The row (or column) of tabs. Requires an aria-label when there is no visible heading. */
-export function TabList<T extends object>({ className, ...props }: AriaTabListProps<T>) {
+/** Edge fades for a horizontal tab row that scrolls, so cut-off tabs read as "more this way" instead of clipped. */
+const fadeMasks = {
+  both: "[mask-image:linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%-1.5rem),transparent)]",
+  end: "[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]",
+  start: "[mask-image:linear-gradient(to_right,transparent,black_2rem)]",
+}
+
+function useScrollEdges(enabled: boolean) {
+  const ref = React.useRef<HTMLDivElement | null>(null)
+  const [edge, setEdge] = React.useState<keyof typeof fadeMasks | null>(null)
+  React.useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || !enabled) { setEdge(null); return }
+    const measure = () => {
+      const x = Math.abs(el.scrollLeft)
+      const start = x > 1
+      const end = x < el.scrollWidth - el.clientWidth - 1
+      setEdge(start && end ? "both" : end ? "end" : start ? "start" : null)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    for (const child of Array.from(el.children)) ro.observe(child)
+    el.addEventListener("scroll", measure, { passive: true })
+    return () => { ro.disconnect(); el.removeEventListener("scroll", measure) }
+  }, [enabled])
+  return [ref, edge] as const
+}
+
+/** The row (or column) of tabs. Requires an aria-label when there is no visible heading. A row that doesn't fit scrolls and fades at the cut edge. */
+export function TabList<T extends object>({ className, ref, ...props }: AriaTabListProps<T> & { ref?: React.Ref<HTMLDivElement> }) {
   const variant = React.useContext(TabsVariantContext)
+  const [scrollRef, edge] = useScrollEdges(variant !== "vertical")
+  const setRef = React.useCallback(
+    (el: HTMLDivElement | null) => {
+      scrollRef.current = el
+      if (typeof ref === "function") ref(el)
+      else if (ref) (ref as React.RefObject<HTMLDivElement | null>).current = el
+    },
+    [ref, scrollRef],
+  )
   return (
     <AriaTabList
       {...props}
-      className={composeRenderProps(className, (c) => cn(tabListVariants({ variant }), "overflow-x-auto [scrollbar-width:none]", c))}
+      ref={setRef}
+      className={composeRenderProps(className, (c) => cn(tabListVariants({ variant }), "overflow-x-auto [scrollbar-width:none]", edge && fadeMasks[edge], c))}
     />
   )
 }

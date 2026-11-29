@@ -171,6 +171,16 @@ export const COMPONENT_SECTIONS: Section[] = [
     ],
   },
   {
+    name: "Mobile",
+    blurb: "Phone app patterns: large-title bars, sheets with detents, swipe rows, pull to refresh, settings lists and wheel pickers.",
+    groups: [
+      { name: "Screens and navigation", items: ["app-bar", "grouped-list"] },
+      { name: "Sheets", items: ["bottom-sheet"] },
+      { name: "Gestures", items: ["swipe-row", "pull-to-refresh"] },
+      { name: "Pickers", items: ["wheel-picker"] },
+    ],
+  },
+  {
     name: "Utilities",
     blurb: "Plumbing for themes, portals and accessibility.",
     groups: [{ name: "Utilities", items: ["theme-provider", "portal", "client-only", "visually-hidden"] }],

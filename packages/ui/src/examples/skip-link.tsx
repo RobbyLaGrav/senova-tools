@@ -17,12 +17,12 @@ export default function Example() {
     <div className="flex w-full max-w-2xl flex-col items-center gap-6">
       <SkipLink href="#skip-demo-main" />
       <div className="w-full overflow-hidden rounded-xl border bg-card shadow-xs">
-        <div className="relative flex h-12 items-center gap-6 border-b px-4 text-sm text-muted-foreground">
+        <div className="relative flex h-12 items-center gap-4 border-b px-4 text-sm text-muted-foreground @md:gap-6">
           <span className={skipLinkStyles + " pointer-events-none absolute left-3 top-1.5 z-10 scale-90 shadow-md"} aria-hidden>
             Skip to content <CornerDownLeft className="size-3.5 opacity-60" />
           </span>
-          <span className="ml-auto">Products</span>
-          <span>Pricing</span>
+          <span className="ml-auto hidden @md:inline">Products</span>
+          <span className="ml-auto @md:ml-0">Pricing</span>
           <span>Docs</span>
         </div>
         <main id="skip-demo-main" className="p-6 text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">

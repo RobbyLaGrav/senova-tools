@@ -18,8 +18,8 @@ export default function Example() {
   const [code, setCode] = useState("")
   const [verified, setVerified] = useState(false)
   return (
-    <div className="grid w-full max-w-2xl items-center justify-items-center gap-8 @2xl:grid-cols-[300px_auto] @2xl:justify-items-start @2xl:gap-10">
-      <div className="flex w-full max-w-[360px] flex-col items-center gap-5 rounded-2xl border bg-card p-6 text-center shadow-xs">
+    <div className="grid w-full max-w-2xl grid-cols-[minmax(0,1fr)] items-center justify-items-center gap-8 @2xl:grid-cols-[344px_auto] @2xl:justify-items-start">
+      <div className="flex w-full max-w-[360px] flex-col items-center gap-5 rounded-2xl border bg-card p-5 text-center shadow-xs">
         <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
           {verified ? <CheckCircle2 className="size-5" /> : <ShieldCheck className="size-5" />}
         </span>

@@ -18,7 +18,6 @@ const LINKS = [
   { label: "Customers", href: "#customers", isActive: true },
   { label: "Changelog", href: "#changelog", badge: "New" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Docs", href: "#docs" },
 ]
 
 function Logo({ name }: { name: string }) {

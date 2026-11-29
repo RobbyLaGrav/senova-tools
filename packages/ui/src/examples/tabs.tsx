@@ -17,7 +17,7 @@ const Panel = ({ children }: { children: React.ReactNode }) => <p className="tex
 export default function Example() {
   return (
     <div className="grid w-full max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
-      <div className="rounded-xl border bg-card p-5">
+      <div className="rounded-xl border bg-card p-5 md:col-span-2">
         <Tabs defaultSelectedKey="activity">
           <TabList aria-label="Deal sections">
             <Tab id="activity" icon={<Activity />}>Activity</Tab>
@@ -30,7 +30,7 @@ export default function Example() {
         </Tabs>
       </div>
 
-      <div className="rounded-xl border bg-card p-5">
+      <div className="rounded-xl border bg-card p-5 md:col-span-2">
         <Tabs variant="pills" defaultSelectedKey="open">
           <TabList aria-label="Issue filter">
             <Tab id="all">All</Tab>

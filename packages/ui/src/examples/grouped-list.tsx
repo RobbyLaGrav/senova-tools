@@ -13,7 +13,7 @@ import type { Meta } from "@/lib/meta"
 export const meta = {
   title: "Grouped List",
   description: "Inset grouped lists for phone settings screens: icon tiles, subtitles, trailing values, switches, checkmark choices, badges and a destructive row, with real link, button, switch and radio roles.",
-  category: "Navigation",
+  category: "Mobile",
   tags: ["mobile", "settings", "ios", "table view", "inset grouped", "list", "preferences", "menu"],
   agent: "Use for phone settings and preference screens. <GroupedList variant='inset'|'plain'> holds <GroupedListSection header footer>; rows are GroupedListItem (href = link, onPress = button, else static; value, badge, accessory 'chevron'|'check', tone='destructive'), GroupedListSwitch (isSelected/onChange) and GroupedListOption inside a section with selectionMode='single' value onChange. Use GroupedListButton as a ConfirmPopover trigger. On desktop settings pages prefer a form layout with Switch and RadioGroup.",
 } satisfies Meta

@@ -23,7 +23,7 @@ const PEOPLE = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl items-start gap-4 md:grid-cols-[1.35fr_1fr]">
+    <div className="grid w-full max-w-4xl items-start gap-4 @2xl:grid-cols-[1.35fr_1fr]">
       <CommentThread
         now={NOW}
         anchor="Deep clean of all four operatories every second Friday, after 18:00."

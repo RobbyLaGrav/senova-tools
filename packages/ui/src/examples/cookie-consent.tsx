@@ -19,12 +19,12 @@ export const meta = {
 export default function Example() {
   const [consent, setConsent] = React.useState<CookieConsentValue | null>(null)
   return (
-    <div className="relative h-[620px] w-full min-w-0 max-w-[860px] overflow-hidden rounded-2xl border bg-background shadow-sm @lg:h-[420px]">
+    <div className="relative h-[620px] w-full min-w-0 max-w-[860px] overflow-hidden rounded-2xl border bg-background shadow-sm @lg:h-[480px]">
       <header className="flex items-center justify-between border-b px-5 py-3">
         <span className="flex items-center gap-2 text-sm font-semibold tracking-tight"><SparkleClean className="size-4 text-primary" /> Brightside Cleaning Co.</span>
         <nav className="hidden gap-5 text-sm text-muted-foreground @md:flex"><span>Services</span><span>Pricing</span><span>Book</span></nav>
       </header>
-      <div className="px-5 pt-10 @md:px-10">
+      <div className="px-5 pt-8 @md:px-10">
         <p className="font-display text-3xl tracking-tight">A spotless home, every other Friday.</p>
         <p className="mt-2 max-w-md text-sm text-muted-foreground">Vetted, insured crews across Austin. Book online in two minutes.</p>
         <div className="mt-6 rounded-xl border bg-card p-4 text-sm shadow-xs" aria-live="polite">

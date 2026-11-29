@@ -39,11 +39,11 @@ export default function Example() {
       <TableContainer resizable maxHeight={268}>
         <Table aria-label="Invoices" selectionMode="multiple" defaultSelectedKeys={["INV-2091"]} sortDescriptor={sort} onSortChange={setSort}>
           <TableHeader>
-            <Column id="id" isRowHeader allowsSorting allowsResizing defaultWidth={130}>Invoice</Column>
-            <Column id="customer" allowsSorting allowsResizing defaultWidth="1fr" minWidth={160}>Customer</Column>
-            <Column id="issued" allowsSorting allowsResizing defaultWidth={140}>Issued</Column>
-            <Column id="status" allowsResizing defaultWidth={120}>Status</Column>
-            <Column id="amount" allowsSorting align="end" defaultWidth={120}>Amount</Column>
+            <Column id="id" isRowHeader allowsSorting allowsResizing defaultWidth={116}>Invoice</Column>
+            <Column id="customer" allowsSorting allowsResizing defaultWidth="1fr" minWidth={150}>Customer</Column>
+            <Column id="issued" allowsSorting allowsResizing defaultWidth={126}>Issued</Column>
+            <Column id="status" allowsResizing defaultWidth={112}>Status</Column>
+            <Column id="amount" allowsSorting align="end" defaultWidth={104}>Amount</Column>
           </TableHeader>
           <TableBody items={sorted}>
             {(inv) => (
