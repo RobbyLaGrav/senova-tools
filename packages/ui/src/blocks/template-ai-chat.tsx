@@ -187,7 +187,14 @@ function Composer({ onSend, streaming, onStop, model, setModel }: { onSend: (t: 
 function ChatScreen({ convo, onSend, streamingId, onStop, model, setModel }: { convo: Convo | null; onSend: (t: string) => void; streamingId: string | null; onStop: () => void; model: string; setModel: (m: string) => void }) {
   const endRef = React.useRef<HTMLDivElement>(null)
   const last = convo?.messages[convo.messages.length - 1]?.text
-  React.useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }) }, [last, convo?.id])
+  // Follow the newest message: the inset scrolls on tablet and desktop; on phones the page itself grows, so scroll
+  // this document instead.
+  React.useEffect(() => {
+    const end = endRef.current, box = end?.closest<HTMLElement>("[data-slot=sidebar-inset]")
+    if (!end || !box) return
+    if (getComputedStyle(box).overflowY !== "visible") end.scrollIntoView({ block: "end" })
+    else window.scrollTo({ top: document.documentElement.scrollHeight })
+  }, [last, convo?.id])
   if (!convo || convo.messages.length === 0)
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-10">
@@ -212,7 +219,7 @@ function ChatScreen({ convo, onSend, streamingId, onStop, model, setModel }: { c
           <div ref={endRef} className="scroll-mb-40" />
         </div>
       </div>
-      <div className="sticky bottom-0 bg-gradient-to-t from-background via-background to-background/0 px-4 pb-4 pt-6 sm:px-6">
+      <div className="bottom-0 bg-gradient-to-t md:sticky from-background via-background to-background/0 px-4 pb-4 pt-6 sm:px-6">
         <div className="mx-auto max-w-3xl">
           <Composer onSend={onSend} streaming={!!streamingId} onStop={onStop} model={model} setModel={setModel} />
           <p className="mt-2 text-center text-xs text-muted-foreground">Halo can make mistakes. Check important info.</p>
@@ -341,7 +348,7 @@ export default function TemplateAiChat() {
   const groups = (["Today", "Yesterday", "Previous 7 days"] as const).map((g) => ({ g, items: filtered.filter((c) => c.group === g) })).filter((x) => x.items.length)
 
   return (
-    <SidebarProvider className="h-svh min-h-[600px]">
+    <SidebarProvider className="h-auto min-h-svh overflow-visible md:h-svh md:min-h-[600px] md:overflow-hidden">
       <Sidebar collapsible="offcanvas" aria-label="Halo navigation">
         <SidebarHeader>
           <div className="flex items-center justify-between px-1 pt-1">
@@ -383,8 +390,8 @@ export default function TemplateAiChat() {
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
-      <SidebarInset>
-        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 bg-background/85 px-3 backdrop-blur-md">
+      <SidebarInset className="max-md:overflow-visible">
+        <header className="top-0 z-20 md:sticky flex h-14 shrink-0 items-center gap-2 bg-background/85 px-3 backdrop-blur-md">
           <HeaderTrigger />
           <p className="min-w-0 flex-1 truncate text-sm font-medium">{screen === "chat" ? active?.title ?? "New chat" : screen === "projects" ? "Projects" : "Settings"}</p>
           {screen === "chat" && active ? <Badge variant="outline" size="sm" className="hidden sm:inline-flex"><Bot />{MODELS.find((m) => m.id === model)?.label}</Badge> : null}

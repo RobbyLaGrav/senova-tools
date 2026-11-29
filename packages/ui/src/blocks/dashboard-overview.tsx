@@ -12,6 +12,9 @@ import { ActivityFeed, type Activity } from "@/components/ui/activity-feed"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import type { Meta } from "@/lib/meta"
 
@@ -62,6 +65,7 @@ const money = (n: number) => new Intl.NumberFormat("en", { style: "currency", cu
 export default function DashboardOverview() {
   const [period, setPeriod] = React.useState("12m")
   const [filter, setFilter] = React.useState("all")
+  const [reportName, setReportName] = React.useState("")
   const data = REVENUE[period]
   const total = data.reduce((s, d) => s + d.revenue, 0)
   const prev = data.reduce((s, d) => s + d.previous, 0)
@@ -76,8 +80,33 @@ export default function DashboardOverview() {
             <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">Welcome back, Olivia</h1>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm"><Download /> Export</Button>
-            <Button size="sm">Create report</Button>
+            <Button variant="outline" size="sm" onPress={() => toast.success("Export ready", { description: `overview-${period}.csv · ${orders.length} orders and ${data.length} revenue rows` })}><Download /> Export</Button>
+            <Dialog>
+              <Button size="sm">Create report</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      toast.success(`“${reportName.trim()}” created`, { description: "It will refresh every Monday at 9am and email your team." })
+                      setReportName("")
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>Create a report</DialogTitle>
+                      <DialogDescription>Saves the current period and filters as a report you can schedule and share.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="Report name" value={reportName} onChange={setReportName} placeholder="Weekly revenue" isRequired autoFocus />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!reportName.trim()}>Create report</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
 
@@ -164,6 +193,7 @@ export default function DashboardOverview() {
           </TableContainer>
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

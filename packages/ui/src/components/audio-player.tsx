@@ -100,7 +100,7 @@ export function AudioPlayer({ src, title, subtitle, artwork, bars = 56, peaks, s
       />
       {artwork ? <div className="hidden size-16 shrink-0 overflow-hidden rounded-xl sm:block">{artwork}</div> : null}
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <AriaButton
             aria-label={playing ? `Pause ${title}` : `Play ${title}`}
             onPress={toggle}
@@ -108,11 +108,12 @@ export function AudioPlayer({ src, title, subtitle, artwork, bars = 56, peaks, s
           >
             {playing ? <Pause aria-hidden className="size-4 fill-current" /> : <Play aria-hidden className="ml-0.5 size-4 fill-current" />}
           </AriaButton>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium leading-tight">{title}</p>
-            {subtitle ? <p className="truncate text-xs text-muted-foreground">{subtitle}</p> : null}
+          {/* In a narrow player the title wraps and the controls drop to their own line instead of squeezing it. */}
+          <div className="min-w-[9rem] flex-1">
+            <p className="break-words text-sm font-medium leading-tight">{title}</p>
+            {subtitle ? <p className="break-words text-xs text-muted-foreground">{subtitle}</p> : null}
           </div>
-          <div className="flex items-center gap-0.5">
+          <div className="ml-auto flex items-center gap-0.5">
             <AriaButton aria-label="Back 15 seconds" onPress={() => seek(time - 15)} className={iconBtn}>
               <RotateCcw aria-hidden />
             </AriaButton>

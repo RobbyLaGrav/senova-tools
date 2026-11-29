@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -51,6 +52,12 @@ export default function CommerceStorefrontHome() {
   const [liked, setLiked] = React.useState<Set<string>>(new Set())
   const [email, setEmail] = React.useState("")
   const [subscribed, setSubscribed] = React.useState(false)
+  const [emailError, setEmailError] = React.useState(false)
+  const [nav, setNav] = React.useState("Shop")
+  const [searchOpen, setSearchOpen] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const go = (title: string, description?: string) => toast(title, { description })
+  const matches = query.trim() ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase())) : []
 
   return (
     <div className="min-h-[1800px] bg-background text-foreground">
@@ -58,17 +65,27 @@ export default function CommerceStorefrontHome() {
 
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <Button variant="ghost" size="icon-sm" aria-label="Menu" className="md:hidden"><MenuIcon /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Menu" className="md:hidden" onPress={() => go("Menu", "Shop · New arrivals · Gifts · Studio · Journal")}><MenuIcon /></Button>
           <span className="font-display text-2xl tracking-tight">Lumen &amp; Clay</span>
           <nav aria-label="Main" className="ml-8 hidden gap-6 text-sm md:flex">
-            {["Shop", "New arrivals", "Gifts", "Studio", "Journal"].map((n, i) => <Link key={n} href="#" className={cn("outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", i === 0 ? "font-medium" : "text-muted-foreground")}>{n}</Link>)}
+            {["Shop", "New arrivals", "Gifts", "Studio", "Journal"].map((n) => <Link key={n} href="#" aria-current={nav === n ? "page" : undefined} onPress={() => { setNav(n); go(n, `Opens the ${n.toLowerCase()} page.`) }} className={cn("outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", nav === n ? "font-medium" : "text-muted-foreground")}>{n}</Link>)}
           </nav>
           <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="icon-sm" aria-label="Search"><Search /></Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Account" className="hidden sm:inline-flex"><User /></Button>
-            <Button variant="ghost" size="sm" aria-label={`Bag, ${bag} items`}><ShoppingBag /><span className="tabular-nums">{bag}</span></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Search" aria-expanded={searchOpen} onPress={() => setSearchOpen((o) => !o)}><Search /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Account" className="hidden sm:inline-flex" onPress={() => go("Your account", "Orders, addresses and saved pieces.")}><User /></Button>
+            <Button variant="ghost" size="sm" aria-label={`Bag, ${bag} items`} onPress={() => toast(`${bag} item${bag === 1 ? "" : "s"} in your bag`, { description: "Free shipping over $75.", action: { label: "Checkout", onAction: () => toast.success("Opening checkout") } })}><ShoppingBag /><span className="tabular-nums">{bag}</span></Button>
           </div>
         </div>
+        {searchOpen ? (
+          <div className="mx-auto max-w-7xl animate-fade-in px-4 pb-4 sm:px-6 lg:px-8">
+            <TextField aria-label="Search the shop" placeholder="Search mugs, vases, lamps…" value={query} onChange={setQuery} autoFocus />
+            {query.trim() ? (
+              <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+                {matches.length ? matches.map((p) => <li key={p.id} className="rounded-full border px-3 py-1">{p.name} <span className="text-muted-foreground">${p.price}</span></li>) : <li className="text-muted-foreground">No pieces match “{query.trim()}”.</li>}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8">
@@ -81,18 +98,18 @@ export default function CommerceStorefrontHome() {
             <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">Made slowly, for slow evenings</h1>
             <p className="mt-4 text-neutral-700">Hand-thrown stoneware and warm light from twelve small studios. Each piece a little different.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <LinkButton href="#" size="lg" className="bg-neutral-900 text-white data-[hovered]:bg-neutral-800">Shop the collection <ArrowRight /></LinkButton>
-              <LinkButton href="#" size="lg" variant="ghost" className="text-neutral-900 data-[hovered]:bg-black/5">Meet the makers</LinkButton>
+              <LinkButton href="#" onPress={() => go("Winter collection", "64 hand-thrown pieces from twelve studios.")} size="lg" className="bg-neutral-900 text-white data-[hovered]:bg-neutral-800">Shop the collection <ArrowRight /></LinkButton>
+              <LinkButton href="#" onPress={() => go("Meet the makers", "Twelve small studios, from Asheville to Oaxaca.")} size="lg" variant="ghost" className="text-neutral-900 data-[hovered]:bg-black/5">Meet the makers</LinkButton>
             </div>
           </div>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-          <Link href="#" className="group relative flex min-h-[257px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.3_0.04_260)] p-7 text-white outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
+          <Link href="#" onPress={() => go("The glow edit", "19 lamps and lights.")} className="group relative flex min-h-[257px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.3_0.04_260)] p-7 text-white outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
             <div aria-hidden className="absolute right-8 top-6 size-28 rounded-full bg-[oklch(0.85_0.12_85)] opacity-90 blur-[2px] transition-transform duration-700 group-data-[hovered]:scale-110" />
             <div aria-hidden className="absolute right-[4.5rem] top-[7.5rem] h-16 w-2 bg-white/40" />
             <div className="relative"><div className="text-xs uppercase tracking-widest text-white/60">Lighting</div><div className="mt-1 text-2xl font-semibold tracking-tight">The glow edit</div><div className="mt-1 inline-flex items-center gap-1 text-sm text-white/80">Shop lamps <ArrowRight className="size-4" /></div></div>
           </Link>
-          <Link href="#" className="group relative flex min-h-[257px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.88_0.05_150)] p-7 text-neutral-900 outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
+          <Link href="#" onPress={() => go("Gifts under $50", "Small joys, wrapped for free through Dec 20.")} className="group relative flex min-h-[257px] items-end overflow-hidden rounded-[2rem] bg-[oklch(0.88_0.05_150)] p-7 text-neutral-900 outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
             <div aria-hidden className="absolute bottom-6 right-8 flex h-28 w-40 items-end justify-center"><Pot hue={160} variant={3} /></div>
             <div className="relative"><div className="text-xs uppercase tracking-widest text-neutral-600">Gifts under $50</div><div className="mt-1 text-2xl font-semibold tracking-tight">Small joys</div><div className="mt-1 inline-flex items-center gap-1 text-sm">Shop gifts <ArrowRight className="size-4" /></div></div>
           </Link>
@@ -102,12 +119,12 @@ export default function CommerceStorefrontHome() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between">
           <h2 className="text-2xl font-semibold tracking-tight">Shop by category</h2>
-          <Link href="#" className="hidden text-sm text-muted-foreground outline-none data-[hovered]:text-foreground sm:block">All categories →</Link>
+          <Link href="#" onPress={() => go("All categories", "Mugs, vases, lighting, tableware, candles and textiles.")} className="hidden text-sm text-muted-foreground outline-none data-[hovered]:text-foreground sm:block">All categories →</Link>
         </div>
         <ul className="-mx-4 mt-6 flex snap-x gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
           {CATEGORIES.map((c, i) => (
             <li key={c.name} className="w-36 shrink-0 snap-start sm:w-auto">
-              <Link href="#" className="group block outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+              <Link href="#" onPress={() => go(c.name, `${c.count} pieces`)} className="group block outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                 <div className="flex aspect-square items-end justify-center overflow-hidden rounded-full pb-[18%] transition-transform duration-300 group-data-[hovered]:scale-[1.03]" style={{ background: `oklch(0.94 0.035 ${c.hue})` }}>
                   <Pot hue={c.hue} variant={i} />
                 </div>
@@ -165,8 +182,8 @@ export default function CommerceStorefrontHome() {
           {subscribed ? (
             <p className="mt-6 font-medium">You’re in. Check your inbox for your code.</p>
           ) : (
-            <form className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setSubscribed(true) }}>
-              <TextField aria-label="Email" type="email" placeholder="you@example.com" value={email} onChange={setEmail} className="flex-1 [&_input]:h-11 [&_input]:border-white/30 [&_input]:bg-white/15 [&_input]:text-white [&_input]:placeholder:text-white/60" />
+            <form className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setSubscribed(true); else setEmailError(true) }}>
+              <TextField aria-label="Email" type="email" placeholder="you@example.com" value={email} onChange={(v) => { setEmail(v); setEmailError(false) }} isInvalid={emailError} errorMessage="Enter your email to subscribe" className="flex-1 [&_input]:h-11 [&_input]:border-white/30 [&_input]:bg-white/15 [&_input]:text-white [&_input]:placeholder:text-white/60" />
               <Button type="submit" size="lg" className="h-11 bg-white text-neutral-900 data-[hovered]:bg-white/90">Subscribe</Button>
             </form>
           )}
@@ -182,12 +199,13 @@ export default function CommerceStorefrontHome() {
           {[{ h: "Shop", l: ["New arrivals", "Bestsellers", "Gift cards", "Sale"] }, { h: "Help", l: ["Shipping", "Returns", "Care guide", "Contact"] }, { h: "Company", l: ["Our makers", "Journal", "Wholesale", "Careers"] }].map((c) => (
             <div key={c.h}>
               <div className="text-sm font-medium">{c.h}</div>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">{c.l.map((x) => <li key={x}><Link href="#" className="outline-none data-[hovered]:text-foreground">{x}</Link></li>)}</ul>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">{c.l.map((x) => <li key={x}><Link href="#" onPress={() => go(x)} className="outline-none data-[hovered]:text-foreground">{x}</Link></li>)}</ul>
             </div>
           ))}
         </div>
         <div className="border-t px-4 py-5 text-center text-xs text-muted-foreground">© 2026 Lumen &amp; Clay Co. · Privacy · Terms</div>
       </footer>
+      <Toaster />
     </div>
   )
 }

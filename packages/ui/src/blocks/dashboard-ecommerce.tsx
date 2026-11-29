@@ -9,6 +9,7 @@ import { FunnelChart } from "@/components/ui/funnel-chart"
 import { BarChart } from "@/components/ui/bar-chart"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Progress } from "@/components/ui/progress"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -78,7 +79,7 @@ export default function DashboardEcommerce() {
               <SelectItem id="us">Halden Goods US</SelectItem>
               <SelectItem id="eu">Halden Goods EU</SelectItem>
             </Select>
-            <Button><ShoppingBag /> View store</Button>
+            <Button onPress={() => toast.info(`Opening ${s.name}`, { description: "Your storefront opens in a new tab." })}><ShoppingBag /> View store</Button>
           </div>
         </div>
       </div>
@@ -158,6 +159,7 @@ export default function DashboardEcommerce() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -17,12 +17,12 @@ function Row({ label, query, icon: Icon }: { label: string; query: string; icon:
   const on = useMediaQuery(query)
   return (
     <div className="flex items-center gap-3 px-4 py-3">
-      <Icon className={cn("size-4", on ? "text-primary" : "text-muted-foreground")} />
+      <Icon className={cn("size-4 shrink-0", on ? "text-primary" : "text-muted-foreground")} />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{label}</p>
-        <p className="truncate font-mono text-xs text-muted-foreground">{query}</p>
+        <p className="font-mono text-xs break-words text-muted-foreground">{query}</p>
       </div>
-      <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", on ? "bg-success/12 text-success" : "bg-muted text-muted-foreground")}>{on ? "matches" : "no"}</span>
+      <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-xs font-medium", on ? "bg-success/12 text-success" : "bg-muted text-muted-foreground")}>{on ? "matches" : "no"}</span>
     </div>
   )
 }

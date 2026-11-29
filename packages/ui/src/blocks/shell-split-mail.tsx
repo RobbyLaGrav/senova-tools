@@ -6,10 +6,14 @@ import { Button as AriaButton } from "react-aria-components"
 import { Archive, ArrowLeft, Clock, File, Forward, Inbox, Paperclip, Edit3 as PenSquare, Reply, Send, ShieldAlert, Star, Tag, Trash2 } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { SearchField } from "@/components/ui/search-field"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
-import { TextArea } from "@/components/ui/text-field"
+import { TextArea, TextField } from "@/components/ui/text-field"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -95,6 +99,17 @@ export default function ShellSplitMail() {
   const [selected, setSelected] = React.useState<string | null>("m1")
   const [read, setRead] = React.useState<Set<string>>(() => new Set(["m1"]))
   const [starred, setStarred] = React.useState<Set<string>>(() => new Set(MESSAGES.filter((m) => m.starred).map((m) => m.id)))
+  // Where each message lives once it's archived, snoozed or deleted (inbox when absent).
+  const [place, setPlace] = React.useState<Record<string, string>>({})
+  const [labels, setLabels] = React.useState<Record<string, string>>({})
+  const [refresh, setRefresh] = React.useState(0)
+  const [reply, setReply] = React.useState("")
+  const [mode, setMode] = React.useState<"reply" | "forward" | null>(null)
+  const [attachments, setAttachments] = React.useState<string[]>([])
+  const [replies, setReplies] = React.useState<Record<string, string[]>>({})
+  const [compose, setCompose] = React.useState({ to: "", subject: "", body: "" })
+  const replyRef = React.useRef<HTMLDivElement>(null)
+  const focusReply = () => requestAnimationFrame(() => replyRef.current?.querySelector("textarea")?.focus())
 
   // Phones start on the list; wider screens open the first message.
   React.useEffect(() => {
@@ -102,7 +117,8 @@ export default function ShellSplitMail() {
   }, [])
 
   const isUnread = (m: Message) => !!m.unread && !read.has(m.id)
-  const list = MESSAGES.filter((m) => (folder === "starred" ? starred.has(m.id) : true))
+  const where = (m: Message) => place[m.id] ?? "inbox"
+  const list = MESSAGES.filter((m) => (folder === "starred" ? starred.has(m.id) && where(m) !== "trash" : folder === "trash" || folder === "snoozed" ? where(m) === folder : where(m) === "inbox"))
     .filter((m) => (filter === "unread" ? isUnread(m) : true))
     .filter((m) => (m.from + m.subject + m.preview).toLowerCase().includes(query.toLowerCase()))
   const msg = MESSAGES.find((m) => m.id === selected)
@@ -110,6 +126,31 @@ export default function ShellSplitMail() {
   const open = (id: string) => {
     setSelected(id)
     setRead((r) => new Set(r).add(id))
+    setMode(null)
+    setAttachments([])
+  }
+  // Clicking the folder you're in reloads it.
+  const goFolder = (id: string) => (id === folder ? setRefresh((n) => n + 1) : setFolder(id))
+  const move = (to: string, verb: string) => {
+    if (!msg) return
+    const id = msg.id
+    const prev = place[id]
+    setPlace((pl) => ({ ...pl, [id]: to }))
+    const next = list.find((m) => m.id !== id)
+    setSelected(next ? next.id : null)
+    toast(`${verb}: ${msg.subject}`, { action: { label: "Undo", onAction: () => { setPlace((pl) => { const n = { ...pl }; if (prev) n[id] = prev; else delete n[id]; return n }); setSelected(id) } } })
+  }
+  const sendReply = () => {
+    if (!msg) return
+    if (!reply.trim()) {
+      toast.error(mode === "forward" ? "Add a note to forward" : "Write a reply first")
+      return
+    }
+    setReplies((r) => ({ ...r, [msg.id]: [...(r[msg.id] ?? []), `${mode === "forward" ? "Forwarded: " : ""}${reply.trim()}${attachments.length ? ` (+${attachments.length} attachment${attachments.length > 1 ? "s" : ""})` : ""}`] }))
+    toast.success(mode === "forward" ? "Message forwarded" : `Reply sent to ${msg.from.split(" ")[0]}`)
+    setReply("")
+    setAttachments([])
+    setMode(null)
   }
   const toggleStar = (id: string) =>
     setStarred((s) => {
@@ -127,14 +168,39 @@ export default function ShellSplitMail() {
           <span className="truncate text-sm font-semibold">sam@raycastle.dev</span>
         </div>
         <div className="px-3">
-          <Button className="w-full" size="sm"><PenSquare /> Compose</Button>
+          <Dialog onOpenChange={(o) => o && setCompose({ to: "", subject: "", body: "" })}>
+            <Button className="w-full" size="sm"><PenSquare /> Compose</Button>
+            <DialogContent>
+              {({ close }) => (
+                <form
+                  className="flex flex-col gap-4"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    close()
+                    toast.success("Message sent", { description: `${compose.subject.trim() || "(no subject)"} · to ${compose.to.trim()}` })
+                  }}
+                >
+                  <DialogHeader>
+                    <DialogTitle>New message</DialogTitle>
+                  </DialogHeader>
+                  <TextField label="To" type="email" value={compose.to} onChange={(to) => setCompose((c) => ({ ...c, to }))} isRequired autoFocus />
+                  <TextField label="Subject" value={compose.subject} onChange={(subject) => setCompose((c) => ({ ...c, subject }))} />
+                  <TextField label="Message" multiline rows={5} value={compose.body} onChange={(body) => setCompose((c) => ({ ...c, body }))} />
+                  <DialogFooter>
+                    <Button variant="outline" onPress={close}>Discard</Button>
+                    <Button type="submit" isDisabled={!compose.to.trim()}><Send /> Send</Button>
+                  </DialogFooter>
+                </form>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
         <nav className="mt-4 flex-1 overflow-y-auto px-2">
           <ul className="space-y-0.5">
             {FOLDERS.map((f) => (
               <li key={f.id}>
                 <AriaButton
-                  onPress={() => setFolder(f.id)}
+                  onPress={() => goFolder(f.id)}
                   aria-current={folder === f.id ? "page" : undefined}
                   className={cn(
                     "flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-sm outline-none transition-colors [&_svg]:size-4",
@@ -144,7 +210,7 @@ export default function ShellSplitMail() {
                 >
                   {f.icon}
                   <span className="flex-1 text-left">{f.label}</span>
-                  {f.count ? <span className="text-xs tabular-nums text-sidebar-foreground/60">{f.id === "inbox" ? MESSAGES.filter(isUnread).length : f.count}</span> : null}
+                  {f.count ? <span className="text-xs tabular-nums text-sidebar-foreground/60">{f.id === "inbox" ? MESSAGES.filter((m) => isUnread(m) && where(m) === "inbox").length : f.count}</span> : null}
                 </AriaButton>
               </li>
             ))}
@@ -171,7 +237,7 @@ export default function ShellSplitMail() {
         <div className="border-b px-4 pb-3">
           <SearchField aria-label="Search mail" placeholder="Search mail" size="sm" value={query} onChange={setQuery} />
         </div>
-        <ul className="min-h-0 flex-1 overflow-y-auto">
+        <ul key={`${folder}-${refresh}`} className="min-h-0 flex-1 animate-fade-in overflow-y-auto">
           {list.map((m) => (
             <li key={m.id} className="relative border-b">
               <AriaButton
@@ -188,9 +254,9 @@ export default function ShellSplitMail() {
                 </span>
                 <span className={cn("truncate text-sm", isUnread(m) ? "text-foreground" : "text-foreground/80")}>{m.subject}</span>
                 <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{m.preview}</span>
-                {m.label || m.attachment ? (
+                {m.label || labels[m.id] || m.attachment ? (
                   <span className="mt-1 flex gap-1.5">
-                    {m.label ? <Badge variant={m.label.tone} size="sm">{m.label.name}</Badge> : null}
+                    {labels[m.id] ? <Badge variant="secondary" size="sm">{labels[m.id]}</Badge> : m.label ? <Badge variant={m.label.tone} size="sm">{m.label.name}</Badge> : null}
                     {m.attachment ? <Badge variant="outline" size="sm"><Paperclip />1</Badge> : null}
                   </span>
                 ) : null}
@@ -213,13 +279,37 @@ export default function ShellSplitMail() {
           <>
             <div className="flex h-14 shrink-0 items-center gap-1 border-b px-2 sm:px-4">
               <Button variant="ghost" size="icon-sm" aria-label="Back to list" className="md:hidden" onPress={() => setSelected(null)}><ArrowLeft /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Archive"><Archive /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Delete"><Trash2 /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Snooze"><Clock /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Label"><Tag /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label="Archive" onPress={() => move("archive", "Archived")}><Archive /></Button>
+              <ConfirmPopover
+                title="Delete this message?"
+                description="It moves to Trash and is removed for good after 30 days."
+                confirmLabel="Delete"
+                placement="bottom"
+                onConfirm={() => move("trash", "Deleted")}
+              >
+                <Button variant="ghost" size="icon-sm" aria-label="Delete"><Trash2 /></Button>
+              </ConfirmPopover>
+              <MenuTrigger>
+                <Button variant="ghost" size="icon-sm" aria-label="Snooze"><Clock /></Button>
+                <MenuPopover placement="bottom start">
+                  <Menu aria-label="Snooze until" onAction={(k) => move("snoozed", `Snoozed until ${String(k).toLowerCase()}`)}>
+                    <MenuItem id="Later today" description="6:00 PM">Later today</MenuItem>
+                    <MenuItem id="Tomorrow" description="Sat 8:00 AM">Tomorrow</MenuItem>
+                    <MenuItem id="Next week" description="Mon 8:00 AM">Next week</MenuItem>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
+              <MenuTrigger>
+                <Button variant="ghost" size="icon-sm" aria-label="Label"><Tag /></Button>
+                <MenuPopover placement="bottom start">
+                  <Menu aria-label="Apply label" onAction={(k) => { setLabels((l) => ({ ...l, [msg.id]: String(k) })); toast.success(`Labelled “${k}”`) }}>
+                    {LABELS.map((l) => <MenuItem key={l.name} id={l.name} icon={<span className={cn("ml-1 size-2 rounded-full", l.color)} />}>{l.name}</MenuItem>)}
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
               <div className="ml-auto flex gap-1">
-                <Button variant="ghost" size="icon-sm" aria-label="Reply"><Reply /></Button>
-                <Button variant="ghost" size="icon-sm" aria-label="Forward"><Forward /></Button>
+                <Button variant="ghost" size="icon-sm" aria-label="Reply" aria-pressed={mode === "reply"} onPress={() => { setMode("reply"); focusReply() }}><Reply /></Button>
+                <Button variant="ghost" size="icon-sm" aria-label="Forward" aria-pressed={mode === "forward"} onPress={() => { setMode("forward"); focusReply() }}><Forward /></Button>
               </div>
             </div>
             <div key={msg.id} className="min-h-0 flex-1 animate-fade-in overflow-y-auto p-4 sm:p-8">
@@ -235,6 +325,12 @@ export default function ShellSplitMail() {
               <div className="mt-6 max-w-2xl space-y-4 whitespace-pre-line text-sm leading-7 text-foreground/90">
                 {msg.body.map((p, i) => <p key={i}>{p}</p>)}
               </div>
+              {(replies[msg.id] ?? []).map((r, i) => (
+                <div key={i} className="mt-6 max-w-2xl animate-fade-in rounded-xl border bg-muted/40 p-3 text-sm">
+                  <p className="text-xs text-muted-foreground">You · just now</p>
+                  <p className="mt-1 whitespace-pre-line">{r}</p>
+                </div>
+              ))}
               {msg.attachment ? (
                 <div className="mt-6 flex w-fit max-w-full items-center gap-3 rounded-xl border p-3">
                   <span className="flex size-9 items-center justify-center rounded-lg bg-destructive/10 text-[10px] font-bold text-destructive">PDF</span>
@@ -245,11 +341,24 @@ export default function ShellSplitMail() {
                 </div>
               ) : null}
             </div>
-            <div className="shrink-0 border-t p-4">
-              <TextArea aria-label={`Reply to ${msg.from}`} placeholder={`Reply to ${msg.from.split(" ")[0]}…`} rows={2} className="w-full resize-none" />
+            <div ref={replyRef} className="shrink-0 border-t p-4">
+              {mode ? <p className="mb-2 text-xs text-muted-foreground">{mode === "forward" ? `Forwarding “${msg.subject}”. Add recipients in your note.` : `Replying to ${msg.from} <${msg.email}>`}</p> : null}
+              <TextArea aria-label={mode === "forward" ? `Forward ${msg.subject}` : `Reply to ${msg.from}`} placeholder={mode === "forward" ? "Add a note and recipients…" : `Reply to ${msg.from.split(" ")[0]}…`} rows={2} className="w-full resize-none" value={reply} onChange={(e) => setReply(e.target.value)} />
+              {attachments.length ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {attachments.map((a) => <Badge key={a} variant="outline" size="sm"><Paperclip />{a}</Badge>)}
+                </div>
+              ) : null}
               <div className="mt-2 flex items-center justify-between">
-                <Button variant="ghost" size="icon-sm" aria-label="Attach file"><Paperclip /></Button>
-                <Button size="sm"><Send /> Send</Button>
+                <MenuTrigger>
+                  <Button variant="ghost" size="icon-sm" aria-label="Attach file"><Paperclip /></Button>
+                  <MenuPopover placement="top start">
+                    <Menu aria-label="Attach a recent file" onAction={(k) => setAttachments((a) => (a.includes(String(k)) ? a : [...a, String(k)]))}>
+                      {["Order_form_2027.pdf", "Volume_pricing.xlsx", "Security_overview.pdf"].map((f) => <MenuItem key={f} id={f} icon={<File className="size-4" />}>{f}</MenuItem>)}
+                    </Menu>
+                  </MenuPopover>
+                </MenuTrigger>
+                <Button size="sm" onPress={sendReply}><Send /> {mode === "forward" ? "Forward" : "Send"}</Button>
               </div>
             </div>
           </>
@@ -257,6 +366,7 @@ export default function ShellSplitMail() {
           <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">Select a message to read</div>
         )}
       </section>
+      <Toaster />
     </div>
   )
 }

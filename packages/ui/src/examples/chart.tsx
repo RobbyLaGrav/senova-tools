@@ -17,7 +17,6 @@ import {
   linearScale,
   niceTicks,
   resolveSeries,
-  useHiddenSeries,
 } from "@/components/ui/chart"
 import type { Meta } from "@/lib/meta"
 
@@ -48,7 +47,9 @@ const KEYS = ["actual", "target"]
 
 export default function Example() {
   const [active, setActive] = React.useState<number | null>(null)
-  const [hidden, toggle] = useHiddenSeries(KEYS)
+  // Every series can be hidden here (the chart shows a hint when nothing is left), so each legend chip always toggles.
+  const [hidden, setHidden] = React.useState<Set<string>>(() => new Set())
+  const toggle = (key: string) => setHidden((prev) => { const next = new Set(prev); if (next.has(key)) next.delete(key); else next.add(key); return next })
   const height = 260
   const ticks = niceTicks(0, Math.max(...DATA.map((d) => Math.max(d.actual, d.target))), 5)
   const geo = (width: number) => {
@@ -111,6 +112,11 @@ export default function Example() {
                     />
                   ))
                 : null}
+              {hidden.size === KEYS.length ? (
+                <text x={(m.left + width - m.right) / 2} y={(m.top + height - m.bottom) / 2} textAnchor="middle" className="fill-muted-foreground text-xs">
+                  All series hidden. Pick one in the legend.
+                </text>
+              ) : null}
               {!hidden.has("target") ? (
                 <path d={curvePath(DATA.map((d, i) => [cx(i), y(d.target)]), "linear")} fill="none" stroke={SERIES[1]!.color} strokeWidth={2} strokeDasharray="4 4" strokeLinecap="round" />
               ) : null}

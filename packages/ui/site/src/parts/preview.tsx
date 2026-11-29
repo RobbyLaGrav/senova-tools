@@ -63,3 +63,46 @@ export function Code({ code, className, title, lang }: { code: string; className
     </div>
   )
 }
+
+/**
+ * Fits a preview inside its frame. "contain": scale down (never up) to fit both width and height of a fixed box,
+ * centred. "width": scale down only if the content is wider than the frame, and let the frame grow to the scaled
+ * height, so nothing is ever cut off or scrolls sideways.
+ */
+export function Fit({ children, mode = "contain", className, minHeight = 0 }: { children: React.ReactNode; mode?: "contain" | "width"; className?: string; minHeight?: number }) {
+  const outer = React.useRef<HTMLDivElement>(null)
+  const inner = React.useRef<HTMLDivElement>(null)
+  const [box, setBox] = React.useState({ s: 1, x: 0, y: 0, h: 0 })
+  React.useLayoutEffect(() => {
+    const o = outer.current, i = inner.current
+    if (!o || !i) return
+    let raf = 0
+    const measure = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const cw = o.clientWidth, ch = o.clientHeight
+        const sw = Math.max(i.scrollWidth, 1), sh = Math.max(i.scrollHeight, 1)
+        if (mode === "width") {
+          const s = Math.min(1, cw / sw)
+          setBox({ s, x: (cw - sw * s) / 2, y: 0, h: Math.max(minHeight, sh * s) })
+        } else {
+          const s = Math.min(1, cw / sw, ch / sh)
+          setBox({ s, x: (cw - sw * s) / 2, y: (ch - sh * s) / 2, h: 0 })
+        }
+      })
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(o); ro.observe(i)
+    const mo = new MutationObserver(measure)
+    mo.observe(i, { childList: true, subtree: true })
+    measure()
+    return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf) }
+  }, [mode, minHeight])
+  return (
+    <div ref={outer} className={cn("relative overflow-hidden", className)} style={mode === "width" ? { height: box.h || undefined, minHeight } : undefined}>
+      <div ref={inner} className={cn("absolute left-0 top-0 w-full", mode === "contain" && "flex min-h-full items-center justify-center")} style={{ transform: `translate(${box.x}px, ${box.y}px) scale(${box.s})`, transformOrigin: "0 0", width: mode === "contain" ? undefined : "100%" }}>
+        {children}
+      </div>
+    </div>
+  )
+}

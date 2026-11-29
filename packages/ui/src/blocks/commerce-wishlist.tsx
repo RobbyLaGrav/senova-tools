@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
+import { Toaster, toast } from "@/components/ui/toast"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -56,6 +58,7 @@ export default function CommerceWishlist() {
   const [inBag, setInBag] = React.useState<Set<string>>(new Set())
   const [alerts, setAlerts] = React.useState<Set<string>>(new Set())
   const [shared, setShared] = React.useState(false)
+  const [status, setStatus] = React.useState("")
   const shown = items.filter((i) => board === "All saved" || i.board === board)
   const drops = items.filter((i) => i.was).length
 
@@ -75,12 +78,13 @@ export default function CommerceWishlist() {
 
         <div className="mt-8 flex flex-wrap gap-2">
           {BOARDS.map((b) => (
-            <ToggleButton key={b} isSelected={board === b} onChange={() => setBoard(b)} className="h-9 rounded-full border px-4 text-sm font-medium outline-none transition-colors data-[hovered]:bg-muted data-[selected]:border-foreground data-[selected]:bg-foreground data-[selected]:text-background data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            <ToggleButton key={b} isSelected={board === b} onChange={() => { setBoard(b); setStatus(`Showing ${b === "All saved" ? items.length : items.filter((i) => i.board === b).length} items in ${b}`) }} className="h-9 rounded-full border px-4 text-sm font-medium outline-none transition-colors data-[hovered]:bg-muted data-[selected]:border-foreground data-[selected]:bg-foreground data-[selected]:text-background data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               {b} <span className="ml-1 opacity-60">{b === "All saved" ? items.length : items.filter((i) => i.board === b).length}</span>
             </ToggleButton>
           ))}
         </div>
 
+        <p className="sr-only" role="status" aria-live="polite">{status}</p>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((i) => {
             const size = sizes[i.id] ?? (i.sizes.length === 1 ? i.sizes[0] : undefined)
@@ -89,7 +93,9 @@ export default function CommerceWishlist() {
               <li key={i.id} className="flex flex-col overflow-hidden rounded-2xl border bg-card animate-fade-in">
                 <div className="relative aspect-[4/3]" style={{ background: `radial-gradient(circle at 50% 45%, oklch(0.95 0.03 ${i.hue}), oklch(0.8 0.08 ${i.hue}))` }}>
                   <div className="absolute inset-x-[25%] inset-y-[10%]"><Art shape={i.shape} hue={i.hue} /></div>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Remove ${i.name}`} className="absolute right-3 top-3 rounded-full bg-white/85 text-neutral-700 data-[hovered]:bg-white" onPress={() => setItems((all) => all.filter((x) => x.id !== i.id))}><X /></Button>
+                  <ConfirmPopover title={`Remove ${i.name}?`} description="It comes off this list. You can save it again from the product page." confirmLabel="Remove" placement="bottom end" onConfirm={() => setItems((all) => all.filter((x) => x.id !== i.id))}>
+                    <Button variant="ghost" size="icon-sm" aria-label={`Remove ${i.name}`} className="absolute right-3 top-3 rounded-full bg-white/85 text-neutral-700 data-[hovered]:bg-white"><X /></Button>
+                  </ConfirmPopover>
                   <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
                     {i.was ? <Badge className="bg-white/90 text-success" variant="outline"><TrendingDown /> ${i.was - i.price} off</Badge> : null}
                     {i.stock === "low" ? <Badge className="bg-white/90 text-warning-foreground" variant="outline">Only 3 left</Badge> : null}
@@ -132,10 +138,11 @@ export default function CommerceWishlist() {
         {inBag.size ? (
           <div className="sticky bottom-4 mx-auto mt-8 flex max-w-md animate-slide-in-bottom items-center gap-3 rounded-2xl border bg-popover p-3 pl-4 shadow-lg">
             <ShoppingBag className="size-4" /><span className="text-sm">{inBag.size} item{inBag.size > 1 ? "s" : ""} moved to your bag</span>
-            <Button size="sm" className="ml-auto">Checkout</Button>
+            <Button size="sm" className="ml-auto" onPress={() => toast("Opening checkout", { description: `${inBag.size} item${inBag.size > 1 ? "s" : ""} from your saved list` })}>Checkout</Button>
           </div>
         ) : null}
       </div>
+      <Toaster />
     </div>
   )
 }

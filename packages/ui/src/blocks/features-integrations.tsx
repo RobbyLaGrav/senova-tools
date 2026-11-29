@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
+import * as React from "react"
 import { ArrowRight } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Features: integrations hub with connecting lines",
@@ -78,14 +80,24 @@ export default function FeaturesIntegrations() {
 
         <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3">
           {CATEGORIES.map((c) => (
-            <a key={c.name} href="#" className="group flex items-center justify-between bg-card px-5 py-4 text-sm transition-colors hover:bg-muted/50">
+            <a key={c.name} href="#" onClick={go(`/integrations${path(c.name)}`)} className="group flex items-center justify-between bg-card px-5 py-4 text-sm transition-colors hover:bg-muted/50">
               <span className="font-medium">{c.name}</span>
               <span className="flex items-center gap-1 text-muted-foreground">{c.count}<ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" /></span>
             </a>
           ))}
         </div>
-        <div className="mt-8 text-center"><LinkButton href="#" variant="outline">Browse all integrations<ArrowRight /></LinkButton></div>
+        <div className="mt-8 text-center"><LinkButton href="#" onPress={() => toast("Would open /integrations", { description: "All 160+ integrations, searchable by category." })} variant="outline">Browse all integrations<ArrowRight /></LinkButton></div>
       </div>
+      <Toaster />
     </section>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

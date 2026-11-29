@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Meteors } from "@/components/ui/meteors"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -20,7 +21,8 @@ export default function Example() {
       <p className="relative text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Launch week · Day 3</p>
       <h2 className="relative mt-3 max-w-lg text-balance text-4xl font-semibold tracking-tight">Edge functions, now in every region</h2>
       <p className="relative mt-3 max-w-md text-muted-foreground">Cold starts under 10ms, anywhere your users are.</p>
-      <Button className="relative mt-6" variant="secondary">Read the announcement</Button>
+      <Button className="relative mt-6" variant="secondary" onPress={() => toast.info("Opening the Day 3 announcement", { description: "Edge functions are live in all 32 regions." })}>Read the announcement</Button>
+      <Toaster />
     </div>
   )
 }

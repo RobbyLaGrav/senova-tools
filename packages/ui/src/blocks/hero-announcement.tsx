@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, ChevronRight } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, ChevronRight, CircleCheck, Play } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: announcement with gradient mesh",
@@ -17,6 +21,8 @@ export const meta = {
 const ANNOUNCEMENT = { tag: "New", text: "Northwind Autopilot: carrier booking that negotiates for you", href: "#" }
 
 export default function HeroAnnouncement() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
+  const [video, setVideo] = React.useState(false)
   return (
     <section className="relative isolate flex min-h-[700px] items-center overflow-hidden bg-background px-4 py-20 sm:px-6">
       <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(at_12%_18%,color-mix(in_oklch,var(--color-brand-from)_55%,transparent)_0px,transparent_45%),radial-gradient(at_88%_8%,color-mix(in_oklch,var(--color-chart-4)_50%,transparent)_0px,transparent_45%),radial-gradient(at_78%_86%,color-mix(in_oklch,var(--color-brand-to)_50%,transparent)_0px,transparent_50%),radial-gradient(at_8%_92%,color-mix(in_oklch,var(--color-chart-2)_45%,transparent)_0px,transparent_50%)] bg-[length:140%_140%] animate-gradient" />
@@ -35,11 +41,58 @@ export default function HeroAnnouncement() {
         <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md text-pretty text-lg text-foreground/75">Northwind quotes, books and tracks every shipment across 9,000 carriers. Your ops team handles exceptions, not spreadsheets.</p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <LinkButton href="#" size="xl" className="rounded-full bg-foreground text-background data-[hovered]:bg-foreground/90">Book a shipment<ArrowRight /></LinkButton>
-            <LinkButton href="#" size="xl" variant="glass" className="rounded-full border-foreground/15 bg-background/40">See how Autopilot works</LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Book a shipment", text: "Tell us where to send your quote and a freight specialist will confirm pickup.", submit: "Get a quote", done: "Quote requested" })} size="xl" className="rounded-full bg-foreground text-background data-[hovered]:bg-foreground/90">Book a shipment<ArrowRight /></LinkButton>
+            <LinkButton href="#" onPress={() => setVideo(true)} size="xl" variant="glass" className="rounded-full border-foreground/15 bg-background/40">See how Autopilot works</LinkButton>
           </div>
         </div>
       </div>
+      <VideoDialog title="How Autopilot works" isOpen={video} onOpenChange={setVideo} />
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
+  )
+}
+
+/** Demo: the tour opens in a dialog. Swap the placeholder for <VideoPlayer src="..."> with your recording. */
+function VideoDialog({ title, isOpen, onOpenChange }: { title: string; isOpen: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <DialogContent size="lg" isOpen={isOpen} onOpenChange={onOpenChange}>
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
+      <div className="relative grid aspect-video place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white">
+        <span className="grid size-16 place-items-center rounded-full bg-white/20 backdrop-blur"><Play className="size-7" /></span>
+        <span className="absolute bottom-3 left-3 rounded-md bg-black/40 px-2 py-0.5 font-mono text-xs">Video placeholder</span>
+      </div>
+    </DialogContent>
   )
 }

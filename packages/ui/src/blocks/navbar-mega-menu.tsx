@@ -3,12 +3,16 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Header, Menu, MenuItem, MenuSection, MenuTrigger, Popover, Separator } from "react-aria-components"
-import { ArrowRight, BarChart3, BookOpen, Boxes, Building2, ChevronDown, CreditCard, FileCode as FileCode2, GraduationCap, Landmark, Menu as MenuIcon, Newspaper, Receipt, Rocket, ShoppingBag, Sparkles, Users, Workflow } from "@/components/ui/icons"
+import { ArrowRight, BarChart3, BookOpen, Boxes, Building2, ChevronDown, CreditCard, FileCode as FileCode2, GraduationCap, Landmark, Menu as MenuIcon, Newspaper, Receipt, Rocket, ShoppingBag, Sparkles, Users, Workflow, CircleCheck } from "@/components/ui/icons"
 import { type Icon as LucideIcon } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton, Button } from "@/components/ui/button"
 import { popoverSurface } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Navbar: mega menu",
@@ -98,11 +102,12 @@ function MegaPanel({ panel }: { panel: Panel }) {
 }
 
 export default function NavbarMegaMenu() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <div className="min-h-[560px] bg-background">
       <header className="border-b bg-background">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2 text-lg font-bold tracking-tight">
+          <a href="#" onClick={go("/")} className="flex items-center gap-2 text-lg font-bold tracking-tight">
             <svg viewBox="0 0 24 24" className="size-6 text-primary" aria-hidden><path d="M4 7h16M4 12h10M4 17h16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
             Tillpoint
           </a>
@@ -116,11 +121,11 @@ export default function NavbarMegaMenu() {
                 <MegaPanel panel={m} />
               </MenuTrigger>
             ))}
-            <a href="#" className="rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground">Pricing</a>
+            <a href="#" onClick={go("/pricing")} className="rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground">Pricing</a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <LinkButton href="#" variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</LinkButton>
-            <LinkButton href="#" size="sm">Contact sales</LinkButton>
+            <LinkButton href="#" onPress={() => toast("Would open /sign-in")} variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Contact sales", text: "Tell us about your business and a payments specialist will reply within one business day.", submit: "Contact sales", done: "Thanks, we\'ll be in touch" })} size="sm">Contact sales</LinkButton>
             <MenuTrigger>
               <AriaButton aria-label="Open navigation" className="grid size-9 place-items-center rounded-lg border outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring lg:hidden">
                 <MenuIcon className="size-4" />
@@ -151,11 +156,51 @@ export default function NavbarMegaMenu() {
           <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Financial infrastructure to grow your revenue</h1>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">Join millions of businesses that use Tillpoint to accept payments, send payouts and manage money online.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="#" size="lg">Start now <ArrowRight /></LinkButton>
-            <LinkButton href="#" size="lg" variant="outline">Contact sales</LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Start now", text: "Create an account to accept your first payment today. No setup fees.", submit: "Create account", done: "Check your inbox" })} size="lg">Start now <ArrowRight /></LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Contact sales", text: "Tell us about your business and a payments specialist will reply within one business day.", submit: "Contact sales", done: "Thanks, we\'ll be in touch" })} size="lg" variant="outline">Contact sales</LinkButton>
           </div>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </div>
   )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
+  )
+}
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
 }

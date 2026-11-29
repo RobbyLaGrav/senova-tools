@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -62,6 +63,7 @@ function Panel({ title, meta: aside, toolbar, spot, tone = "primary", heading, b
 export default function EmptyStatesGallery() {
   const [tab, setTab] = useState<string>("all")
   const [query, setQuery] = useState("renewal q1 acme")
+  const newProject = () => toast.success("Project created", { description: "“Untitled project” is ready. Add a brief to get started." })
   const inbox = INBOX_TABS.find((t) => t.id === tab) ?? INBOX_TABS[0]
 
   return (
@@ -90,7 +92,7 @@ export default function EmptyStatesGallery() {
             heading={inbox.title}
             body={inbox.body}
           >
-            <Button size="sm" variant="outline"><Mail /> Compose message</Button>
+            <Button size="sm" variant="outline" onPress={() => toast("New message", { description: "The composer opens with your signature filled in." })}><Mail /> Compose message</Button>
           </Panel>
 
           <Panel
@@ -103,20 +105,20 @@ export default function EmptyStatesGallery() {
           >
             <div className="flex flex-wrap justify-center gap-2">
               {query ? <Button size="sm" variant="outline" onPress={() => setQuery("")}>Clear search</Button> : null}
-              <Button size="sm" variant="ghost">Include archived</Button>
+              <Button size="sm" variant="ghost" onPress={() => toast("Searched archived deals too", { description: `Still no matches for “${query || "everything"}”.` })}>Include archived</Button>
             </div>
           </Panel>
 
           <Panel
             title="Projects"
-            meta={<Button size="xs" variant="ghost"><Plus /> New</Button>}
+            meta={<Button size="xs" variant="ghost" onPress={newProject}><Plus /> New</Button>}
             spot="empty-folder"
             heading="Start your first project"
             body="Projects keep briefs, files and tasks together. Start blank or from one of 24 templates."
           >
             <div className="flex flex-wrap justify-center gap-2">
-              <Button size="sm"><FolderPlus /> New project</Button>
-              <Button size="sm" variant="outline">Browse templates</Button>
+              <Button size="sm" onPress={newProject}><FolderPlus /> New project</Button>
+              <Button size="sm" variant="outline" onPress={() => toast("Template gallery", { description: "24 templates: client onboarding, sprint, launch plan and more." })}>Browse templates</Button>
             </div>
           </Panel>
 
@@ -129,8 +131,8 @@ export default function EmptyStatesGallery() {
             body="You're on the Free plan, so there's nothing to pay. Upgrade for unlimited projects and SSO."
           >
             <div className="flex flex-wrap justify-center gap-2">
-              <Button size="sm">Compare plans</Button>
-              <Button size="sm" variant="ghost">Add billing email</Button>
+              <Button size="sm" onPress={() => toast("Comparing plans", { description: "Pro is $12 per seat a month with unlimited projects and SSO." })}>Compare plans</Button>
+              <Button size="sm" variant="ghost" onPress={() => toast.success("Billing email added", { description: "Invoices will go to billing@fieldnote.app." })}>Add billing email</Button>
             </div>
           </Panel>
 
@@ -146,8 +148,8 @@ export default function EmptyStatesGallery() {
             body="Invite teammates to share projects and comment together. Guests are free on every plan."
           >
             <div className="flex flex-wrap justify-center gap-2">
-              <Button size="sm"><UserPlus /> Invite people</Button>
-              <Button size="sm" variant="outline"><Upload /> Import from CSV</Button>
+              <Button size="sm" onPress={() => { void navigator.clipboard?.writeText("https://fieldnote.app/join/maya-team").catch(() => {}); toast.success("Invite link copied", { description: "Anyone with the link can join as a member." }) }}><UserPlus /> Invite people</Button>
+              <Button size="sm" variant="outline" onPress={() => toast("Import teammates from CSV", { description: "Columns: name, email, role. Up to 500 rows." })}><Upload /> Import from CSV</Button>
             </div>
           </Panel>
 
@@ -163,10 +165,11 @@ export default function EmptyStatesGallery() {
                 <span key={name} className="rounded-full border bg-background px-2.5 py-1 text-xs text-muted-foreground">{name}</span>
               ))}
             </div>
-            <Button size="sm" variant="soft">Browse directory <ArrowUpRight /></Button>
+            <Button size="sm" variant="soft" onPress={() => toast("Opening the integrations directory", { description: "40 integrations, from Slack to Salesforce." })}>Browse directory <ArrowUpRight /></Button>
           </Panel>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -43,7 +43,7 @@ const SERVER = `export async function POST(req: Request) {
 
 export default function Example() {
   return (
-    <div className="grid w-[880px] max-w-full grid-cols-[1.35fr_1fr] items-start gap-5">
+    <div className="grid w-[880px] min-w-0 max-w-full grid-cols-1 items-start gap-5 *:min-w-0 @3xl:grid-cols-[1.35fr_1fr]">
       <CodeBlock filename="customers.tsx" code={TSX} highlightLines="9-14" />
       <div className="flex flex-col gap-5">
         <CodeBlock language="bash" filename="Terminal" showLineNumbers={false} code={`npx shadcn add @senova/data-grid\nnpm run dev -- --port 5173`} />

@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
+import { FileTrigger } from "react-aria-components"
 import { ArrowUp, Paperclip } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import type { Meta } from "@/lib/meta"
 
@@ -16,6 +18,8 @@ export const meta = {
 
 export default function Example() {
   const [msg, setMsg] = useState("")
+  const [files, setFiles] = useState<string[]>([])
+  const [picking, setPicking] = useState(false)
   return (
     <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
       <TextareaAutosize
@@ -38,12 +42,25 @@ export default function Example() {
             textAreaClassName="border-0 bg-transparent shadow-none data-[focused]:ring-0 px-2"
           />
           <div className="flex items-center justify-between px-1 pt-1">
-            <Button variant="ghost" size="icon-sm" aria-label="Attach file"><Paperclip /></Button>
-            <Button size="icon-sm" aria-label="Send" isDisabled={!msg.trim()} className="rounded-full"><ArrowUp /></Button>
+            <FileTrigger allowsMultiple onSelect={(list) => { setPicking(false); if (list) setFiles((f) => [...f, ...Array.from(list).map((x) => x.name)]) }}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Attach file"
+                onPress={() => {
+                  setPicking(true)
+                  window.addEventListener("focus", () => window.setTimeout(() => setPicking(false), 300), { once: true })
+                }}
+              >
+                <Paperclip />
+              </Button>
+            </FileTrigger>
+            <Button size="icon-sm" aria-label="Send" isDisabled={!msg.trim()} className="rounded-full" onPress={() => { toast.success("Message sent", { description: files.length ? `With ${files.length} attachment${files.length > 1 ? "s" : ""}.` : msg.trim().slice(0, 60) }); setMsg(""); setFiles([]) }}><ArrowUp /></Button>
           </div>
         </div>
-        <p className="px-1 text-xs text-muted-foreground">Grows up to six lines, then scrolls.</p>
+        <p className="px-1 text-xs text-muted-foreground" aria-live="polite">{picking ? "Choose a file in the dialog…" : files.length ? `Attached: ${files.join(", ")}` : "Grows up to six lines, then scrolls."}</p>
       </div>
+      <Toaster />
     </div>
   )
 }

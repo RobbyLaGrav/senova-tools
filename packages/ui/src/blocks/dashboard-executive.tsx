@@ -8,6 +8,7 @@ import { DeltaBadge } from "@/components/ui/chart-card"
 import { Sparkline } from "@/components/ui/sparkline"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Avatar } from "@/components/ui/avatar"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
@@ -84,7 +85,7 @@ export default function DashboardExecutive() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <Avatar name="Jonah Ward" size="xs" /> Prepared by Jonah Ward, CFO · updated Nov 28
-            <Button variant="link" size="sm">Open full board pack <ArrowRight /></Button>
+            <Button variant="link" size="sm" onPress={() => toast.success("Board pack opened", { description: "Q4 board pack · 38 pages · shared with 6 directors" })}>Open full board pack <ArrowRight /></Button>
           </div>
         </section>
 
@@ -147,6 +148,7 @@ export default function DashboardExecutive() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

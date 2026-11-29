@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Stats: dark gradient showcase",
@@ -20,6 +24,7 @@ const STATS = [
 ]
 
 export default function StatsDarkGradient() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="dark relative isolate overflow-hidden bg-background px-4 py-24 text-foreground sm:px-6 sm:py-32">
       <div aria-hidden className="absolute -top-40 left-1/2 -z-10 h-[30rem] w-[70rem] max-w-[200vw] -translate-x-1/2 rotate-[-8deg] rounded-[100%] bg-gradient-to-r from-brand-from/50 via-chart-5/40 to-chart-2/40 opacity-70 blur-[110px] animate-pulse-soft" />
@@ -40,9 +45,40 @@ export default function StatsDarkGradient() {
           ))}
         </dl>
         <div className="mt-16 flex justify-center sm:mt-20">
-          <LinkButton href="#" size="xl" className="rounded-full bg-white text-black data-[hovered]:bg-white/90">Get an API key<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Get an API key", text: "Free tier included. We\'ll email your key and a quickstart.", submit: "Get API key", done: "Your API key is on the way" })} size="xl" className="rounded-full bg-white text-black data-[hovered]:bg-white/90">Get an API key<ArrowRight /></LinkButton>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

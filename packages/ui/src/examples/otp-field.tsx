@@ -18,8 +18,8 @@ export default function Example() {
   const [code, setCode] = useState("")
   const [verified, setVerified] = useState(false)
   return (
-    <div className="flex flex-wrap items-start justify-center gap-10">
-      <div className="flex w-[360px] flex-col items-center gap-5 rounded-2xl border bg-card p-6 text-center shadow-xs">
+    <div className="flex max-w-full flex-wrap items-start justify-center gap-10">
+      <div className="flex w-[360px] max-w-full flex-col items-center gap-5 rounded-2xl border bg-card p-6 text-center shadow-xs">
         <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
           {verified ? <CheckCircle2 className="size-5" /> : <ShieldCheck className="size-5" />}
         </span>
@@ -37,7 +37,7 @@ export default function Example() {
         <Button className="w-full" isDisabled={code.length < 6} onPress={() => setVerified(code === "428913")}>Verify</Button>
         <p className="text-xs text-muted-foreground">Didn’t get it? <span className="font-medium text-foreground">Resend in 0:24</span></p>
       </div>
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 max-w-full flex-col gap-6">
         <OtpField label="Recovery code" length={8} groupSize={4} charset="alphanumeric" defaultValue="K7PQ2" />
         <OtpField label="Email code" length={4} groupSize={0} defaultValue="9051" isInvalid errorMessage="That code has expired." size="lg" />
       </div>

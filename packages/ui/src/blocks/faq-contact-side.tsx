@@ -6,6 +6,7 @@ import { Clock, Mail, MessageSquare, Minus, Plus } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button, LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "FAQ: with contact card",
@@ -66,11 +67,12 @@ export default function FaqContactSide() {
             </div>
             <div className="grid gap-2 p-4">
               <Button className="w-full"><MessageSquare /> Start a chat</Button>
-              <LinkButton href="#" variant="outline" className="w-full"><Mail /> support@keystone.dev</LinkButton>
+              <LinkButton href="#" onPress={() => { navigator.clipboard?.writeText("support@keystone.dev").catch(() => {}); toast.success("Email address copied", { description: "support@keystone.dev" }) }} variant="outline" className="w-full"><Mail /> support@keystone.dev</LinkButton>
             </div>
           </div>
         </aside>
       </div>
+      <Toaster />
     </section>
   )
 }

@@ -8,6 +8,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { Input } from "@/components/ui/text-field"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -41,7 +42,7 @@ function renderCited(text: string, onCite: (n: number) => void, hot: number | nu
     if (m) {
       const n = Number(m[1])
       return (
-        <button key={i} type="button" onMouseEnter={() => onCite(n)} onFocus={() => onCite(n)} onClick={() => onCite(n)} aria-label={`Source ${n}`} className={cn("mx-0.5 inline-flex size-[18px] -translate-y-0.5 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums transition-colors", hot === n ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-primary/15 hover:text-primary")}>
+        <button key={i} type="button" onMouseEnter={() => onCite(n)} onFocus={() => onCite(n)} onClick={() => { onCite(n); const s = SOURCES[n - 1]; if (s) toast(`Source ${n}: ${s.title}`, { description: s.domain }) }} aria-label={`Source ${n}`} className={cn("mx-0.5 inline-flex size-[18px] -translate-y-0.5 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums transition-colors", hot === n ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-primary/15 hover:text-primary")}>
           {n}
         </button>
       )
@@ -56,6 +57,10 @@ export default function AiSearchAnswers() {
   const [hot, setHot] = React.useState<number | null>(null)
   const [query, setQuery] = React.useState(QUERY)
   const [follow, setFollow] = React.useState("")
+  const [blank, setBlank] = React.useState(false)
+  const [tab, setTab] = React.useState<string>("answer")
+  const [helpful, setHelpful] = React.useState(false)
+  const followRef = React.useRef<HTMLFormElement>(null)
 
   React.useEffect(() => {
     if (shown >= ANSWER.length) return
@@ -63,19 +68,20 @@ export default function AiSearchAnswers() {
     return () => clearTimeout(t)
   }, [shown])
 
-  const ask = (q: string) => { if (!q.trim()) return; setQuery(q); setShown(0); setFollow("") }
+  const ask = (q: string) => { if (!q.trim()) return; setQuery(q); setShown(0); setFollow(""); setBlank(false); setTab("answer"); setHelpful(false) }
 
   return (
     <div className="min-h-[860px] bg-background">
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b bg-background/85 px-4 py-3 backdrop-blur sm:px-8">
         <span className="flex items-center gap-2 font-semibold tracking-tight"><span className="flex size-7 items-center justify-center rounded-full border-2 border-primary"><span className="size-2 rounded-full bg-primary" /></span><span className="hidden sm:inline">Lookout</span></span>
-        <div className="ml-auto flex gap-1"><Button variant="ghost" size="sm"><Share /> <span className="hidden sm:inline">Share</span></Button><Button variant="outline" size="sm"><Plus /> New</Button></div>
+        <div className="ml-auto flex gap-1"><Button variant="ghost" size="sm" onPress={() => { void navigator.clipboard?.writeText(`https://lookout.search/s/${query.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`).catch(() => {}); toast.success("Link copied", { description: "Anyone with the link can see this answer and its sources." }) }}><Share /> <span className="hidden sm:inline">Share</span></Button><Button variant="outline" size="sm" onPress={() => { setBlank(true); setQuery("Ask anything"); setFollow(""); setTimeout(() => followRef.current?.querySelector("input")?.focus(), 0) }}><Plus /> New</Button></div>
       </header>
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <main className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{query}</h1>
-          <Tabs className="mt-6" defaultSelectedKey="answer">
+          {blank ? <p className="mt-6 text-muted-foreground">Start a new search: type a question below and Lookout will read the web for you.</p> : null}
+          <Tabs className={cn("mt-6", blank && "hidden")} selectedKey={tab} onSelectionChange={(k) => setTab(String(k))}>
             <TabList aria-label="Result type">
               <Tab id="answer" icon={<Sparkles />}>Answer</Tab>
               <Tab id="sources" icon={<Layers />} count={SOURCES.length}>Sources</Tab>
@@ -109,9 +115,9 @@ export default function AiSearchAnswers() {
                 )}
                 {shown >= ANSWER.length ? (
                   <div className="mt-5 flex items-center gap-1 text-muted-foreground">
-                    <Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy /></Button>
+                    <Button variant="ghost" size="icon-sm" aria-label="Copy" onPress={() => { void navigator.clipboard?.writeText(ANSWER.join("\n\n").replace(/\*\*/g, "")).catch(() => {}); toast.success("Answer copied") }}><Copy /></Button>
                     <Button variant="ghost" size="icon-sm" aria-label="Rewrite" onPress={() => setShown(0)}><RefreshCw /></Button>
-                    <Button variant="ghost" size="icon-sm" aria-label="Helpful"><ThumbsUp /></Button>
+                    <Button variant="ghost" size="icon-sm" aria-label="Helpful" aria-pressed={helpful} className={cn(helpful && "text-primary")} onPress={() => { setHelpful((h) => !h); if (!helpful) toast("Thanks for the feedback") }}><ThumbsUp className={cn(helpful && "fill-current")} /></Button>
                   </div>
                 ) : null}
               </section>
@@ -139,8 +145,8 @@ export default function AiSearchAnswers() {
             </TabPanel>
           </Tabs>
 
-          <form onSubmit={(e) => { e.preventDefault(); ask(follow) }} className="sticky bottom-4 mt-10 flex items-center gap-2 rounded-full border bg-card p-1.5 pl-5 shadow-lg">
-            <Input aria-label="Ask a follow-up" placeholder="Ask a follow-up…" value={follow} onChange={(e) => setFollow(e.target.value)} className="h-9 border-0 bg-transparent px-0 shadow-none data-[focused]:ring-0" />
+          <form ref={followRef} onSubmit={(e) => { e.preventDefault(); ask(follow) }} className="sticky bottom-4 mt-10 flex items-center gap-2 rounded-full border bg-card p-1.5 pl-5 shadow-lg">
+            <Input aria-label="Ask a follow-up" placeholder={blank ? "Ask anything…" : "Ask a follow-up…"} value={follow} onChange={(e) => setFollow(e.target.value)} className="h-9 border-0 bg-transparent px-0 shadow-none data-[focused]:ring-0" />
             <Button type="submit" size="icon-sm" className="shrink-0 rounded-full" aria-label="Ask" isDisabled={!follow.trim()}><ArrowUp /></Button>
           </form>
         </main>
@@ -152,7 +158,7 @@ export default function AiSearchAnswers() {
               <span className="aspect-square rounded-xl bg-gradient-to-br from-zinc-100 to-zinc-500" />
               <span className="aspect-square rounded-xl bg-gradient-to-br from-orange-100 to-rose-400" />
             </div>
-            <Button variant="outline" className="w-full justify-between">Search images <ArrowRight /></Button>
+            <Button variant="outline" className="w-full justify-between" onPress={() => { setBlank(false); setTab("images") }}>Search images <ArrowRight /></Button>
             <div className="mt-4 rounded-xl border p-4 text-sm">
               <p className="font-medium">Quick facts</p>
               <dl className="mt-3 grid gap-2 text-xs">
@@ -162,6 +168,7 @@ export default function AiSearchAnswers() {
           </div>
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

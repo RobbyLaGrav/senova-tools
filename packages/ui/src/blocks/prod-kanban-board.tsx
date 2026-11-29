@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { SearchField } from "@/components/ui/search-field"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -94,7 +95,7 @@ export default function ProdKanbanBoard() {
           <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-from to-brand-to text-sm font-bold text-white">O</span>
           <div className="min-w-0 flex-1"><p className="text-xs text-muted-foreground">Orbit · Engineering</p><h1 className="text-lg font-semibold tracking-tight">Q4 Sprint 6</h1></div>
           <AvatarGroup people={["Lily Chen", "Kai Brennan", "Ana Lima", "Mo Farah", "Ines Duarte"].map((name) => ({ name }))} size="sm" max={4} className="hidden sm:flex" />
-          <Button variant="outline" size="sm"><Share2 /> Share</Button>
+          <Button variant="outline" size="sm" onPress={() => { void navigator.clipboard?.writeText("https://orbit.app/board/q4-sprint-6").catch(() => {}); toast.success("Board link copied", { description: "Teammates in Orbit · Engineering can open it." }) }}><Share2 /> Share</Button>
           <Button size="sm"><Plus /> New issue</Button>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -123,6 +124,7 @@ export default function ProdKanbanBoard() {
           </div>
         )}
       </div>
+      <Toaster />
     </div>
   )
 }

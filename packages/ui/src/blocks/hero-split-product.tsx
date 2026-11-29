@@ -2,12 +2,15 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, Check, CircleDashed, CircleDot, CircleCheck, Inbox, Layers, Search, Settings2, Zap } from "@/components/ui/icons"
+import { ArrowRight, Check, CircleDashed, CircleDot, CircleCheck, Inbox, Layers, Search, Settings2, Zap, Play } from "@/components/ui/icons"
 import { Button as AriaButton } from "react-aria-components"
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton, Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: split with product mockup",
@@ -72,7 +75,8 @@ function AppWindow() {
               {ISSUES.map((it) => (
                 <li key={it.id}>
                   <AriaButton
-                    onPress={() => setActive(it.id)}
+                    onPress={() => setActive((a) => (a === it.id ? "" : it.id))}
+                    aria-pressed={active === it.id}
                     className={cn("flex w-full items-center gap-3 border-b px-4 py-2.5 text-left text-xs outline-none transition-colors data-[hovered]:bg-accent/60 data-[focus-visible]:bg-accent", active === it.id && "bg-primary/[0.06] shadow-[inset_2px_0] shadow-primary")}
                   >
                     <span className="hidden w-14 shrink-0 font-mono text-[10.5px] text-muted-foreground sm:block">{it.id}</span>
@@ -92,6 +96,8 @@ function AppWindow() {
 }
 
 export default function HeroSplitProduct() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
+  const [video, setVideo] = React.useState(false)
   return (
     <section className="overflow-hidden bg-background px-4 py-20 sm:px-6 lg:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
@@ -105,13 +111,60 @@ export default function HeroSplitProduct() {
             ))}
           </ul>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <LinkButton href="#" size="lg">Get started for free<ArrowRight /></LinkButton>
-            <LinkButton href="#" size="lg" variant="ghost">Watch the 2-min tour</LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Get started for free", text: "Free for up to 10 people. We\'ll send a link to set up your workspace.", submit: "Create workspace", done: "Check your inbox" })} size="lg">Get started for free<ArrowRight /></LinkButton>
+            <LinkButton href="#" onPress={() => setVideo(true)} size="lg" variant="ghost">Watch the 2-min tour</LinkButton>
           </div>
           <p className="mt-5 text-xs text-muted-foreground">Free for teams up to 10. No card required.</p>
         </div>
         <AppWindow />
       </div>
+      <VideoDialog title="Fieldnote in 2 minutes" isOpen={video} onOpenChange={setVideo} />
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
+  )
+}
+
+/** Demo: the tour opens in a dialog. Swap the placeholder for <VideoPlayer src="..."> with your recording. */
+function VideoDialog({ title, isOpen, onOpenChange }: { title: string; isOpen: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <DialogContent size="lg" isOpen={isOpen} onOpenChange={onOpenChange}>
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
+      <div className="relative grid aspect-video place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white">
+        <span className="grid size-16 place-items-center rounded-full bg-white/20 backdrop-blur"><Play className="size-7" /></span>
+        <span className="absolute bottom-3 left-3 rounded-md bg-black/40 px-2 py-0.5 font-mono text-xs">Video placeholder</span>
+      </div>
+    </DialogContent>
   )
 }

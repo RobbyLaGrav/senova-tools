@@ -12,6 +12,9 @@ import { Select, SelectItem } from "@/components/ui/select"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
 import { MenuTrigger, MenuPopover, Menu, MenuItem } from "@/components/ui/menu"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { Form } from "@/components/ui/form"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -78,6 +81,8 @@ export default function CrmContactCardGrid() {
     .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : b.strength - a.strength))
 
   const act = (label: string) => { setFlash(label); window.setTimeout(() => setFlash(null), 1600) }
+  const [newGroup, setNewGroup] = React.useState<Group>("clients")
+  const update = (id: string, patch: Partial<Person>) => setPeople((all) => all.map((x) => (x.id === id ? { ...x, ...patch } : x)))
 
   return (
     <div className="min-h-[900px] bg-background text-foreground">
@@ -87,7 +92,49 @@ export default function CrmContactCardGrid() {
             <h1 className="text-2xl font-semibold tracking-tight">People</h1>
             <p className="mt-1 text-sm text-muted-foreground">Clients, referral partners and suppliers you work with.</p>
           </div>
-          <Button size="sm"><Plus /> Add person</Button>
+          <Dialog onOpenChange={(o) => { if (o) setNewGroup("clients") }}>
+            <Button size="sm"><Plus /> Add person</Button>
+            <DialogContent size="sm">
+              {({ close }) => (
+                <Form
+                  className="gap-4"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const f = new FormData(e.currentTarget)
+                    const name = String(f.get("name")).trim()
+                    const person: Person = { id: `p${Date.now()}`, name, role: String(f.get("role")).trim() || "Contact", company: String(f.get("company")).trim() || "—", city: String(f.get("city")).trim() || "Austin", group: newGroup, strength: 1, lastTouch: "Just now", tags: ["New"], accent: "from-chart-1/30" }
+                    setPeople((all) => [person, ...all])
+                    setGroup("all")
+                    setQuery("")
+                    act(`Added ${name}`)
+                    close()
+                  }}
+                >
+                  <DialogHeader>
+                    <DialogTitle>Add person</DialogTitle>
+                    <DialogDescription>Add a client, partner or supplier.</DialogDescription>
+                  </DialogHeader>
+                  <TextField name="name" label="Full name" placeholder="Priya Raman" isRequired autoFocus />
+                  <div className="grid grid-cols-2 gap-3">
+                    <TextField name="role" label="Role" placeholder="Office Manager" />
+                    <TextField name="company" label="Company" placeholder="Riverside Dental" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <TextField name="city" label="City" placeholder="Austin" />
+                    <Select label="Group" selectedKey={newGroup} onSelectionChange={(k) => setNewGroup(k as Group)}>
+                      <SelectItem id="clients">Client</SelectItem>
+                      <SelectItem id="partners">Partner</SelectItem>
+                      <SelectItem id="vendors">Vendor</SelectItem>
+                    </Select>
+                  </div>
+                  <DialogFooter>
+                    <Button variant="outline" onPress={close}>Cancel</Button>
+                    <Button type="submit">Add person</Button>
+                  </DialogFooter>
+                </Form>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center">
@@ -156,9 +203,9 @@ export default function CrmContactCardGrid() {
                   <Button variant="ghost" size="icon-sm" className="rounded-full bg-background/80 backdrop-blur" aria-label={`More for ${p.name}`}><MoreHorizontal /></Button>
                   <MenuPopover placement="bottom end">
                     <Menu>
-                      <MenuItem>Open record</MenuItem>
-                      <MenuItem>Add to segment</MenuItem>
-                      <MenuItem>Log activity</MenuItem>
+                      <MenuItem onAction={() => act(`Opening ${p.name}…`)}>Open record</MenuItem>
+                      <MenuItem onAction={() => { if (!p.tags.includes("Holiday promo")) update(p.id, { tags: [...p.tags, "Holiday promo"] }); act(`${p.name} added to Holiday promo`) }}>Add to segment</MenuItem>
+                      <MenuItem onAction={() => { update(p.id, { lastTouch: "Just now" }); act(`Activity logged for ${p.name}`) }}>Log activity</MenuItem>
                     </Menu>
                   </MenuPopover>
                 </MenuTrigger>

@@ -16,10 +16,10 @@ const review =
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div className="rounded-xl border bg-card p-5 shadow-xs">
-        <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="font-semibold">Renata Silva · Head of Support, Halcyon</span>
+    <div className="grid w-full max-w-3xl gap-6 @2xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="min-w-0 rounded-xl border bg-card p-5 shadow-xs">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+          <span className="min-w-0 font-semibold">Renata Silva · Head of Support, Halcyon</span>
           <span className="text-warning">★★★★★</span>
         </div>
         <Truncate lines={3}>{review}</Truncate>

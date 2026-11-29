@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn, formatCompact, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -41,6 +42,7 @@ const LIMIT = 3000
 
 export default function AiUsageBilling() {
   const [range, setRange] = React.useState("28")
+  const [limit, setLimit] = React.useState(LIMIT)
   const cost = (m: (typeof MODELS)[number]) => (m.inTok / 1e6) * m.input + (m.outTok / 1e6) * m.output
   const total = MODELS.reduce((n, m) => n + cost(m), 0)
   const tokens = MODELS.reduce((n, m) => n + m.inTok + m.outTok, 0)
@@ -98,9 +100,9 @@ export default function AiUsageBilling() {
           <div className="grid gap-4">
             <div className="rounded-xl border bg-card p-5 shadow-xs">
               <div className="flex items-center justify-between"><h2 className="font-semibold tracking-tight">Monthly spend limit</h2><Zap className="size-4 text-warning" /></div>
-              <Progress aria-label="Spend vs limit" value={(total / LIMIT) * 100} tone={total / LIMIT > 0.8 ? "warning" : "primary"} className="mt-4" />
-              <p className="mt-2 text-xs text-muted-foreground"><span className="font-medium text-foreground tabular-nums">{formatCurrency(Math.round(total))}</span> of {formatCurrency(LIMIT)} · alerts at 80%</p>
-              <Button variant="outline" size="sm" className="mt-4 w-full">Adjust limit</Button>
+              <Progress aria-label="Spend vs limit" value={(total / limit) * 100} tone={total / limit > 0.8 ? "warning" : "primary"} className="mt-4" />
+              <p className="mt-2 text-xs text-muted-foreground"><span className="font-medium text-foreground tabular-nums">{formatCurrency(Math.round(total))}</span> of {formatCurrency(limit)} · alerts at 80%</p>
+              <Button variant="outline" size="sm" className="mt-4 w-full" onPress={() => { const next = limit >= 6000 ? 3000 : limit + 1000; setLimit(next); toast.success(`Monthly limit set to ${formatCurrency(next)}`, { description: "We'll email you at 80% and pause usage at the limit." }) }}>Adjust limit</Button>
             </div>
             <div className="rounded-xl border bg-card p-5 shadow-xs">
               <div className="flex items-center gap-2 text-sm"><CreditCard className="size-4 text-muted-foreground" />Visa ending 4242</div>
@@ -111,6 +113,7 @@ export default function AiUsageBilling() {
           </div>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

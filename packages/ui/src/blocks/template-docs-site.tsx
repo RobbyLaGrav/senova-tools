@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -84,6 +85,7 @@ function NavLink({ page, active, onSelect }: { page: Page; active: boolean; onSe
         <span className="flex-1 truncate">{page.title}</span>
         {page.badge ? <span className="rounded border px-1 font-mono text-[9px] text-sidebar-foreground/60">{page.badge}</span> : null}
       </SidebarMenuButton>
+      <Toaster />
     </SidebarMenuItem>
   )
 }
@@ -122,7 +124,7 @@ export default function TemplateDocsSite() {
           <Search className="size-4" /><span className="hidden flex-1 text-left sm:block">Search documentation…</span><kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] sm:inline">⌘K</kbd>
         </AriaButton>
         <nav aria-label="Site" className="hidden items-center gap-4 text-sm text-muted-foreground lg:flex"><span>Guides</span><span>API</span><span>Changelog</span></nav>
-        <Button variant="ghost" size="icon-sm" aria-label="GitHub"><GitHubIcon /></Button>
+        <Button variant="ghost" size="icon-sm" aria-label="GitHub" onPress={() => toast("Opening prism-ui/prism on GitHub", { description: "12.4k stars · MIT licence" })}><GitHubIcon /></Button>
       </header>
       <div className="flex min-h-0 flex-1">
         <Sidebar collapsible="offcanvas" aria-label="Documentation" className="border-r-0">

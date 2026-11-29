@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, Check } from "@/components/ui/icons"
+import * as React from "react"
+import { ArrowRight, Check, CircleCheck } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: two plans",
@@ -28,6 +33,7 @@ const PRO = {
 }
 
 export default function PricingTwoPlans() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -50,7 +56,7 @@ export default function PricingTwoPlans() {
                 <li key={f} className="flex items-center gap-3"><Check className="size-4 text-muted-foreground" />{f}</li>
               ))}
             </ul>
-            <Button variant="outline" size="lg" className="mt-10 w-full">Download for free</Button>
+            <Button variant="outline" size="lg" className="mt-10 w-full" onPress={() => { toast.promise(new Promise((done) => setTimeout(done, 900)), { loading: "Preparing your download…", success: "Download started · Fieldnote for your platform", error: "Download failed" }) }}>Download for free</Button>
           </div>
 
           <div className="relative isolate flex flex-col overflow-hidden rounded-3xl bg-foreground p-8 text-background shadow-xl">
@@ -70,11 +76,43 @@ export default function PricingTwoPlans() {
                 </li>
               ))}
             </ul>
-            <Button size="lg" className="mt-10 w-full bg-background text-foreground shadow-none data-[hovered]:bg-background/90">Get Pro <ArrowRight /></Button>
+            <Button onPress={() => setCta({ title: "Get Fieldnote Pro", text: "Sync across every device, billed yearly. We\'ll email a secure checkout link.", submit: "Continue to checkout", done: "Checkout link sent" })} size="lg" className="mt-10 w-full bg-background text-foreground shadow-none data-[hovered]:bg-background/90">Get Pro <ArrowRight /></Button>
           </div>
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">30-day refund, no questions. Students get Pro free with a .edu address.</p>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

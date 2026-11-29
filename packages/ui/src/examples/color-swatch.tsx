@@ -19,12 +19,12 @@ const PALETTE = [
 
 export default function Example() {
   return (
-    <div className="flex flex-col items-center gap-8">
-      <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 max-w-full flex-col items-center gap-8">
+      <div className="flex min-w-0 flex-col gap-3">
         {PALETTE.map((p) => (
-          <div key={p.name} className="flex items-center gap-4">
-            <span className="w-14 text-sm font-medium">{p.name}</span>
-            <div className="flex gap-1.5">
+          <div key={p.name} className="flex flex-col gap-1.5 @md:flex-row @md:items-center @md:gap-4">
+            <span className="text-sm font-medium @md:w-14">{p.name}</span>
+            <div className="flex flex-wrap gap-1.5">
               {p.scale.map((c, i) => (
                 <div key={c} className="flex flex-col items-center gap-1">
                   <ColorSwatch color={c} size="lg" />
@@ -35,7 +35,7 @@ export default function Example() {
           </div>
         ))}
       </div>
-      <div className="flex items-end gap-4">
+      <div className="flex flex-wrap items-end justify-center gap-4">
         <ColorSwatch color="#6d5dfc" size="xs" shape="circle" />
         <ColorSwatch color="#6d5dfc" size="sm" shape="circle" />
         <ColorSwatch color="#6d5dfc" size="md" shape="circle" />

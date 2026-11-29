@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { Check, ShieldCheck } from "@/components/ui/icons"
+import * as React from "react"
+import { Check, ShieldCheck, CircleCheck } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: single plan card",
@@ -28,6 +32,7 @@ const STATS = [["Avg. paid faster", "11 days"], ["App Store", "4.9 ★"], ["Upda
 const BUYERS = [{ name: "Ana Ruiz" }, { name: "Tom Okafor" }, { name: "Lea Brandt" }, { name: "Kenji Sato" }, { name: "Priya Nair" }, { name: "Ola Berg" }]
 
 export default function PricingSingleCard() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-muted/40 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -62,7 +67,7 @@ export default function PricingSingleCard() {
                 <span className="text-6xl font-semibold tracking-tighter">$149</span>
                 <span className="text-sm font-medium text-muted-foreground">USD</span>
               </p>
-              <Button size="lg" className="mt-8 w-full">Get lifetime access</Button>
+              <Button size="lg" className="mt-8 w-full" onPress={() => setCta({ title: "Get lifetime access", text: "$149 once, every future update included. We\'ll email your licence key and a secure checkout link.", submit: "Continue to checkout", done: "Checkout link sent" })}>Get lifetime access</Button>
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-3.5" /> 60-day money-back guarantee</p>
               <div className="mt-8 flex flex-col items-center gap-2 border-t pt-6">
                 <AvatarGroup people={BUYERS} max={5} size="sm" />
@@ -72,6 +77,37 @@ export default function PricingSingleCard() {
           </div>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

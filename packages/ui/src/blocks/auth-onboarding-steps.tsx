@@ -14,6 +14,7 @@ import { FieldGroup, Label } from "@/components/ui/field"
 import { Input } from "@/components/ui/text-field"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -75,7 +76,9 @@ export default function AuthOnboardingSteps() {
                 {step === 0 ? (
                   <div className="grid gap-6">
                     <div><h1 className="text-xl font-semibold tracking-tight">Tell us about yourself</h1><p className="mt-1 text-sm text-muted-foreground">This is how teammates will see you.</p></div>
-                    <AvatarUpload name={name || "You"} size="lg" />
+                    <div className="contents" onClickCapture={(e) => { const b = (e.target as HTMLElement).closest("button"); if (b && !/remove/i.test(b.textContent ?? "")) toast("Choose a photo", { description: "JPG, PNG or GIF, square works best." }) }}>
+                      <AvatarUpload name={name || "You"} size="lg" onChange={(f) => { if (f) toast.success("Photo updated", { description: "Teammates will see it next to your name." }) }} />
+                    </div>
                     <div className="grid gap-5 sm:grid-cols-2">
                       <TextField label="Full name" value={name} onChange={setName} isRequired />
                       <TextField label="Job title" placeholder="Senior Designer" />
@@ -134,6 +137,7 @@ export default function AuthOnboardingSteps() {
           )}
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

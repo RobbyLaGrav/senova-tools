@@ -9,6 +9,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Menu, MenuItem, MenuPopover, MenuTrigger, MenuSection } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -69,6 +70,12 @@ export default function ProdTaskList() {
     : (Object.keys(PRIORITY) as Priority[]).map((p) => ({ key: p, label: PRIORITY[p].label, icon: PRIORITY[p].icon, cls: PRIORITY[p].cls, items: issues.filter((i) => i.priority === p) }))
   const flat = groups.flatMap((g) => (collapsed.has(g.key) ? [] : g.items))
   const cycle = (id: string) => setIssues((all) => all.map((i) => (i.id === id ? { ...i, status: ORDER[(ORDER.indexOf(i.status) + 1) % 4]! } : i)))
+  const newIssue = () => {
+    const n = 483 + issues.length - ISSUES.length
+    setIssues((all) => [{ id: `LUM-${n}`, title: "Untitled issue", status: "todo", priority: "none", labels: [], project: "Dashboards" }, ...all])
+    setCollapsed((c) => { const next = new Set(c); next.delete("todo"); next.delete("none"); return next })
+    toast.success(`LUM-${n} created`, { description: "Added to Todo in Dashboards." })
+  }
   const toggleSel = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -77,6 +84,7 @@ export default function ProdTaskList() {
     else if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); setFocus((f) => Math.max(0, f - 1)) }
     else if (e.key === "x" && cur) toggleSel(cur.id)
     else if (e.key === "s" && cur) cycle(cur.id)
+    else if (e.key === "c") { e.preventDefault(); newIssue() }
   }
 
   return (
@@ -106,7 +114,7 @@ export default function ProdTaskList() {
                 </Menu>
               </MenuPopover>
             </MenuTrigger>
-            <Button size="sm"><Plus /> <span className="hidden sm:inline">New issue</span><Kbd size="sm" variant="inverted" className="ml-1 hidden sm:inline-flex">C</Kbd></Button>
+            <Button size="sm" onPress={newIssue}><Plus /> <span className="hidden sm:inline">New issue</span><Kbd size="sm" variant="inverted" className="ml-1 hidden sm:inline-flex">C</Kbd></Button>
           </div>
         </header>
         {selected.size ? (
@@ -134,7 +142,7 @@ export default function ProdTaskList() {
                     <P.icon className={cn("size-4 shrink-0", P.cls)} aria-label={P.label} />
                     <span className="hidden w-16 shrink-0 font-mono text-xs text-muted-foreground sm:block">{i.id}</span>
                     <button type="button" onClick={() => cycle(i.id)} aria-label={`Status: ${S.label}. Change`} className="shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"><S.icon className={cn("size-4", S.cls)} /></button>
-                    <span className={cn("min-w-0 flex-1 truncate", i.status === "done" && "text-muted-foreground")}>{i.title}</span>
+                    <span className={cn("min-w-0 flex-1 break-words", i.status === "done" && "text-muted-foreground")}>{i.title}</span>
                     <span className="hidden items-center gap-1 lg:flex">{i.labels.map((l) => <span key={l} className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs text-muted-foreground"><span className={cn("size-1.5 rounded-full", LABEL_DOT[l])} />{l}</span>)}</span>
                     <span className="hidden w-24 truncate text-xs text-muted-foreground xl:block">{i.project}</span>
                     {i.due ? <span className={cn("hidden w-12 text-right text-xs sm:block", i.due === "Today" ? "font-medium text-destructive" : "text-muted-foreground")}>{i.due}</span> : <span className="hidden w-12 sm:block" />}
@@ -147,6 +155,7 @@ export default function ProdTaskList() {
           ))}
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import { Check, Plus, SearchX, Sparkles } from "@/components/ui/icons"
 import { SearchField } from "@/components/ui/search-field"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -54,6 +55,7 @@ function Mark({ app, className }: { app: App; className?: string }) {
 export default function ContentIntegrationsDirectory() {
   const [cat, setCat] = React.useState<(typeof CATS)[number]>("All")
   const [q, setQ] = React.useState("")
+  const [refresh, setRefresh] = React.useState(0)
   const [connected, setConnected] = React.useState<Set<string>>(new Set(["Chatter", "Gitforge"]))
 
   const query = q.trim().toLowerCase()
@@ -81,7 +83,7 @@ export default function ContentIntegrationsDirectory() {
               return (
                 <AriaButton
                   key={c}
-                  onPress={() => setCat(c)}
+                  onPress={() => { setCat(c); setRefresh((n) => n + 1) }}
                   aria-pressed={cat === c}
                   className={cn("flex h-9 shrink-0 items-center justify-between gap-3 rounded-lg px-3 text-sm outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", cat === c ? "bg-accent font-medium text-foreground" : "text-muted-foreground data-[hovered]:bg-accent/60 data-[hovered]:text-foreground")}
                 >
@@ -102,7 +104,7 @@ export default function ContentIntegrationsDirectory() {
                 <Button variant="outline" size="sm" className="mt-5">Request an integration</Button>
               </div>
             ) : (
-              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <ul key={refresh} className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-3", refresh > 0 && "animate-fade-in")}>
                 {apps.map((a) => {
                   const on = connected.has(a.name)
                   return (
@@ -131,6 +133,7 @@ export default function ContentIntegrationsDirectory() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

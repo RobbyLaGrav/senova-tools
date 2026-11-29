@@ -6,6 +6,7 @@ import { ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Logo cloud: logos that switch a quote",
@@ -46,7 +47,7 @@ export default function LogosWithQuote() {
           className="mt-14 grid grid-cols-2 gap-2 border-t pt-8 sm:grid-cols-4"
         >
           {CUSTOMERS.map((x) => (
-            <ToggleButton key={x.id} id={x.id} className={cn("relative flex h-14 items-center justify-center rounded-xl text-xl text-muted-foreground/60 outline-none transition-colors", "data-[hovered]:text-muted-foreground data-[selected]:text-foreground data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring", x.style)}>
+            <ToggleButton key={x.id} id={x.id} onPress={() => { if (sel.has(x.id)) toast(`Would open the ${x.logo} case study`) }} className={cn("relative flex h-14 items-center justify-center rounded-xl text-xl text-muted-foreground/60 outline-none transition-colors", "data-[hovered]:text-muted-foreground data-[selected]:text-foreground data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring", x.style)}>
               {({ isSelected }) => (
                 <>
                   {x.logo}
@@ -57,6 +58,7 @@ export default function LogosWithQuote() {
           ))}
         </ToggleButtonGroup>
       </div>
+      <Toaster />
     </section>
   )
 }

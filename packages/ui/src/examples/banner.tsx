@@ -3,6 +3,7 @@
 import { AlertTriangle, Gift, Sparkles } from "@/components/ui/icons"
 import { Banner } from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -17,7 +18,7 @@ export default function Example() {
   return (
     <div className="flex w-[860px] max-w-full flex-col gap-4">
       <div className="overflow-hidden rounded-xl border shadow-xs">
-        <Banner variant="brand" eyebrow="New" icon={<Sparkles />} link={{ href: "#", label: "See what's new" }} dismissible>
+        <Banner variant="brand" eyebrow="New" icon={<Sparkles />} link={{ href: "#", label: "See what's new", onPress: () => toast.info("Opening the changelog", { description: "AI follow-ups shipped Nov 24." }) }} dismissible>
           Lumen AI now drafts follow-ups from your call notes.
         </Banner>
         <div className="flex h-20 items-center gap-3 bg-background px-5">
@@ -28,20 +29,21 @@ export default function Example() {
         </div>
       </div>
       <div className="overflow-hidden rounded-xl border">
-        <Banner link={{ href: "#", label: "Choose a plan" }} dismissible>
+        <Banner link={{ href: "#", label: "Choose a plan", onPress: () => toast.info("Opening plans and pricing", { description: "Pick a plan before your Growth trial ends in 9 days." }) }} dismissible>
           <span className="font-medium">9 days left</span> <span className="text-muted-foreground">in your Growth trial.</span>
         </Banner>
       </div>
       <div className="overflow-hidden rounded-xl border">
-        <Banner variant="warning" icon={<AlertTriangle />} link={{ href: "#", label: "Status page" }}>
+        <Banner variant="warning" icon={<AlertTriangle />} link={{ href: "#", label: "Status page", onPress: () => toast.info("Opening status.lumen.io", { description: "Webhooks: degraded performance, investigating." }) }}>
           Webhook deliveries are delayed by up to 4 minutes. We're on it.
         </Banner>
       </div>
       <div className="overflow-hidden rounded-xl">
-        <Banner variant="inverted" icon={<Gift />} action={<Button size="xs" variant="secondary">Claim 20% off</Button>} dismissible>
+        <Banner variant="inverted" icon={<Gift />} action={<Button size="xs" variant="secondary" onPress={() => toast.success("20% off applied", { description: "Your discount is saved for annual checkout through Monday." })}>Claim 20% off</Button>} dismissible>
           Black Friday: annual plans are 20% off through Monday.
         </Banner>
       </div>
+      <Toaster />
     </div>
   )
 }

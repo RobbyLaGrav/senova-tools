@@ -12,6 +12,9 @@ import { Select, SelectItem } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { cn, formatCurrency } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -76,19 +79,58 @@ export default function CrmReports() {
   const grand = totals.reduce((s, t) => s + t.value, 0)
   const series = keys.map((k) => ({ key: k, label: k }))
   const valueFormat = metric === "revenue" ? "currency" : "number"
+  const [name, setName] = React.useState<string | null>(null)
+  const [draftName, setDraftName] = React.useState("")
+  const title = `${m.label} by ${GROUPS[group].label.toLowerCase()}`
+  const slug = (name ?? title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
+  const exportCsv = () => {
+    const rows = [[GROUPS[group].label, ...MONTHS, "Total"], ...totals.map((t) => [t.name, ...data.map((r) => r[t.name] as number), t.value])]
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }))
+    a.download = `${slug}.csv`
+    a.click()
+    URL.revokeObjectURL(a.href)
+    toast.success(`Downloaded ${slug}.csv`, { description: `${totals.length} rows × ${MONTHS.length} months` })
+  }
 
   return (
     <div className="min-h-[880px] bg-background text-foreground">
       <div className="border-b px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Reports / Untitled report</p>
+            <p className="text-xs text-muted-foreground">Reports / {name ?? "Untitled report"}</p>
             <h1 className="truncate text-xl font-semibold tracking-tight">{m.label} by {GROUPS[group].label.toLowerCase()}</h1>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm"><Share2 /> Share</Button>
-            <Button variant="outline" size="sm"><Download /> CSV</Button>
-            <Button size="sm"><Save /> Save report</Button>
+            <Button variant="ghost" size="sm" onPress={() => { navigator.clipboard?.writeText(`https://app.brightside.clean/reports/${slug}`).catch(() => {}); toast.success("Share link copied", { description: "Anyone on your team with the link can view this report." }) }}><Share2 /> Share</Button>
+            <Button variant="outline" size="sm" onPress={exportCsv}><Download /> CSV</Button>
+            <Dialog onOpenChange={(o) => { if (o) setDraftName(name ?? title) }}>
+              <Button size="sm"><Save /> Save report</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!draftName.trim()) return
+                      setName(draftName.trim())
+                      toast.success(`Saved “${draftName.trim()}”`, { description: "Find it under Reports → Saved." })
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>Save report</DialogTitle>
+                      <DialogDescription>Keeps the metric, grouping and chart type.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="Report name" value={draftName} onChange={setDraftName} isRequired autoFocus />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!draftName.trim()}>Save</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </div>
@@ -169,6 +211,7 @@ export default function CrmReports() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

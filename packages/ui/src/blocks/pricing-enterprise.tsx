@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, Building2, Check, Globe, Lock, Headset } from "@/components/ui/icons"
+import * as React from "react"
+import { ArrowRight, Building2, Check, Globe, Lock, Headset, CircleCheck } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: tiers with enterprise band",
@@ -39,6 +43,7 @@ const ENTERPRISE_POINTS = [
 const LOGOS = ["Northwind", "Kestrel", "Brightline", "Monoceros", "Parallax"]
 
 export default function PricingEnterprise() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -61,7 +66,7 @@ export default function PricingEnterprise() {
               <ul className="mt-8 flex-1 space-y-3 text-sm">
                 {t.features.map((f) => <li key={f} className="flex items-center gap-3"><Check className="size-4 text-primary" />{f}</li>)}
               </ul>
-              <Button variant={t.name === "Business" ? "default" : "outline"} size="lg" className="mt-10 w-full sm:w-fit">Start free trial</Button>
+              <Button variant={t.name === "Business" ? "default" : "outline"} size="lg" className="mt-10 w-full sm:w-fit" onPress={() => setCta({ title: `Start your ${t.name} trial`, text: "14 days free with every feature in the plan. No credit card needed.", submit: "Start free trial", done: "Your trial has started" })}>Start free trial</Button>
             </div>
           ))}
         </div>
@@ -79,7 +84,7 @@ export default function PricingEnterprise() {
                 ))}
               </ul>
             </div>
-            <Button size="lg" className="w-full bg-background text-foreground data-[hovered]:bg-background/90 sm:w-fit">Contact sales <ArrowRight /></Button>
+            <Button size="lg" className="w-full bg-background text-foreground data-[hovered]:bg-background/90 sm:w-fit" onPress={() => setCta({ title: "Contact sales", text: "Tell us about your team and a specialist will reply within one business day.", submit: "Contact sales", done: "Thanks, we\'ll be in touch" })}>Contact sales <ArrowRight /></Button>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-background/15 pt-6 text-sm font-semibold tracking-tight opacity-60">
             <span className="text-xs font-normal">Trusted by</span>
@@ -87,6 +92,37 @@ export default function PricingEnterprise() {
           </div>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

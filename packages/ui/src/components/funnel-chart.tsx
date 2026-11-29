@@ -73,7 +73,7 @@ export function FunnelChart({ data, height = 280, color = "var(--color-chart-1)"
             {data.map((d, i) => (
               <div key={d.name} aria-hidden className="pointer-events-none absolute top-0 flex flex-col gap-0.5" style={{ left: band(i), width: band.bandwidth }}>
                 <span className={cn("truncate text-xs transition-colors", active === i ? "text-foreground" : "text-muted-foreground")}>{d.name}</span>
-                <span className="flex items-baseline gap-1.5">
+                <span className="flex flex-wrap items-baseline gap-x-1.5">
                   <span className="text-lg font-semibold leading-tight tracking-tight tabular-nums text-foreground">{formatValue(d.value, valueFormat)}</span>
                   {i > 0 ? <span className="text-xs tabular-nums text-muted-foreground">{formatValue(pctOfFirst(d.value), "percent")}</span> : null}
                 </span>

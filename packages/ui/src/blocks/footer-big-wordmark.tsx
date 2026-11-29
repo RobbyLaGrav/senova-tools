@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
+import * as React from "react"
 import { ArrowUpRight } from "@/components/ui/icons"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Footer: giant wordmark",
@@ -26,7 +28,7 @@ export default function FooterBigWordmark() {
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <p className="text-sm text-muted-foreground">Have a project in mind?</p>
-            <a href="#" className="group mt-3 inline-flex items-center gap-3 text-3xl font-medium tracking-tight sm:text-4xl">
+            <a href="#" onClick={(e) => { e.preventDefault(); navigator.clipboard?.writeText("hello@halcyon.studio").catch(() => {}); toast.success("Email address copied", { description: "hello@halcyon.studio" }) }} className="group mt-3 inline-flex items-center gap-3 text-3xl font-medium tracking-tight sm:text-4xl">
               hello@halcyon.studio
               <ArrowUpRight className="size-7 transition-transform duration-300 ease-out-expo group-hover:-translate-y-1 group-hover:translate-x-1" />
             </a>
@@ -38,7 +40,7 @@ export default function FooterBigWordmark() {
               <ul className="mt-4 space-y-2 text-lg tracking-tight">
                 {g.links.map((l) => (
                   <li key={l}>
-                    <a href="#" className="group inline-flex items-center gap-1.5 transition-colors hover:text-primary">
+                    <a href="#" onClick={go(g.external ? `Halcyon on ${l}` : path(l))} className="group inline-flex items-center gap-1.5 transition-colors hover:text-primary">
                       {l}{g.external ? <ArrowUpRight className="size-4 opacity-40 transition-opacity group-hover:opacity-100" /> : null}
                     </a>
                   </li>
@@ -57,6 +59,16 @@ export default function FooterBigWordmark() {
           {WORDMARK}
         </p>
       </div>
+      <Toaster />
     </footer>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

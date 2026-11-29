@@ -4,6 +4,7 @@ import { HStack, Spacer, Stack, VStack } from "@/components/ui/stack"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -40,9 +41,9 @@ export default function Example() {
         </HStack>
         <div className="text-xs font-medium text-muted-foreground">HStack wrap justify=end</div>
         <HStack gap={2} wrap justify="end">
-          <Button variant="ghost" size="sm">Cancel</Button>
-          <Button variant="outline" size="sm">Save draft</Button>
-          <Button size="sm">Publish</Button>
+          <Button variant="ghost" size="sm" onPress={() => toast("Changes discarded", { description: "Your post is back to the last saved draft." })}>Cancel</Button>
+          <Button variant="outline" size="sm" onPress={() => toast.success("Draft saved", { description: "Saved just now. Only you can see it." })}>Save draft</Button>
+          <Button size="sm" onPress={() => toast.success("Published", { description: "Your post is live for the whole workspace." })}>Publish</Button>
         </HStack>
       </VStack>
       <Stack direction="responsive" gap={3} align="stretch" className="rounded-xl border bg-card p-5 md:col-span-2">
@@ -50,6 +51,7 @@ export default function Example() {
         <Box className="flex-1">column on mobile</Box>
         <Box className="flex-1">row from sm</Box>
       </Stack>
+      <Toaster />
     </div>
   )
 }

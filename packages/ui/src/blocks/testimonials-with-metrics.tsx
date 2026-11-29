@@ -6,6 +6,7 @@ import { ArrowUpRight } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Testimonials: quote with result metrics",
@@ -85,7 +86,7 @@ export default function TestimonialsWithMetrics() {
                       <p className="text-sm text-muted-foreground">{s.role}</p>
                     </div>
                   </div>
-                  <LinkButton href="#" variant="link">Full story <ArrowUpRight /></LinkButton>
+                  <LinkButton href="#" onPress={() => toast(`Would open the ${s.company} story`)} variant="link">Full story <ArrowUpRight /></LinkButton>
                 </figcaption>
               </figure>
               <dl className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3 lg:grid-cols-1">
@@ -103,6 +104,7 @@ export default function TestimonialsWithMetrics() {
           ))}
         </Tabs>
       </div>
+      <Toaster />
     </section>
   )
 }

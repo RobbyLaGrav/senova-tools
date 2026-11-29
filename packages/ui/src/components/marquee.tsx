@@ -41,7 +41,7 @@ export function Marquee({
   return (
     <div
       data-slot="marquee"
-      className={cn("group flex overflow-hidden motion-reduce:overflow-auto", vertical ? "flex-col" : "flex-row", className)}
+      className={cn("group flex [contain:paint] motion-reduce:overflow-auto", vertical ? "flex-col" : "flex-row", className)}
       style={{ "--marquee-duration": `${duration}s`, "--marquee-gap": gap, ...(fade ? { maskImage: mask, WebkitMaskImage: mask } : {}), ...style } as React.CSSProperties}
       {...props}
     >

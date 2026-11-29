@@ -4,7 +4,8 @@
 import * as React from "react"
 import { ArrowRight, Building2, CalendarPlus, SquareCheck as CheckSquare, Clock, Command, FileText, Mail, Plus, Search, Sparkles, Star, User, Workflow } from "@/components/ui/icons"
 import { Autocomplete, Button as AriaButton, Menu, MenuItem, MenuSection, Header, SearchField, Input, Dialog as AriaDialog, Modal, ModalOverlay, useFilter, type Key } from "react-aria-components"
-import { overlayStyles } from "@/components/ui/dialog"
+import { overlayStyles, Dialog as DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { itemStyles } from "@/components/ui/list-box"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -118,6 +119,8 @@ function Palette({ isOpen, onOpenChange, onRun }: { isOpen: boolean; onOpenChang
 export default function CrmCommandCenter() {
   const [open, setOpen] = React.useState(false)
   const [log, setLog] = React.useState<string | null>(null)
+  const [starred, setStarred] = React.useState(STARRED)
+  const [viewName, setViewName] = React.useState("")
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -193,7 +196,7 @@ export default function CrmCommandCenter() {
           <section className="rounded-2xl border bg-card p-5">
             <h2 className="flex items-center gap-2 text-sm font-semibold"><Star className="size-4 fill-warning text-warning" /> Starred views</h2>
             <ul className="mt-3 flex flex-col gap-3">
-              {STARRED.map((s) => (
+              {starred.map((s) => (
                 <li key={s.label} className="flex items-center gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm">{s.label}</div>
@@ -204,7 +207,34 @@ export default function CrmCommandCenter() {
                 </li>
               ))}
             </ul>
-            <Button variant="ghost" size="sm" className="mt-3 w-full"><Plus /> New view</Button>
+            <DialogTrigger onOpenChange={(o) => { if (o) setViewName("") }}>
+              <Button variant="ghost" size="sm" className="mt-3 w-full"><Plus /> New view</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const label = viewName.trim()
+                      if (!label) return
+                      setStarred((v) => [...v, { ...STARRED[0]!, label, count: 0, trend: [0, 0, 0, 0, 0, 0, 0] }])
+                      setLog(`Created view “${label}”`)
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>New view</DialogTitle>
+                      <DialogDescription>Save a filtered list and star it here.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="View name" value={viewName} onChange={setViewName} placeholder="Deals closing this month" autoFocus isRequired />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!viewName.trim()}>Create view</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </DialogTrigger>
           </section>
         </div>
 

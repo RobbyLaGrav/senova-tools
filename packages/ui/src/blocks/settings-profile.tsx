@@ -10,6 +10,7 @@ import { InputGroup, InputAddon } from "@/components/ui/input-group"
 import { AvatarUpload } from "@/components/ui/avatar-upload"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import type { Meta } from "@/lib/meta"
@@ -70,7 +71,7 @@ export default function SettingsProfile() {
           }}
         >
           <FormSection title="Photo" description="Shown on your profile, comments and mentions.">
-            <AvatarUpload name={v.name} size="lg" shape="square" />
+            <AvatarUpload name={v.name} size="lg" shape="square" onChange={(f) => toast.success(f ? "Profile photo updated" : "Profile photo removed")} />
           </FormSection>
           <FormSection title="Basics" description="Your name and handle are visible to everyone in your workspaces.">
             <FormGrid>
@@ -102,7 +103,7 @@ export default function SettingsProfile() {
             </div>
           </FormSection>
 
-          <div className={`fixed inset-x-0 bottom-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-xl transition-[translate,opacity] duration-300 ease-out-expo ${dirty || saved ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
+          <div className={`fixed inset-x-0 bottom-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-xl transition-[translate,opacity,visibility] duration-300 ease-out-expo ${dirty || saved ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-6 opacity-0"}`}>
             <div className="flex items-center justify-between gap-3 rounded-2xl border bg-popover/95 p-2 pl-4 shadow-xl backdrop-blur">
               <span className="flex items-center gap-2 text-sm">
                 {saved ? <><Check className="size-4 text-success" /> Profile saved</> : <><Globe className="size-4 text-muted-foreground" /> Unsaved changes</>}
@@ -117,6 +118,7 @@ export default function SettingsProfile() {
           </div>
         </Form>
       </div>
+      <Toaster />
     </div>
   )
 }

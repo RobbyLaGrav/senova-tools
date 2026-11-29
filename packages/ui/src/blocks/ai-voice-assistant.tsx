@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { ToggleButton } from "@/components/ui/toggle-button"
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -34,6 +35,7 @@ export default function AiVoiceAssistant() {
   const [muted, setMuted] = React.useState(false)
   const [captions, setCaptions] = React.useState(true)
   const [voice, setVoice] = React.useState("ember")
+  const [opts, setOpts] = React.useState<string[]>(["noise", "interrupt"])
   const [ended, setEnded] = React.useState(false)
   const [secs, setSecs] = React.useState(47)
 
@@ -116,8 +118,20 @@ export default function AiVoiceAssistant() {
         ) : (
           <Button size="icon-lg" aria-label="End call" variant="destructive" className="size-14 rounded-full [&_svg]:size-6" onPress={() => setEnded(true)}><PhoneOff /></Button>
         )}
-        <Button size="icon-lg" aria-label="Settings" variant="ghost" className="size-12 rounded-full bg-white/10 text-white data-[hovered]:bg-white/20 data-[hovered]:text-white [&_svg]:size-5"><Settings /></Button>
+        <MenuTrigger>
+          <Button size="icon-lg" aria-label="Settings" variant="ghost" className="size-12 rounded-full bg-white/10 text-white data-[hovered]:bg-white/20 data-[hovered]:text-white [&_svg]:size-5"><Settings /></Button>
+          <MenuPopover placement="top">
+            <Menu aria-label="Call settings" selectionMode="multiple" selectedKeys={opts} onSelectionChange={(k) => { const next = k === "all" ? ["noise", "interrupt", "save"] : [...k].map(String); setOpts(next); toast("Call settings updated") }}>
+              <MenuSection title="Call settings">
+                <MenuItem id="noise" description="Filter out background sound">Noise suppression</MenuItem>
+                <MenuItem id="interrupt" description="Talk over Echo to cut in">Voice interruptions</MenuItem>
+                <MenuItem id="save" description="Keep a transcript in chat history">Save transcript</MenuItem>
+              </MenuSection>
+            </Menu>
+          </MenuPopover>
+        </MenuTrigger>
       </div>
+      <Toaster />
     </div>
   )
 }

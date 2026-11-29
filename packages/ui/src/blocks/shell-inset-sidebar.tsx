@@ -20,6 +20,11 @@ import {
 } from "@/components/ui/sidebar"
 import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import { SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter } from "@/components/ui/sheet"
+import { SearchField } from "@/components/ui/search-field"
+import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
@@ -66,25 +71,76 @@ const STAGE_VARIANT: Record<Stage, "secondary" | "info" | "warning" | "success">
 
 const money = (n: number) => new Intl.NumberFormat("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n)
 
+/** A quick-find dialog: type to filter, Enter or click opens a result. */
+function SearchDialog({ trigger, items, placeholder, onPick }: { trigger: React.ReactElement; items: { id: string; label: string; hint?: string }[]; placeholder: string; onPick: (id: string) => void }) {
+  const [q, setQ] = React.useState("")
+  const results = items.filter((i) => `${i.label} ${i.hint ?? ""}`.toLowerCase().includes(q.toLowerCase())).slice(0, 8)
+  return (
+    <Dialog onOpenChange={(o) => o && setQ("")}>
+      {trigger}
+      <DialogContent size="md" aria-label={placeholder} hideClose className="mt-[10vh] self-start">
+        {({ close }) => (
+          <>
+            <SearchField aria-label={placeholder} placeholder={placeholder} value={q} onChange={setQ} autoFocus onSubmit={() => { if (results[0]) { onPick(results[0].id); close() } }} />
+            <ul className="-mx-2 max-h-72 overflow-y-auto">
+              {results.map((r) => (
+                <li key={r.id}>
+                  <AriaButton onPress={() => { onPick(r.id); close() }} className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-sm outline-none data-[hovered]:bg-accent data-[focus-visible]:bg-accent">
+                    <span className="truncate">{r.label}</span>
+                    {r.hint ? <span className="shrink-0 text-xs text-muted-foreground">{r.hint}</span> : null}
+                  </AriaButton>
+                </li>
+              ))}
+              {!results.length ? <li className="px-2 py-6 text-center text-sm text-muted-foreground">No results for “{q}”</li> : null}
+            </ul>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export default function ShellInsetSidebar() {
   const [tab, setTab] = React.useState<string>("all")
-  const rows = tab === "all" ? ACCOUNTS : ACCOUNTS.filter((a) => (tab === "customers" ? a.stage === "Customer" : a.stage !== "Customer"))
+  const [accounts, setAccounts] = React.useState(ACCOUNTS)
+  const [nav, setNav] = React.useState("All accounts")
+  const [refresh, setRefresh] = React.useState(0)
+  const [workspace, setWorkspace] = React.useState("Lumen")
+  const [owner, setOwner] = React.useState("any")
+  const [openAccount, setOpenAccount] = React.useState<string | null>(null)
+  const [draft, setDraft] = React.useState({ name: "", domain: "", arr: "" })
+  // Company views filter the table; other items highlight. Clicking the current item reloads it.
+  const go = (id: string) => (id === nav ? setRefresh((n) => n + 1) : setNav(id))
+  const view = nav === "Enterprise" ? accounts.filter((a) => a.arr >= 80000) : nav === "Renewals in Q1" ? accounts.filter((a) => a.stage === "Customer") : accounts
+  const rows = view
+    .filter((a) => (tab === "all" ? true : tab === "customers" ? a.stage === "Customer" : a.stage !== "Customer"))
+    .filter((a) => owner === "any" || a.owner === owner)
+  const account = accounts.find((a) => a.name === openAccount)
 
   const sidebar = (
     <>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" tooltip="Lumen CRM">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-background">
-                <Sparkles className="size-4" />
-              </span>
-              <span className="grid min-w-0 flex-1 leading-tight">
-                <span className="truncate font-semibold text-sidebar-foreground">Lumen</span>
-                <span className="truncate text-xs text-sidebar-foreground/60">Sales workspace</span>
-              </span>
-              <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
-            </SidebarMenuButton>
+            <MenuTrigger>
+              <SidebarMenuButton size="lg" tooltip={`${workspace} CRM`}>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-background">
+                  <Sparkles className="size-4" />
+                </span>
+                <span className="grid min-w-0 flex-1 leading-tight">
+                  <span className="truncate font-semibold text-sidebar-foreground">{workspace}</span>
+                  <span className="truncate text-xs text-sidebar-foreground/60">Sales workspace</span>
+                </span>
+                <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
+              </SidebarMenuButton>
+              <MenuPopover placement="bottom start" className="w-56">
+                <Menu aria-label="Switch workspace" selectionMode="single" selectedKeys={[workspace]} onAction={(k) => { setWorkspace(String(k)); toast(`Switched to ${k}`) }}>
+                  <MenuItem id="Lumen">Lumen</MenuItem>
+                  <MenuItem id="Lumen EU">Lumen EU</MenuItem>
+                  <MenuItem id="Partners">Partners</MenuItem>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
@@ -92,43 +148,43 @@ export default function ShellInsetSidebar() {
         <SidebarGroup>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<Inbox />} badge={12}>Inbox</SidebarMenuButton>
+              <SidebarMenuButton icon={<Inbox />} badge={12} isActive={nav === "Inbox"} onPress={() => go("Inbox")}>Inbox</SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<Calendar />}>Meetings</SidebarMenuButton>
+              <SidebarMenuButton icon={<Calendar />} isActive={nav === "Meetings"} onPress={() => go("Meetings")}>Meetings</SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<Mail />}>Sequences</SidebarMenuButton>
+              <SidebarMenuButton icon={<Mail />} isActive={nav === "Sequences"} onPress={() => go("Sequences")}>Sequences</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
         <SidebarGroup>
           <SidebarGroupLabel>Records</SidebarGroupLabel>
           <SidebarMenu>
-            <SidebarMenuSub label="Companies" icon={<Building2 />} isActive defaultExpanded>
+            <SidebarMenuSub label="Companies" icon={<Building2 />} isActive={["All accounts", "Enterprise", "Renewals in Q1"].includes(nav)} defaultExpanded>
               <SidebarMenuSubItem>
-                <SidebarMenuSubButton isActive>All accounts</SidebarMenuSubButton>
+                <SidebarMenuSubButton isActive={nav === "All accounts"} onPress={() => go("All accounts")}>All accounts</SidebarMenuSubButton>
               </SidebarMenuSubItem>
               <SidebarMenuSubItem>
-                <SidebarMenuSubButton>Enterprise</SidebarMenuSubButton>
+                <SidebarMenuSubButton isActive={nav === "Enterprise"} onPress={() => go("Enterprise")}>Enterprise</SidebarMenuSubButton>
               </SidebarMenuSubItem>
               <SidebarMenuSubItem>
-                <SidebarMenuSubButton>Renewals in Q1</SidebarMenuSubButton>
+                <SidebarMenuSubButton isActive={nav === "Renewals in Q1"} onPress={() => go("Renewals in Q1")}>Renewals in Q1</SidebarMenuSubButton>
               </SidebarMenuSubItem>
             </SidebarMenuSub>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<Users />}>People</SidebarMenuButton>
+              <SidebarMenuButton icon={<Users />} isActive={nav === "People"} onPress={() => go("People")}>People</SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuSub label="Deals" icon={<Target />}>
               <SidebarMenuSubItem>
-                <SidebarMenuSubButton>Pipeline</SidebarMenuSubButton>
+                <SidebarMenuSubButton isActive={nav === "Pipeline"} onPress={() => go("Pipeline")}>Pipeline</SidebarMenuSubButton>
               </SidebarMenuSubItem>
               <SidebarMenuSubItem>
-                <SidebarMenuSubButton>Forecast</SidebarMenuSubButton>
+                <SidebarMenuSubButton isActive={nav === "Forecast"} onPress={() => go("Forecast")}>Forecast</SidebarMenuSubButton>
               </SidebarMenuSubItem>
             </SidebarMenuSub>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<LayoutGrid />}>Reports</SidebarMenuButton>
+              <SidebarMenuButton icon={<LayoutGrid />} isActive={nav === "Reports"} onPress={() => go("Reports")}>Reports</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
@@ -136,7 +192,7 @@ export default function ShellInsetSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton icon={<LifeBuoy />}>Support</SidebarMenuButton>
+            <SidebarMenuButton icon={<LifeBuoy />} isActive={nav === "Support"} onPress={() => go("Support")}>Support</SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <MenuTrigger>
@@ -149,11 +205,11 @@ export default function ShellInsetSidebar() {
                 <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
               </SidebarMenuButton>
               <MenuPopover placement="top start" className="w-56">
-                <Menu aria-label="Account">
-                  <MenuItem icon={<Settings className="size-4" />}>Account settings</MenuItem>
-                  <MenuItem icon={<Sparkles className="size-4" />}>What's new</MenuItem>
+                <Menu aria-label="Account" onAction={(k) => toast(k === "settings" ? "Opening account settings" : k === "new" ? "What's new: AI call summaries" : "Logged out", { description: k === "new" ? "Every logged call now gets a summary and next steps." : undefined })}>
+                  <MenuItem id="settings" icon={<Settings className="size-4" />}>Account settings</MenuItem>
+                  <MenuItem id="new" icon={<Sparkles className="size-4" />}>What's new</MenuItem>
                   <MenuSeparator />
-                  <MenuItem icon={<LogOut className="size-4" />}>Log out</MenuItem>
+                  <MenuItem id="logout" icon={<LogOut className="size-4" />}>Log out</MenuItem>
                 </Menu>
               </MenuPopover>
             </MenuTrigger>
@@ -168,36 +224,80 @@ export default function ShellInsetSidebar() {
   return (
     <AppShell
       sidebar={sidebar}
-      breadcrumbs={<Breadcrumbs items={[{ label: "Companies", href: "#" }, { label: "All accounts" }]} />}
-      search={<AppShellSearch placeholder="Search records…" />}
+      breadcrumbs={<Breadcrumbs items={[{ id: "companies", label: "Companies", href: "#" }, { id: "view", label: nav }]} onAction={(k) => k === "companies" && go("All accounts")} />}
+      search={
+        <SearchDialog
+          placeholder="Search records"
+          items={accounts.map((a) => ({ id: a.name, label: a.name, hint: a.domain }))}
+          onPick={setOpenAccount}
+          trigger={<AppShellSearch placeholder="Search records…" />}
+        />
+      }
       actions={
-        <Button size="sm" className="hidden sm:inline-flex">
-          <Plus /> New company
-        </Button>
+        <Dialog onOpenChange={(o) => o && setDraft({ name: "", domain: "", arr: "" })}>
+          <Button size="sm" className="hidden sm:inline-flex">
+            <Plus /> New company
+          </Button>
+          <DialogContent size="sm">
+            {({ close }) => (
+              <form
+                className="flex flex-col gap-4"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const name = draft.name.trim()
+                  setAccounts((all) => [{ name, domain: draft.domain.trim() || `${name.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com`, owner: "Priya Raman", stage: "Lead", arr: Number(draft.arr) || 0, contacts: [], lastTouch: "Just now" }, ...all])
+                  setNav("All accounts")
+                  setTab("all")
+                  close()
+                  toast.success(`${name} added`, { description: "Owned by you · Lead" })
+                }}
+              >
+                <DialogHeader>
+                  <DialogTitle>New company</DialogTitle>
+                </DialogHeader>
+                <TextField label="Company name" value={draft.name} onChange={(name) => setDraft((d) => ({ ...d, name }))} isRequired autoFocus />
+                <TextField label="Domain" value={draft.domain} onChange={(domain) => setDraft((d) => ({ ...d, domain }))} placeholder="example.com" />
+                <TextField label="Expected ARR (USD)" inputMode="numeric" value={draft.arr} onChange={(v) => setDraft((d) => ({ ...d, arr: v.replace(/[^0-9]/g, "") }))} />
+                <DialogFooter>
+                  <Button variant="outline" onPress={close}>Cancel</Button>
+                  <Button type="submit" isDisabled={!draft.name.trim()}>Add company</Button>
+                </DialogFooter>
+              </form>
+            )}
+          </DialogContent>
+        </Dialog>
       }
       contentClassName="gap-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">All accounts</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{nav}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {rows.length} companies · <span className="tabular-nums text-foreground">{money(total)}</span> in annual revenue
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm">
-            <ListFilter /> Filter
-          </Button>
-          <Button variant="outline" size="sm">
+          <MenuTrigger>
+            <Button variant="outline" size="sm">
+              <ListFilter /> {owner === "any" ? "Filter" : owner.split(" ")[0]}
+            </Button>
+            <MenuPopover placement="bottom end">
+              <Menu aria-label="Filter by owner" selectionMode="single" selectedKeys={[owner]} onSelectionChange={(s) => setOwner(String([...(s as Set<string>)][0] ?? "any"))}>
+                <MenuItem id="any">Any owner</MenuItem>
+                {[...new Set(accounts.map((a) => a.owner))].map((o) => <MenuItem key={o} id={o}>{o}</MenuItem>)}
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger>
+          <Button variant="outline" size="sm" onPress={() => toast.success(`Exported ${rows.length} companies`, { description: "companies.csv" })}>
             <Download /> Export
           </Button>
         </div>
       </div>
       <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(String(k))}>
         <TabList aria-label="Account segments">
-          <Tab id="all" count={ACCOUNTS.length}>All</Tab>
-          <Tab id="customers" count={ACCOUNTS.filter((a) => a.stage === "Customer").length}>Customers</Tab>
-          <Tab id="pipeline" count={ACCOUNTS.filter((a) => a.stage !== "Customer").length}>In pipeline</Tab>
+          <Tab id="all" count={view.length}>All</Tab>
+          <Tab id="customers" count={view.filter((a) => a.stage === "Customer").length}>Customers</Tab>
+          <Tab id="pipeline" count={view.filter((a) => a.stage !== "Customer").length}>In pipeline</Tab>
         </TabList>
       </Tabs>
       <div className="-mt-2 overflow-hidden rounded-xl border">
@@ -209,10 +309,10 @@ export default function ShellInsetSidebar() {
           <span>Contacts</span>
           <span className="text-right">Last touch</span>
         </div>
-        <ul className="divide-y">
+        <ul key={`${nav}-${refresh}`} className="animate-fade-in divide-y">
           {rows.map((a) => (
             <li key={a.name}>
-              <AriaButton className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-left text-sm outline-none transition-colors data-[hovered]:bg-muted/40 data-[focus-visible]:bg-muted/60 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_110px_110px_120px_100px]">
+              <AriaButton onPress={() => setOpenAccount(a.name)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-left text-sm outline-none transition-colors data-[hovered]:bg-muted/40 data-[focus-visible]:bg-muted/60 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_110px_110px_120px_100px]">
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar name={a.name} size="sm" shape="square" />
                   <span className="min-w-0">
@@ -241,6 +341,39 @@ export default function ShellInsetSidebar() {
           ))}
         </ul>
       </div>
+      <SheetContent isOpen={!!account} onOpenChange={(o) => !o && setOpenAccount(null)} aria-label={account?.name ?? "Company"}>
+        {account ? (
+          <>
+            <SheetHeader>
+              <div className="flex items-center gap-3">
+                <Avatar name={account.name} shape="square" />
+                <div className="min-w-0">
+                  <SheetTitle>{account.name}</SheetTitle>
+                  <SheetDescription>{account.domain}</SheetDescription>
+                </div>
+              </div>
+            </SheetHeader>
+            <SheetBody className="flex flex-col gap-4 text-sm">
+              <dl className="grid grid-cols-2 gap-3">
+                <div><dt className="text-xs text-muted-foreground">Stage</dt><dd className="mt-1"><Badge variant={STAGE_VARIANT[account.stage]} dot>{account.stage}</Badge></dd></div>
+                <div><dt className="text-xs text-muted-foreground">ARR</dt><dd className="mt-1 font-medium tabular-nums">{money(account.arr)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Owner</dt><dd className="mt-1">{account.owner}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Last touch</dt><dd className="mt-1">{account.lastTouch}</dd></div>
+              </dl>
+              <div>
+                <p className="text-xs text-muted-foreground">Contacts</p>
+                <ul className="mt-2 space-y-2">
+                  {account.contacts.length ? account.contacts.map((c) => <li key={c} className="flex items-center gap-2"><Avatar name={c} size="xs" />{c}</li>) : <li className="text-muted-foreground">No contacts yet</li>}
+                </ul>
+              </div>
+            </SheetBody>
+            <SheetFooter>
+              <Button onPress={() => { setAccounts((all) => all.map((x) => (x.name === account.name ? { ...x, lastTouch: "Just now" } : x))); toast.success(`Call logged for ${account.name}`) }}>Log a call</Button>
+            </SheetFooter>
+          </>
+        ) : null}
+      </SheetContent>
+      <Toaster />
     </AppShell>
   )
 }

@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: minimal list",
@@ -22,6 +26,7 @@ const LICENSES = [
 ]
 
 export default function PricingMinimalList() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -36,7 +41,7 @@ export default function PricingMinimalList() {
         <ul className="mt-14 border-t border-foreground">
           {LICENSES.map((l) => (
             <li key={l.n} className="group border-b">
-              <a href="#" className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-6 outline-none transition-colors focus-visible:bg-muted sm:grid-cols-[3rem_14rem_1fr_auto] sm:gap-x-8">
+              <a href="#" onClick={(e) => { e.preventDefault(); setCta({ title: `${l.name} licence`, text: l.price === "Quote" ? `${l.terms} We'll send a tailored quote.` : `${l.terms} ${l.price}, one-time.`, submit: l.price === "Quote" ? "Request a quote" : "Continue to checkout", done: l.price === "Quote" ? "Quote requested" : "Checkout link sent" }) }} className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-6 outline-none transition-colors focus-visible:bg-muted sm:grid-cols-[3rem_14rem_1fr_auto] sm:gap-x-8">
                 <span className="font-mono text-xs text-muted-foreground">{l.n}</span>
                 <span className="font-display text-2xl tracking-tight transition-transform duration-300 ease-out-expo group-hover:translate-x-1 sm:text-3xl">{l.name}</span>
                 <span className="col-start-2 row-start-2 text-sm text-muted-foreground sm:col-start-3 sm:row-start-1">{l.terms}</span>
@@ -51,9 +56,40 @@ export default function PricingMinimalList() {
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">Students and non-profits: 50% off any licence. Trial fonts are free for pitches.</p>
-          <LinkButton href="#" variant="outline">Download trial fonts</LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Download trial fonts", text: "Free for pitches and mockups. We\'ll email the trial files.", submit: "Send trial fonts", done: "Trial fonts sent" })} variant="outline">Download trial fonts</LinkButton>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

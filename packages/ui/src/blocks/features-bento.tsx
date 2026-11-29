@@ -43,7 +43,7 @@ export default function FeaturesBento() {
         <div className="mt-12 grid gap-4 lg:grid-cols-6">
           <Tile className="lg:col-span-4" title="Cards with built-in policy" body="Issue virtual and physical cards in seconds, each with its own limits, merchants and receipt rules.">
             <div className="relative h-64 bg-gradient-to-br from-muted/60 to-transparent">
-              <div className="absolute left-1/2 top-10 w-72 -translate-x-[70%] rotate-[-8deg] rounded-2xl bg-gradient-to-br from-foreground to-foreground/80 p-5 text-background shadow-xl transition-transform duration-500 group-hover:rotate-[-12deg]">
+              <div aria-hidden className="absolute left-1/2 top-10 w-72 -translate-x-[70%] rotate-[-8deg] rounded-2xl bg-gradient-to-br from-foreground to-foreground/80 p-5 text-background shadow-xl transition-transform duration-500 group-hover:rotate-[-12deg]">
                 <div className="flex justify-between text-xs opacity-80"><span>Halcyon</span><CreditCard className="size-4" /></div>
                 <p className="mt-10 font-mono text-sm tracking-widest">•••• •••• •••• 4821</p>
                 <div className="mt-3 flex justify-between text-[10px] uppercase opacity-70"><span>Design team</span><span>$2,000 / mo</span></div>

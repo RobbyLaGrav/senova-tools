@@ -2,7 +2,9 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Download, RotateCcw } from "@/components/ui/icons"
 import { Result } from "@/components/ui/result"
+import * as React from "react"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -14,6 +16,16 @@ export const meta = {
 } satisfies Meta
 
 export default function Example() {
+  const [retrying, setRetrying] = React.useState(false)
+  const [fixed, setFixed] = React.useState(false)
+  const retry = () => {
+    setRetrying(true)
+    window.setTimeout(() => {
+      setRetrying(false)
+      setFixed(true)
+      toast.success("Import complete", { description: "2,480 contacts imported." })
+    }, 1300)
+  }
   return (
     <div className="grid w-[860px] max-w-full grid-cols-2 gap-5">
       <Result
@@ -23,8 +35,8 @@ export default function Example() {
         description="We emailed a receipt to billing@northwind.com. Your Scale plan is active."
         actions={
           <>
-            <Button>Go to dashboard</Button>
-            <Button variant="outline"><Download /> Invoice</Button>
+            <Button onPress={() => toast.info("Opening your dashboard", { description: "Scale plan features are ready to use." })}>Go to dashboard</Button>
+            <Button variant="outline" onPress={() => toast.success("INV-2093.pdf downloaded", { description: "$1,890.00 · Scale, annual" })}><Download /> Invoice</Button>
           </>
         }
       >
@@ -43,22 +55,27 @@ export default function Example() {
       </Result>
       <Result
         variant="card"
-        status="error"
-        title="Import failed"
-        description="3 of 2,480 rows couldn't be imported. Nothing was changed. Fix the rows and try again."
+        status={fixed ? "success" : "error"}
+        title={fixed ? "Import complete" : "Import failed"}
+        description={fixed ? "All 2,480 rows were imported after the fixes. Your contacts are ready." : "3 of 2,480 rows couldn't be imported. Nothing was changed. Fix the rows and try again."}
         actions={
-          <>
-            <Button><RotateCcw /> Try again</Button>
-            <Button variant="ghost">Download error report</Button>
-          </>
+          fixed ? (
+            <Button variant="outline" onPress={() => setFixed(false)}><RotateCcw /> Replay demo</Button>
+          ) : (
+            <>
+              <Button isPending={retrying} onPress={retry}><RotateCcw /> Try again</Button>
+              <Button variant="ghost" onPress={() => toast.success("import-errors.csv downloaded", { description: "3 rows with the reason for each." })}>Download error report</Button>
+            </>
+          )
         }
       >
-        <ul className="space-y-1.5 rounded-lg bg-destructive/[0.06] px-3 py-2.5 font-mono text-xs text-destructive">
+        {fixed ? null : <ul className="space-y-1.5 rounded-lg bg-destructive/[0.06] px-3 py-2.5 font-mono text-xs text-destructive">
           <li>Row 214 · email “maya@” is not valid</li>
           <li>Row 902 · company is required</li>
           <li>Row 1,337 · duplicate id cus_8f2k</li>
-        </ul>
+        </ul>}
       </Result>
+      <Toaster />
     </div>
   )
 }

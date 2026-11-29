@@ -10,6 +10,7 @@ import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import { Badge } from "@/components/ui/badge"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -52,6 +53,8 @@ export default function AiPromptComposer() {
   const [tools, setTools] = React.useState<Set<string>>(new Set(["web"]))
   const [model, setModel] = React.useState("muse-ultra")
   const [sent, setSent] = React.useState<string | null>(null)
+  const [listening, setListening] = React.useState(false)
+  const dictation = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const current = MODELS.find((m) => m.id === model)!
   const tokens = Math.round(text.length / 3.8) + files.length * 2400
   const toggle = (id: string) => setTools((t) => { const n = new Set(t); if (n.has(id)) n.delete(id); else n.add(id); return n })
@@ -152,7 +155,12 @@ export default function AiPromptComposer() {
                   </Menu>
                 </MenuPopover>
               </MenuTrigger>
-              <Button variant="ghost" size="icon-sm" aria-label="Dictate" className="rounded-full"><Mic /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label={listening ? "Stop dictation" : "Dictate"} aria-pressed={listening} className={cn("rounded-full", listening && "animate-pulse bg-destructive/10 text-destructive data-[hovered]:bg-destructive/15")} onPress={() => {
+                clearTimeout(dictation.current)
+                if (listening) { setListening(false); return }
+                setListening(true)
+                dictation.current = setTimeout(() => { setListening(false); setText((t) => `${t}${t.endsWith(" ") || !t ? "" : " "}Mention the new cohort filters and the export to Slack.`) }, 1800)
+              }}><Mic /></Button>
               <Button type="submit" size="icon-sm" aria-label="Send" className="rounded-full" isDisabled={!text.trim()}><ArrowUp /></Button>
             </div>
           </div>
@@ -178,6 +186,7 @@ export default function AiPromptComposer() {
           </div>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

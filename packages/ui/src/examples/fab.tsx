@@ -48,7 +48,7 @@ export default function Example() {
         <div className="flex items-center gap-4">
           <Fab label="New message" size="sm" variant="secondary" icon={<MessageSquarePlus />} onPress={() => setLast("New message")} />
           <Fab label="Add" size="md" onPress={() => setLast("Add")} />
-          <Fab label="Add" size="lg" variant="gradient" onPress={() => setLast("Add")} />
+          <Fab label="Add" size="lg" variant="gradient" onPress={() => setLast("Add (large)")} />
         </div>
       </div>
     </div>

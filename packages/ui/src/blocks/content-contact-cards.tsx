@@ -6,6 +6,7 @@ import { Link as AriaLink } from "react-aria-components"
 import { ArrowUpRight, BookOpen, Building2, LifeBuoy, Mail, MessageCircle, MessagesSquare, Users } from "@/components/ui/icons"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -41,7 +42,7 @@ export default function ContentContactCards() {
         </div>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-3">
-          <AriaLink href="#" className="group relative isolate flex flex-col justify-between overflow-hidden rounded-3xl bg-foreground p-7 text-background outline-none ring-offset-2 ring-offset-background data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring lg:row-span-2">
+          <AriaLink href="#" onPress={() => toast(online ? "Live chat opened" : "Leave a message", { description: online ? "Maya from support will be with you in about a minute." : "We're back at 7:00 and will reply first thing." })} className="group relative isolate flex flex-col justify-between overflow-hidden rounded-3xl bg-foreground p-7 text-background outline-none ring-offset-2 ring-offset-background data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring lg:row-span-2">
             <div aria-hidden className="absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-gradient-to-br from-brand-from to-brand-to opacity-40 blur-3xl transition-opacity group-data-[hovered]:opacity-60" />
             <div>
               <div className="flex items-center justify-between">
@@ -75,7 +76,7 @@ export default function ContentContactCards() {
           </AriaLink>
 
           {CHANNELS.map((c) => (
-            <AriaLink key={c.title} href="#" className="group flex flex-col rounded-3xl border bg-card p-6 outline-none transition-all data-[hovered]:-translate-y-0.5 data-[hovered]:shadow-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            <AriaLink key={c.title} href="#" onPress={() => toast(c.title, { description: `${c.action} · ${c.meta}` })} className="group flex flex-col rounded-3xl border bg-card p-6 outline-none transition-all data-[hovered]:-translate-y-0.5 data-[hovered]:shadow-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               <div className="flex items-start justify-between">
                 <span className={cn("grid size-11 place-items-center rounded-xl", c.tone)}><c.icon className="size-5" /></span>
                 <ArrowUpRight className="size-4 text-muted-foreground transition-all group-data-[hovered]:-translate-y-0.5 group-data-[hovered]:translate-x-0.5 group-data-[hovered]:text-foreground" />
@@ -92,11 +93,12 @@ export default function ContentContactCards() {
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border bg-muted/40 px-5 py-4 text-sm sm:flex-row">
           <span className="flex items-center gap-2.5"><MessagesSquare className="size-4 text-muted-foreground" />Having trouble right now? Check whether it's us first.</span>
-          <AriaLink href="#" className="flex items-center gap-2 font-medium outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+          <AriaLink href="#" onPress={() => toast.success("All systems operational", { description: "No incidents in the last 30 days." })} className="flex items-center gap-2 font-medium outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
             <span className="size-2 rounded-full bg-success" />All systems operational
           </AriaLink>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

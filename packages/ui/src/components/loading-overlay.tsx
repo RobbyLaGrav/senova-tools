@@ -23,7 +23,7 @@ export interface LoadingOverlayProps extends React.ComponentProps<"div"> {
 export function LoadingOverlay({ isLoading, label, progress, blur = true, variant = "card", className, children, ...props }: LoadingOverlayProps) {
   return (
     <div data-slot="loading-overlay" aria-busy={isLoading || undefined} className={cn("relative isolate", className)} {...props}>
-      <div inert={isLoading} className={cn("transition-[filter,opacity] duration-300", isLoading && "opacity-60", isLoading && blur && "blur-[1.5px]")}>
+      <div inert={isLoading} aria-hidden={isLoading || undefined} className={cn("transition-[filter,opacity] duration-300", isLoading && "opacity-60", isLoading && blur && "blur-[1.5px]")}>
         {children}
       </div>
       {isLoading ? (

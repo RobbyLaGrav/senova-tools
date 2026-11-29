@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, ShieldCheck } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, ShieldCheck, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: headline with big stats",
@@ -21,6 +25,7 @@ const STATS = [
 ]
 
 export default function HeroStats() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="relative isolate overflow-hidden bg-background px-4 py-20 sm:px-6 sm:py-28">
       <div aria-hidden className="absolute right-0 top-0 -z-10 h-full w-1/2 bg-[repeating-linear-gradient(135deg,var(--color-border)_0_1px,transparent_1px_14px)] opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />
@@ -31,7 +36,7 @@ export default function HeroStats() {
           <div className="lg:pb-3">
             <p className="text-pretty text-lg text-muted-foreground">Business banking, yield and spend controls on one ledger. Built for finance teams who would rather close the books than chase them.</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <LinkButton href="#" size="lg" className="rounded-full">Open an account<ArrowRight /></LinkButton>
+              <LinkButton href="#" onPress={() => setCta({ title: "Open an account", text: "Takes about 5 minutes. We\'ll email a secure link to verify your business.", submit: "Continue", done: "Check your inbox" })} size="lg" className="rounded-full">Open an account<ArrowRight /></LinkButton>
               <span className="flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-4 text-success" />FDIC insured up to $5M</span>
             </div>
           </div>
@@ -49,6 +54,37 @@ export default function HeroStats() {
           ))}
         </dl>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

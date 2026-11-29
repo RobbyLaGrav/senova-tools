@@ -9,6 +9,10 @@ import { BarChart } from "@/components/ui/bar-chart"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { Select, SelectItem } from "@/components/ui/select"
+import { Toaster, toast } from "@/components/ui/toast"
 import { StatusDot } from "@/components/ui/status-dot"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
@@ -116,9 +120,22 @@ const time = (h: number) => {
 const pct = (h: number) => ((h - START) / (END - START)) * 100
 
 export default function DashboardCleaningOps() {
+  const [crews, setCrews] = React.useState(CREWS)
   const [crewId, setCrewId] = React.useState("a")
-  const crew = CREWS.find((c) => c.id === crewId)!
-  const all = CREWS.flatMap((c) => c.jobs)
+  const [jobId, setJobId] = React.useState<string | null>(null)
+  const [routeView, setRouteView] = React.useState(0)
+  const [draft, setDraft] = React.useState({ client: "", address: "", crew: "a", start: "15", service: "Standard" as Job["service"] })
+  const showCrew = (id: string) => {
+    setCrewId(id)
+    setJobId(null)
+    setRouteView((n) => n + 1)
+  }
+  const showJob = (crew: string, job: string) => {
+    setCrewId(crew)
+    setJobId(job)
+  }
+  const crew = crews.find((c) => c.id === crewId)!
+  const all = crews.flatMap((c) => c.jobs)
   const done = all.filter((j) => j.status === "done").length
   const revenue = all.filter((j) => j.status === "done" || j.status === "active").reduce((s, j) => s + j.price, 0)
   const booked = all.reduce((s, j) => s + j.price, 0)
@@ -135,8 +152,52 @@ export default function DashboardCleaningOps() {
             <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">Today's dispatch <span className="font-normal text-muted-foreground">· Fri, Nov 28</span></h1>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm"><Send /> Text all clients ETAs</Button>
-            <Button size="sm"><Plus /> Book job</Button>
+            <Button variant="outline" size="sm" onPress={() => {
+              const n = all.filter((j) => j.status !== "done").length
+              toast.success(`ETAs texted to ${n} clients`, { description: "Each client gets their crew's live arrival window." })
+            }}><Send /> Text all clients ETAs</Button>
+            <Dialog>
+              <Button size="sm"><Plus /> Book job</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const prices = { Standard: 165, "Deep clean": 360, "Move-out": 480, Office: 260, "Post-construction": 620 }
+                      const job: Job = { id: `J-${1080 + all.length}`, client: draft.client.trim(), address: draft.address.trim() || "Address to confirm", service: draft.service, start: Number(draft.start), hours: 1.5, price: prices[draft.service], status: "upcoming" }
+                      setCrews((cs) => cs.map((c) => (c.id === draft.crew ? { ...c, jobs: [...c.jobs, job].sort((a, b) => a.start - b.start) } : c)))
+                      showJob(draft.crew, job.id)
+                      toast.success(`${job.client} booked`, { description: `${crews.find((c) => c.id === draft.crew)?.name} · ${time(job.start)} · $${job.price}` })
+                      setDraft((d) => ({ ...d, client: "", address: "" }))
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>Book a job</DialogTitle>
+                      <DialogDescription>Adds the job to a crew's route for today.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="Client" value={draft.client} onChange={(client) => setDraft((d) => ({ ...d, client }))} placeholder="Rivera home" isRequired autoFocus />
+                    <TextField label="Address" value={draft.address} onChange={(address) => setDraft((d) => ({ ...d, address }))} placeholder="812 SE Belmont St" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <Select label="Crew" selectedKey={draft.crew} onSelectionChange={(k) => setDraft((d) => ({ ...d, crew: String(k) }))}>
+                        {crews.map((c) => <SelectItem key={c.id} id={c.id}>{c.name}</SelectItem>)}
+                      </Select>
+                      <Select label="Start" selectedKey={draft.start} onSelectionChange={(k) => setDraft((d) => ({ ...d, start: String(k) }))}>
+                        {["15", "16", "17", "17.5"].map((h) => <SelectItem key={h} id={h}>{time(Number(h))}</SelectItem>)}
+                      </Select>
+                    </div>
+                    <Select label="Service" selectedKey={draft.service} onSelectionChange={(k) => setDraft((d) => ({ ...d, service: k as Job["service"] }))}>
+                      {(["Standard", "Deep clean", "Move-out", "Office", "Post-construction"] as const).map((s) => <SelectItem key={s} id={s}>{s}</SelectItem>)}
+                    </Select>
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!draft.client.trim()}>Book job</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </Dialog>
           </div>
         </header>
 
@@ -188,9 +249,9 @@ export default function DashboardCleaningOps() {
                     <span className="absolute -left-[17px] -top-0.5 rounded bg-destructive px-1 text-[10px] font-semibold text-white">{time(NOW)}</span>
                   </span>
                 </div>
-                {CREWS.map((c) => (
+                {crews.map((c) => (
                   <div key={c.id} className={cn("relative flex h-16 items-center border-b last:border-b-0", c.id === crewId && "bg-primary/[0.04]")}>
-                    <AriaButton onPress={() => setCrewId(c.id)} aria-pressed={c.id === crewId} className="flex w-28 shrink-0 items-center gap-2 pr-2 text-left outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+                    <AriaButton onPress={() => showCrew(c.id)} aria-pressed={c.id === crewId} className="flex w-28 shrink-0 items-center gap-2 pr-2 text-left outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                       <span className={cn("h-8 w-1 rounded-full", c.color)} />
                       <span className="min-w-0">
                         <span className="block text-sm font-medium">{c.name}</span>
@@ -201,9 +262,10 @@ export default function DashboardCleaningOps() {
                       {c.jobs.map((j) => (
                         <AriaButton
                           key={j.id}
-                          onPress={() => setCrewId(c.id)}
+                          onPress={() => showJob(c.id, j.id)}
+                          aria-pressed={j.id === jobId}
                           aria-label={`${j.client}, ${time(j.start)} to ${time(j.start + j.hours)}, ${STATUS_LABEL[j.status]}`}
-                          className={cn("absolute inset-y-0 flex min-w-0 flex-col justify-center overflow-hidden rounded-lg border px-2 text-left outline-none transition-transform data-[hovered]:-translate-y-px data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", JOB_STYLE[j.status])}
+                          className={cn("absolute inset-y-0 flex min-w-0 flex-col justify-center overflow-hidden rounded-lg border px-2 text-left outline-none transition-transform data-[hovered]:-translate-y-px data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", JOB_STYLE[j.status], j.id === jobId && "ring-2 ring-ring ring-offset-1 ring-offset-card")}
                           style={{ left: `calc(${pct(j.start)}% + 2px)`, width: `calc(${(j.hours / (END - START)) * 100}% - 4px)` }}
                         >
                           <span className="truncate text-xs font-medium">{j.client}</span>
@@ -222,13 +284,13 @@ export default function DashboardCleaningOps() {
           <section className="min-w-0 rounded-2xl border bg-card shadow-xs">
             <h2 className="px-5 pt-5 text-base font-semibold tracking-tight">Crews</h2>
             <ul className="mt-3 space-y-2 px-3 pb-3">
-              {CREWS.map((c) => {
+              {crews.map((c) => {
                 const d = c.jobs.filter((j) => j.status === "done").length
                 const cur = c.jobs.find((j) => j.status === "active" || j.status === "late") ?? c.jobs.find((j) => j.status === "upcoming")
                 return (
                   <li key={c.id}>
                     <AriaButton
-                      onPress={() => setCrewId(c.id)}
+                      onPress={() => showCrew(c.id)}
                       aria-pressed={c.id === crewId}
                       className={cn("flex w-full items-center gap-3 rounded-xl border p-3 text-left outline-none transition-colors data-[hovered]:bg-muted/50 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", c.id === crewId ? "border-primary/40 bg-primary/[0.05]" : "border-transparent")}
                     >
@@ -254,13 +316,13 @@ export default function DashboardCleaningOps() {
                 <p className="truncate text-xs text-muted-foreground">{crew.members.join(", ")} · {crew.van}</p>
               </div>
               <div className="flex gap-1">
-                <Button variant="outline" size="icon-sm" aria-label={`Call ${crew.name}`}><Phone /></Button>
-                <Button variant="outline" size="icon-sm" aria-label="Open in maps"><Navigation /></Button>
+                <Button variant="outline" size="icon-sm" aria-label={`Call ${crew.name}`} onPress={() => toast.info(`Calling ${crew.name}`, { description: `${crew.members[0]} · ${crew.van}` })}><Phone /></Button>
+                <Button variant="outline" size="icon-sm" aria-label="Open in maps" onPress={() => toast.info(`${crew.name} route opened in Maps`, { description: `${crew.jobs.length} stops · starting at ${crew.jobs[0]?.address}` })}><Navigation /></Button>
               </div>
             </div>
-            <ol key={crew.id} className="mt-4 animate-fade-in px-5 pb-5">
+            <ol key={`${crew.id}-${routeView}`} className="mt-4 animate-fade-in px-5 pb-5">
               {crew.jobs.map((j, i) => (
-                <li key={j.id} className="relative flex gap-3 pb-5 last:pb-0">
+                <li key={j.id} aria-current={j.id === jobId ? "true" : undefined} className={cn("relative flex gap-3 pb-5 transition-colors last:pb-0", j.id === jobId && "[&_p:first-child]:text-primary")}>
                   {i < crew.jobs.length - 1 ? <span aria-hidden className="absolute bottom-0 left-[13px] top-7 w-px bg-border" /> : null}
                   <span className={cn("relative z-[1] flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold", j.status === "done" ? "border-success/30 bg-success/12 text-success" : j.status === "active" ? "border-primary bg-primary text-primary-foreground" : j.status === "late" ? "border-destructive/40 bg-destructive/10 text-destructive" : "bg-card text-muted-foreground")}>
                     {j.status === "done" ? <CircleCheck className="size-3.5" /> : j.status === "late" ? <TriangleAlert className="size-3.5" /> : i + 1}
@@ -299,6 +361,7 @@ export default function DashboardCleaningOps() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

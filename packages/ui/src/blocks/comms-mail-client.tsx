@@ -11,7 +11,10 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { SplitView, SplitViewList, SplitViewDetail, SplitViewBackButton, SplitViewEmpty } from "@/components/ui/split-view"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import { FileIcon } from "@/components/ui/file-item"
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -23,7 +26,7 @@ export const meta = {
   height: 800,
 } satisfies Meta
 
-interface Mail { id: string; from: string; email: string; subject: string; preview: string; body: string[]; time: string; unread?: boolean; starred?: boolean; label?: { name: string; tone: string }; files?: { name: string; size: string }[] }
+interface Mail { id: string; from: string; email: string; subject: string; preview: string; body: string[]; time: string; unread?: boolean; starred?: boolean; label?: { name: string; tone: string }; files?: { name: string; size: string }[]; box?: string }
 
 const FOLDERS = [
   { id: "inbox", label: "Inbox", icon: Inbox, count: 12 },
@@ -59,8 +62,16 @@ export default function CommsMailClient() {
   const [q, setQ] = React.useState("")
   const [reply, setReply] = React.useState("")
   const [sent, setSent] = React.useState(false)
+  const [draft, setDraft] = React.useState({ to: "", subject: "", body: "" })
+  const sendNew = () => {
+    const id = `new-${Date.now()}`
+    const body = draft.body.trim() || "(no message)"
+    setMails((all) => [{ id, from: `To: ${draft.to || "priya@brightline.io"}`, email: draft.to || "priya@brightline.io", subject: draft.subject || "(no subject)", preview: body.slice(0, 90), body: body.split("\n\n"), time: "Just now", box: "sent" }, ...all])
+    setFolder("sent"); setSelected(id); setDraft({ to: "", subject: "", body: "" })
+    toast.success("Message sent", { description: `To ${draft.to || "priya@brightline.io"}` })
+  }
   const list = mails
-    .filter((m) => (folder === "starred" ? m.starred : true))
+    .filter((m) => (folder === "starred" ? m.starred : folder === "inbox" ? !m.box : m.box === folder))
     .filter((m) => (filter === "unread" ? m.unread : true))
     .filter((m) => (m.from + m.subject + m.preview).toLowerCase().includes(q.toLowerCase()))
   const mail = mails.find((m) => m.id === selected)
@@ -73,10 +84,28 @@ export default function CommsMailClient() {
     <div className="flex h-[800px] bg-background">
       <aside className="hidden w-60 shrink-0 flex-col border-r bg-muted/30 p-3 lg:flex">
         <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold tracking-tight"><span className="flex size-6 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground">N</span>Northwind Mail</div>
-        <Button className="my-3 w-full justify-start"><PenSquare /> Compose</Button>
+        <Dialog>
+          <Button className="my-3 w-full justify-start"><PenSquare /> Compose</Button>
+          <DialogContent aria-label="New message">
+            {({ close }) => (
+              <>
+                <DialogHeader><DialogTitle>New message</DialogTitle></DialogHeader>
+                <DialogBody className="grid gap-3">
+                  <TextField label="To" type="email" value={draft.to} onChange={(to) => setDraft((d) => ({ ...d, to }))} placeholder="priya@brightline.io" autoFocus />
+                  <TextField label="Subject" value={draft.subject} onChange={(subject) => setDraft((d) => ({ ...d, subject }))} />
+                  <TextField label="Message" multiline rows={6} value={draft.body} onChange={(body) => setDraft((d) => ({ ...d, body }))} />
+                </DialogBody>
+                <DialogFooter>
+                  <Button variant="outline" onPress={() => { close(); if (draft.to || draft.subject || draft.body) toast("Draft saved") }}>Save draft</Button>
+                  <Button onPress={() => { sendNew(); close() }} isDisabled={!draft.to.trim()}><Send /> Send</Button>
+                </DialogFooter>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
         <nav aria-label="Folders" className="grid gap-0.5">
           {FOLDERS.map((f) => (
-            <Button key={f.id} variant="ghost" size="sm" onPress={() => setFolder(f.id)} aria-current={folder === f.id ? "page" : undefined} className={cn("justify-start gap-3 font-normal text-muted-foreground", folder === f.id && "bg-accent font-medium text-foreground")}>
+            <Button key={f.id} variant="ghost" size="sm" onPress={() => { if (folder === f.id) toast("Checked for new mail", { description: "You're up to date." }); setFolder(f.id) }} aria-current={folder === f.id ? "page" : undefined} className={cn("justify-start gap-3 font-normal text-muted-foreground", folder === f.id && "bg-accent font-medium text-foreground")}>
               <f.icon /> <span className="flex-1 text-left">{f.label}</span>{f.count ? <span className="text-xs tabular-nums">{f.count}</span> : null}
             </Button>
           ))}
@@ -119,7 +148,7 @@ export default function CommsMailClient() {
                     <span className="shrink-0 text-xs text-muted-foreground">{m.time}</span>
                   </span>
                   <span className={cn("truncate text-sm", m.unread ? "text-foreground" : "text-foreground/80")}>{m.subject}</span>
-                  <span className="line-clamp-1 text-xs text-muted-foreground">{m.preview}</span>
+                  <span className="break-words text-xs text-muted-foreground">{m.preview}</span>
                   {m.label || m.files ? (
                     <span className="mt-1 flex items-center gap-2">
                       {m.label ? <Badge size="sm" variant="outline"><span className={cn("size-1.5 rounded-full", m.label.tone)} />{m.label.name}</Badge> : null}
@@ -181,6 +210,7 @@ export default function CommsMailClient() {
           )}
         </SplitViewDetail>
       </SplitView>
+      <Toaster />
     </div>
   )
 }

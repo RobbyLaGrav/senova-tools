@@ -7,6 +7,7 @@ import { Check, Copy, Download, FileArchive, FileImage, FileText, Mail } from "@
 import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -74,7 +75,36 @@ function Swatch({ c }: { c: (typeof COLORS)[number] }) {
   )
 }
 
+function saveLogo(from: Element, fmt: string, label: string) {
+  const svg = from.closest(".overflow-hidden")?.querySelector("svg")
+  if (!svg) return
+  const name = `orbit-logo-${label.toLowerCase().replace(/\s+/g, "-")}`
+  const xml = new XMLSerializer().serializeToString(svg)
+  const save = (href: string, file: string) => { const a = document.createElement("a"); a.href = href; a.download = file; a.click() }
+  if (fmt === "SVG") {
+    const url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml" }))
+    save(url, `${name}.svg`)
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  } else {
+    const img = new Image()
+    const box = svg.getBoundingClientRect()
+    img.onload = () => {
+      const c = document.createElement("canvas")
+      c.width = Math.round(box.width * 4); c.height = Math.round(box.height * 4)
+      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height)
+      save(c.toDataURL("image/png"), `${name}.png`)
+    }
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`
+  }
+  toast.success(`Saved ${name}.${fmt.toLowerCase()}`)
+}
+
 export default function ContentPressKit() {
+  const [got, setGot] = React.useState<Record<string, "busy" | "done">>({})
+  const download = (name: string, meta: string) => {
+    setGot((g) => ({ ...g, [name]: "busy" }))
+    setTimeout(() => { setGot((g) => ({ ...g, [name]: "done" })); toast.success(`${name} downloaded`, { description: meta }) }, 900)
+  }
   return (
     <section className="bg-background px-4 py-20 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
@@ -84,7 +114,7 @@ export default function ContentPressKit() {
             <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Orbit press kit</h2>
             <p className="mt-3 max-w-xl text-lg text-muted-foreground">Everything you need to write about Orbit. Please don't modify the logo or use it to imply endorsement.</p>
           </div>
-          <Button size="lg"><Download />Download everything</Button>
+          <Button size="lg" isPending={got.all === "busy"} onPress={() => download("all", "Complete press kit · ZIP · 48 MB")}>{got.all === "done" ? <Check /> : <Download />}Download everything</Button>
         </div>
 
         <h3 className="mt-16 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Logo</h3>
@@ -98,7 +128,7 @@ export default function ContentPressKit() {
               <div className="grid h-44 place-items-center" style={{ background: l.bg }}><Logo color={l.color} mark={l.mark} /></div>
               <div className="flex items-center justify-between bg-card px-4 py-2.5 text-sm">
                 <span className="text-muted-foreground">{l.label}</span>
-                <span className="flex gap-1">{["SVG", "PNG"].map((f) => <Button key={f} variant="ghost" size="xs">{f}</Button>)}</span>
+                <span className="flex gap-1">{["SVG", "PNG"].map((f) => <Button key={f} variant="ghost" size="xs" onPress={(e) => saveLogo(e.target as Element, f, l.label)}>{f}</Button>)}</span>
               </div>
             </div>
           ))}
@@ -139,7 +169,7 @@ export default function ContentPressKit() {
                 <li key={d.name} className="flex items-center gap-4 px-5 py-3.5">
                   <span className={cn("grid size-9 place-items-center rounded-lg", i === 0 ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground")}><d.icon className="size-4" /></span>
                   <span className="flex-1"><span className="block text-sm font-medium">{d.name}</span><span className="text-xs text-muted-foreground">{d.meta}</span></span>
-                  <Button variant="outline" size="sm" aria-label={`Download ${d.name}`}><Download /><span className="hidden sm:inline">Download</span></Button>
+                  <Button variant="outline" size="sm" aria-label={`Download ${d.name}`} isPending={got[d.name] === "busy"} onPress={() => download(d.name, d.meta)}>{got[d.name] === "done" ? <Check /> : <Download />}<span className="hidden sm:inline">{got[d.name] === "done" ? "Downloaded" : "Download"}</span></Button>
                 </li>
               ))}
             </ul>
@@ -152,6 +182,7 @@ export default function ContentPressKit() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

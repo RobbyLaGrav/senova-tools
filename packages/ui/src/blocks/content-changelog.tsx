@@ -8,6 +8,7 @@ import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -82,6 +83,7 @@ export default function ContentChangelog() {
   const [filter, setFilter] = React.useState<Tag | "All">("All")
   const [email, setEmail] = React.useState("")
   const [subscribed, setSubscribed] = React.useState(false)
+  const [refresh, setRefresh] = React.useState(0)
   const entries = ENTRIES.filter((e) => filter === "All" || e.tags.includes(filter))
 
   return (
@@ -93,7 +95,7 @@ export default function ContentChangelog() {
             <p className="mt-3 max-w-md text-lg text-muted-foreground">New features, improvements and fixes, shipped every week to Orbit.</p>
           </div>
           <form
-            onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setSubscribed(true) }}
+            onSubmit={(e) => { e.preventDefault(); if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setSubscribed(true); toast.success("Subscribed to the changelog", { description: `Updates go to ${email}.` }) } else toast.error("Enter a valid email address", { description: "For example you@company.com" }) }}
             className="flex w-full max-w-sm gap-2"
           >
             {subscribed ? (
@@ -109,13 +111,13 @@ export default function ContentChangelog() {
 
         <div role="group" aria-label="Filter updates" className="mt-10 flex gap-1.5">
           {(["All", "New", "Improved", "Fixed"] as const).map((t) => (
-            <AriaButton key={t} onPress={() => setFilter(t)} aria-pressed={filter === t} className={cn("h-8 rounded-full border px-3 text-sm font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", filter === t ? "border-transparent bg-foreground text-background" : "text-muted-foreground data-[hovered]:text-foreground")}>
+            <AriaButton key={t} onPress={() => { setFilter(t); setRefresh((n) => n + 1) }} aria-pressed={filter === t} className={cn("h-8 rounded-full border px-3 text-sm font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", filter === t ? "border-transparent bg-foreground text-background" : "text-muted-foreground data-[hovered]:text-foreground")}>
               {t}
             </AriaButton>
           ))}
         </div>
 
-        <ol className="mt-12">
+        <ol key={refresh} className="mt-12">
           {entries.map((e, i) => (
             <li key={e.version} className="relative grid animate-fade-in gap-4 pb-16 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
               <div className="md:sticky md:top-8 md:self-start">
@@ -144,6 +146,7 @@ export default function ContentChangelog() {
           ))}
         </ol>
       </div>
+      <Toaster />
     </section>
   )
 }

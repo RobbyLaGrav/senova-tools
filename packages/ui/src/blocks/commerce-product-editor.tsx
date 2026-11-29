@@ -12,6 +12,7 @@ import { Select, SelectItem } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { TagField } from "@/components/ui/tag-field"
 import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -58,11 +59,11 @@ export default function CommerceProductEditor() {
     <div className="min-h-[1200px] bg-muted/30 text-foreground">
       <div className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Button variant="ghost" size="icon-sm" aria-label="Back"><ArrowLeft /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Back" onPress={() => toast("Back to products", { description: saved ? "All changes saved." : "Your edits are kept as a draft." })}><ArrowLeft /></Button>
           <h1 className="min-w-0 truncate font-semibold tracking-tight">{title || "Untitled product"}</h1>
           <Badge variant={status === "active" ? "success" : "secondary"} dot className="hidden sm:inline-flex">{status === "active" ? "Active" : "Draft"}</Badge>
           <div className="ml-auto flex gap-2">
-            <Button variant="outline" size="sm" className="hidden sm:inline-flex"><Eye /> Preview</Button>
+            <Button variant="outline" size="sm" className="hidden sm:inline-flex" onPress={() => toast(`Previewing ${title || "Untitled product"}`, { description: `halcyon.shop/products/${slug}` })}><Eye /> Preview</Button>
             <Button size="sm" onPress={() => { setSaved(true); window.setTimeout(() => setSaved(false), 1600) }}>{saved ? "Saved" : "Save"}</Button>
           </div>
         </div>
@@ -149,7 +150,7 @@ export default function CommerceProductEditor() {
             <div className="rounded-lg border bg-background p-4">
               <div className="text-xs text-muted-foreground">halcyonoutdoors.com › products › {slug}</div>
               <div className="mt-1 truncate text-lg text-info">{title} | Halcyon Outdoors</div>
-              <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{desc}</p>
+              <p className="mt-1 break-words text-sm text-muted-foreground">{desc.length > 155 ? `${desc.slice(0, 155).trimEnd()}…` : desc}</p>
             </div>
             <TextField label="URL handle" value={slug} isReadOnly description="Generated from the title" />
           </section>
@@ -178,6 +179,7 @@ export default function CommerceProductEditor() {
           </section>
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

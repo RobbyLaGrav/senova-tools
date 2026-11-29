@@ -29,6 +29,7 @@ import {
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -94,8 +95,8 @@ export default function Example() {
   return (
     <div className="flex w-full max-w-5xl flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Segmented label="Variant" value={variant} onChange={(v) => setVariant(v as typeof variant)} options={["sidebar", "floating", "inset"]} />
-        <Segmented label="Collapsible" value={collapsible} onChange={(v) => setCollapsible(v as typeof collapsible)} options={["icon", "offcanvas", "none"]} />
+        <Segmented label="Variant" value={variant} onChange={(v) => setVariant(v as typeof variant)} options={["floating", "sidebar", "inset"]} />
+        <Segmented label="Collapsible" value={collapsible} onChange={(v) => setCollapsible(v as typeof collapsible)} options={["offcanvas", "icon", "none"]} />
       </div>
       <div className="overflow-hidden rounded-xl border shadow-sm">
         <SidebarProvider className="h-[560px]">
@@ -103,7 +104,7 @@ export default function Example() {
             <SidebarHeader>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" tooltip="Halcyon Labs" aria-label="Switch workspace">
+                  <SidebarMenuButton size="lg" tooltip="Halcyon Labs" aria-label="Switch workspace" onPress={() => toast("Switch workspace", { description: "You'd pick between Halcyon Labs and your other workspaces." })}>
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-from to-brand-to text-sm font-semibold text-white shadow-sm">H</span>
                     <span className="grid flex-1 text-left leading-tight">
                       <span className="truncate text-sm font-semibold text-sidebar-foreground">Halcyon Labs</span>
@@ -118,7 +119,7 @@ export default function Example() {
               <SidebarGroup>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton icon={<Search />} onPress={() => {}}>Search</SidebarMenuButton>
+                    <SidebarMenuButton icon={<Search />} onPress={() => toast("Search", { description: "Find tasks, docs and people. Press ⌘K from anywhere." })}>Search</SidebarMenuButton>
                   </SidebarMenuItem>
                   {[
                     { label: "Dashboard", icon: <LayoutDashboard /> },
@@ -135,7 +136,7 @@ export default function Example() {
               </SidebarGroup>
               <SidebarGroup>
                 <SidebarGroupLabel>Projects</SidebarGroupLabel>
-                <SidebarGroupAction aria-label="New project"><Plus /></SidebarGroupAction>
+                <SidebarGroupAction aria-label="New project" onPress={() => toast.success("Project created", { description: "“Untitled project” was added to Projects." })}><Plus /></SidebarGroupAction>
                 <SidebarMenu>
                   {PROJECTS.map((p, i) => (
                     <SidebarMenuSub
@@ -171,7 +172,7 @@ export default function Example() {
                       <SidebarMenuButton icon={item.icon} isActive={active === item.label} onPress={() => setActive(item.label)}>
                         {item.label}
                       </SidebarMenuButton>
-                      {item.label === "Members" ? <SidebarMenuAction aria-label="Member options"><MoreHorizontal /></SidebarMenuAction> : null}
+                      {item.label === "Members" ? <SidebarMenuAction aria-label="Member options" onPress={() => toast("Member options", { description: "Invite people, change roles or remove members." })}><MoreHorizontal /></SidebarMenuAction> : null}
                     </SidebarMenuItem>
                   ))}
                 </SidebarMenu>
@@ -180,13 +181,13 @@ export default function Example() {
             <SidebarFooter>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<CircleHelp />} onPress={() => {}}>Help &amp; support</SidebarMenuButton>
+                  <SidebarMenuButton icon={<CircleHelp />} onPress={() => toast.info("Opening the help center", { description: "Guides, shortcuts and chat with support." })}>Help &amp; support</SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
               <SidebarSeparator className="mx-0" />
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" tooltip="Maya Okafor" aria-label="Account menu">
+                  <SidebarMenuButton size="lg" tooltip="Maya Okafor" aria-label="Account menu" onPress={() => toast("Account menu", { description: "Profile, preferences and sign out for Maya Okafor." })}>
                     <Avatar name="Maya Okafor" size="sm" shape="square" />
                     <span className="grid flex-1 text-left leading-tight">
                       <span className="truncate text-sm font-medium text-sidebar-foreground">Maya Okafor</span>
@@ -201,15 +202,15 @@ export default function Example() {
           </Sidebar>
           <SidebarInset>
             <TopBar />
-            <div className="flex flex-col gap-6 p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
+            <div className="@container flex flex-col gap-6 p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0">
                   <h2 className="text-xl font-semibold tracking-tight">{active}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Website relaunch · updated 12 minutes ago</p>
                 </div>
                 <Badge variant="success" dot>On track</Badge>
               </div>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 @md:grid-cols-3">
                 {[
                   ["Open tasks", "38", "−6 this week"],
                   ["In review", "11", "+3 today"],
@@ -231,9 +232,9 @@ export default function Example() {
                 ].map(([t, who, due]) => (
                   <div key={t} className="flex items-center gap-3 border-b px-4 py-3 text-sm last:border-0">
                     <span className="size-4 shrink-0 rounded-full border-2 border-muted-foreground/40" aria-hidden />
-                    <span className="flex-1 truncate">{t}</span>
-                    <Avatar name={who} size="xs" />
-                    <span className="w-16 text-right text-xs text-muted-foreground">{due}</span>
+                    <span className="min-w-0 flex-1">{t}</span>
+                    <Avatar name={who} size="xs" className="shrink-0" />
+                    <span className="w-16 shrink-0 text-right text-xs text-muted-foreground">{due}</span>
                   </div>
                 ))}
               </div>
@@ -241,6 +242,7 @@ export default function Example() {
           </SidebarInset>
         </SidebarProvider>
       </div>
+      <Toaster />
     </div>
   )
 }

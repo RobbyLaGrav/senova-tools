@@ -6,6 +6,7 @@ import { Button as AriaButton, Input, Link as AriaLink, SearchField } from "reac
 import { ArrowRight, CreditCard, FileText, Plug, Rocket, Search, ShieldCheck, Users, X, Zap } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -41,6 +42,10 @@ const SUGGESTIONS = ["SSO", "invoices", "import", "Slack"]
 
 export default function ContentHelpCenter() {
   const [q, setQ] = React.useState("")
+  const [topic, setTopic] = React.useState<string | null>(null)
+  const listed = topic ? ARTICLES.filter((a) => a.category === topic) : ARTICLES.slice(0, 6)
+  const openArticle = (a: { title: string; category: string }) => toast(`Opening “${a.title}”`, { description: a.category })
+  const contact = () => toast("Support chat opened", { description: "A support specialist will reply in under 2 hours." })
   const query = q.trim().toLowerCase()
   const results = query ? ARTICLES.filter((a) => a.title.toLowerCase().includes(query) || a.category.toLowerCase().includes(query)) : []
 
@@ -66,7 +71,7 @@ export default function ContentHelpCenter() {
                   <ul className="max-h-72 overflow-y-auto p-1.5" aria-label="Search results">
                     {results.map((r) => (
                       <li key={r.title}>
-                        <AriaLink href="#" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm outline-none data-[hovered]:bg-accent data-[focus-visible]:bg-accent">
+                        <AriaLink href="#" onPress={() => openArticle(r)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm outline-none data-[hovered]:bg-accent data-[focus-visible]:bg-accent">
                           <FileText className="size-4 shrink-0 text-muted-foreground" />
                           <span className="min-w-0 flex-1"><span className="block truncate font-medium">{r.title}</span><span className="text-xs text-muted-foreground">{r.category}</span></span>
                           <ArrowRight className="size-3.5 text-muted-foreground" />
@@ -75,7 +80,7 @@ export default function ContentHelpCenter() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="px-4 py-6 text-center text-sm text-muted-foreground">No articles for "{q}". Try different words or <AriaLink href="#" className="font-medium text-primary">contact support</AriaLink>.</p>
+                  <p className="px-4 py-6 text-center text-sm text-muted-foreground">No articles for "{q}". Try different words or <AriaLink href="#" onPress={contact} className="font-medium text-primary">contact support</AriaLink>.</p>
                 )}
               </div>
             ) : null}
@@ -94,7 +99,7 @@ export default function ContentHelpCenter() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c) => (
             <li key={c.id}>
-              <AriaLink href="#" className="group flex h-full flex-col rounded-2xl border bg-card p-6 outline-none transition-all data-[hovered]:border-primary/30 data-[hovered]:shadow-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+              <AriaLink href="#" onPress={() => { setTopic(topic === c.title ? null : c.title); setTimeout(() => document.getElementById("help-articles")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0) }} aria-current={topic === c.title ? "true" : undefined} className="group flex h-full flex-col rounded-2xl data-[current]:border-primary/40 border bg-card p-6 outline-none transition-all data-[hovered]:border-primary/30 data-[hovered]:shadow-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                 <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-data-[hovered]:bg-primary group-data-[hovered]:text-primary-foreground"><c.icon className="size-5" /></span>
                 <h4 className="mt-5 font-semibold">{c.title}</h4>
                 <p className="mt-1 flex-1 text-sm text-muted-foreground">{c.body}</p>
@@ -109,11 +114,11 @@ export default function ContentHelpCenter() {
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_20rem]">
           <div className="min-w-0">
-            <h3 className="text-xl font-semibold tracking-tight">Popular articles</h3>
+            <h3 id="help-articles" className="flex items-center gap-3 text-xl font-semibold tracking-tight">{topic ?? "Popular articles"}{topic ? <AriaButton onPress={() => setTopic(null)} className="rounded-md px-2 py-0.5 text-sm font-normal text-muted-foreground outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">Show popular</AriaButton> : null}</h3>
             <ol className="mt-4 divide-y rounded-2xl border">
-              {ARTICLES.slice(0, 6).map((a, i) => (
+              {listed.map((a, i) => (
                 <li key={a.title}>
-                  <AriaLink href="#" className="group flex items-center gap-4 px-5 py-4 outline-none data-[hovered]:bg-muted/50 data-[focus-visible]:bg-muted">
+                  <AriaLink href="#" onPress={() => openArticle(a)} className="group flex items-center gap-4 px-5 py-4 outline-none data-[hovered]:bg-muted/50 data-[focus-visible]:bg-muted">
                     <span className={cn("w-5 text-sm font-semibold tabular-nums", i < 3 ? "text-primary" : "text-muted-foreground")}>{i + 1}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium group-data-[hovered]:underline">{a.title}</span>
@@ -130,12 +135,13 @@ export default function ContentHelpCenter() {
               <p className="text-lg font-semibold tracking-tight">Still stuck?</p>
               <p className="mt-2 text-sm text-background/70">Our support team answers in under 2 hours on weekdays, and in under 6 on weekends.</p>
             </div>
-            <AriaLink href="#" className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-background px-4 text-sm font-medium text-foreground outline-none data-[hovered]:opacity-90 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            <AriaLink href="#" onPress={contact} className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-background px-4 text-sm font-medium text-foreground outline-none data-[hovered]:opacity-90 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               Contact support <ArrowRight className="size-4" />
             </AriaLink>
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

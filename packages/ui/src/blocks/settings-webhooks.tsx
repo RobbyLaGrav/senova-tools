@@ -189,7 +189,7 @@ export default function SettingsWebhooks() {
                     return (
                       <li key={d.id + d.attempt} className="flex items-center gap-3 px-3 py-2.5 text-sm">
                         <Badge variant={ok ? "success" : d.code === 0 ? "secondary" : "destructive"} size="sm" className="w-11 justify-center font-mono">{d.code || "—"}</Badge>
-                        <span className="min-w-0 flex-1 truncate font-mono text-xs">{d.event}</span>
+                        <span className="min-w-0 flex-1 break-words font-mono text-xs">{d.event}</span>
                         <span className="hidden text-xs tabular-nums text-muted-foreground sm:block">{d.ms} ms</span>
                         {d.attempt > 1 ? <span className="hidden text-xs text-muted-foreground md:block">attempt {d.attempt}</span> : null}
                         <span className="font-mono text-[11px] text-muted-foreground">{d.at}</span>

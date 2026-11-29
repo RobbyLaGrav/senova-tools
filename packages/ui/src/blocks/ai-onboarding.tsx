@@ -10,6 +10,7 @@ import { TextField } from "@/components/ui/text-field"
 import { Badge } from "@/components/ui/badge"
 import { Stepper } from "@/components/ui/stepper"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -90,13 +91,13 @@ export default function AiOnboarding() {
               <span className={cn("size-20 animate-float rounded-full bg-gradient-to-br shadow-xl", p.orb)} />
               <h1 className="mt-8 text-3xl font-semibold tracking-tight">{name || "Sage"} is ready</h1>
               <p className="mt-2 max-w-sm text-muted-foreground">Connected to {connected} sources. First summary arrives tomorrow at 8:00 AM.</p>
-              <Button size="lg" className="mt-8"><Sparkles /> Start chatting</Button>
+              <Button size="lg" className="mt-8" onPress={() => toast.success(`Opening a chat with ${name || "Sage"}`)}><Sparkles /> Start chatting</Button>
             </div>
           )}
         </div>
         {step < 2 ? (
           <div className="mx-auto mt-8 flex w-full max-w-xl items-center justify-between">
-            {step > 0 ? <Button variant="ghost" onPress={() => setStep(step - 1)}><ArrowLeft /> Back</Button> : <Button variant="ghost" className="text-muted-foreground">Skip for now</Button>}
+            {step > 0 ? <Button variant="ghost" onPress={() => setStep(step - 1)}><ArrowLeft /> Back</Button> : <Button variant="ghost" className="text-muted-foreground" onPress={() => { setStep(2); toast("Setup skipped", { description: "You can connect sources later in Settings." }) }}>Skip for now</Button>}
             <Button onPress={() => setStep(step + 1)} isDisabled={step === 0 && connected === 0}>Continue <ArrowRight /></Button>
           </div>
         ) : null}
@@ -117,6 +118,7 @@ export default function AiOnboarding() {
         </div>
         <div className="relative mt-4 ml-10 flex items-center gap-2 rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-sm text-primary-foreground shadow-md"><UserRound className="size-4" />Draft the budget reply for me</div>
       </aside>
+      <Toaster />
     </div>
   )
 }

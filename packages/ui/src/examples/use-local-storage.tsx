@@ -4,6 +4,7 @@ import { Minus, Plus, RotateCcw } from "@/components/ui/icons"
 import { useLocalStorage } from "@/hooks/use-local-storage"
 import { Button } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -40,7 +41,8 @@ export default function Example() {
         </div>
       </div>
       <Mirror />
-      <Button variant="ghost" size="sm" className="self-start" onPress={() => { removeName(); removeCount() }}><RotateCcw /> Reset</Button>
+      <Button variant="ghost" size="sm" className="self-start" onPress={() => { removeName(); removeCount(); toast.success("Saved values cleared", { description: "Back to the defaults: Ada with 3 seats." }) }}><RotateCcw /> Reset</Button>
+      <Toaster />
     </div>
   )
 }

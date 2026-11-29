@@ -3,6 +3,7 @@
 import { ArrowRight } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "FAQ: two-column open grid",
@@ -30,7 +31,7 @@ export default function FaqTwoColumn() {
           <p className="font-mono text-xs uppercase tracking-widest text-primary">FAQ</p>
           <h2 className="mt-3 text-balance text-4xl font-semibold tracking-tight">Payroll, minus the paperwork</h2>
           <p className="mt-4 text-muted-foreground">Answers to what finance and people teams ask us most.</p>
-          <LinkButton href="#" variant="outline" className="mt-6">Visit help center <ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => toast("Would open /help", { description: "Guides and answers for every feature." })} variant="outline" className="mt-6">Visit help center <ArrowRight /></LinkButton>
         </div>
         <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
           {FAQS.map((f, i) => (
@@ -44,6 +45,7 @@ export default function FaqTwoColumn() {
           ))}
         </dl>
       </div>
+      <Toaster />
     </section>
   )
 }

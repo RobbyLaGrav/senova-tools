@@ -5,6 +5,7 @@ import { Radio, RadioGroup, ToggleButton, ToggleButtonGroup } from "react-aria-c
 import { ThemeProvider, useThemeMode, type Theme, type ThemeMode } from "@/components/ui/theme-provider"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -73,8 +74,8 @@ function Controls() {
           ))}
         </div>
         <div className="mt-4 flex gap-2">
-          <Button size="sm">View report</Button>
-          <Button size="sm" variant="outline">Export</Button>
+          <Button size="sm" onPress={() => toast.info("Opening the revenue report", { description: "November · $84,210, up 12.4%." })}>View report</Button>
+          <Button size="sm" variant="outline" onPress={() => toast.success("revenue-nov.csv exported", { description: "12 months of revenue data." })}>Export</Button>
         </div>
       </div>
     </div>
@@ -87,6 +88,7 @@ export default function Example() {
       <ThemeProvider scoped modeStorageKey="senova-demo-mode" themeStorageKey="senova-demo-theme" defaultMode="system">
         <Controls />
       </ThemeProvider>
+      <Toaster />
     </div>
   )
 }

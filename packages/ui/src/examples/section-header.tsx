@@ -3,6 +3,7 @@
 import { ArrowRight, Sparkles } from "@/components/ui/icons"
 import { SectionHeader } from "@/components/ui/section-header"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -22,8 +23,8 @@ export default function Example() {
         description="Autopilot reads every email and call, then moves deals, logs next steps and flags risk before your Monday forecast."
         actions={
           <>
-            <Button>Start free trial</Button>
-            <Button variant="ghost">See how it works <ArrowRight /></Button>
+            <Button onPress={() => toast.success("Your Autopilot trial has started", { description: "14 days free. Connect your inbox to begin." })}>Start free trial</Button>
+            <Button variant="ghost" onPress={() => toast.info("Playing the 2-minute tour", { description: "How Autopilot updates deals from email and calls." })}>See how it works <ArrowRight /></Button>
           </>
         }
       />
@@ -31,6 +32,7 @@ export default function Example() {
         <SectionHeader align="left" size="sm" eyebrowStyle="text" eyebrow="Security" title="Enterprise-grade from day one" description="SOC 2 Type II, SSO, SCIM and audit logs on every Business plan." />
         <SectionHeader align="left" size="sm" font="display" eyebrowStyle="gradient" eyebrow="Customer stories" title="Loved by 4,000 calm teams" description="From two-person studios to public companies." />
       </div>
+      <Toaster />
     </div>
   )
 }

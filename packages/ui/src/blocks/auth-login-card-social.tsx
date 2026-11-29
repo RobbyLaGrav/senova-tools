@@ -9,6 +9,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -34,7 +35,7 @@ export default function AuthLoginCardSocial() {
 
   const go = (id: string) => {
     setBusy(id)
-    setTimeout(() => setBusy(null), 1400)
+    setTimeout(() => { setBusy(null); toast.success(id === "email" ? "Check your inbox for a sign-in link" : "Signed in to Orbit") }, 1400)
   }
 
   return (
@@ -80,10 +81,11 @@ export default function AuthLoginCardSocial() {
         </div>
 
         <div className="border-t bg-muted/40 px-6 py-4 text-center text-xs leading-relaxed text-muted-foreground sm:px-10">
-          By continuing you agree to Orbit's <LinkButton variant="link" href="#" className="h-auto px-0 text-xs">Terms</LinkButton> and{" "}
-          <LinkButton variant="link" href="#" className="h-auto px-0 text-xs">Privacy Policy</LinkButton>.
+          By continuing you agree to Orbit's <LinkButton variant="link" href="#" className="h-auto px-0 text-xs" onPress={() => toast("Orbit Terms of Service")}>Terms</LinkButton> and{" "}
+          <LinkButton variant="link" href="#" className="h-auto px-0 text-xs" onPress={() => toast("Orbit Privacy Policy")}>Privacy Policy</LinkButton>.
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

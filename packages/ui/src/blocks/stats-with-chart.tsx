@@ -29,6 +29,7 @@ const SUMMARY = [
 const W = 640, H = 240, PAD = { l: 36, r: 12, t: 16, b: 28 }
 
 export default function StatsWithChart() {
+  const [replay, setReplay] = React.useState(0)
   const [range, setRange] = React.useState<Set<Key>>(new Set(["12m"]))
   const key = ([...range][0] as string) ?? "12m"
   const { labels, values } = SERIES[key]
@@ -65,13 +66,14 @@ export default function StatsWithChart() {
             </div>
             <ToggleButtonGroup aria-label="Range" selectionMode="single" disallowEmptySelection selectedKeys={range} onSelectionChange={(k) => { setRange(k); setHover(null) }} className="flex rounded-lg bg-muted p-1">
               {Object.keys(SERIES).map((k) => (
-                <ToggleButton key={k} id={k} className="rounded-md px-3 py-1 text-xs font-medium text-muted-foreground outline-none transition-colors data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-xs data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{k.toUpperCase()}</ToggleButton>
+                <ToggleButton key={k} id={k} onPress={() => { if (range.has(k)) setReplay((r) => r + 1) }} className="rounded-md px-3 py-1 text-xs font-medium text-muted-foreground outline-none transition-colors data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-xs data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{k.toUpperCase()}</ToggleButton>
               ))}
             </ToggleButtonGroup>
           </div>
           <svg
+            key={`${key}-${replay}`}
             viewBox={`0 0 ${W} ${H}`}
-            className="mt-6 h-auto w-full touch-none select-none"
+            className={cn("mt-6 h-auto w-full touch-none select-none", replay > 0 && "animate-fade-in")}
             role="img"
             aria-label={`MRR from ${labels[0]} to ${labels[labels.length - 1]}, rising to $${values[values.length - 1]}M`}
             onPointerMove={(e) => {

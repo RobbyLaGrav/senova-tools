@@ -144,10 +144,10 @@ export function DiffViewer({ oldValue, newValue, filename, language, mode: modeP
 
   return (
     <div data-slot="diff-viewer" className={cn("overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs", className)} {...props}>
-      <div className="flex h-11 items-center justify-between gap-3 border-b bg-muted/50 px-3">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b bg-muted/50 px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2 text-sm">
           <FileDiff aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          <span className="truncate font-mono text-[13px] font-medium">{filename ?? "Changes"}</span>
+          <span className="min-w-0 break-all font-mono text-[13px] font-medium">{filename ?? "Changes"}</span>
           <span className="shrink-0 font-mono text-xs font-medium text-success">+{adds}</span>
           <span className="shrink-0 font-mono text-xs font-medium text-destructive">−{dels}</span>
           <span aria-hidden className="hidden shrink-0 gap-px sm:flex">

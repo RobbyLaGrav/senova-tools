@@ -6,6 +6,7 @@ import { Download, Printer, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { TableOfContents } from "@/components/ui/table-of-contents"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -44,8 +45,8 @@ export default function ContentLegalTerms() {
               <div><dt className="text-muted-foreground">Version</dt><dd className="font-medium">4.1</dd></div>
             </dl>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" onPress={() => window.print()}><Printer />Print</Button>
-              <Button variant="outline" size="sm"><Download />PDF</Button>
+              <Button variant="outline" size="sm" onPress={() => { toast("Opening print preview"); setTimeout(() => window.print(), 50) }}><Printer />Print</Button>
+              <Button variant="outline" size="sm" onPress={() => { toast("Save the terms as a PDF", { description: "Choose “Save as PDF” as the destination in the print dialog." }); setTimeout(() => window.print(), 50) }}><Download />PDF</Button>
             </div>
           </div>
         </header>
@@ -92,6 +93,7 @@ export default function ContentLegalTerms() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

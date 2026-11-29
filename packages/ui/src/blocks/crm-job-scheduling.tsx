@@ -8,6 +8,12 @@ import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { NumberField } from "@/components/ui/number-field"
+import { Select, SelectItem } from "@/components/ui/select"
+import { Form } from "@/components/ui/form"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -33,10 +39,27 @@ interface Job {
   crew: string | null
   day: number
   urgent?: boolean
+  /** Weeks from the current one (0 = this week). */
+  week?: number
 }
 
 const DAYS = ["Mon 30", "Tue 1", "Wed 2", "Thu 3", "Fri 4", "Sat 5"]
 const CAPACITY = 8
+const WEEK_START = new Date(2026, 10, 30)
+const weekDays = (offset: number) =>
+  DAYS.map((_, i) => {
+    const d = new Date(WEEK_START)
+    d.setDate(d.getDate() + offset * 7 + i)
+    return `${d.toLocaleDateString("en-US", { weekday: "short" })} ${d.getDate()}`
+  })
+const weekLabel = (offset: number) => {
+  const a = new Date(WEEK_START)
+  a.setDate(a.getDate() + offset * 7)
+  const b = new Date(a)
+  b.setDate(b.getDate() + 5)
+  const f = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+  return `${f(a)} – ${f(b)}`
+}
 
 const CREWS = [
   { id: "a", name: "Crew A", members: ["Lucía Ortega", "Ken Adeyemi"], van: "Van 2" },
@@ -93,13 +116,27 @@ export default function CrmJobScheduling() {
   const [jobs, setJobs] = React.useState(JOBS)
   const [picked, setPicked] = React.useState<string | null>(null)
   const [density, setDensity] = React.useState("comfortable")
+  const [week, setWeek] = React.useState(0)
+  const [flashToday, setFlashToday] = React.useState(false)
+  const [newKind, setNewKind] = React.useState<JobKind>("residential")
+  const [newDay, setNewDay] = React.useState(0)
+  const [newHours, setNewHours] = React.useState(3)
+  const days = weekDays(week)
+  const todayIdx = week === 0 ? 2 : -1
   const unassigned = jobs.filter((j) => !j.crew)
+  const scheduled = jobs.filter((j) => j.crew && (j.week ?? 0) === week)
+  const goThisWeek = () => {
+    setWeek(0)
+    setFlashToday(true)
+    window.setTimeout(() => setFlashToday(false), 1200)
+  }
   const pickedJob = jobs.find((j) => j.id === picked)
 
   const place = (crew: string, day: number) => {
     if (!pickedJob) return
-    setJobs((js) => js.map((j) => (j.id === pickedJob.id ? { ...j, crew, day, start: j.start ?? "8:00" } : j)))
+    setJobs((js) => js.map((j) => (j.id === pickedJob.id ? { ...j, crew, day, week, start: j.start ?? "8:00" } : j)))
     setPicked(null)
+    toast.success(`${pickedJob.title} assigned`, { description: `${CREWS.find((c) => c.id === crew)!.name} · ${days[day]} · crew notified by SMS` })
   }
 
   return (
@@ -107,18 +144,59 @@ export default function CrmJobScheduling() {
       <header className="flex flex-wrap items-center gap-3 border-b px-4 py-3 sm:px-6">
         <div className="mr-auto">
           <h1 className="text-lg font-semibold tracking-tight">Dispatch</h1>
-          <p className="text-xs text-muted-foreground">Week of Nov 30 – Dec 5 · 4 crews · {jobs.length - unassigned.length} jobs scheduled</p>
+          <p className="text-xs text-muted-foreground">Week of {weekLabel(week)} · 4 crews · {scheduled.length} jobs scheduled</p>
         </div>
         <div className="flex items-center gap-1">
-          <Button variant="outline" size="icon-sm" aria-label="Previous week"><ChevronLeft /></Button>
-          <Button variant="outline" size="sm">This week</Button>
-          <Button variant="outline" size="icon-sm" aria-label="Next week"><ChevronRight /></Button>
+          <Button variant="outline" size="icon-sm" aria-label="Previous week" onPress={() => setWeek((w) => w - 1)}><ChevronLeft /></Button>
+          <Button variant="outline" size="sm" onPress={goThisWeek}>This week</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Next week" onPress={() => setWeek((w) => w + 1)}><ChevronRight /></Button>
         </div>
         <SegmentedControl aria-label="Density" size="sm" value={density} onChange={setDensity}>
           <SegmentedControlItem value="comfortable">Detailed</SegmentedControlItem>
           <SegmentedControlItem value="compact">Compact</SegmentedControlItem>
         </SegmentedControl>
-        <Button size="sm"><Plus /> New job</Button>
+        <Dialog onOpenChange={(o) => { if (o) { setNewKind("residential"); setNewDay(0); setNewHours(3) } }}>
+          <Button size="sm"><Plus /> New job</Button>
+          <DialogContent size="sm">
+            {({ close }) => (
+              <Form
+                className="gap-4"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const f = new FormData(e.currentTarget)
+                  const job: Job = { id: `n${Date.now()}`, title: String(f.get("title")).trim(), client: String(f.get("client")).trim() || "New client", area: String(f.get("area")).trim() || "Austin", kind: newKind, hours: newHours, crew: null, day: newDay, week }
+                  setJobs((js) => [...js, job])
+                  setPicked(job.id)
+                  toast.success(`${job.title} added to Unassigned`, { description: "Now pick a crew and day on the board." })
+                  close()
+                }}
+              >
+                <DialogHeader>
+                  <DialogTitle>New job</DialogTitle>
+                  <DialogDescription>It lands in Unassigned for the week of {weekLabel(week)}.</DialogDescription>
+                </DialogHeader>
+                <TextField name="title" label="Job" placeholder="Deep clean" isRequired autoFocus />
+                <div className="grid grid-cols-2 gap-3">
+                  <TextField name="client" label="Client" placeholder="M. Okafor" />
+                  <TextField name="area" label="Area" placeholder="Hyde Park" />
+                </div>
+                <Select label="Type" selectedKey={newKind} onSelectionChange={(k) => setNewKind(k as JobKind)}>
+                  {(Object.keys(KIND) as JobKind[]).map((k) => <SelectItem key={k} id={k}>{KIND[k].label}</SelectItem>)}
+                </Select>
+                <div className="grid grid-cols-2 gap-3">
+                  <Select label="Preferred day" selectedKey={newDay} onSelectionChange={(k) => setNewDay(Number(k))}>
+                    {days.map((d, i) => <SelectItem key={d} id={i}>{d}</SelectItem>)}
+                  </Select>
+                  <NumberField label="Hours" value={newHours} onChange={setNewHours} minValue={0.5} maxValue={12} step={0.5} />
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" onPress={close}>Cancel</Button>
+                  <Button type="submit">Add job</Button>
+                </DialogFooter>
+              </Form>
+            )}
+          </DialogContent>
+        </Dialog>
       </header>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[280px_minmax(0,1fr)]">
@@ -148,7 +226,7 @@ export default function CrmJobScheduling() {
                       </div>
                       <div className="truncate text-xs text-muted-foreground">{j.client}</div>
                     </div>
-                    <Badge size="sm" variant="outline">{DAYS[j.day]!.split(" ")[0]}</Badge>
+                    <Badge size="sm" variant="outline">{days[j.day]!.split(" ")[0]}</Badge>
                   </div>
                   <div className="mt-2 flex items-center gap-3 text-[11px] text-muted-foreground [&_svg]:size-3">
                     <span className="inline-flex items-center gap-1"><MapPin />{j.area}</span>
@@ -171,8 +249,8 @@ export default function CrmJobScheduling() {
           <div className="min-w-[860px]">
             <div className="sticky top-0 z-10 grid grid-cols-[150px_repeat(6,minmax(0,1fr))] border-b bg-background/95 text-xs font-medium text-muted-foreground backdrop-blur">
               <div className="px-3 py-2.5">Crew</div>
-              {DAYS.map((d, i) => (
-                <div key={d} className={cn("border-l px-3 py-2.5", i === 2 && "text-primary")}>{d}{i === 2 ? " · Today" : ""}</div>
+              {days.map((d, i) => (
+                <div key={d} className={cn("border-l px-3 py-2.5 transition-colors", i === todayIdx && "text-primary", i === todayIdx && flashToday && "bg-primary/10")}>{d}{i === todayIdx ? " · Today" : ""}</div>
               ))}
             </div>
             {CREWS.map((crew) => (
@@ -182,13 +260,13 @@ export default function CrmJobScheduling() {
                   <AvatarGroup people={crew.members.map((m) => ({ name: m }))} size="xs" />
                   <span className="text-[11px] text-muted-foreground">{crew.van}</span>
                 </div>
-                {DAYS.map((d, day) => {
-                  const cell = jobs.filter((j) => j.crew === crew.id && j.day === day)
+                {days.map((d, day) => {
+                  const cell = scheduled.filter((j) => j.crew === crew.id && j.day === day)
                   const hours = cell.reduce((s, j) => s + j.hours, 0)
                   const over = hours > CAPACITY
                   const canPlace = !!pickedJob && !pickedJob.crew
                   return (
-                    <div key={d} className={cn("flex min-h-28 flex-col gap-1.5 border-l p-1.5", day === 2 && "bg-primary/[0.03]")}>
+                    <div key={d} className={cn("flex min-h-28 flex-col gap-1.5 border-l p-1.5 transition-colors", day === todayIdx && (flashToday ? "bg-primary/10" : "bg-primary/[0.03]"))}>
                       {cell.map((j) => <JobBlock key={j.id} job={j} compact={density === "compact"} />)}
                       {canPlace ? (
                         <AriaButton
@@ -216,6 +294,7 @@ export default function CrmJobScheduling() {
       <footer className="flex items-center gap-2 border-t px-4 py-2 text-xs text-muted-foreground sm:px-6">
         <Avatar name="Tom Becker" size="xs" /> Tom Becker is dispatching · changes notify crews by SMS
       </footer>
+      <Toaster />
     </div>
   )
 }

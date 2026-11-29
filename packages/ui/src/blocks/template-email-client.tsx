@@ -12,6 +12,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -87,6 +88,8 @@ export default function TemplateEmailClient() {
   const [sel, setSel] = React.useState<string | null>("m1")
   const [q, setQ] = React.useState("")
   const [tab, setTab] = React.useState<"all" | "unread">("all")
+  const [account, setAccount] = React.useState("work")
+  const [refresh, setRefresh] = React.useState(0)
   const [compose, setCompose] = React.useState<{ to: string; subject: string } | null>(null)
   const [summary, setSummary] = React.useState(false)
 
@@ -103,7 +106,14 @@ export default function TemplateEmailClient() {
     <SidebarProvider className="h-svh min-h-[600px]">
       <Sidebar collapsible="icon" aria-label="Mailboxes">
         <SidebarHeader>
-          <SidebarMenu><SidebarMenuItem><SidebarMenuButton size="lg" tooltip="Postbox"><Avatar name="Sam Rivera" size="sm" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Sam Rivera</span><span className="truncate text-xs text-sidebar-foreground/60">sam@postbox.app</span></span></SidebarMenuButton></SidebarMenuItem></SidebarMenu>
+          <SidebarMenu><SidebarMenuItem><MenuTrigger><SidebarMenuButton size="lg" tooltip="Postbox"><Avatar name={account === "work" ? "Sam Rivera" : "Sam R"} size="sm" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Sam Rivera</span><span className="truncate text-xs text-sidebar-foreground/60">{account === "work" ? "sam@postbox.app" : "sam.rivera@mailbox.org"}</span></span></SidebarMenuButton>
+            <MenuPopover placement="bottom start" className="w-60">
+              <Menu aria-label="Accounts" selectionMode="single" selectedKeys={[account]} onSelectionChange={(k) => { const v = [...k][0]; if (v) { setAccount(String(v)); toast(`Switched to ${v === "work" ? "sam@postbox.app" : "sam.rivera@mailbox.org"}`) } }}>
+                <MenuItem id="work" description="Work">sam@postbox.app</MenuItem>
+                <MenuItem id="personal" description="Personal">sam.rivera@mailbox.org</MenuItem>
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger></SidebarMenuItem></SidebarMenu>
           <Button className="w-full group-data-[collapsible=icon]/sidebar:size-8 group-data-[collapsible=icon]/sidebar:p-0" onPress={() => setCompose({ to: "", subject: "" })} aria-label="Compose"><PenSquare /><span className="group-data-[collapsible=icon]/sidebar:hidden">Compose</span></Button>
         </SidebarHeader>
         <SidebarContent>
@@ -127,11 +137,11 @@ export default function TemplateEmailClient() {
               <SidebarTrigger className="-ml-0.5" />
               <h1 className="text-lg font-semibold tracking-tight">{folderName}</h1>
               <div className="ml-auto flex rounded-lg bg-muted p-0.5 text-xs">
-                {(["all", "unread"] as const).map((t) => <AriaButton key={t} onPress={() => setTab(t)} className={cn("rounded-md px-2.5 py-1 font-medium capitalize outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", tab === t ? "bg-background shadow-sm" : "text-muted-foreground")}>{t}</AriaButton>)}
+                {(["all", "unread"] as const).map((t) => <AriaButton key={t} onPress={() => { setTab(t); setRefresh((n) => n + 1) }} className={cn("rounded-md px-2.5 py-1 font-medium capitalize outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", tab === t ? "bg-background shadow-sm" : "text-muted-foreground")}>{t}</AriaButton>)}
               </div>
             </div>
             <div className="p-3"><label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm focus-within:border-ring/60"><Search className="size-4 text-muted-foreground" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search mail" aria-label="Search mail" className="w-full bg-transparent outline-none placeholder:text-muted-foreground" /></label></div>
-            <ul className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+            <ul key={refresh} className={cn("min-h-0 flex-1 overflow-y-auto px-2 pb-2", refresh > 0 && "animate-fade-in")}>
               {list.map((m) => (
                 <li key={m.id}>
                   <AriaButton onPress={() => open(m.id)} className={cn("group relative mb-1 flex w-full flex-col gap-1 rounded-xl px-3 py-2.5 text-left outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", sel === m.id ? "bg-accent" : "data-[hovered]:bg-muted/60")}>
@@ -142,7 +152,7 @@ export default function TemplateEmailClient() {
                       <span className="shrink-0 text-xs text-muted-foreground">{m.time}</span>
                     </span>
                     <span className={cn("truncate text-sm", m.unread ? "text-foreground" : "text-foreground/80")}>{m.subject}</span>
-                    <span className="line-clamp-1 text-xs text-muted-foreground">{m.preview}</span>
+                    <span className="break-words text-xs text-muted-foreground">{m.preview}</span>
                     {m.label || m.attachments ? (
                       <span className="mt-0.5 flex items-center gap-2">
                         {m.label ? <span className="flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", LABELS.find((l) => l.id === m.label)?.tone)} />{LABELS.find((l) => l.id === m.label)?.name}</span> : null}
@@ -201,6 +211,7 @@ export default function TemplateEmailClient() {
         </div>
       </SidebarInset>
       <Compose isOpen={compose !== null} onOpenChange={(o) => !o && setCompose(null)} initial={compose ?? undefined} onSend={(to, subject, body) => setMails((ms) => [{ id: `s${Date.now()}`, folder: "sent", from: "Me", email: to, subject, preview: body.slice(0, 80) || "(no content)", body: [body || "(no content)"], time: "now" }, ...ms])} />
+      <Toaster />
     </SidebarProvider>
   )
 }

@@ -96,7 +96,7 @@ export default function CrmMeetingScheduler() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-4 border-b p-4 sm:flex-row sm:p-6 lg:border-b-0 lg:border-r">
-            <div className="flex justify-center">
+            <div className="flex justify-center [&_h2]:text-nowrap">
               <Calendar
                 aria-label="Meeting date"
                 value={date}

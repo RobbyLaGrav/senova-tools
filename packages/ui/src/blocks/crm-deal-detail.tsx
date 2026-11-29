@@ -11,6 +11,12 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
 import { Timeline, TimelineItem } from "@/components/ui/timeline"
 import { PageHeader, PageHeaderMeta } from "@/components/ui/page-header"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { AlertDialogTrigger, AlertDialog } from "@/components/ui/alert-dialog"
+import { TextField } from "@/components/ui/text-field"
+import { NumberField } from "@/components/ui/number-field"
+import { Form } from "@/components/ui/form"
 import { formatCurrency } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -68,35 +74,78 @@ export default function CrmDealDetail() {
     { id: "s3", text: "Schedule crew onboarding walk", due: "Dec 9", done: false },
     { id: "s4", text: "Share insurance certificate", due: "Nov 26", done: true },
   ])
-  const total = PRODUCTS.reduce((s, p) => s + p.qty * p.price, 0)
-  const probability = STAGES[stage]!.probability
-  const won = stage === STAGES.length - 1
+  const [deal, setDeal] = React.useState(DEAL)
+  const [products, setProducts] = React.useState(PRODUCTS)
+  const [activity, setActivity] = React.useState(ACTIVITY)
+  const [lost, setLost] = React.useState(false)
+  const [lineQty, setLineQty] = React.useState(1)
+  const [linePrice, setLinePrice] = React.useState(300)
+  const total = products.reduce((s, p) => s + p.qty * p.price, 0)
+  const won = !lost && stage === STAGES.length - 1
+  const probability = lost ? 0 : STAGES[stage]!.probability
+  const log = (a: (typeof ACTIVITY)[number]) => setActivity((all) => [a, ...all])
 
   return (
     <div className="min-h-[900px] bg-background px-4 py-6 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <PageHeader
           media={<span className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-chart-2 to-chart-4 text-white"><Building2 className="size-6" /></span>}
-          title={DEAL.name}
-          meta={won ? <Badge variant="success"><Trophy /> Won</Badge> : <Badge variant="warning" dot>{STAGES[stage]!.title}</Badge>}
+          title={deal.name}
+          meta={lost ? <Badge variant="destructive"><X /> Lost</Badge> : won ? <Badge variant="success"><Trophy /> Won</Badge> : <Badge variant="warning" dot>{STAGES[stage]!.title}</Badge>}
           description={
             <span className="flex flex-wrap gap-x-4 gap-y-1">
-              <PageHeaderMeta icon={<Avatar name={DEAL.owner} size="xs" />}>{DEAL.owner}</PageHeaderMeta>
-              <PageHeaderMeta icon={<CalendarDays />}>Close {DEAL.close}</PageHeaderMeta>
+              <PageHeaderMeta icon={<Avatar name={deal.owner} size="xs" />}>{deal.owner}</PageHeaderMeta>
+              <PageHeaderMeta icon={<CalendarDays />}>Close {deal.close}</PageHeaderMeta>
               <PageHeaderMeta icon={<Clock />}>Open 45 days</PageHeaderMeta>
             </span>
           }
           actions={
             <>
-              <Button variant="outline" size="sm"><Pencil /> Edit</Button>
-              <Button variant="outline" size="sm" className="text-destructive"><X /> Mark lost</Button>
-              <Button size="sm" onPress={() => setStage(STAGES.length - 1)} isDisabled={won}><Check /> Mark won</Button>
+              <Dialog>
+                <Button variant="outline" size="sm"><Pencil /> Edit</Button>
+                <DialogContent size="sm">
+                  {({ close }) => (
+                    <Form
+                      className="gap-4"
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        const f = new FormData(e.currentTarget)
+                        setDeal((d) => ({ ...d, name: String(f.get("name")).trim() || d.name, owner: String(f.get("owner")).trim() || d.owner, close: String(f.get("close")).trim() || d.close }))
+                        toast.success("Deal updated")
+                        close()
+                      }}
+                    >
+                      <DialogHeader>
+                        <DialogTitle>Edit deal</DialogTitle>
+                        <DialogDescription>{deal.company}</DialogDescription>
+                      </DialogHeader>
+                      <TextField name="name" label="Deal name" defaultValue={deal.name} isRequired autoFocus />
+                      <TextField name="owner" label="Owner" defaultValue={deal.owner} />
+                      <TextField name="close" label="Expected close" defaultValue={deal.close} />
+                      <DialogFooter>
+                        <Button variant="outline" onPress={close}>Cancel</Button>
+                        <Button type="submit">Save changes</Button>
+                      </DialogFooter>
+                    </Form>
+                  )}
+                </DialogContent>
+              </Dialog>
+              <AlertDialogTrigger>
+                <Button variant="outline" size="sm" className="text-destructive" isDisabled={lost}><X /> Mark lost</Button>
+                <AlertDialog
+                  title="Mark this deal as lost?"
+                  description={`${formatCurrency(total)} comes out of the December forecast. You can reopen it by picking a stage.`}
+                  confirmLabel="Mark lost"
+                  onConfirm={() => { setLost(true); log({ icon: <X />, tone: "warning", title: "Deal marked lost", time: "Just now" }); toast("Deal marked lost", { action: { label: "Undo", onAction: () => setLost(false) } }) }}
+                />
+              </AlertDialogTrigger>
+              <Button size="sm" onPress={() => { setLost(false); setStage(STAGES.length - 1); log({ icon: <Trophy />, tone: "success", title: "Deal marked won", time: "Just now" }); toast.success("Deal won", { description: `${formatCurrency(total)} / yr` }) }} isDisabled={won}><Check /> Mark won</Button>
             </>
           }
         />
 
         <div className="mt-6 overflow-x-auto rounded-xl border bg-card p-4 sm:p-5">
-          <Stepper className="min-w-[620px]" steps={STAGES} currentStep={stage} onStepChange={setStage} allowSkipAhead aria-label="Deal stage" />
+          <Stepper className="min-w-[620px]" steps={STAGES} currentStep={stage} onStepChange={(i) => { setStage(i); setLost(false) }} allowSkipAhead aria-label="Deal stage" />
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -122,7 +171,39 @@ export default function CrmDealDetail() {
             <section className="rounded-xl border bg-card">
               <header className="flex items-center justify-between px-4 py-3">
                 <h2 className="text-sm font-semibold">Products & services</h2>
-                <Button variant="ghost" size="xs"><Plus /> Add line</Button>
+                <Dialog onOpenChange={(o) => { if (o) { setLineQty(1); setLinePrice(300) } }}>
+                  <Button variant="ghost" size="xs"><Plus /> Add line</Button>
+                  <DialogContent size="sm">
+                    {({ close }) => (
+                      <Form
+                        className="gap-4"
+                        onSubmit={(e) => {
+                          e.preventDefault()
+                          const f = new FormData(e.currentTarget)
+                          const name = String(f.get("item")).trim()
+                          setProducts((ps) => [...ps, { name, qty: lineQty, unit: String(f.get("unit")).trim() || "visit", price: linePrice }])
+                          toast.success(`Added ${name}`, { description: `${formatCurrency(lineQty * linePrice)} / yr` })
+                          close()
+                        }}
+                      >
+                        <DialogHeader>
+                          <DialogTitle>Add line item</DialogTitle>
+                          <DialogDescription>Adds to the annual deal value.</DialogDescription>
+                        </DialogHeader>
+                        <TextField name="item" label="Item" placeholder="Pressure washing, entrance" isRequired autoFocus />
+                        <div className="grid grid-cols-2 gap-3">
+                          <NumberField label="Quantity" value={lineQty} onChange={setLineQty} minValue={1} />
+                          <TextField name="unit" label="Unit" defaultValue="visit" />
+                        </div>
+                        <NumberField label="Unit price" value={linePrice} onChange={setLinePrice} minValue={0} step={10} formatOptions={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} description={`Line total ${formatCurrency(lineQty * linePrice)}`} />
+                        <DialogFooter>
+                          <Button variant="outline" onPress={close}>Cancel</Button>
+                          <Button type="submit">Add line</Button>
+                        </DialogFooter>
+                      </Form>
+                    )}
+                  </DialogContent>
+                </Dialog>
               </header>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] text-sm">
@@ -130,7 +211,7 @@ export default function CrmDealDetail() {
                     <tr><th className="px-4 py-2 font-medium">Item</th><th className="px-4 py-2 text-right font-medium">Qty</th><th className="px-4 py-2 text-right font-medium">Unit price</th><th className="px-4 py-2 text-right font-medium">Amount</th></tr>
                   </thead>
                   <tbody className="divide-y">
-                    {PRODUCTS.map((p) => (
+                    {products.map((p) => (
                       <tr key={p.name}>
                         <td className="px-4 py-3 font-medium">{p.name}</td>
                         <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">{p.qty} × {p.unit}</td>
@@ -149,7 +230,7 @@ export default function CrmDealDetail() {
             <section className="rounded-xl border bg-card p-4 sm:p-5">
               <h2 className="mb-4 text-sm font-semibold">Activity</h2>
               <Timeline>
-                {ACTIVITY.map((a) => <TimelineItem key={a.title} icon={a.icon} tone={a.tone} title={a.title} time={a.time} />)}
+                {activity.map((a, i) => <TimelineItem key={`${a.title}-${activity.length - i}`} icon={a.icon} tone={a.tone} title={a.title} time={a.time} />)}
               </Timeline>
             </section>
           </div>
@@ -191,15 +272,16 @@ export default function CrmDealDetail() {
             <section className="rounded-xl border bg-card p-4 text-sm">
               <h2 className="font-semibold">Details</h2>
               <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-                <dt className="text-muted-foreground">Company</dt><dd className="truncate">{DEAL.company}</dd>
-                <dt className="text-muted-foreground">Created</dt><dd>{DEAL.created}</dd>
-                <dt className="text-muted-foreground">Source</dt><dd className="truncate">{DEAL.source}</dd>
+                <dt className="text-muted-foreground">Company</dt><dd className="truncate">{deal.company}</dd>
+                <dt className="text-muted-foreground">Created</dt><dd>{deal.created}</dd>
+                <dt className="text-muted-foreground">Source</dt><dd className="truncate">{deal.source}</dd>
                 <dt className="text-muted-foreground">Files</dt><dd className="flex items-center gap-1"><Paperclip className="size-3.5" /> 3 attachments</dd>
               </dl>
             </section>
           </aside>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

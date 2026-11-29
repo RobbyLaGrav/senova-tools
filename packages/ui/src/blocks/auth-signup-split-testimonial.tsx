@@ -11,6 +11,7 @@ import { PasswordField } from "@/components/ui/password-field"
 import { Separator } from "@/components/ui/separator"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -32,6 +33,7 @@ const LOGOS = ["Brightline", "Kestrel", "Parallel", "Monarch"]
 export default function AuthSignupSplitTestimonial() {
   const [i, setI] = React.useState(0)
   const [pending, setPending] = React.useState(false)
+  const [google, setGoogle] = React.useState(false)
   React.useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % TESTIMONIALS.length), 6000)
     return () => clearInterval(t)
@@ -48,15 +50,15 @@ export default function AuthSignupSplitTestimonial() {
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <h1 className="text-3xl font-semibold tracking-tight">Start shipping on rhythm</h1>
           <p className="mt-2 text-sm text-muted-foreground">Free for teams up to 10. Upgrade when you're ready.</p>
-          <Button variant="outline" size="lg" className="mt-8 w-full"><GoogleIcon /> Sign up with Google</Button>
+          <Button variant="outline" size="lg" className="mt-8 w-full" isPending={google} onPress={() => { setGoogle(true); setTimeout(() => { setGoogle(false); toast.success("Account created with Google", { description: "Welcome to Cadence." }) }, 1000) }}><GoogleIcon /> Sign up with Google</Button>
           <Separator label="or" className="my-6" />
-          <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setPending(true); setTimeout(() => setPending(false), 1200) }}>
+          <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setPending(true); setTimeout(() => { setPending(false); toast.success("Account created", { description: "Check your inbox to confirm your email." }) }, 1200) }}>
             <TextField label="Work email" type="email" name="email" placeholder="you@company.com" isRequired />
             <PasswordField name="password" showStrength isRequired minLength={8} placeholder="8+ characters" />
             <Button type="submit" size="lg" className="w-full" isPending={pending}>Create free account <ArrowRight /></Button>
           </Form>
-          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">By signing up you agree to our <LinkButton variant="link" href="#" className="h-auto px-0 text-xs">Terms</LinkButton> and <LinkButton variant="link" href="#" className="h-auto px-0 text-xs">Privacy Policy</LinkButton>.</p>
-          <p className="mt-8 text-sm text-muted-foreground">Already on Cadence? <LinkButton variant="link" href="#" className="h-auto px-0 text-sm">Sign in</LinkButton></p>
+          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">By signing up you agree to our <LinkButton variant="link" href="#" className="h-auto px-0 text-xs" onPress={() => toast("Cadence Terms of Service")}>Terms</LinkButton> and <LinkButton variant="link" href="#" className="h-auto px-0 text-xs" onPress={() => toast("Cadence Privacy Policy")}>Privacy Policy</LinkButton>.</p>
+          <p className="mt-8 text-sm text-muted-foreground">Already on Cadence? <LinkButton variant="link" href="#" className="h-auto px-0 text-sm" onPress={() => toast("Taking you to sign in")}>Sign in</LinkButton></p>
         </div>
       </div>
 
@@ -85,6 +87,7 @@ export default function AuthSignupSplitTestimonial() {
           </div>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

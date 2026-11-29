@@ -15,7 +15,9 @@ import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -97,7 +99,7 @@ function IssueRow({ issue, onOpen }: { issue: Issue; onOpen: (i: Issue) => void 
       <span className="[&_svg]:text-muted-foreground" title={PRIORITY[issue.priority].label}>{PRIORITY[issue.priority].icon}</span>
       <span className="hidden w-16 shrink-0 font-mono text-xs text-muted-foreground sm:block">{issue.id}</span>
       {statusOf(issue.columnId).icon}
-      <span className={cn("min-w-0 flex-1 truncate", issue.columnId === "done" && "text-muted-foreground")}>{issue.title}</span>
+      <span className={cn("min-w-0 flex-1 break-words", issue.columnId === "done" && "text-muted-foreground")}>{issue.title}</span>
       <span className="hidden items-center gap-1.5 md:flex">
         {issue.labels.map((l) => <span key={l} className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", labelTone[l])} />{l}</span>)}
       </span>
@@ -201,7 +203,7 @@ function Board({ issues, setIssues, onOpen }: { issues: Issue[]; setIssues: (i: 
   )
 }
 
-function Roadmap() {
+function Roadmap({ focus }: { focus?: string }) {
   const now = 4.3
   return (
     <div className="p-4 sm:p-6">
@@ -214,7 +216,7 @@ function Roadmap() {
             </div>
           </div>
           {PROJECTS.map((p) => (
-            <div key={p.name} className="grid grid-cols-[11rem_1fr] border-b last:border-b-0">
+            <div key={p.name} className={cn("grid grid-cols-[11rem_1fr] border-b transition-colors last:border-b-0", focus === p.name && "bg-primary/[0.06]")}>
               <div className="flex items-center gap-2.5 px-4 py-3"><Box className="size-4 text-muted-foreground" /><div className="min-w-0"><p className="truncate text-sm font-medium">{p.name}</p><p className="truncate text-xs text-muted-foreground">{p.lead}</p></div></div>
               <div className="relative">
                 <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${WEEKS.length}, minmax(0,1fr))` }}>{WEEKS.map((w) => <div key={w} className="border-l" />)}</div>
@@ -316,7 +318,19 @@ function IssueSheet({ issue, onClose, onChange }: { issue: Issue | null; onClose
 }
 
 export default function TemplateProjectManagement() {
-  const [screen, setScreen] = React.useState<Screen>("my")
+  const [screen, setScreenRaw] = React.useState<Screen>("my")
+  const [visit, setVisit] = React.useState(0)
+  const [focusProject, setFocusProject] = React.useState<string | undefined>(undefined)
+  const [density, setDensity] = React.useState<"comfortable" | "compact">("comfortable")
+  const [workspace, setWorkspace] = React.useState("Trace workspace")
+  const setScreen = (s: Screen, project?: string) => { setScreenRaw(s); setFocusProject(project); setVisit((v) => v + 1) }
+  const newIssue = () => {
+    const n = Math.max(...issues.map((i) => Number(i.id.split("-")[1]))) + 1
+    const issue: Issue = { id: `TRC-${n}`, columnId: "todo", title: "Untitled issue", priority: "none", assignee: ME, labels: [], project: "Sync v3", estimate: 1, updated: "now" }
+    setIssues((l) => [issue, ...l])
+    setOpenId(issue.id)
+    toast.success(`TRC-${n} created`, { description: "Assigned to you in Todo." })
+  }
   const [issues, setIssues] = React.useState(ISSUES)
   const [openId, setOpenId] = React.useState<string | null>(null)
   const [cmd, setCmd] = React.useState(false)
@@ -331,11 +345,19 @@ export default function TemplateProjectManagement() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" tooltip="Fieldnote">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-chart-5 to-info font-semibold text-white">F</span>
-                <span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Fieldnote</span><span className="truncate text-xs text-sidebar-foreground/60">Trace workspace</span></span>
-                <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
-              </SidebarMenuButton>
+              <MenuTrigger>
+                <SidebarMenuButton size="lg" tooltip="Fieldnote">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-chart-5 to-info font-semibold text-white">F</span>
+                  <span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Fieldnote</span><span className="truncate text-xs text-sidebar-foreground/60">{workspace}</span></span>
+                  <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
+                </SidebarMenuButton>
+                <MenuPopover placement="bottom start" className="w-56">
+                  <Menu aria-label="Workspace" selectionMode="single" selectedKeys={[workspace]} onSelectionChange={(k) => { const v = [...k][0]; if (v) { setWorkspace(String(v)); toast(`Switched to ${String(v)}`) } }}>
+                    <MenuItem id="Trace workspace">Trace workspace</MenuItem>
+                    <MenuItem id="Design workspace">Design workspace</MenuItem>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton icon={<Search />} tooltip="Search" onPress={() => setCmd(true)}><span className="flex-1">Search</span><Kbd size="sm">⌘K</Kbd></SidebarMenuButton>
@@ -361,7 +383,7 @@ export default function TemplateProjectManagement() {
             <SidebarGroupLabel>Projects</SidebarGroupLabel>
             <SidebarMenu>
               {PROJECTS.slice(0, 4).map((p) => (
-                <SidebarMenuItem key={p.name}><SidebarMenuButton tooltip={p.name} onPress={() => setScreen("roadmap")}><span className={cn("ml-1 size-2 shrink-0 rounded-sm", p.tone)} /><span className="flex-1 truncate">{p.name}</span><span className="text-xs text-sidebar-foreground/50">{p.progress}%</span></SidebarMenuButton></SidebarMenuItem>
+                <SidebarMenuItem key={p.name}><SidebarMenuButton tooltip={p.name} isActive={screen === "roadmap" && focusProject === p.name} onPress={() => setScreen("roadmap", p.name)}><span className={cn("ml-1 size-2 shrink-0 rounded-sm", p.tone)} /><span className="flex-1 truncate">{p.name}</span><span className="text-xs text-sidebar-foreground/50">{p.progress}%</span></SidebarMenuButton></SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroup>
@@ -369,7 +391,16 @@ export default function TemplateProjectManagement() {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" tooltip={ME}><Avatar name={ME} size="sm" status="online" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate text-sm font-medium">{ME}</span><span className="truncate text-xs text-sidebar-foreground/60">Staff engineer</span></span></SidebarMenuButton>
+              <MenuTrigger>
+                <SidebarMenuButton size="lg" tooltip={ME}><Avatar name={ME} size="sm" status="online" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate text-sm font-medium">{ME}</span><span className="truncate text-xs text-sidebar-foreground/60">Staff engineer</span></span></SidebarMenuButton>
+                <MenuPopover placement="top start" className="w-56">
+                  <Menu aria-label="Account" onAction={(k) => (k === "mine" ? setScreen("my") : toast(k === "prefs" ? "Opening preferences" : "Signed out", { description: k === "prefs" ? "Theme, notifications and shortcuts." : "Demo: you stay signed in here." }))}>
+                    <MenuItem id="mine">My issues</MenuItem>
+                    <MenuItem id="prefs">Preferences</MenuItem>
+                    <MenuItem id="out">Sign out</MenuItem>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
@@ -381,19 +412,27 @@ export default function TemplateProjectManagement() {
           <h1 className="text-sm font-medium">{titles[screen]}</h1>
           {screen === "cycles" ? <Badge variant="outline" size="sm">Cycle 42</Badge> : null}
           <div className="flex-1" />
-          <Button variant="ghost" size="xs" className="hidden sm:inline-flex"><Layers />Display</Button>
-          <Button size="xs"><Plus />New issue</Button>
+          <MenuTrigger>
+            <Button variant="ghost" size="xs" className="hidden sm:inline-flex"><Layers />Display</Button>
+            <MenuPopover placement="bottom end">
+              <Menu aria-label="Display density" selectionMode="single" selectedKeys={[density]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setDensity(v as "comfortable" | "compact") }}>
+                <MenuItem id="comfortable" description="Roomy rows">Comfortable</MenuItem>
+                <MenuItem id="compact" description="Fit more on screen">Compact</MenuItem>
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger>
+          <Button size="xs" onPress={newIssue}><Plus />New issue</Button>
         </header>
-        <div key={screen} className="flex flex-1 animate-fade-in flex-col">
+        <div key={`${screen}-${visit}`} className={cn("flex flex-1 animate-fade-in flex-col", density === "compact" && "[zoom:0.9]")}>
           {screen === "inbox" && <InboxScreen issues={issues} onOpen={open} />}
           {screen === "my" && <MyIssues issues={issues} onOpen={open} />}
           {screen === "board" && <Board issues={issues} setIssues={setIssues} onOpen={open} />}
-          {screen === "roadmap" && <Roadmap />}
+          {screen === "roadmap" && <Roadmap focus={focusProject} />}
           {screen === "cycles" && <Cycles issues={issues} onOpen={open} />}
         </div>
       </SidebarInset>
       <IssueSheet issue={openIssue} onClose={() => setOpenId(null)} onChange={(n) => setIssues((l) => l.map((i) => (i.id === n.id ? n : i)))} />
-      <CommandDialog isOpen={cmd} onOpenChange={setCmd} onAction={(k) => { const s = String(k); if (s.startsWith("go:")) setScreen(s.slice(3) as Screen); else if (s.startsWith("issue:")) setOpenId(s.slice(6)) }}>
+      <CommandDialog isOpen={cmd} onOpenChange={setCmd} onAction={(k) => { const s = String(k); if (s.startsWith("go:")) setScreen(s.slice(3) as Screen); else if (s.startsWith("issue:")) setOpenId(s.slice(6)); else if (s === "new") newIssue() }}>
         <CommandGroup title="Navigate">
           {(Object.keys(titles) as Screen[]).map((s) => <CommandItem key={s} id={`go:${s}`} icon={{ inbox: <Inbox />, my: <UserCircle2 />, board: <KanbanSquare />, roadmap: <MapIcon />, cycles: <RefreshCcw /> }[s]}>{titles[s]}</CommandItem>)}
         </CommandGroup>
@@ -407,6 +446,7 @@ export default function TemplateProjectManagement() {
           <CommandItem id="time" icon={<Clock />}>Set due date</CommandItem>
         </CommandGroup>
       </CommandDialog>
+      <Toaster />
     </SidebarProvider>
   )
 }

@@ -3,11 +3,14 @@
 "use client"
 import * as React from "react"
 import { ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components"
-import { Check, Minus } from "@/components/ui/icons"
+import { Check, Minus, CircleCheck } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: feature comparison table",
@@ -66,6 +69,7 @@ function Value({ v }: { v: Cell }) {
 }
 
 export default function PricingComparisonTable() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   const [mobilePlan, setMobilePlan] = React.useState<PlanId>("team")
   const onPick = (keys: Set<Key>) => {
     const k = [...keys][0]
@@ -118,7 +122,7 @@ export default function PricingComparisonTable() {
                       {p.price}
                       {p.price.startsWith("$") ? <span className="text-sm font-normal text-muted-foreground"> /seat/mo</span> : null}
                     </p>
-                    <Button size="sm" variant={p.featured ? "default" : "outline"} className="mt-3 w-full">{p.cta}</Button>
+                    <Button size="sm" variant={p.featured ? "default" : "outline"} className="mt-3 w-full" onPress={() => setCta(p.id === "enterprise" ? { title: "Contact us", text: "Tell us where to reach you and our team will reply within one business day.", submit: "Contact sales", done: "Thanks, we'll be in touch" } : { title: `${p.cta}: ${p.name}`, text: p.price === "$0" ? "Free forever for personal projects." : `14 days free, then ${p.price} per seat each month.`, submit: p.cta, done: "Check your inbox" })}>{p.cta}</Button>
                   </div>
                 </th>
               ))}
@@ -143,6 +147,37 @@ export default function PricingComparisonTable() {
           ))}
         </table>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

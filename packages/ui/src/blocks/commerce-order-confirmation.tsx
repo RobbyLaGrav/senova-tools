@@ -7,6 +7,7 @@ import { Stepper } from "@/components/ui/stepper"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -35,6 +36,7 @@ const RECS = [
 export default function CommerceOrderConfirmation() {
   const [copied, setCopied] = React.useState(false)
   const [added, setAdded] = React.useState<string[]>([])
+  const [inviteCopied, setInviteCopied] = React.useState(false)
   const subtotal = ITEMS.reduce((s, i) => s + i.qty * i.price, 0)
   const fmt = (n: number) => `$${n.toFixed(2)}`
 
@@ -63,7 +65,7 @@ export default function CommerceOrderConfirmation() {
               <h2 className="font-semibold">Estimated delivery</h2>
               <p className="text-sm text-muted-foreground">{ORDER.eta} · UPS Ground</p>
             </div>
-            <Button variant="outline" size="sm"><Truck /> Track package</Button>
+            <Button variant="outline" size="sm" onPress={() => toast.info("Tracking 1Z 84A 2F1 03 4821 3967", { description: "Label created · leaves the roastery Tue, Dec 1 via UPS Ground." })}><Truck /> Track package</Button>
           </div>
           <div className="mt-6 overflow-x-auto">
             <Stepper
@@ -88,7 +90,7 @@ export default function CommerceOrderConfirmation() {
                 <span className="size-16 shrink-0 rounded-xl" style={{ background: `linear-gradient(135deg, oklch(0.94 0.04 ${i.hue}), oklch(0.8 0.08 ${i.hue}))` }} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-medium">{i.name}</div>
-                  <div className="truncate text-sm text-muted-foreground">{i.variant}</div>
+                  <div className="break-words text-sm text-muted-foreground">{i.variant}</div>
                   <div className="text-sm text-muted-foreground">Qty {i.qty}</div>
                 </div>
                 <span className="font-medium tabular-nums">{fmt(i.qty * i.price)}</span>
@@ -128,7 +130,7 @@ export default function CommerceOrderConfirmation() {
             <div className="font-semibold">Give $15, get $15</div>
             <p className="text-sm text-white/80">Share your link and you both get $15 off your next bag.</p>
           </div>
-          <Button className="bg-white text-neutral-900 data-[hovered]:bg-white/90">Copy invite link</Button>
+          <Button className="bg-white text-neutral-900 data-[hovered]:bg-white/90" onPress={() => { navigator.clipboard?.writeText("https://orbit.coffee/r/dana15").catch(() => {}); setInviteCopied(true); toast.success("Invite link copied", { description: "orbit.coffee/r/dana15" }); window.setTimeout(() => setInviteCopied(false), 2000) }}>{inviteCopied ? <><Check /> Link copied</> : "Copy invite link"}</Button>
         </section>
 
         <section className="mt-10">
@@ -150,6 +152,7 @@ export default function CommerceOrderConfirmation() {
           {added.length ? <p className="mt-3 text-sm text-muted-foreground">We’ll ship {added.length === 1 ? "it" : "them"} with this order — no extra shipping.</p> : null}
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

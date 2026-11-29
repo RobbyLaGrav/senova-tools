@@ -21,7 +21,7 @@ export default function Example() {
           <p className="text-sm font-semibold tracking-tight">Channel 1 · Vocals</p>
           <span className="rounded-full bg-success/12 px-2 py-0.5 text-[11px] font-medium text-success">Live</span>
         </div>
-        <div className="flex items-end gap-6">
+        <div className="flex flex-wrap items-end justify-center gap-6">
           <Knob label="Gain" value={gain} onChange={setGain} minValue={-24} maxValue={12} step={0.5} defaultValue={0} formatOptions={{ signDisplay: "exceptZero", maximumFractionDigits: 1 }} size={96} />
           <Knob label="Low" defaultValue={40} arcClassName="stroke-chart-2" />
           <Knob label="Mid" defaultValue={55} arcClassName="stroke-chart-3" />
@@ -29,7 +29,7 @@ export default function Example() {
           <Knob label="Pan" defaultValue={50} formatOptions={{ maximumFractionDigits: 0 }} size={64} />
         </div>
       </div>
-      <div className="flex items-center gap-6 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-center gap-6 text-center text-xs text-muted-foreground">
         <span>Drag up/down · Shift for fine · Double-click to reset</span>
         <Knob aria-label="Disabled send" defaultValue={30} size={48} showValue={false} isDisabled />
       </div>

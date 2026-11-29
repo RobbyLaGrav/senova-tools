@@ -7,7 +7,7 @@ import { SectionHeading, Lead, Prose, Steps, Step, MetaChips, Chip, PrevNext, On
 import { COMPONENT_SECTIONS, ORDERED_COMPONENT_SLUGS, BLOCK_SECTIONS, placeOf, blockGroup, blockGroupOrder } from "@site/taxonomy"
 import { A } from "@site/router"
 import { withBase } from "@site/router"
-import { Render, Code, useRaw, stripHeader, CopyButton } from "@site/parts/preview"
+import { Render, Code, useRaw, stripHeader, CopyButton, Fit } from "@site/parts/preview"
 import { cn } from "@/lib/utils"
 
 const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
@@ -23,7 +23,7 @@ function Sidebar({ current }: { current?: string }) {
   const [q, setQ] = React.useState("")
   const ql = q.trim().toLowerCase()
   return (
-    <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-60 shrink-0 overflow-y-auto border-r py-6 pr-4 lg:block">
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 overflow-y-auto border-r py-6 pr-4 lg:block">
       <div className="relative mb-4">
         <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a component" aria-label="Find a component" className="h-8 w-full rounded-lg border bg-background pl-8 pr-2 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
@@ -83,8 +83,8 @@ const match = (e: Entry, q: string) => !q || (e.meta.title + " " + e.meta.descri
 function ComponentCard({ e }: { e: Entry }) {
   return (
     <A href={`/components/${e.slug}`} className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg">
-      <div className="pointer-events-none relative flex h-52 items-center justify-center overflow-hidden bg-dots p-6 [&>*]:origin-center [&>*]:scale-[0.85]" inert>
-        <Render entry={e} />
+      <div className="pointer-events-none relative h-52 overflow-hidden bg-dots p-5" inert>
+        <Fit className="size-full"><div className="@container flex w-full justify-center p-1"><Render entry={e} /></div></Fit>
       </div>
       <div className="border-t px-4 py-3">
         <div className="flex items-center gap-2 text-sm font-medium">{e.meta.title}{e.meta.isNew ? <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">NEW</span> : null}</div>
@@ -126,7 +126,7 @@ export function ComponentsIndex() {
           </section>
         ) : (
           COMPONENT_SECTIONS.map((section) => (
-            <section key={section.name} id={slugId(section.name)} className="mt-14 scroll-mt-24">
+            <section key={section.name} id={slugId(section.name)} className="mt-14 scroll-mt-6">
               <h2 className="text-2xl font-semibold tracking-tight">{section.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{section.blurb}</p>
               {section.groups.map((g) => (
@@ -208,7 +208,7 @@ export function ComponentPage({ slug }: { slug: string }) {
         </div>
         <div className="mt-3">
           {tab === "Preview" ? (
-            <div className="flex min-h-[380px] items-center justify-center rounded-2xl border bg-dots p-10"><div className="flex w-full justify-center"><Render entry={e} /></div></div>
+            <div className="rounded-2xl border bg-dots p-6 sm:p-10"><Fit mode="width" minHeight={300}><div className="@container flex min-h-[300px] w-full items-center justify-center"><Render entry={e} /></div></Fit></div>
           ) : <Code code={stripHeader(example)} title={`examples/${slug}.tsx`} />}
         </div>
 
@@ -332,7 +332,7 @@ export function BlocksIndex() {
         </section>
       ) : (
         sections.map((s) => (
-          <section key={s.name} id={slugId(s.name)} className="mt-14 scroll-mt-24">
+          <section key={s.name} id={slugId(s.name)} className="mt-14 scroll-mt-6">
             <h2 className="text-2xl font-semibold tracking-tight">{s.name} <span className="text-base font-normal text-muted-foreground">{s.count}</span></h2>
             <p className="mt-1 text-sm text-muted-foreground">{s.blurb}</p>
             {s.groups.map(([g, list]) => (
@@ -428,7 +428,7 @@ export function View({ kind, slug }: { kind: string; slug: string }) {
   const e = (kind === "blocks" ? blocks : components).find((c) => c.slug === slug)
   if (!e) return <NotFound />
   if (kind === "blocks") return <div id="view-root" data-slug={slug}><Render entry={e} /></div>
-  return <div id="view-root" data-slug={slug} className="flex min-h-screen items-center justify-center p-10"><Render entry={e} /></div>
+  return <div id="view-root" data-slug={slug} className="flex min-h-screen items-center justify-center p-4 sm:p-10"><div className="@container flex w-full justify-center"><Render entry={e} /></div></div>
 }
 
 export function NotFound() {

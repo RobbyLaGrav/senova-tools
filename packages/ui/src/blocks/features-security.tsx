@@ -3,6 +3,7 @@
 import { ArrowRight, Eye, FileLock as FileLock2, KeyRound, Lock, Scroll as ScrollText, ServerCog } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Features: security and compliance",
@@ -42,7 +43,7 @@ export default function FeaturesSecurity() {
               </div>
             ))}
           </div>
-          <LinkButton href="#" variant="link" className="mt-6 text-success">Visit the trust center<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => toast("Would open /trust", { description: "Reports, policies and subprocessors." })} variant="link" className="mt-6 text-success">Visit the trust center<ArrowRight /></LinkButton>
         </div>
 
         <div>
@@ -58,7 +59,7 @@ export default function FeaturesSecurity() {
             <div className="relative grid size-24 place-items-center rounded-3xl border border-success/40 bg-card shadow-[0_0_60px_-10px] shadow-success/60">
               <Lock className="size-9 text-success" />
             </div>
-            <div className="absolute inset-x-0 bottom-[8%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
+            <div aria-hidden className="absolute inset-x-0 bottom-[8%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
               <p className="flex w-max animate-marquee gap-4 whitespace-nowrap font-mono text-[11px] text-success/60 [--marquee-duration:18s] [--marquee-gap:1rem]"><span>{CIPHER}</span><span aria-hidden>{CIPHER}</span></p>
             </div>
           </div>
@@ -73,6 +74,7 @@ export default function FeaturesSecurity() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

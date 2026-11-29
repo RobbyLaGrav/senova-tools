@@ -3,6 +3,7 @@
 import { Inbox, Plus, SearchX, Upload, Users } from "@/components/ui/icons"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -23,8 +24,8 @@ export default function Example() {
         description="Import a CSV or connect your inbox and we'll pull in everyone you've emailed."
         actions={
           <>
-            <Button size="sm"><Upload /> Import CSV</Button>
-            <Button size="sm" variant="outline">Connect Gmail</Button>
+            <Button size="sm" onPress={() => toast.promise(new Promise((r) => setTimeout(r, 1400)), { loading: "Importing contacts.csv…", success: "248 contacts imported", error: "Import failed" })}><Upload /> Import CSV</Button>
+            <Button size="sm" variant="outline" onPress={() => toast.success("Gmail connected", { description: "We're pulling in contacts from the last 12 months." })}>Connect Gmail</Button>
           </>
         }
       />
@@ -35,7 +36,7 @@ export default function Example() {
           icon={<SearchX />}
           title="No deals match “renewal Q1”"
           description="Try fewer words or clear the stage filter."
-          actions={<Button size="xs" variant="outline">Clear filters</Button>}
+          actions={<Button size="xs" variant="outline" onPress={() => toast("Filters cleared", { description: "Showing all 37 deals." })}>Clear filters</Button>}
         />
         <EmptyState
           variant="subtle"
@@ -43,9 +44,10 @@ export default function Example() {
           icon={<Inbox />}
           title="You're all caught up"
           description="New mentions and assignments will appear here."
-          actions={<Button size="xs" variant="ghost"><Plus /> Create task</Button>}
+          actions={<Button size="xs" variant="ghost" onPress={() => toast.success("Task created", { description: "“Untitled task” is assigned to you, due Friday." })}><Plus /> Create task</Button>}
         />
       </div>
+      <Toaster />
     </div>
   )
 }

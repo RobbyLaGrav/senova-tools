@@ -3,11 +3,14 @@
 "use client"
 import * as React from "react"
 import { Label, Slider, SliderOutput, SliderThumb, SliderTrack } from "react-aria-components"
-import { ArrowRight, Check, Mail } from "@/components/ui/icons"
+import { ArrowRight, Check, Mail, CircleCheck } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn, formatCompact } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: usage slider",
@@ -43,6 +46,7 @@ function priceFor(volume: number) {
 const INCLUDED = ["Dedicated IPs from 500k / mo", "Inbound parsing & webhooks", "Deliverability insights", "99.99% API uptime SLA"]
 
 export default function PricingUsageSlider() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   const [idx, setIdx] = React.useState(4)
   const volume = STEPS[idx]!
   const price = priceFor(volume)
@@ -93,7 +97,7 @@ export default function PricingUsageSlider() {
                 {price === 0 ? "Free tier" : `≈ $${((price / volume) * 1000).toFixed(2)} per 1,000 emails · ${formatCompact(volume)} sent`}
               </p>
             </div>
-            <Button size="lg" className="w-full sm:w-auto">Start sending <ArrowRight /></Button>
+            <Button size="lg" className="w-full sm:w-auto" onPress={() => setCta({ title: "Start sending", text: price === 0 ? "Free up to your current volume. Verify a domain and send in minutes." : `About $${Math.round(price).toLocaleString("en-US")} a month at ${formatCompact(volume)} emails. Verify a domain and send in minutes.`, submit: "Create account", done: "Check your inbox" })}>Start sending <ArrowRight /></Button>
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -106,6 +110,37 @@ export default function PricingUsageSlider() {
           </div>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

@@ -26,6 +26,9 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Numbers and ranges", items: ["number-field", "currency-field", "phone-field", "slider", "range-slider", "knob", "rating"] },
       { name: "Choices", items: ["checkbox", "checkbox-group", "checkbox-cards", "radio-group", "radio-cards", "switch", "segmented-control"] },
       { name: "Files and drawing", items: ["file-upload", "avatar-upload", "signature-pad"] },
+      { name: "Filters and scheduling", items: ["range-histogram", "recurrence-picker", "duration-field"] },
+      { name: "Keyboard and labels", items: ["shortcut-recorder", "label-manager", "pin-pad"] },
+      { name: "Editors", items: ["markdown-editor", "code-editor"] },
     ],
   },
   {
@@ -40,7 +43,10 @@ export const COMPONENT_SECTIONS: Section[] = [
   {
     name: "Forms",
     blurb: "Structure, sections and validation for whole forms.",
-    groups: [{ name: "Form structure", items: ["form", "fieldset", "form-error-summary"] }],
+    groups: [
+      { name: "Form structure", items: ["form", "fieldset", "form-error-summary"] },
+      { name: "Builders", items: ["invoice-line-items", "query-builder", "sort-builder"] },
+    ],
   },
   {
     name: "Overlays",
@@ -49,7 +55,8 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Dialogs and panels", items: ["dialog", "alert-dialog", "wizard-dialog", "sheet", "drawer", "action-sheet", "lightbox"] },
       { name: "Menus", items: ["menu", "context-menu", "menubar", "command"] },
       { name: "Popovers", items: ["popover", "hover-card", "tooltip", "confirm-popover"] },
-      { name: "Notifications and guides", items: ["toast", "notification-center", "tour"] },
+      { name: "Notifications and guides", items: ["toast", "notification-center", "tour", "keyboard-shortcuts-dialog"] },
+      { name: "Notices", items: ["cookie-consent", "changelog-popover"] },
     ],
   },
   {
@@ -57,7 +64,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     blurb: "Move around an app or a page.",
     groups: [
       { name: "App navigation", items: ["sidebar", "navbar", "mega-menu", "nav-rail", "bottom-nav", "dock", "workspace-switcher"] },
-      { name: "In-page navigation", items: ["tabs", "breadcrumbs", "pagination", "stepper", "tree", "table-of-contents", "link"] },
+      { name: "In-page navigation", items: ["tabs", "breadcrumbs", "pagination", "stepper", "tree", "table-of-contents", "link", "deal-stage-stepper"] },
       { name: "Action bars", items: ["command-bar", "filter-bar"] },
       { name: "Helpers", items: ["back-to-top", "skip-link"] },
     ],
@@ -76,7 +83,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Data Display",
     blurb: "Show records, schedules, people and code.",
     groups: [
-      { name: "Tables and lists", items: ["table", "data-grid", "list", "grid-list", "virtual-list", "sortable-list", "description-list", "tag-group"] },
+      { name: "Tables and lists", items: ["table", "data-grid", "list", "grid-list", "virtual-list", "sortable-list", "description-list", "tag-group", "spreadsheet"] },
       { name: "Boards and schedules", items: ["kanban", "calendar-view", "week-view", "gantt", "timeline", "activity-feed", "org-chart"] },
       { name: "People and numbers", items: ["avatar", "user-card", "badge", "stat", "countdown"] },
       { name: "Code and files", items: ["code-block", "json-viewer", "diff-viewer", "file-item"] },
@@ -89,6 +96,7 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Messages", items: ["alert", "banner", "callout", "result", "empty-state", "status-dot"] },
       { name: "Progress", items: ["progress", "progress-circle", "meter", "usage-meter", "checklist"] },
       { name: "Loading", items: ["spinner", "skeleton", "loading-overlay"] },
+      { name: "Surveys", items: ["nps-survey", "feedback-widget"] },
     ],
   },
   {
@@ -97,9 +105,10 @@ export const COMPONENT_SECTIONS: Section[] = [
     groups: [
       { name: "Trends", items: ["line-chart", "area-chart", "sparkline"] },
       { name: "Comparisons", items: ["bar-chart", "bar-list", "funnel-chart", "radar-chart", "scatter-chart"] },
-      { name: "Parts of a whole", items: ["donut-chart", "pie-chart", "gauge"] },
+      { name: "Parts of a whole", items: ["donut-chart", "pie-chart", "gauge", "activity-rings"] },
       { name: "Activity", items: ["heatmap", "tracker"] },
       { name: "Building blocks", items: ["chart-card", "chart"] },
+      { name: "Flows and hierarchy", items: ["sankey-chart", "treemap-chart"] },
     ],
   },
   {
@@ -110,6 +119,7 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Players", items: ["video-player", "audio-player"] },
       { name: "Frames", items: ["browser-frame", "device-frame"] },
       { name: "Icons and illustrations", items: ["icons", "spot"] },
+      { name: "Codes", items: ["qr-code"] },
     ],
   },
   {
@@ -128,6 +138,33 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Surfaces", items: ["spotlight-card", "tilt-card", "border-beam", "magnetic"] },
       { name: "Backgrounds", items: ["aurora", "pattern-background", "meteors", "orbit"] },
       { name: "Sequences", items: ["marquee", "animated-list", "reveal", "confetti"] },
+    ],
+  },
+  {
+    name: "AI",
+    blurb: "Interface parts for AI products: composers, streaming messages, tools and agents.",
+    groups: [
+      { name: "Composer", items: ["prompt-input", "suggestion-chips", "model-picker", "context-meter"] },
+      { name: "Messages", items: ["chat-thread", "ai-message", "streaming-text", "citation"] },
+      { name: "Agent", items: ["tool-call-card", "reasoning-trace", "agent-plan", "approval-card", "voice-orb"] },
+    ],
+  },
+  {
+    name: "Collaboration",
+    blurb: "Multiplayer presence, discussion and scheduling.",
+    groups: [
+      { name: "Presence", items: ["presence-avatars", "live-cursors"] },
+      { name: "Discussion", items: ["comment-thread", "reactions-bar"] },
+      { name: "Scheduling", items: ["availability-grid", "slot-picker"] },
+    ],
+  },
+  {
+    name: "Signature",
+    blurb: "The Senova brand's own effects: backdrops, hand-drawn marks and motion.",
+    groups: [
+      { name: "Backdrops", items: ["ribbon-backdrop", "binary-field", "grain", "cursor-glow"] },
+      { name: "Hand-drawn", items: ["annotation", "scribble", "sticky-note"] },
+      { name: "Brand motion", items: ["reactive-wordmark", "word-rise", "magnetic-button", "floating-window", "gradient-border-card"] },
     ],
   },
   {

@@ -9,6 +9,7 @@ import { popoverSurface } from "@/components/ui/popover"
 import { itemStyles } from "@/components/ui/list-box"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Footer: dark with preferences",
@@ -48,7 +49,7 @@ export default function FooterDark() {
       <div className="mx-auto max-w-6xl px-4 pb-8 pt-16 sm:px-6">
         <div className="grid gap-12 md:grid-cols-[1.3fr_2fr]">
           <div className="flex flex-col gap-6">
-            <a href="#" className="flex items-center gap-2.5 font-mono text-sm font-semibold uppercase tracking-[0.2em]">
+            <a href="#" onClick={go("/")} className="flex items-center gap-2.5 font-mono text-sm font-semibold uppercase tracking-[0.2em]">
               <span className="grid size-7 place-items-center rounded-md border border-border bg-card">
                 <span className="size-2.5 rotate-45 bg-primary" />
               </span>
@@ -94,7 +95,7 @@ export default function FooterDark() {
               <nav key={c.title} aria-label={c.title}>
                 <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.title}</h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  {c.links.map((l) => <li key={l}><a href="#" className="text-foreground/80 transition-colors hover:text-foreground">{l}</a></li>)}
+                  {c.links.map((l) => <li key={l}><a href="#" onClick={go(path(l))} className="text-foreground/80 transition-colors hover:text-foreground">{l}</a></li>)}
                 </ul>
               </nav>
             ))}
@@ -105,11 +106,21 @@ export default function FooterDark() {
           <p>© 2026 Cortex Compute, Inc. · SOC 2 Type II</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-success" /> us-east · eu-west · ap-south</span>
-            <a href="#" aria-label="GitHub" className="hover:text-foreground"><GitHubIcon className="size-4" /></a>
-            <a href="#" aria-label="X" className="hover:text-foreground"><XIcon className="size-4" /></a>
+            <a href="#" onClick={go("Cortex on GitHub")} aria-label="GitHub" className="hover:text-foreground"><GitHubIcon className="size-4" /></a>
+            <a href="#" onClick={go("Cortex on X")} aria-label="X" className="hover:text-foreground"><XIcon className="size-4" /></a>
           </div>
         </div>
       </div>
+      <Toaster />
     </footer>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

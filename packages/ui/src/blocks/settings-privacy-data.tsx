@@ -5,6 +5,7 @@ import * as React from "react"
 import { Archive, Check, Cookie, Database, Download, FileJson, FileSpreadsheet, Globe, Lock, ShieldCheck } from "@/components/ui/icons"
 import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
@@ -163,9 +164,10 @@ export default function SettingsPrivacyData() {
             <p className="text-sm font-medium">Data residency: European Union (Frankfurt)</p>
             <p className="text-sm text-muted-foreground">All content and backups stay in eu-central-1. Sub-processors are listed in our DPA.</p>
           </div>
-          <Button variant="ghost" size="sm">View DPA</Button>
+          <Button variant="ghost" size="sm" onPress={() => toast.info("Data Processing Agreement", { description: "DPA v4.2 (EU SCCs, 14 sub-processors) opens as a PDF in a new tab." })}>View DPA</Button>
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

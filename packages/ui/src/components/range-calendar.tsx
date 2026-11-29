@@ -21,7 +21,7 @@ export function RangeCalendar<T extends DateValue>({ className, visibleMonths = 
     <AriaRangeCalendar
       visibleDuration={{ months: visibleMonths }}
       {...props}
-      className={composeRenderProps(className, (c) => cn("w-fit", c))}
+      className={composeRenderProps(className, (c) => cn("w-fit [&_h2]:text-nowrap", c))}
     >
       <CalendarHeader months={visibleMonths} />
       <div className="flex gap-6">

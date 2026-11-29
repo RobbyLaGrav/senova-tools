@@ -2,16 +2,19 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Button as AriaButton, Link as AriaLink } from "react-aria-components"
+import { Button as AriaButton, Form, Link as AriaLink } from "react-aria-components"
 import { ArrowRight, BarChart3, Bot, Check, ChevronRight, Inbox, Layers, Menu as MenuIcon, MessageSquareText, Quote, Sparkles, Tags, Users, X, Zap } from "@/components/ui/icons"
 import { Accordion, AccordionItem } from "@/components/ui/accordion"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Marquee } from "@/components/ui/marquee"
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -58,13 +61,47 @@ function Logo({ className }: { className?: string }) {
 }
 
 function useScrollTo() {
-  return (id: string) => document.getElementById(`mk-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  return (id: string) => {
+    const el = document.getElementById(`mk-${id}`)
+    if (!el) return
+    el.scrollIntoView({ behavior: "smooth", block: "start" })
+    // Mark the section we jumped to so the navbar can highlight it and styles can react.
+    el.setAttribute("data-arrived", "")
+    setTimeout(() => el.removeAttribute("data-arrived"), 1200)
+  }
+}
+
+function SignInDialog({ trigger }: { trigger: React.ReactElement }) {
+  return (
+    <Dialog>
+      {trigger}
+      <DialogContent size="sm" aria-label="Sign in to Beacon">
+        {({ close }) => (
+          <Form onSubmit={(e) => { e.preventDefault(); close(); toast.success("Signed in", { description: "Taking you to your Beacon workspace." }) }}>
+            <DialogHeader><DialogTitle>Sign in to Beacon</DialogTitle></DialogHeader>
+            <DialogBody className="grid gap-4">
+              <TextField label="Work email" name="email" type="email" isRequired autoFocus />
+              <TextField label="Password" name="password" type="password" isRequired />
+            </DialogBody>
+            <DialogFooter><Button variant="outline" onPress={close}>Cancel</Button><Button type="submit">Sign in</Button></DialogFooter>
+          </Form>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
 }
 
 function Navbar() {
   const [open, setOpen] = React.useState(false)
   const [scrolled, setScrolled] = React.useState(false)
-  const go = useScrollTo()
+  const scrollTo = useScrollTo()
+  const [active, setActive] = React.useState<string | null>(null)
+  const go = (id: string) => { setActive(id); scrollTo(id) }
+  React.useEffect(() => {
+    const io = new IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) setActive(e.target.id.replace("mk-", "")) }, { rootMargin: "-40% 0px -55% 0px" })
+    SECTIONS.forEach((s) => { const el = document.getElementById(`mk-${s.id}`); if (el) io.observe(el) })
+    return () => io.disconnect()
+  }, [])
   React.useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
     on(); window.addEventListener("scroll", on, { passive: true })
@@ -73,12 +110,12 @@ function Navbar() {
   return (
     <header className={cn("sticky top-0 z-40 transition-colors", scrolled || open ? "border-b bg-background/85 backdrop-blur-md" : "border-b border-transparent")}>
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6">
-        <AriaLink href="#" aria-label="Beacon home" className="outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><Logo /></AriaLink>
+        <AriaLink href="#" onPress={() => { setActive(null); scrollTo("top") }} aria-label="Beacon home" className="outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><Logo /></AriaLink>
         <ul className="hidden items-center gap-1 md:flex">
-          {SECTIONS.map((s) => <li key={s.id}><AriaButton onPress={() => go(s.id)} className="rounded-md px-3 py-1.5 text-sm text-muted-foreground outline-none transition-colors data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{s.label}</AriaButton></li>)}
+          {SECTIONS.map((s) => <li key={s.id}><AriaButton onPress={() => go(s.id)} aria-current={active === s.id ? "true" : undefined} className={cn("rounded-md px-3 py-1.5 text-sm text-muted-foreground outline-none transition-colors data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", active === s.id && "text-foreground")}>{s.label}</AriaButton></li>)}
         </ul>
         <div className="ml-auto hidden items-center gap-2 md:flex">
-          <LinkButton href="#" variant="ghost" size="sm">Sign in</LinkButton>
+          <SignInDialog trigger={<Button variant="ghost" size="sm">Sign in</Button>} />
           <Button size="sm" onPress={() => go("pricing")}>Start free<ArrowRight /></Button>
         </div>
         <Button variant="ghost" size="icon-sm" className="ml-auto md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onPress={() => setOpen((o) => !o)}>{open ? <X /> : <MenuIcon />}</Button>
@@ -86,7 +123,7 @@ function Navbar() {
       {open ? (
         <div className="animate-fade-in border-t px-4 pb-4 md:hidden">
           <ul className="py-2">{SECTIONS.map((s) => <li key={s.id}><AriaButton onPress={() => { setOpen(false); go(s.id) }} className="flex w-full items-center justify-between rounded-md px-2 py-2.5 text-left outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{s.label}<ChevronRight className="size-4 text-muted-foreground" /></AriaButton></li>)}</ul>
-          <div className="grid grid-cols-2 gap-2"><LinkButton href="#" variant="outline">Sign in</LinkButton><Button onPress={() => { setOpen(false); go("pricing") }}>Start free</Button></div>
+          <div className="grid grid-cols-2 gap-2"><SignInDialog trigger={<Button variant="outline">Sign in</Button>} /><Button onPress={() => { setOpen(false); go("pricing") }}>Start free</Button></div>
         </div>
       ) : null}
     </header>
@@ -298,7 +335,7 @@ function Pricing() {
                 <p className="mt-6 flex items-baseline gap-1">
                   {price === null ? <span className="text-4xl font-semibold tracking-tight">Custom</span> : <><span className="text-5xl font-semibold tabular-nums tracking-tight">${price}</span><span className="text-muted-foreground">/ seat / mo</span></>}
                 </p>
-                <Button variant={p.featured ? "default" : "outline"} className="mt-6 w-full">{p.cta}</Button>
+                <Button variant={p.featured ? "default" : "outline"} className="mt-6 w-full" onPress={() => (p.monthly === null ? toast("Thanks, a sales specialist will be in touch", { description: "Expect an email within one business day." }) : toast.success(p.monthly === 0 ? "Your free Starter workspace is ready" : `Your 14-day ${p.name} trial has started`, { description: p.monthly === 0 ? "Invite your team and connect your first source." : "No card needed. We'll remind you 3 days before it ends." }))}>{p.cta}</Button>
                 <ul className="mt-7 space-y-3 text-sm">{p.features.map((f) => <li key={f} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>)}</ul>
               </div>
             )
@@ -315,7 +352,7 @@ function Faq() {
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <h2 className="text-4xl font-semibold tracking-tight">Questions, answered</h2>
-          <p className="mt-4 text-muted-foreground">Can't find what you're looking for? <AriaLink href="#" className="font-medium text-primary underline-offset-4 data-[hovered]:underline">Chat with our team</AriaLink>.</p>
+          <p className="mt-4 text-muted-foreground">Can't find what you're looking for? <AriaLink href="#" onPress={() => toast("Chat opened", { description: "Someone from the Beacon team usually replies in a few minutes." })} className="font-medium text-primary underline-offset-4 data-[hovered]:underline">Chat with our team</AriaLink>.</p>
         </div>
         <Accordion variant="separated" defaultExpandedKeys={["q0"]}>
           {FAQS.map((f, i) => <AccordionItem key={f.q} id={`q${i}`} title={f.q}><p className="text-muted-foreground">{f.a}</p></AccordionItem>)}
@@ -326,6 +363,7 @@ function Faq() {
 }
 
 function Cta() {
+  const go = useScrollTo()
   return (
     <section className="px-4 pb-24 sm:px-6">
       <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-foreground px-6 py-16 text-center text-background sm:px-16">
@@ -333,8 +371,8 @@ function Cta() {
         <h2 className="mx-auto max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">Your customers are already telling you what to build.</h2>
         <p className="mx-auto mt-4 max-w-xl text-background/70">Start listening in five minutes. Free for 14 days.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <LinkButton href="#" size="xl" className="bg-background text-foreground data-[hovered]:bg-background/90">Start free trial<ArrowRight /></LinkButton>
-          <LinkButton href="#" size="xl" variant="ghost" className="text-background data-[hovered]:bg-background/10 data-[hovered]:text-background">Book a demo</LinkButton>
+          <LinkButton href="#" size="xl" onPress={() => go("pricing")} className="bg-background text-foreground data-[hovered]:bg-background/90">Start free trial<ArrowRight /></LinkButton>
+          <LinkButton href="#" size="xl" variant="ghost" onPress={() => toast.success("Demo request received", { description: "Pick a time from the email we just sent you." })} className="text-background data-[hovered]:bg-background/10 data-[hovered]:text-background">Book a demo</LinkButton>
         </div>
       </div>
     </section>
@@ -342,6 +380,7 @@ function Cta() {
 }
 
 function Footer() {
+  const go = useScrollTo()
   const cols = [["Product", ["Features", "Integrations", "Pricing", "Changelog", "Roadmap"]], ["Company", ["About", "Customers", "Careers", "Blog", "Press"]], ["Resources", ["Docs", "API", "Guides", "Status", "Security"]]] as const
   return (
     <footer className="border-t px-4 pt-16 pb-10 sm:px-6">
@@ -349,12 +388,12 @@ function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm text-muted-foreground">The customer feedback platform for product teams who want to build the right thing.</p>
-          <div className="mt-5 flex gap-1">{[{ l: "X", I: XIcon }, { l: "GitHub", I: GitHubIcon }, { l: "LinkedIn", I: LinkedInIcon }].map(({ l, I }) => <AriaLink key={l} href="#" aria-label={`Beacon on ${l}`} className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><I className="size-4" /></AriaLink>)}</div>
+          <div className="mt-5 flex gap-1">{[{ l: "X", I: XIcon }, { l: "GitHub", I: GitHubIcon }, { l: "LinkedIn", I: LinkedInIcon }].map(({ l, I }) => <AriaLink key={l} href="#" onPress={() => toast(`Opening Beacon on ${l}`)} aria-label={`Beacon on ${l}`} className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><I className="size-4" /></AriaLink>)}</div>
         </div>
         {cols.map(([h, links]) => (
           <div key={h}>
             <p className="text-sm font-medium">{h}</p>
-            <ul className="mt-4 space-y-2.5 text-sm">{links.map((l) => <li key={l}><AriaLink href="#" className="text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{l}</AriaLink></li>)}</ul>
+            <ul className="mt-4 space-y-2.5 text-sm">{links.map((l) => <li key={l}><AriaLink href="#" onPress={() => { const id = ({ Features: "features", Pricing: "pricing", Customers: "customers" } as Record<string, string>)[l]; if (id) go(id); else toast(`Opening ${l}`) }} className="text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{l}</AriaLink></li>)}</ul>
           </div>
         ))}
       </div>
@@ -368,7 +407,7 @@ function Footer() {
 
 export default function TemplateMarketingSite() {
   return (
-    <div className="bg-background text-foreground">
+    <div id="mk-top" className="bg-background text-foreground">
       <Navbar />
       <main>
         <Hero />
@@ -381,6 +420,7 @@ export default function TemplateMarketingSite() {
         <Cta />
       </main>
       <Footer />
+      <Toaster />
     </div>
   )
 }

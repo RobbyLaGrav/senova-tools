@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, Database, GitBranch, Sparkles, Timer } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, Database, GitBranch, Sparkles, Timer, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: headline with bento grid",
@@ -28,6 +33,7 @@ function Tile({ className, children }: { className?: string; children: React.Rea
 }
 
 export default function HeroBento() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-muted/40 px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto grid max-w-6xl auto-rows-[minmax(0,auto)] gap-3 md:grid-cols-6 lg:grid-cols-12">
@@ -38,8 +44,8 @@ export default function HeroBento() {
             <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">All your data. One query away.</h1>
             <p className="mt-4 max-w-md text-pretty text-background/70">Atlas federates Postgres, S3, Snowflake and 140 more sources into a single SQL endpoint with sub-second answers.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href="#" size="lg" className="bg-background text-foreground data-[hovered]:bg-background/90">Start querying<ArrowRight /></LinkButton>
-              <LinkButton href="#" size="lg" variant="ghost" className="text-background data-[hovered]:bg-background/10 data-[hovered]:text-background">Pricing</LinkButton>
+              <LinkButton href="#" onPress={() => setCta({ title: "Start querying", text: "Create a free workspace and connect your first database in minutes.", submit: "Create workspace", done: "Workspace ready" })} size="lg" className="bg-background text-foreground data-[hovered]:bg-background/90">Start querying<ArrowRight /></LinkButton>
+              <LinkButton href="#" onPress={() => toast("Would open /pricing", { description: "Free tier, usage-based plans and enterprise." })} size="lg" variant="ghost" className="text-background data-[hovered]:bg-background/10 data-[hovered]:text-background">Pricing</LinkButton>
             </div>
           </div>
         </Tile>
@@ -89,6 +95,38 @@ export default function HeroBento() {
           <p className="text-sm text-muted-foreground">median data infrastructure spend</p>
         </Tile>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

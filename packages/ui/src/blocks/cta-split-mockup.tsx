@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, Check, Plus } from "@/components/ui/icons"
+import * as React from "react"
+import { ArrowRight, Check, Plus, CircleCheck } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton, Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "CTA: split with product mockup",
@@ -22,6 +27,7 @@ const COLUMNS = [
 ]
 
 export default function CtaSplitMockup() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
       <div className="relative mx-auto grid max-w-6xl overflow-hidden rounded-3xl border bg-muted/50 lg:grid-cols-[1fr_1.15fr]">
@@ -34,8 +40,8 @@ export default function CtaSplitMockup() {
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap gap-3">
-            <LinkButton href="#" size="lg">Start free trial <ArrowRight /></LinkButton>
-            <LinkButton href="#" size="lg" variant="ghost">See templates</LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Start your free trial", text: "14 days of every feature. Invite your team once you're in.", submit: "Start free trial", done: "Your trial has started" })} size="lg">Start free trial <ArrowRight /></LinkButton>
+            <LinkButton href="#" onPress={() => toast("Would open /templates", { description: "Sprint boards, roadmaps, launch plans and more." })} size="lg" variant="ghost">See templates</LinkButton>
           </div>
         </div>
 
@@ -74,6 +80,38 @@ export default function CtaSplitMockup() {
           </div>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

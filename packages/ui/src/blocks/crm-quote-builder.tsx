@@ -11,6 +11,8 @@ import { Select, SelectItem } from "@/components/ui/select"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { TextField } from "@/components/ui/text-field"
 import { Separator } from "@/components/ui/separator"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { cn, formatCurrency } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -82,7 +84,38 @@ export default function CrmQuoteBuilder() {
             </div>
             <p className="text-sm text-muted-foreground">Brightside Cleaning Co. · valid for 30 days</p>
           </div>
-          <Button variant="outline" size="sm"><Eye /> Preview</Button>
+          <Dialog>
+            <Button variant="outline" size="sm"><Eye /> Preview</Button>
+            <DialogContent size="md">
+              {({ close }) => (
+                <>
+                  <DialogHeader>
+                    <DialogTitle>Estimate #Q-1182 for {CUSTOMER.name}</DialogTitle>
+                    <DialogDescription>{CUSTOMER.address} · {FREQ[freq].label}</DialogDescription>
+                  </DialogHeader>
+                  <ul className="divide-y rounded-lg border text-sm">
+                    {lines.map((l) => (
+                      <li key={l.id} className="flex items-center justify-between gap-3 px-3 py-2">
+                        <span className="min-w-0 truncate">{l.name} <span className="text-muted-foreground">× {l.qty} {l.unit}</span></span>
+                        <span className="tabular-nums">{money(l.qty * l.rate)}</span>
+                      </li>
+                    ))}
+                    {!lines.length ? <li className="px-3 py-4 text-center text-muted-foreground">No line items yet.</li> : null}
+                  </ul>
+                  <dl className="space-y-1 text-sm">
+                    {freqOff ? <div className="flex justify-between text-muted-foreground"><dt>{FREQ[freq].label} discount</dt><dd className="tabular-nums">−{money(freqOff)}</dd></div> : null}
+                    {promoOff ? <div className="flex justify-between text-muted-foreground"><dt>Promo {promo}</dt><dd className="tabular-nums">−{money(promoOff)}</dd></div> : null}
+                    <div className="flex justify-between text-muted-foreground"><dt>Tax</dt><dd className="tabular-nums">{money(tax)}</dd></div>
+                    <div className="flex justify-between text-base font-semibold"><dt>Per visit</dt><dd className="tabular-nums">{money(total)}</dd></div>
+                  </dl>
+                  <DialogFooter>
+                    <Button variant="outline" onPress={close}>Back to editing</Button>
+                    <Button onPress={() => { setSent(true); close() }} isDisabled={sent || !lines.length}><Send /> {sent ? "Sent" : "Send estimate"}</Button>
+                  </DialogFooter>
+                </>
+              )}
+            </DialogContent>
+          </Dialog>
           <Button size="sm" onPress={() => setSent(true)} isDisabled={sent || !lines.length}><Send /> {sent ? "Sent to Rachel" : "Send estimate"}</Button>
         </div>
       </div>
@@ -118,7 +151,9 @@ export default function CrmQuoteBuilder() {
                   <NumberField aria-label={`${l.name} quantity`} size="sm" value={l.qty} minValue={1} maxValue={40} onChange={(v) => update(l.id, { qty: Number.isNaN(v) ? 1 : v })} />
                   <NumberField aria-label={`${l.name} rate`} size="sm" variant="stacked" value={l.rate} minValue={0} formatOptions={{ style: "currency", currency: "USD" }} onChange={(v) => update(l.id, { rate: Number.isNaN(v) ? 0 : v })} />
                   <div className="text-right text-sm font-medium tabular-nums">{money(l.qty * l.rate)}</div>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Remove ${l.name}`} className="justify-self-end text-muted-foreground" onPress={() => setLines((ls) => ls.filter((x) => x.id !== l.id))}><Trash2 /></Button>
+                  <ConfirmPopover title={`Remove ${l.name}?`} description="It comes off this estimate and the totals update." confirmLabel="Remove" placement="bottom end" onConfirm={() => setLines((ls) => ls.filter((x) => x.id !== l.id))}>
+                    <Button variant="ghost" size="icon-sm" aria-label={`Remove ${l.name}`} className="justify-self-end text-muted-foreground"><Trash2 /></Button>
+                  </ConfirmPopover>
                 </li>
               ))}
               {!lines.length ? <li className="px-4 py-8 text-center text-sm text-muted-foreground">Add services from the catalog below.</li> : null}

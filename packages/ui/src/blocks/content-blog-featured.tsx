@@ -6,6 +6,7 @@ import { Link as AriaLink } from "react-aria-components"
 import { ArrowRight, ArrowUpRight, Clock } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -68,7 +69,7 @@ export default function ContentBlogFeatured() {
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <AriaLink href="#" className="group block outline-none">
+          <AriaLink href="#" onPress={() => toast(`Opening “${FEATURED.title}”`)} className="group block outline-none">
             <Art hue={FEATURED.hue} className="flex aspect-[4/5] flex-col justify-end rounded-3xl p-6 text-white ring-offset-4 ring-offset-background group-data-[focus-visible]:ring-2 group-data-[focus-visible]:ring-ring sm:aspect-[16/11] sm:p-10">
               <div aria-hidden className="absolute inset-0 -z-[5] bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               <span className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">{FEATURED.kicker}</span>
@@ -92,7 +93,7 @@ export default function ContentBlogFeatured() {
             <ul className="mt-4 divide-y">
               {LATEST.map((p) => (
                 <li key={p.title}>
-                  <AriaLink href="#" className="group flex gap-4 py-4 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+                  <AriaLink href="#" onPress={() => toast(`Opening “${p.title}”`)} className="group flex gap-4 py-4 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                     <Art hue={p.hue} className="size-20 shrink-0 rounded-xl" />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-primary">{p.tag}</p>
@@ -103,7 +104,7 @@ export default function ContentBlogFeatured() {
                 </li>
               ))}
             </ul>
-            <AriaLink href="#" className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium outline-none data-[hovered]:text-primary data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            <AriaLink href="#" onPress={() => toast("Opening all stories", { description: "128 stories from the Orbit team." })} className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium outline-none data-[hovered]:text-primary data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               View all stories <ArrowUpRight className="size-4" />
             </AriaLink>
           </div>
@@ -114,7 +115,7 @@ export default function ContentBlogFeatured() {
           <ol className="mt-6 grid gap-8 md:grid-cols-3">
             {PICKS.map((p, i) => (
               <li key={p.title}>
-                <AriaLink href="#" className="group flex gap-4 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+                <AriaLink href="#" onPress={() => toast(`Opening “${p.title}”`, { description: `by ${p.author}` })} className="group flex gap-4 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                   <span className="font-display text-5xl leading-none text-muted-foreground/50 transition-colors group-data-[hovered]:text-primary">{i + 1}</span>
                   <span>
                     <span className="block font-display text-2xl leading-tight">{p.title}</span>
@@ -126,6 +127,7 @@ export default function ContentBlogFeatured() {
           </ol>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

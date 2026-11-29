@@ -9,6 +9,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/text-field"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import { cn, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -43,6 +44,14 @@ export default function AiCopilotSidebar() {
   const [draft, setDraft] = React.useState("")
   const [thinking, setThinking] = React.useState(false)
   const [mobileOpen, setMobileOpen] = React.useState(false)
+  const [invoices, setInvoices] = React.useState(INVOICES)
+  const [overdueOnly, setOverdueOnly] = React.useState(false)
+  const addInvoice = () => {
+    const n = 3032 + invoices.length - INVOICES.length
+    setInvoices((l) => [{ id: `INV-${n}`, client: "New client (draft)", amount: 0, due: "Dec 30", status: "Open", days: 0 }, ...l])
+    setOverdueOnly(false)
+    toast.success(`Draft INV-${n} created`, { description: "Add line items and send it when ready." })
+  }
   const overdue = INVOICES.filter((i) => i.status === "Overdue")
 
   const ask = (q: string) => {
@@ -61,7 +70,7 @@ export default function AiCopilotSidebar() {
         <Button variant="ghost" size="icon-sm" aria-label="Close copilot" className="ml-auto" onPress={() => { setOpen(false); setMobileOpen(false) }}><PanelRightClose /></Button>
       </div>
       <div className="flex items-center gap-1.5 border-b bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
-        <FileText className="size-3.5" /> Context: <span className="font-medium text-foreground">Invoices · {INVOICES.length} rows</span>
+        <FileText className="size-3.5" /> Context: <span className="font-medium text-foreground">Invoices · {invoices.length} rows</span>
       </div>
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
         {msgs.map((m, i) =>
@@ -108,7 +117,7 @@ export default function AiCopilotSidebar() {
           <span className="flex items-center gap-2 font-semibold tracking-tight"><span className="size-6 rounded-md bg-foreground" />Ledger</span>
           <nav className="ml-4 hidden gap-1 text-sm md:flex">{["Overview", "Invoices", "Expenses", "Reports"].map((n) => <span key={n} className={cn("rounded-md px-2.5 py-1.5", n === "Invoices" ? "bg-accent font-medium" : "text-muted-foreground")}>{n}</span>)}</nav>
           <div className="ml-auto flex items-center gap-2">
-            <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast("You're all caught up", { description: "Kestrel Bank viewed INV-3018 an hour ago." })}><Bell /></Button>
             {!open ? <Button size="sm" variant="soft" className="hidden lg:inline-flex" onPress={() => setOpen(true)}><Sparkles /> Copilot</Button> : null}
             <Button size="sm" variant="soft" className="lg:hidden" onPress={() => setMobileOpen(true)}><Sparkles /> Ask</Button>
             <Avatar name="Rosa Alvarez" size="sm" />
@@ -117,7 +126,7 @@ export default function AiCopilotSidebar() {
         <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div><h1 className="text-2xl font-semibold tracking-tight">Invoices</h1><p className="text-sm text-muted-foreground">November 2026</p></div>
-            <div className="flex gap-2"><Button variant="outline" size="sm"><Filter /> Filter</Button><Button size="sm">New invoice</Button></div>
+            <div className="flex gap-2"><Button variant={overdueOnly ? "soft" : "outline"} size="sm" onPress={() => setOverdueOnly((v) => !v)}><Filter /> {overdueOnly ? "Overdue only" : "Filter"}</Button><Button size="sm" onPress={addInvoice}>New invoice</Button></div>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
             {[{ k: "Outstanding", v: 32310 }, { k: "Overdue", v: 22970, d: true }, { k: "Paid this month", v: 48200 }].map((s) => (
@@ -127,7 +136,7 @@ export default function AiCopilotSidebar() {
           <div className="mt-6 overflow-hidden rounded-xl border">
             <div className="flex items-center gap-2 border-b bg-muted/40 px-4 py-2.5 text-sm text-muted-foreground"><Search className="size-4" />Search invoices</div>
             <ul className="divide-y">
-              {INVOICES.map((inv) => (
+              {invoices.filter((inv) => !overdueOnly || inv.status === "Overdue").map((inv) => (
                 <li key={inv.id} className={cn("flex items-center gap-3 px-4 py-3 text-sm transition-colors", inv.status === "Overdue" && open && "bg-primary/[0.03]")}>
                   <span className="hidden w-20 font-mono text-xs text-muted-foreground sm:block">{inv.id}</span>
                   <span className="min-w-0 flex-1 truncate font-medium">{inv.client}</span>
@@ -151,6 +160,7 @@ export default function AiCopilotSidebar() {
           <div className="h-full w-full max-w-sm animate-slide-in-right border-l shadow-xl">{panel}</div>
         </div>
       ) : null}
+      <Toaster />
     </div>
   )
 }

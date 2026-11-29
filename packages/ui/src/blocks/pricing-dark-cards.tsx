@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowUpRight, Cpu, Zap } from "@/components/ui/icons"
+import * as React from "react"
+import { ArrowUpRight, Cpu, Zap, CircleCheck } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: dark glow cards",
@@ -21,6 +26,7 @@ const GPUS = [
 ]
 
 export default function PricingDarkCards() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="dark relative isolate overflow-hidden bg-background py-20 text-foreground sm:py-28">
       <div aria-hidden className="absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
@@ -64,15 +70,47 @@ export default function PricingDarkCards() {
                     <div key={k} className="flex justify-between px-3 py-2.5"><dt className="text-muted-foreground">{k}</dt><dd>{v}</dd></div>
                   ))}
                 </dl>
-                <Button variant={g.featured ? "default" : "outline"} className="mt-6 w-full">
+                <Button variant={g.featured ? "default" : "outline"} className="mt-6 w-full" onPress={() => { if (g.available === "Instant") toast.promise(new Promise((done) => setTimeout(done, 1200)), { loading: `Provisioning ${g.name}…`, success: `${g.name} is running · $${g.price}/hr`, error: "No capacity, try another region" }); else setCta({ title: `Join the ${g.name} waitlist`, text: "We'll email you as soon as capacity opens in your region.", submit: "Join waitlist", done: "You're on the list" }) }}>
                   {g.available === "Instant" ? <>Launch {g.name} <Zap /></> : <>Join waitlist <ArrowUpRight /></>}
                 </Button>
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-10 text-center font-mono text-xs text-muted-foreground">8× clusters, reserved capacity and volume discounts from $1.79/hr → <a href="#" className="text-foreground underline underline-offset-4">talk to us</a></p>
+        <p className="mt-10 text-center font-mono text-xs text-muted-foreground">8× clusters, reserved capacity and volume discounts from $1.79/hr → <a href="#" onClick={(e) => { e.preventDefault(); setCta({ title: "Talk to us", text: "Reserved capacity and volume pricing for 8× clusters. We reply within one business day.", submit: "Contact sales", done: "Thanks, we'll be in touch" }) }} className="text-foreground underline underline-offset-4">talk to us</a></p>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

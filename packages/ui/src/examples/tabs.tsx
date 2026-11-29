@@ -16,7 +16,7 @@ const Panel = ({ children }: { children: React.ReactNode }) => <p className="tex
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
+    <div className="grid w-full max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
       <div className="rounded-xl border bg-card p-5">
         <Tabs defaultSelectedKey="activity">
           <TabList aria-label="Deal sections">

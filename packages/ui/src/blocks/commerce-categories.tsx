@@ -5,6 +5,7 @@ import * as React from "react"
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons"
 import { Link } from "react-aria-components"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -78,6 +79,7 @@ export default function CommerceCategories() {
             <Link
               key={c.title}
               href="#"
+              onPress={() => toast(`Opening ${c.title}`, { description: `${c.count} products · ${set === "women" ? "Women" : "Men"}` })}
               className={cn(
                 "group relative flex overflow-hidden rounded-3xl p-5 outline-none transition-shadow data-[hovered]:shadow-lg data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
                 i === 0 && "col-span-2 row-span-2",
@@ -101,9 +103,10 @@ export default function CommerceCategories() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <Link href="#" className="inline-flex items-center gap-1.5 text-sm font-medium outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">View all 14 categories <ArrowRight className="size-4" /></Link>
+          <Link href="#" onPress={() => toast("All 14 categories", { description: "Opens the full category index." })} className="inline-flex items-center gap-1.5 text-sm font-medium outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">View all 14 categories <ArrowRight className="size-4" /></Link>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

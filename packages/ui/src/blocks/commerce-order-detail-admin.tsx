@@ -13,6 +13,8 @@ import { TextField } from "@/components/ui/text-field"
 import { Checkbox } from "@/components/ui/checkbox"
 import { MenuTrigger, MenuPopover, Menu, MenuItem } from "@/components/ui/menu"
 import { Separator } from "@/components/ui/separator"
+import { AlertDialog, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -45,6 +47,10 @@ export default function CommerceOrderDetailAdmin() {
     { id: "e2", icon: <CreditCard />, tone: "success", title: "Payment of $133.24 was captured · Visa •• 4242", time: "9:41 AM" },
     { id: "e1", icon: <Package />, tone: "neutral", title: "Dana Whitfield placed this order on Online store", time: "9:41 AM" },
   ])
+  const [status, setStatus] = React.useState<"paid" | "refunded" | "cancelled">("paid")
+  const [cancelOpen, setCancelOpen] = React.useState(false)
+  const [labelReady, setLabelReady] = React.useState(false)
+  const log = (ev: Omit<Ev, "id" | "time">) => setEvents((e) => [{ ...ev, id: `e${Date.now()}`, time: "Just now" }, ...e])
   const subtotal = ITEMS.reduce((s, i) => s + i.qty * i.price, 0)
   const fmt = (n: number) => `$${n.toFixed(2)}`
 
@@ -52,18 +58,35 @@ export default function CommerceOrderDetailAdmin() {
     <div className="min-h-[960px] bg-muted/30 px-4 py-6 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="ghost" size="icon-sm" aria-label="Back to orders"><ArrowLeft /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Back to orders" onPress={() => toast("Back to orders", { description: "Returns to the orders list, filtered to Unfulfilled." })}><ArrowLeft /></Button>
           <h1 className="text-xl font-semibold tracking-tight">#{ORDER.number}</h1>
-          <Badge variant="success" dot>Paid</Badge>
+          <Badge variant={status === "paid" ? "success" : "secondary"} dot>{status === "paid" ? "Paid" : status === "refunded" ? "Refunded" : "Cancelled"}</Badge>
           <Badge variant={fulfilled ? "success" : "warning"} dot>{fulfilled ? "Fulfilled" : "Unfulfilled"}</Badge>
           <span className="w-full text-sm text-muted-foreground sm:w-auto">{ORDER.placed} · {ORDER.channel}</span>
           <div className="ml-auto flex gap-2">
-            <Button variant="outline" size="sm"><RotateCcw /> Refund</Button>
-            <Button variant="outline" size="sm"><Printer /> Print</Button>
+            <AlertDialogTrigger>
+              <Button variant="outline" size="sm" isDisabled={status !== "paid"}><RotateCcw /> Refund</Button>
+              <AlertDialog
+                title={`Refund ${fmt(subtotal - 3.8 + 11.04)} to ${ORDER.customer.name}?`}
+                description="The full amount goes back to Visa •• 4242 in 5–10 business days. This can't be undone."
+                confirmLabel="Refund"
+                onConfirm={() => { setStatus("refunded"); log({ icon: <RotateCcw />, tone: "outline", title: `Refunded ${fmt(subtotal - 3.8 + 11.04)} to Visa •• 4242` }); toast.success("Refund issued", { description: `${fmt(subtotal - 3.8 + 11.04)} back to Visa •• 4242` }) }}
+              />
+            </AlertDialogTrigger>
+            <Button variant="outline" size="sm" onPress={() => toast.success(`Order #${ORDER.number} sent to printer`, { description: "Packing slip and invoice · Front desk printer" })}><Printer /> Print</Button>
             <MenuTrigger>
               <Button variant="outline" size="sm">More <ChevronDown /></Button>
-              <MenuPopover placement="bottom end"><Menu><MenuItem>Duplicate</MenuItem><MenuItem>Edit order</MenuItem><MenuItem variant="destructive">Cancel order</MenuItem></Menu></MenuPopover>
+              <MenuPopover placement="bottom end"><Menu><MenuItem onAction={() => toast.success("Draft order #1049 created", { description: `A copy of #${ORDER.number} for ${ORDER.customer.name}` })}>Duplicate</MenuItem><MenuItem onAction={() => toast(`Editing order #${ORDER.number}`, { description: "Add or remove items, then send the customer an updated invoice." })}>Edit order</MenuItem><MenuItem variant="destructive" isDisabled={status === "cancelled"} onAction={() => setCancelOpen(true)}>Cancel order</MenuItem></Menu></MenuPopover>
             </MenuTrigger>
+            <AlertDialog
+              isOpen={cancelOpen}
+              onOpenChange={setCancelOpen}
+              title={`Cancel order #${ORDER.number}?`}
+              description="The customer is refunded in full and the items go back into stock. This can't be undone."
+              confirmLabel="Cancel order"
+              cancelLabel="Keep order"
+              onConfirm={() => { setStatus("cancelled"); log({ icon: <RotateCcw />, tone: "outline", title: "Order cancelled · payment refunded, items restocked" }); toast.success(`Order #${ORDER.number} cancelled`) }}
+            />
           </div>
         </div>
 
@@ -73,7 +96,15 @@ export default function CommerceOrderDetailAdmin() {
               <header className="flex items-center gap-2 px-4 py-3">
                 <Badge variant={fulfilled ? "success" : "warning"}>{fulfilled ? <><CheckCircle2 /> Fulfilled</> : <><Package /> Unfulfilled ({ITEMS.reduce((s, i) => s + i.qty, 0)})</>}</Badge>
                 <span className="text-sm text-muted-foreground">Ship from Orbit Roastery, Oakland</span>
-                <Button variant="ghost" size="icon-xs" className="ml-auto" aria-label="More"><MoreHorizontal /></Button>
+                <MenuTrigger>
+                  <Button variant="ghost" size="icon-xs" className="ml-auto" aria-label="More"><MoreHorizontal /></Button>
+                  <MenuPopover placement="bottom end">
+                    <Menu>
+                      <MenuItem onAction={() => toast("Fulfilment location", { description: "Ships from Orbit Roastery, Oakland — the only location with all 4 items in stock." })}>Change location</MenuItem>
+                      <MenuItem onAction={() => { log({ icon: <Package />, tone: "outline", title: "Fulfilment put on hold" }); toast("Fulfilment on hold") }}>Hold fulfilment</MenuItem>
+                    </Menu>
+                  </MenuPopover>
+                </MenuTrigger>
               </header>
               <ul className="divide-y border-t">
                 {ITEMS.map((i) => (
@@ -95,7 +126,7 @@ export default function CommerceOrderDetailAdmin() {
                 </div>
               ) : (
                 <div className="flex justify-end gap-2 border-t px-4 py-3">
-                  <Button variant="outline" size="sm">Create shipping label</Button>
+                  <Button variant="outline" size="sm" isDisabled={labelReady} onPress={() => { setLabelReady(true); log({ icon: <Printer />, tone: "outline", title: `Shipping label created · ${carrier.toUpperCase()} ${tracking}` }); toast.success("Shipping label created", { description: `${carrier.toUpperCase()} Ground · ${tracking}` }) }}>{labelReady ? <><CheckCircle2 /> Label created</> : "Create shipping label"}</Button>
                   <Dialog>
                     <Button size="sm"><PackageCheck /> Fulfil items</Button>
                     <DialogContent size="md">
@@ -193,6 +224,7 @@ export default function CommerceOrderDetailAdmin() {
           </aside>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

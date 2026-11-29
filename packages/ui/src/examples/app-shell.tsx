@@ -17,6 +17,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -44,6 +45,12 @@ const DEALS = [
 
 export default function Example() {
   const [active, setActive] = React.useState("Pipeline")
+  const [deals, setDeals] = React.useState(DEALS)
+  const addDeal = () => {
+    const n = deals.length - DEALS.length + 1
+    setDeals((d) => [{ company: `New deal ${n}`, owner: "Jordan Reyes", stage: "Discovery", value: "$0", tone: "secondary" as const }, ...d])
+    toast.success("Deal created", { description: `“New deal ${n}” added to Discovery. Fill in the company and value.` })
+  }
   return (
     <div className="w-full max-w-5xl overflow-hidden rounded-xl border shadow-sm">
       <AppShell
@@ -53,7 +60,7 @@ export default function Example() {
             <SidebarHeader>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" tooltip="Acme Sales">
+                  <SidebarMenuButton size="lg" tooltip="Acme Sales" onPress={() => toast("Switch workspace", { description: "You'd choose between Acme Sales and Acme Support here." })}>
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">A</span>
                     <span className="grid flex-1 leading-tight">
                       <span className="truncate font-semibold text-sidebar-foreground">Acme Sales</span>
@@ -93,7 +100,7 @@ export default function Example() {
               </div>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" tooltip="Jordan Reyes">
+                  <SidebarMenuButton size="lg" tooltip="Jordan Reyes" onPress={() => toast("Account menu", { description: "Profile, preferences and sign out for Jordan Reyes." })}>
                     <Avatar name="Jordan Reyes" size="sm" status="online" />
                     <span className="grid flex-1 leading-tight">
                       <span className="truncate font-medium text-sidebar-foreground">Jordan Reyes</span>
@@ -106,11 +113,11 @@ export default function Example() {
           </>
         }
         breadcrumbs={<Breadcrumbs items={[{ label: "Acme Sales", href: "#acme" }, { label: active }]} />}
-        search={<AppShellSearch placeholder="Search deals, people…" onPress={() => {}} />}
+        search={<AppShellSearch placeholder="Search deals, people…" onPress={() => toast("Search", { description: "Find deals, companies and people. Press ⌘K from anywhere." })} />}
         actions={
           <>
-            <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell /></Button>
-            <Button size="sm" className="hidden sm:inline-flex"><Plus /> New deal</Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast.info("2 new notifications", { description: "Northwind replied to your proposal · Fieldnote signed." })}><Bell /></Button>
+            <Button size="sm" className="hidden sm:inline-flex" onPress={addDeal}><Plus /> New deal</Button>
           </>
         }
       >
@@ -136,7 +143,7 @@ export default function Example() {
         </div>
         <div className="overflow-hidden rounded-xl border bg-card">
           <div className="border-b px-4 py-3 text-sm font-medium">Deals closing this month</div>
-          {DEALS.map((d) => (
+          {deals.map((d) => (
             <div key={d.company} className="flex items-center gap-3 border-b px-4 py-3 text-sm last:border-0">
               <Avatar name={d.company} size="sm" shape="square" />
               <div className="min-w-0 flex-1">
@@ -149,6 +156,7 @@ export default function Example() {
           ))}
         </div>
       </AppShell>
+      <Toaster />
     </div>
   )
 }

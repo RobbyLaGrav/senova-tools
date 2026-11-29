@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
-import { ArrowRight, BookOpen, CalendarDays, Code2 } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, BookOpen, CalendarDays, Code2, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "CTA: two audience cards",
@@ -21,6 +26,8 @@ const SNIPPET = [
 const SLOTS = ["Tue 10:00", "Tue 14:30", "Wed 09:00", "Thu 16:00"]
 
 export default function CtaTwoCards() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
+  const [slot, setSlot] = React.useState(1)
   return (
     <section className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -40,8 +47,8 @@ export default function CtaTwoCards() {
               <code className="block text-muted-foreground">{"// → po_8f2kq1 · paid in 1.2s"}</code>
             </pre>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href="#" variant="default">Get API keys <ArrowRight /></LinkButton>
-              <LinkButton href="#" variant="ghost"><BookOpen /> Read docs</LinkButton>
+              <LinkButton href="#" onPress={() => setCta({ title: "Get API keys", text: "Create a sandbox account and we'll issue test keys right away.", submit: "Get test keys", done: "Test keys on the way" })} variant="default">Get API keys <ArrowRight /></LinkButton>
+              <LinkButton href="#" onPress={() => toast("Would open /docs", { description: "Quickstart, SDK guides and the API reference." })} variant="ghost"><BookOpen /> Read docs</LinkButton>
             </div>
           </div>
 
@@ -56,16 +63,48 @@ export default function CtaTwoCards() {
               <p className="text-xs font-medium text-white/80">Next available with Sam, Solutions Engineer</p>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {SLOTS.map((s, i) => (
-                  <a key={s} href="#" className={i === 1 ? "rounded-lg bg-white px-2 py-2 text-center text-xs font-semibold text-foreground" : "rounded-lg bg-white/10 px-2 py-2 text-center text-xs font-medium transition-colors hover:bg-white/20"}>{s}</a>
+                  <a key={s} href="#" aria-current={i === slot ? "true" : undefined} onClick={(e) => { e.preventDefault(); setSlot(i) }} className={i === slot ? "rounded-lg bg-white px-2 py-2 text-center text-xs font-semibold text-foreground" : "rounded-lg bg-white/10 px-2 py-2 text-center text-xs font-medium transition-colors hover:bg-white/20"}>{s}</a>
                 ))}
               </div>
             </div>
             <div className="mt-8">
-              <LinkButton href="#" className="bg-white text-foreground data-[hovered]:bg-white/90">Book a call <ArrowRight /></LinkButton>
+              <LinkButton href="#" onPress={() => toast.success(`Call booked for ${SLOTS[slot]}`, { description: "Sam will send a calendar invite shortly." })} className="bg-white text-foreground data-[hovered]:bg-white/90">Book a call <ArrowRight /></LinkButton>
             </div>
           </div>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

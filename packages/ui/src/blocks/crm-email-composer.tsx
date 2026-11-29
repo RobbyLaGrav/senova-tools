@@ -13,6 +13,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { MenuTrigger, MenuPopover, Menu, MenuItem, MenuSection } from "@/components/ui/menu"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -58,6 +59,22 @@ const TEMPLATES = [
 
 const merge = (s: string) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => (RECIPIENT as Record<string, string>)[k] ?? `{{${k}}}`)
 
+/** Renders the light markdown the toolbar writes: **bold**, _italic_ and [text](url). */
+function Formatted({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*\n]+\*\*|_[^_\n]+_|\[[^\]\n]+\]\([^)\n]*\))/g)
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (/^\*\*[^*]+\*\*$/.test(p)) return <strong key={i} className="font-semibold">{p.slice(2, -2)}</strong>
+        if (/^_[^_]+_$/.test(p)) return <em key={i}>{p.slice(1, -1)}</em>
+        const link = /^\[([^\]]+)\]\(([^)]*)\)$/.exec(p)
+        if (link) return <span key={i} className="text-primary underline underline-offset-2">{link[1]}</span>
+        return <React.Fragment key={i}>{p}</React.Fragment>
+      })}
+    </>
+  )
+}
+
 function Highlighted({ text }: { text: string }) {
   const parts = text.split(/(\{\{\w+\}\})/g)
   return (
@@ -66,11 +83,24 @@ function Highlighted({ text }: { text: string }) {
         /^\{\{\w+\}\}$/.test(p) ? (
           <span key={i} className="rounded bg-primary/10 px-1 font-medium text-primary">{merge(p)}</span>
         ) : (
-          <React.Fragment key={i}>{p}</React.Fragment>
+          <Formatted key={i} text={p} />
         ),
       )}
     </>
   )
+}
+
+const IMPROVEMENTS: [RegExp, string][] = [
+  [/want me to hold it for you\?/, "shall I hold it for you? Just reply “yes” and it’s yours."],
+  [/Thanks for walking me through your home yesterday\./, "Thank you for showing me around your home yesterday — it was great to meet you."],
+  [/A few things before we arrive:/, "To make the first visit smooth, a few quick things:"],
+  [/we'd love to hear how it's going\./, "we’d love to know how it’s going."],
+  [/a quick review helps our small team a lot\./, "a quick review means a lot to our small, local team."],
+]
+const improveText = (text: string) => {
+  let out = text
+  for (const [re, to] of IMPROVEMENTS) out = out.replace(re, to)
+  return out === text && !text.includes("P.S.") ? `${text.trimEnd()}\n\nP.S. Reply to this email with any questions and I’ll get back to you within the hour.` : out
 }
 
 const TIMES = ["8:00 AM", "9:00 AM", "12:30 PM", "4:00 PM"]
@@ -94,6 +124,39 @@ export default function CrmEmailComposer() {
     setSubject(next.subject)
     setBody(next.body)
     setStatus(null)
+  }
+
+  const [improving, setImproving] = React.useState(false)
+  const format = (kind: string) => {
+    const el = bodyRef.current
+    const start = el ? el.selectionStart : body.length
+    const end = el ? el.selectionEnd : body.length
+    const sel = body.slice(start, end)
+    let text: string
+    if (kind === "Bold") text = `**${sel || "bold text"}**`
+    else if (kind === "Italic") text = `_${sel || "italic text"}_`
+    else if (kind === "Link") text = `[${sel || "link text"}](https://brightside.clean)`
+    else {
+      const lineStart = body.lastIndexOf("\n", start - 1) + 1
+      const block = body.slice(lineStart, end || lineStart)
+      const listed = (block || "List item").split("\n").map((l) => (l.startsWith("• ") ? l : `• ${l}`)).join("\n")
+      setBody(body.slice(0, lineStart) + listed + body.slice(Math.max(end, lineStart)))
+      setMode("write")
+      requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(lineStart, lineStart + listed.length) })
+      return
+    }
+    setBody(body.slice(0, start) + text + body.slice(end))
+    setMode("write")
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(start, start + text.length) })
+  }
+  const improve = () => {
+    const before = body
+    setImproving(true)
+    window.setTimeout(() => {
+      setBody(improveText(before))
+      setImproving(false)
+      toast.success("Email polished", { description: "Warmer wording, same details.", action: { label: "Undo", onAction: () => setBody(before) } })
+    }, 700)
   }
 
   const insert = (key: string) => {
@@ -146,7 +209,7 @@ export default function CrmEmailComposer() {
 
           <div className="flex flex-wrap items-center gap-1 border-y bg-muted/40 px-2 py-1.5">
             {[{ i: <Bold />, l: "Bold" }, { i: <Italic />, l: "Italic" }, { i: <Link2 />, l: "Link" }, { i: <List />, l: "List" }].map((b) => (
-              <Button key={b.l} variant="ghost" size="icon-xs" aria-label={b.l}>{b.i}</Button>
+              <Button key={b.l} variant="ghost" size="icon-xs" aria-label={b.l} onPress={() => format(b.l)}>{b.i}</Button>
             ))}
             <span className="mx-1 h-4 w-px bg-border" />
             <MenuTrigger>
@@ -162,7 +225,7 @@ export default function CrmEmailComposer() {
               </MenuPopover>
             </MenuTrigger>
             <Button variant="ghost" size="xs" onPress={() => setFiles((f) => [...f, "Service-checklist.pdf"])}><Paperclip /> Attach</Button>
-            <Button variant="ghost" size="xs" className="ml-auto text-primary"><Sparkles /> Improve</Button>
+            <Button variant="ghost" size="xs" className="ml-auto text-primary" isPending={improving} onPress={improve}><Sparkles /> Improve</Button>
           </div>
 
           <div className="min-h-72 flex-1 px-4 py-4">
@@ -251,6 +314,7 @@ export default function CrmEmailComposer() {
           </div>
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

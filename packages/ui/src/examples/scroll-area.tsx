@@ -18,15 +18,15 @@ const TAGS = ["All", "Design systems", "Accessibility", "React", "Motion", "Typo
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-[1fr_1.2fr]">
-      <div className="overflow-hidden rounded-xl border bg-card">
+    <div className="grid w-full max-w-3xl gap-6 @2xl:grid-cols-[1fr_1.2fr]">
+      <div className="order-last min-w-0 overflow-hidden rounded-xl border bg-card @2xl:order-none">
         <div className="border-b px-4 py-3 text-sm font-medium">Team · {PEOPLE.length}</div>
         <ScrollArea aria-label="Team members" className="h-64">
           <ul className="p-2">
             {PEOPLE.map((p, i) => (
               <li key={p} className="flex items-center gap-3 rounded-md px-2 py-2 text-sm hover:bg-accent">
                 <Avatar name={p} size="sm" />
-                <span className="flex-1 font-medium">{p}</span>
+                <span className="min-w-0 flex-1 font-medium">{p}</span>
                 <span className="text-xs text-muted-foreground">{ROLES[i % ROLES.length]}</span>
               </li>
             ))}

@@ -74,8 +74,9 @@ export default function CtaNewsletter() {
           {ISSUES.map((iss, i) => (
             <article
               key={iss.n}
+              aria-hidden={i > 0 || undefined}
               className="absolute inset-x-6 top-6 rounded-2xl border bg-card p-6 shadow-lg sm:inset-x-10"
-              style={{ transform: `rotate(${(i - 1) * -5}deg) translateY(${i * 22}px)`, zIndex: ISSUES.length - i }}
+              style={{ transform: `rotate(${i === 0 ? 0 : i === 1 ? -5 : 5}deg) translateY(${i * 22}px)`, zIndex: ISSUES.length - i }}
             >
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-mono">Issue #{iss.n}</span><span>{iss.read} read</span>

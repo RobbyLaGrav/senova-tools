@@ -3,6 +3,7 @@
 import { Activity, Flame, Star } from "@/components/ui/icons"
 import { AppleIcon } from "@/components/ui/brand-icons"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "CTA: app download",
@@ -65,11 +66,11 @@ export default function CtaAppDownload() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <div className="flex flex-col gap-3 min-[420px]:flex-row">
-              <a href="#" className="flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-[3px] focus-visible:ring-ring">
+              <a href="#" onClick={(e) => { e.preventDefault(); toast("Would open Tempo on the App Store") }} className="flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-[3px] focus-visible:ring-ring">
                 <AppleIcon className="size-6" />
                 <span className="leading-tight"><span className="block text-[10px] opacity-75">Download on the</span><span className="block text-base font-semibold">App Store</span></span>
               </a>
-              <a href="#" className="flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-[3px] focus-visible:ring-ring">
+              <a href="#" onClick={(e) => { e.preventDefault(); toast("Would open Tempo on Google Play") }} className="flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-[3px] focus-visible:ring-ring">
                 <PlayIcon />
                 <span className="leading-tight"><span className="block text-[10px] opacity-75">Get it on</span><span className="block text-base font-semibold">Google Play</span></span>
               </a>
@@ -107,6 +108,7 @@ export default function CtaAppDownload() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Heatmap } from "@/components/ui/heatmap"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -43,11 +44,13 @@ const MATRIX = DAYS.map((_, d) =>
 )
 
 export default function Example() {
+  // A full year of day cells needs ~500px; phones show the last six months.
+  const wide = useMediaQuery("(min-width: 640px)")
   return (
-    <div className="grid w-full max-w-4xl gap-10">
+    <div className="grid w-full max-w-4xl grid-cols-1 gap-10">
       <div>
-        <h3 className="mb-3 text-sm font-medium">Deploys · last 12 months</h3>
-        <Heatmap values={VALUES} endDate="2026-11-28" unit="deploys" label="Deploys per day" />
+        <h3 className="mb-3 text-sm font-medium">Deploys · last {wide ? "12" : "6"} months</h3>
+        <Heatmap values={VALUES} endDate="2026-11-28" weeks={wide ? 53 : 26} unit="deploys" label="Deploys per day" />
       </div>
       <div>
         <h3 className="mb-3 text-sm font-medium">Active users by weekday and hour</h3>

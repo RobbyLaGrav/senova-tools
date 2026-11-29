@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
+import * as React from "react"
 import { ArrowUpRight } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Logo cloud: customers with results",
@@ -40,7 +42,7 @@ export default function LogosWithStats() {
         <ul className="divide-y self-start border-y">
           {CUSTOMERS.map((c, i) => (
             <li key={c.logo}>
-              <a href="#" className="group grid grid-cols-[1fr_auto] items-center gap-4 py-6 sm:grid-cols-[1.1fr_1fr_auto] sm:gap-8">
+              <a href="#" onClick={go(`/customers${path(c.logo)}`)} className="group grid grid-cols-[1fr_auto] items-center gap-4 py-6 sm:grid-cols-[1.1fr_1fr_auto] sm:gap-8">
                 <span className={cn("flex items-center gap-3 text-xl text-foreground/80 transition-colors group-hover:text-foreground", c.style)}>
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg font-sans text-sm font-bold not-italic tracking-normal text-background" style={{ background: `var(--color-chart-${i + 1})` }}>{c.glyph}</span>
                   {c.logo}
@@ -55,6 +57,16 @@ export default function LogosWithStats() {
           ))}
         </ul>
       </div>
+      <Toaster />
     </section>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

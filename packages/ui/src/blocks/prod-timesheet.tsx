@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectItem } from "@/components/ui/select"
 import { ProgressCircle } from "@/components/ui/progress-circle"
 import { cn, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -19,7 +20,6 @@ export const meta = {
   height: 740,
 } satisfies Meta
 
-const DAYS = ["Mon 23", "Tue 24", "Wed 25", "Thu 26", "Fri 27", "Sat 28", "Sun 29"]
 const PROJECTS = [
   { id: "kestrel", name: "Kestrel Bank · Mobile app", client: "Kestrel", billable: true, color: "bg-chart-1" },
   { id: "harbor", name: "Harbor Dental · Website", client: "Harbor", billable: true, color: "bg-chart-2" },
@@ -39,8 +39,18 @@ const parse = (v: string) => { if (v.includes(":")) { const [h, m] = v.split(":"
 const show = (n: number) => (n ? (Number.isInteger(n) ? `${n}:00` : `${Math.floor(n)}:${String(Math.round((n % 1) * 60)).padStart(2, "0")}`) : "")
 
 export default function ProdTimesheet() {
-  const [rows, setRows] = React.useState(SEED)
-  const [status, setStatus] = React.useState<"draft" | "submitted">("draft")
+  const [offset, setOffset] = React.useState(0)
+  const [flash, setFlash] = React.useState(0)
+  const [sheets, setSheets] = React.useState<Record<number, Row[]>>({ 0: SEED })
+  const [statuses, setStatuses] = React.useState<Record<number, "draft" | "submitted">>({})
+  const fallback = (o: number): Row[] => SEED.filter((r) => r.project !== "pto").map((r) => ({ ...r, hours: o < 0 ? r.hours.map((_, i) => (i < 5 ? [4, 2, 1.5, 0.5][(r.id + i - o) % 4]! : 0)) : [0, 0, 0, 0, 0, 0, 0] }))
+  const rows = sheets[offset] ?? fallback(offset)
+  const status = statuses[offset] ?? (offset < 0 ? "submitted" : "draft")
+  const setRows = (fn: (all: Row[]) => Row[]) => setSheets((sh) => ({ ...sh, [offset]: fn(sh[offset] ?? fallback(offset)) }))
+  const setStatus = (v: "draft" | "submitted") => setStatuses((st) => ({ ...st, [offset]: v }))
+  const monday = new Date(2026, 10, 23 + offset * 7)
+  const DAYS = Array.from({ length: 7 }, (_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return `${d.toLocaleDateString("en-US", { weekday: "short" })} ${d.getDate()}` })
+  const go = (o: number) => { setOffset(o); setFlash((n) => n + 1) }
   const dayTotals = DAYS.map((_, d) => rows.reduce((n, r) => n + r.hours[d]!, 0))
   const total = dayTotals.reduce((a, b) => a + b, 0)
   const billable = rows.filter((r) => PROJECTS.find((p) => p.id === r.project)?.billable).reduce((n, r) => n + r.hours.reduce((a, b) => a + b, 0), 0)
@@ -51,8 +61,8 @@ export default function ProdTimesheet() {
     <div className="min-h-[740px] bg-muted/30 px-4 py-6 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="min-w-0 flex-1"><p className="text-sm text-muted-foreground">Northwind Studio · Timesheets</p><h1 className="text-2xl font-semibold tracking-tight">Week of Nov 23, 2026</h1></div>
-          <div className="flex items-center gap-1"><Button variant="outline" size="icon-sm" aria-label="Previous week"><ChevronLeft /></Button><Button variant="outline" size="sm">This week</Button><Button variant="outline" size="icon-sm" aria-label="Next week"><ChevronRight /></Button></div>
+          <div className="min-w-0 flex-1"><p className="text-sm text-muted-foreground">Northwind Studio · Timesheets</p><h1 key={flash} className={cn("text-2xl font-semibold tracking-tight", flash > 0 && "animate-fade-in")}>Week of {monday.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</h1></div>
+          <div className="flex items-center gap-1"><Button variant="outline" size="icon-sm" aria-label="Previous week" onPress={() => go(offset - 1)}><ChevronLeft /></Button><Button variant="outline" size="sm" onPress={() => go(0)}>This week</Button><Button variant="outline" size="icon-sm" aria-label="Next week" onPress={() => go(offset + 1)}><ChevronRight /></Button></div>
           {locked ? <Badge variant="info" dot>Awaiting approval</Badge> : <Badge variant="secondary" dot>Draft</Badge>}
         </div>
 
@@ -121,11 +131,12 @@ export default function ProdTimesheet() {
           </Select>
           <Button variant="ghost" size="sm" isDisabled={locked}><Copy /> Copy last week</Button>
           <div className="flex gap-2 sm:ml-auto">
-            {locked ? <Button variant="outline" onPress={() => setStatus("draft")}>Withdraw</Button> : <Button onPress={() => setStatus("submitted")}><Send /> Submit for approval</Button>}
+            {locked ? <Button variant="outline" onPress={() => setStatus("draft")}>Withdraw</Button> : <Button onPress={() => { setStatus("submitted"); toast.success("Timesheet submitted", { description: "Your manager will review it." }) }}><Send /> Submit for approval</Button>}
           </div>
         </div>
         <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><Plus className="size-3" />Type 1.5 or 1:30 in any cell. Days over 8h are highlighted.</p>
       </div>
+      <Toaster />
     </div>
   )
 }

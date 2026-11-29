@@ -29,6 +29,7 @@ function useCountdown(hours: number) {
 
 export default function CtaStickyBar() {
   const [open, setOpen] = React.useState(true)
+  const [claimed, setClaimed] = React.useState(false)
   const [h, m, s] = useCountdown(OFFER.endsInHours)
 
   return (
@@ -46,13 +47,13 @@ export default function CtaStickyBar() {
       </article>
 
       {open ? (
-        <div className="sticky bottom-4 z-20 px-4 pb-4 sm:px-6">
+        <div className="z-20 px-4 pb-4 sm:sticky sm:bottom-4 sm:px-6">
           <div role="region" aria-label="Special offer" className="relative mx-auto flex max-w-4xl flex-col gap-4 rounded-2xl border bg-popover/90 p-4 shadow-xl backdrop-blur-xl animate-slide-in-bottom sm:flex-row sm:items-center sm:gap-5 sm:pl-5">
             <div className="flex min-w-0 items-center gap-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white"><Gift className="size-5" /></span>
               <div className="min-w-0 pr-8 sm:pr-0">
                 <p className="font-semibold tracking-tight">{OFFER.title}</p>
-                <p className="truncate text-sm text-muted-foreground">{OFFER.detail} Code <span className="font-mono font-medium text-foreground">{OFFER.code}</span></p>
+                <p className="text-sm text-muted-foreground">{OFFER.detail} Code <span className="font-mono font-medium text-foreground">{OFFER.code}</span></p>
               </div>
             </div>
             <div className="flex items-center gap-4 sm:ml-auto">
@@ -64,7 +65,7 @@ export default function CtaStickyBar() {
                   </React.Fragment>
                 ))}
               </div>
-              <Button className="ml-auto sm:ml-0">Claim offer</Button>
+              <Button className="ml-auto sm:ml-0" variant={claimed ? "soft" : "default"} onPress={() => { navigator.clipboard?.writeText(OFFER.code).catch(() => {}); setClaimed(true) }}>{claimed ? `Code ${OFFER.code} copied` : "Claim offer"}</Button>
             </div>
             <Button variant="ghost" size="icon-sm" aria-label="Dismiss offer" className="absolute right-3 top-3 sm:static" onPress={() => setOpen(false)}><X /></Button>
           </div>

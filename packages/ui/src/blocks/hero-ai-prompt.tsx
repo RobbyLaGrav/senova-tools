@@ -3,11 +3,12 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Form, TextField as AriaTextField, TextArea as AriaTextArea, type Key } from "react-aria-components"
-import { ArrowUp, Globe, LayoutDashboard, Paperclip, ShoppingBag, Sparkles, Wand2 } from "@/components/ui/icons"
+import { ArrowUp, Globe, LayoutDashboard, Paperclip, ShoppingBag, Sparkles, Wand2, FileText, Image, Upload, X } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 
 export const meta = {
   title: "Hero: AI prompt box",
@@ -31,6 +32,8 @@ const SUGGESTIONS = [
 ]
 
 export default function HeroAiPrompt() {
+  const [files, setFiles] = React.useState<string[]>([])
+  const fileInput = React.useRef<HTMLInputElement>(null)
   const [prompt, setPrompt] = React.useState("")
   const [model, setModel] = React.useState<Key>("muse-2")
   const [sent, setSent] = React.useState<string | null>(null)
@@ -54,8 +57,27 @@ export default function HeroAiPrompt() {
               className="block w-full resize-none bg-transparent px-4 pt-3 text-base outline-none placeholder:text-muted-foreground"
             />
           </AriaTextField>
+          {files.length ? (
+            <div className="flex flex-wrap gap-1.5 px-3 pt-2">
+              {files.map((name, i) => (
+                <span key={name + i} className="inline-flex items-center gap-1.5 rounded-lg border bg-muted/60 py-1 pl-2 pr-1 text-xs animate-fade-in">
+                  <FileText className="size-3.5 text-muted-foreground" />{name}
+                  <AriaButton aria-label={`Remove ${name}`} onPress={() => setFiles((f) => f.filter((_, j) => j !== i))} className="grid size-5 place-items-center rounded text-muted-foreground outline-none data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><X className="size-3" /></AriaButton>
+                </span>
+              ))}
+            </div>
+          ) : null}
+          <input ref={fileInput} type="file" multiple hidden onChange={(e) => { const names = [...(e.target.files ?? [])].map((f) => f.name); if (names.length) setFiles((f) => [...f, ...names]); e.target.value = "" }} />
           <div className="flex items-center gap-2 px-2 pb-1 pt-2">
-            <Button variant="ghost" size="icon-sm" aria-label="Attach file"><Paperclip /></Button>
+            <MenuTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="Attach file"><Paperclip /></Button>
+              <MenuPopover>
+                <Menu aria-label="Attach" onAction={(k) => (k === "upload" ? fileInput.current?.click() : setFiles((f) => [...f, "route-map-sketch.png"]))}>
+                  <MenuItem id="upload" icon={<Upload />}>Upload from computer</MenuItem>
+                  <MenuItem id="sample" icon={<Image />}>Add a sample sketch</MenuItem>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
             <Select aria-label="Model" selectedKey={model} onSelectionChange={(k) => k != null && setModel(k)} items={MODELS} className="w-auto [&_button]:h-8 [&_button]:min-w-0 [&_button]:rounded-full [&_button]:border-transparent [&_button]:bg-muted [&_button]:text-xs">
               {(m) => <SelectItem id={m.id}>{m.name}</SelectItem>}
             </Select>

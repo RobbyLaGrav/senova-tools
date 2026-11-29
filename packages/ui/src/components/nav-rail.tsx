@@ -68,7 +68,7 @@ export function NavRailItem({ label, icon, href, onPress, isActive, badge, varia
     "group relative flex items-center justify-center outline-none transition-[border-radius,background-color,color,scale] duration-200 ease-out-expo",
     "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-sidebar-ring data-[pressed]:scale-95",
     isAvatar
-      ? cn("size-11 overflow-hidden [&>*]:size-full", isActive ? "rounded-xl" : "rounded-[22px] data-[hovered]:rounded-xl")
+      ? cn("size-11 [&>*:first-child]:size-full [&>*:first-child]:overflow-hidden [&>*:first-child]:rounded-[inherit]", isActive ? "rounded-xl" : "rounded-[22px] data-[hovered]:rounded-xl")
       : cn(
           "size-10 rounded-xl [&_svg]:size-5",
           isActive ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm" : "text-sidebar-foreground/60 data-[hovered]:bg-sidebar-accent data-[hovered]:text-sidebar-accent-foreground",

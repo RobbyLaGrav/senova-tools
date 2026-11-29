@@ -30,6 +30,7 @@ const SIZES = [{ id: "250", label: "250 g", cups: "~17 cups", price: 16 }, { id:
 const CADENCES = [{ id: "1", label: "Every week" }, { id: "2", label: "Every 2 weeks" }, { id: "4", label: "Every 4 weeks" }]
 const GRINDS = ["Whole bean", "Espresso", "Pour-over", "French press"]
 const DISCOUNT = 0.15
+const GRIND_NOTES: Record<string, string> = { "Whole bean": "Stays fresh longest. Grind just before you brew.", Espresso: "Fine, for espresso machines and moka pots.", "Pour-over": "Medium-fine, for V60, Kalita and Chemex.", "French press": "Coarse, for French press and cold brew." }
 
 export default function CommercePricingSubscriptionBox() {
   const [mode, setMode] = React.useState("sub")
@@ -38,6 +39,7 @@ export default function CommercePricingSubscriptionBox() {
   const [cadence, setCadence] = React.useState("2")
   const [grind, setGrind] = React.useState("Whole bean")
   const [done, setDone] = React.useState(false)
+  const [grindPicked, setGrindPicked] = React.useState(false)
   const s = SIZES.find((x) => x.id === size)!
   const sub = mode === "sub"
   const each = sub ? s.price * (1 - DISCOUNT) : s.price
@@ -110,9 +112,10 @@ export default function CommercePricingSubscriptionBox() {
             <span className="text-sm font-medium">Grind</span>
             <div className="flex flex-wrap gap-2">
               {GRINDS.map((g) => (
-                <Button key={g} size="sm" variant="outline" onPress={() => setGrind(g)} className={cn("rounded-full", grind === g && "border-foreground bg-foreground text-background data-[hovered]:bg-foreground/90 data-[hovered]:text-background")}>{g}</Button>
+                <Button key={g} size="sm" variant="outline" onPress={() => { setGrind(g); setGrindPicked(true) }} aria-pressed={grind === g} className={cn("rounded-full", grind === g && "border-foreground bg-foreground text-background data-[hovered]:bg-foreground/90 data-[hovered]:text-background")}>{g}</Button>
               ))}
             </div>
+            {grindPicked ? <p className="animate-fade-in text-xs text-muted-foreground">{GRIND_NOTES[grind]}</p> : null}
           </div>
 
           <div className="rounded-2xl border bg-card p-5">

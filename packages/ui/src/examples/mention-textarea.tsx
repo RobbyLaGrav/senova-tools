@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { MentionTextarea, type MentionPerson } from "@/components/ui/mention-textarea"
 import type { Meta } from "@/lib/meta"
 
@@ -38,8 +39,9 @@ export default function Example() {
         <p className="truncate text-xs text-muted-foreground">
           {mentioned.length ? <>Notifying <span className="font-medium text-foreground">{mentioned.map((m) => m.name).join(", ")}</span></> : "No one mentioned yet"}
         </p>
-        <Button size="sm">Comment</Button>
+        <Button size="sm" onPress={() => toast.success("Comment posted", { description: mentioned.length ? `Notified ${mentioned.map((m) => m.name).join(", ")}.` : "No one was mentioned." })}>Comment</Button>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -5,6 +5,7 @@ import { Droplets, Flame, Footprints, Moon, Star } from "@/components/ui/icons"
 import { AppleIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Hero: mobile app with phone mockup",
@@ -32,7 +33,7 @@ function GooglePlayIcon(props: React.SVGProps<SVGSVGElement>) {
 
 function StoreButton({ href, icon, top, bottom }: { href: string; icon: React.ReactNode; top: string; bottom: string }) {
   return (
-    <a href={href} className="inline-flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background transition-transform hover:-translate-y-0.5">
+    <a href={href} onClick={(e) => { e.preventDefault(); toast(`Would open Morrow on ${bottom}`) }} className="inline-flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background transition-transform hover:-translate-y-0.5">
       {icon}<span className="text-left leading-tight"><span className="block text-[10px] opacity-75">{top}</span><span className="block text-lg font-semibold tracking-tight">{bottom}</span></span>
     </a>
   )
@@ -68,7 +69,7 @@ export default function HeroMobileApp() {
 
         <div className="relative flex justify-center">
           <Phone className="absolute left-1/2 top-10 hidden -translate-x-[95%] -rotate-6 opacity-60 md:block">
-            <div className="h-[520px] bg-gradient-to-b from-chart-2/20 to-background p-6 pt-12"><p className="text-sm font-semibold">Sleep</p><p className="mt-1 text-3xl font-semibold">7h 42m</p><div className="mt-6 flex h-40 items-end gap-1.5">{[50, 70, 40, 80, 65, 90, 75].map((h, i) => <span key={i} className="flex-1 rounded-t-md bg-chart-2/60" style={{ height: `${h}%` }} />)}</div></div>
+            <div className="h-[520px] bg-gradient-to-b from-chart-2/20 to-background p-6 pt-12"><p className="text-sm font-semibold">Sleep</p><p className="mt-3 text-3xl font-semibold">7h 42m</p><div className="mt-6 flex h-40 items-end gap-1.5">{[50, 70, 40, 80, 65, 90, 75].map((h, i) => <span key={i} className="flex-1 rounded-t-md bg-chart-2/60" style={{ height: `${h}%` }} />)}</div></div>
           </Phone>
           <Phone className="relative md:translate-x-16">
             <div className="h-[560px] px-5 pb-6 pt-12">
@@ -99,6 +100,7 @@ export default function HeroMobileApp() {
           </Phone>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

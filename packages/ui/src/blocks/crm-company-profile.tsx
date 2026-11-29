@@ -11,6 +11,14 @@ import { DescriptionList, DescriptionItem } from "@/components/ui/description-li
 import { ChartCard } from "@/components/ui/chart-card"
 import { BarChart } from "@/components/ui/bar-chart"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { AlertDialog } from "@/components/ui/alert-dialog"
+import { MenuTrigger, MenuPopover, Menu, MenuItem } from "@/components/ui/menu"
+import { TextField } from "@/components/ui/text-field"
+import { NumberField } from "@/components/ui/number-field"
+import { Select, SelectItem } from "@/components/ui/select"
+import { Form } from "@/components/ui/form"
 import { formatCurrency } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -50,14 +58,18 @@ const REVENUE: Record<string, { month: string; recurring: number; oneOff: number
   ],
 }
 
-const PEOPLE = [
+type Person = { name: string; title: string; email: string; primary?: boolean }
+
+const PEOPLE: Person[] = [
   { name: "Harriet Okafor", title: "Facilities Manager", email: "harriet@brightline.co", primary: true },
   { name: "Samuel Ortiz", title: "VP Operations", email: "s.ortiz@brightline.co" },
   { name: "Wen Li", title: "Accounts Payable", email: "ap@brightline.co" },
   { name: "Daniel Kowalski", title: "Building Engineer", email: "dkowalski@brightline.co" },
 ]
 
-const DEALS = [
+type Deal = { name: string; stage: string; value: number; close: string; variant: "warning" | "soft" | "success" | "outline" }
+
+const DEALS: Deal[] = [
   { name: "2027 renewal — 6 sites", stage: "Negotiation", value: 52800, close: "Jan 3", variant: "warning" as const },
   { name: "Riverside expansion", stage: "Proposal", value: 18400, close: "Dec 15", variant: "soft" as const },
   { name: "Post-renovation deep clean", stage: "Won", value: 2400, close: "May 9", variant: "success" as const },
@@ -68,6 +80,13 @@ export default function CrmCompanyProfile() {
   const [period, setPeriod] = React.useState("12m")
   const data = REVENUE[period]!
   const total = data.reduce((s, d) => s + d.recurring + d.oneOff, 0)
+  const [people, setPeople] = React.useState(PEOPLE)
+  const [deals, setDeals] = React.useState(DEALS)
+  const [tab, setTab] = React.useState<string | number>("deals")
+  const [archiveOpen, setArchiveOpen] = React.useState(false)
+  const [archived, setArchived] = React.useState(false)
+  const [stage, setStage] = React.useState("Discovery")
+  const [dealValue, setDealValue] = React.useState(12000)
 
   return (
     <div className="min-h-[900px] bg-background text-foreground">
@@ -94,15 +113,94 @@ export default function CrmCompanyProfile() {
             </div>
           </div>
           <div className="flex items-center gap-2 pb-1">
-            <AvatarGroup people={PEOPLE} max={3} size="sm" />
-            <Button variant="outline" size="sm"><Plus /> Add person</Button>
-            <Button size="sm">New deal</Button>
-            <Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button>
+            <AvatarGroup people={people} max={3} size="sm" />
+            <Dialog>
+              <Button variant="outline" size="sm"><Plus /> Add person</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <Form
+                    className="gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const f = new FormData(e.currentTarget)
+                      const person = { name: String(f.get("name")).trim(), title: String(f.get("title") || "").trim(), email: String(f.get("email") || "").trim() }
+                      setPeople((ps) => [...ps, person])
+                      toast.success(`${person.name} added to ${COMPANY.name}`)
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>Add person</DialogTitle>
+                      <DialogDescription>Add a contact at {COMPANY.name}.</DialogDescription>
+                    </DialogHeader>
+                    <TextField name="name" label="Full name" placeholder="Priya Raman" isRequired autoFocus />
+                    <TextField name="title" label="Job title" placeholder="Office Manager" />
+                    <TextField name="email" type="email" label="Email" placeholder={`name@${COMPANY.domain}`} />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit">Add person</Button>
+                    </DialogFooter>
+                  </Form>
+                )}
+              </DialogContent>
+            </Dialog>
+            <Dialog>
+              <Button size="sm">New deal</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <Form
+                    className="gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const f = new FormData(e.currentTarget)
+                      const name = String(f.get("name")).trim()
+                      setDeals((ds) => [{ name, stage, value: dealValue, close: String(f.get("close") || "Dec 31").trim() || "Dec 31", variant: "outline" }, ...ds])
+                      setTab("deals")
+                      toast.success(`Deal “${name}” created`, { description: `${formatCurrency(dealValue)} · ${stage}` })
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>New deal</DialogTitle>
+                      <DialogDescription>For {COMPANY.name}, owned by {COMPANY.owner}.</DialogDescription>
+                    </DialogHeader>
+                    <TextField name="name" label="Deal name" placeholder="Mueller Commons — day porter" isRequired autoFocus />
+                    <NumberField label="Value" value={dealValue} onChange={setDealValue} minValue={0} step={500} formatOptions={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} />
+                    <Select label="Stage" selectedKey={stage} onSelectionChange={(k) => setStage(String(k))}>
+                      {["Discovery", "Proposal", "Negotiation"].map((x) => <SelectItem key={x} id={x}>{x}</SelectItem>)}
+                    </Select>
+                    <TextField name="close" label="Expected close" placeholder="Dec 31" />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit">Create deal</Button>
+                    </DialogFooter>
+                  </Form>
+                )}
+              </DialogContent>
+            </Dialog>
+            <MenuTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button>
+              <MenuPopover placement="bottom end">
+                <Menu>
+                  <MenuItem onAction={() => { navigator.clipboard?.writeText(`https://${COMPANY.domain}`).catch(() => {}); toast.success("Website copied", { description: COMPANY.domain }) }}>Copy website</MenuItem>
+                  <MenuItem onAction={() => toast.success("Account exported", { description: `${people.length} people · ${deals.length} deals` })}>Export account</MenuItem>
+                  <MenuItem variant="destructive" isDisabled={archived} onAction={() => setArchiveOpen(true)}>Archive account</MenuItem>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
+            <AlertDialog
+              isOpen={archiveOpen}
+              onOpenChange={setArchiveOpen}
+              title={`Archive ${COMPANY.name}?`}
+              description="The account and its people are hidden from lists and reports. Open deals stay open. You can restore it any time."
+              confirmLabel="Archive"
+              onConfirm={() => { setArchived(true); toast.success(`${COMPANY.name} archived`) }}
+            />
           </div>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          <Badge variant="success" dot>{COMPANY.health}</Badge>
+          {archived ? <Badge variant="secondary" dot>Archived</Badge> : <Badge variant="success" dot>{COMPANY.health}</Badge>}
           <Badge variant="outline">{COMPANY.industry}</Badge>
           <Badge variant="outline">{COMPANY.sites} sites</Badge>
           <Badge variant="outline">Net 30</Badge>
@@ -138,14 +236,14 @@ export default function CrmCompanyProfile() {
               />
             </ChartCard>
 
-            <Tabs>
+            <Tabs selectedKey={tab} onSelectionChange={setTab}>
               <TabList aria-label="Account records">
-                <Tab id="deals" count={DEALS.length}>Deals</Tab>
+                <Tab id="deals" count={deals.length}>Deals</Tab>
                 <Tab id="sites" count={COMPANY.sites}>Sites</Tab>
               </TabList>
               <TabPanel id="deals" className="pt-2">
                 <ul className="divide-y rounded-xl border bg-card">
-                  {DEALS.map((d) => (
+                  {deals.map((d) => (
                     <li key={d.name} className="flex flex-wrap items-center gap-3 px-4 py-3">
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium">{d.name}</div>
@@ -177,10 +275,10 @@ export default function CrmCompanyProfile() {
             <section className="rounded-xl border bg-card">
               <header className="flex items-center justify-between px-4 py-3">
                 <h2 className="flex items-center gap-2 text-sm font-semibold"><Users className="size-4 text-muted-foreground" /> People</h2>
-                <span className="text-xs text-muted-foreground">{PEOPLE.length}</span>
+                <span className="text-xs text-muted-foreground">{people.length}</span>
               </header>
               <ul className="divide-y border-t">
-                {PEOPLE.map((p) => (
+                {people.map((p) => (
                   <li key={p.name} className="flex items-center gap-3 px-4 py-3">
                     <Avatar name={p.name} size="sm" />
                     <div className="min-w-0 flex-1">
@@ -190,7 +288,30 @@ export default function CrmCompanyProfile() {
                       </div>
                       <div className="truncate text-xs text-muted-foreground">{p.title}</div>
                     </div>
-                    <Button variant="ghost" size="icon-xs" aria-label={`Open ${p.name}`}><ExternalLink /></Button>
+                    <Dialog>
+                      <Button variant="ghost" size="icon-xs" aria-label={`Open ${p.name}`}><ExternalLink /></Button>
+                      <DialogContent size="sm">
+                        {({ close }) => (
+                          <>
+                            <div className="flex items-center gap-3">
+                              <Avatar name={p.name} size="lg" />
+                              <div className="min-w-0">
+                                <DialogTitle>{p.name}</DialogTitle>
+                                <DialogDescription>{p.title || "No title"} · {COMPANY.name}</DialogDescription>
+                              </div>
+                            </div>
+                            <DescriptionList>
+                              <DescriptionItem term="Email">{p.email || "—"}</DescriptionItem>
+                              <DescriptionItem term="Role">{p.primary ? "Primary contact" : "Contact"}</DescriptionItem>
+                            </DescriptionList>
+                            <DialogFooter>
+                              <Button variant="outline" onPress={close}>Close</Button>
+                              <Button onPress={() => { toast.success(`Email draft to ${p.name.split(" ")[0]} opened`, { description: p.email }); close() }}>Send email</Button>
+                            </DialogFooter>
+                          </>
+                        )}
+                      </DialogContent>
+                    </Dialog>
                   </li>
                 ))}
               </ul>
@@ -206,6 +327,7 @@ export default function CrmCompanyProfile() {
           </aside>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

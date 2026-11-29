@@ -6,6 +6,7 @@ import { FilterBar, type FilterField, type FilterValue } from "@/components/ui/f
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -36,7 +37,7 @@ export default function Example() {
   const [value, setValue] = React.useState<FilterValue>({ status: ["progress", "review"] })
   const rows = ISSUES.filter((i) => Object.entries(value).every(([k, v]) => !v.length || v.includes(String(i[k as keyof typeof i]))))
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-4 rounded-xl border bg-card p-4 shadow-xs">
+    <div className="flex w-full min-w-0 max-w-3xl flex-col gap-4 rounded-xl border bg-card p-4 shadow-xs">
       <FilterBar
         fields={FIELDS}
         value={value}
@@ -47,20 +48,21 @@ export default function Example() {
             <input aria-label="Search issues" placeholder="Search issues…" className="w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground/70" />
           </label>
         }
-        actions={<Button size="sm" variant="outline">Export</Button>}
+        actions={<Button size="sm" variant="outline" onPress={() => toast.success(`Exported ${rows.length} issues`, { description: "issues.csv with the current filters applied." })}>Export</Button>}
         summary={`${rows.length} of ${ISSUES.length} issues`}
       />
       <div className="divide-y rounded-lg border">
         {rows.map((i) => (
           <div key={i.id} className="flex items-center gap-3 px-3 py-2.5 text-sm">
             <span className="w-16 shrink-0 font-mono text-xs text-muted-foreground">{i.id}</span>
-            <span className="flex-1 truncate">{i.title}</span>
+            <span className="min-w-0 flex-1 break-words">{i.title}</span>
             <Badge size="sm" variant={i.priority === "urgent" ? "destructive" : i.priority === "high" ? "warning" : "secondary"} className="capitalize">{i.priority}</Badge>
             <Avatar name={i.assignee} size="xs" />
           </div>
         ))}
         {!rows.length ? <div className="p-6 text-center text-sm text-muted-foreground">No issues match these filters.</div> : null}
       </div>
+      <Toaster />
     </div>
   )
 }

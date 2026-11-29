@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { NumberField } from "@/components/ui/number-field"
 import { Select, SelectItem } from "@/components/ui/select"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -56,6 +57,18 @@ export default function CommerceInventory() {
   const [filters, setFilters] = React.useState<FilterValue>({ status: ["out", "low"] })
   const [target, setTarget] = React.useState<Sku | null>(null)
   const [qty, setQty] = React.useState(0)
+  const [poOpen, setPoOpen] = React.useState(false)
+  const [poSku, setPoSku] = React.useState("s1")
+  const [poQty, setPoQty] = React.useState(200)
+  const exportCsv = () => {
+    const csv = ["SKU,Product,Variant,Location,On hand,Reorder point,Incoming", ...rows.map((s) => [s.sku, s.name, s.variant, s.location, s.onHand, s.reorderAt, s.incoming].map((v) => `"${v}"`).join(","))].join("\n")
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }))
+    a.download = "inventory.csv"
+    a.click()
+    URL.revokeObjectURL(a.href)
+    toast.success("Exported inventory.csv", { description: `${rows.length} SKUs with the current filters` })
+  }
 
   const rows = skus.filter((s) => (!filters.status?.length || filters.status.includes(statusOf(s))) && (!filters.location?.length || filters.location.includes(s.location)) && (!filters.supplier?.length || filters.supplier.includes(s.supplier)))
   const openReorder = (s: Sku) => { setTarget(s); setQty(Math.max(s.reorderAt * 2 - s.onHand, Math.ceil(s.perDay * 30))) }
@@ -104,7 +117,7 @@ export default function CommerceInventory() {
             <h1 className="text-2xl font-semibold tracking-tight">Inventory</h1>
             <p className="text-sm text-muted-foreground">Orbit Coffee · 2 locations · synced 4 min ago</p>
           </div>
-          <div className="flex gap-2"><Button variant="outline" size="sm"><Download /> Export</Button><Button size="sm"><Truck /> New purchase order</Button></div>
+          <div className="flex gap-2"><Button variant="outline" size="sm" onPress={exportCsv}><Download /> Export</Button><Button size="sm" onPress={() => setPoOpen(true)}><Truck /> New purchase order</Button></div>
         </div>
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -146,11 +159,34 @@ export default function CommerceInventory() {
               <NumberField label="Quantity" value={qty} onChange={setQty} minValue={1} step={10} description={`Covers about ${Math.round((target.onHand + qty) / target.perDay)} days of sales`} />
               <DialogFooter>
                 <Button variant="outline" onPress={close}>Cancel</Button>
-                <Button onPress={() => { setSkus((all) => all.map((s) => (s.id === target.id ? { ...s, incoming: s.incoming + qty } : s))); close() }}><Truck /> Create PO</Button>
+                <Button onPress={() => { setSkus((all) => all.map((s) => (s.id === target.id ? { ...s, incoming: s.incoming + qty } : s))); toast.success(`PO created for ${qty} × ${target.name}`); close() }}><Truck /> Create PO</Button>
               </DialogFooter>
             </>
           ) : null}
       </DialogContent>
+
+      <DialogContent size="sm" isOpen={poOpen} onOpenChange={setPoOpen}>
+        {({ close }) => {
+          const sku = skus.find((s) => s.id === poSku)!
+          return (
+            <>
+              <DialogHeader>
+                <DialogTitle>New purchase order</DialogTitle>
+                <DialogDescription>Order stock from {sku.supplier}. It shows as incoming until received.</DialogDescription>
+              </DialogHeader>
+              <Select label="Product" selectedKey={poSku} onSelectionChange={(k) => setPoSku(String(k))}>
+                {skus.map((s) => <SelectItem key={s.id} id={s.id}>{s.name} · {s.variant}</SelectItem>)}
+              </Select>
+              <NumberField label="Quantity" value={poQty} onChange={setPoQty} minValue={1} step={10} description={`${sku.onHand} on hand · about ${Math.round((sku.onHand + sku.incoming + poQty) / sku.perDay)} days of cover after delivery`} />
+              <DialogFooter>
+                <Button variant="outline" onPress={close}>Cancel</Button>
+                <Button onPress={() => { setSkus((all) => all.map((s) => (s.id === poSku ? { ...s, incoming: s.incoming + poQty } : s))); toast.success(`PO sent to ${sku.supplier}`, { description: `${poQty} × ${sku.name}` }); close() }}><Truck /> Create PO</Button>
+              </DialogFooter>
+            </>
+          )
+        }}
+      </DialogContent>
+      <Toaster />
     </div>
   )
 }

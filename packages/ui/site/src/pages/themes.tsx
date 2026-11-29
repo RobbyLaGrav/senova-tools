@@ -38,7 +38,7 @@ export default function Themes() {
       <h1 className="text-5xl font-semibold tracking-tight">Theme builder</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">Pick a starting point, tune it, copy the CSS. Every component reads these tokens, in light and dark mode.</p>
       <div className="mt-10 grid gap-8 lg:grid-cols-[320px_1fr]">
-        <div className="flex flex-col gap-6 lg:sticky lg:top-20 lg:self-start">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
           <div className="grid grid-cols-4 gap-2">
             {Object.entries(PRESETS).map(([k, v]) => (
               <button key={k} onClick={() => setP(v)} className={cn("flex flex-col items-center gap-1.5 rounded-xl border p-2 text-[11px] capitalize transition hover:bg-accent", p === v && "border-foreground")}>
@@ -55,7 +55,7 @@ export default function Themes() {
         </div>
         <div style={vars} className="grid content-start gap-4 rounded-3xl border bg-dots p-4 sm:grid-cols-2 sm:p-6 xl:grid-cols-3">
           {list.map((e) => (
-            <div key={e!.slug} className="flex min-h-48 items-center justify-center overflow-hidden rounded-2xl border bg-background p-5"><Render entry={e!} /></div>
+            <div key={e!.slug} className="@container flex min-h-48 items-center justify-center overflow-hidden rounded-2xl border bg-background p-5"><Render entry={e!} /></div>
           ))}
         </div>
       </div>

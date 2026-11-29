@@ -46,6 +46,8 @@ export default function CommerceCheckout() {
   const ship = DELIVERY.find((d) => d.id === delivery)!.price
   const total = subtotal - discount + ship
   const fmt = (n: number) => `$${n.toFixed(2)}`
+  const [express, setExpress] = React.useState<string | null>(null)
+  const payExpress = (via: string) => { setExpress(via); window.setTimeout(() => { setExpress(null); setPlaced(true) }, 900) }
 
   const summary = (
     <div className="flex flex-col gap-4">
@@ -118,8 +120,8 @@ export default function CommerceCheckout() {
             <div className="mt-8">
               <p className="text-center text-xs font-medium uppercase tracking-wider text-muted-foreground">Express checkout</p>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <Button className="h-11 bg-foreground text-background data-[hovered]:bg-foreground/90"><AppleIcon /> Pay</Button>
-                <Button variant="outline" className="h-11"><GoogleIcon /> Pay</Button>
+                <Button className="h-11 bg-foreground text-background data-[hovered]:bg-foreground/90" isPending={express === "apple"} onPress={() => payExpress("apple")}><AppleIcon /> Pay</Button>
+                <Button variant="outline" className="h-11" isPending={express === "google"} onPress={() => payExpress("google")}><GoogleIcon /> Pay</Button>
               </div>
               <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or pay with card<span className="h-px flex-1 bg-border" /></div>
             </div>

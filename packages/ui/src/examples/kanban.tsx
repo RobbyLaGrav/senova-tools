@@ -65,8 +65,18 @@ export default function Example() {
         columnWidth={220}
         getTextValue={(d) => `${d.title}, ${d.company}, ${formatCurrency(d.value)}`}
         columnSummary={(items) => formatCurrency(items.reduce((s, d) => s + d.value, 0)).replace(/\.00$/, "")}
-        columnFooter={() => (
-          <Button variant="ghost" size="xs" className="w-full text-muted-foreground data-[hovered]:bg-background">
+        columnFooter={(col) => (
+          <Button
+            variant="ghost"
+            size="xs"
+            className="w-full text-muted-foreground data-[hovered]:bg-background"
+            onPress={() =>
+              setDeals((list) => [
+                ...list,
+                { id: `new-${list.length + 1}`, columnId: String(col.id), title: "New deal", company: "Untitled company", value: 0, owner: "Maya Chen", due: "No date" },
+              ])
+            }
+          >
             <Plus /> Add deal
           </Button>
         )}

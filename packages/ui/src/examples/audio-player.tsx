@@ -45,7 +45,7 @@ export default function Example() {
     }
   }, [])
   return (
-    <div className="grid w-full max-w-xl gap-4">
+    <div className="grid w-full min-w-0 max-w-xl grid-cols-1 gap-4">
       <AudioPlayer
         src={srcs[0]}
         title="Ep. 42 · Shipping dashboards people actually read"

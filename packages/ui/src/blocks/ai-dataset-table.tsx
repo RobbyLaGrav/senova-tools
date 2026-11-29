@@ -9,6 +9,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectItem } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -47,6 +48,7 @@ function ScoreBar({ v }: { v: number }) {
 export default function AiDatasetTable() {
   const [filter, setFilter] = React.useState<FilterKey>("all")
   const [q, setQ] = React.useState("")
+  const [rerun, setRerun] = React.useState(false)
   const [openRow, setOpenRow] = React.useState<string | null>("c-031")
   const delta = (c: Case) => c.candScore - c.baseScore
   const rows = CASES.filter((c) => (filter === "regressed" ? delta(c) < -0.05 : filter === "improved" ? delta(c) > 0.05 : filter === "failing" ? c.candScore < 0.7 : true))
@@ -60,8 +62,12 @@ export default function AiDatasetTable() {
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary"><FlaskConical className="size-5" /></span>
           <div className="min-w-0 flex-1"><p className="text-xs text-muted-foreground">Evalkit · support-bot-v2 · 7 cases</p><h1 className="text-xl font-semibold tracking-tight">Prompt v13 vs v12</h1></div>
-          <Button variant="outline" size="sm"><Download /> Export</Button>
-          <Button size="sm"><Play className="fill-current" /> Re-run</Button>
+          <Button variant="outline" size="sm" onPress={() => {
+            const csv = ["id,tag,input,baseline,candidate", ...CASES.map((c) => [c.id, c.tag, JSON.stringify(c.input), c.baseScore, c.candScore].join(","))].join("\n")
+            const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "prompt-v13-vs-v12.csv"; a.click(); URL.revokeObjectURL(a.href)
+            toast.success("Exported prompt-v13-vs-v12.csv", { description: `${CASES.length} cases with both scores.` })
+          }}><Download /> Export</Button>
+          <Button size="sm" isPending={rerun} onPress={() => { setRerun(true); setTimeout(() => { setRerun(false); toast.success("Re-run finished", { description: `${CASES.length} cases scored against v13 in 38s.` }) }, 1400) }}><Play className="fill-current" /> Re-run</Button>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -138,6 +144,7 @@ export default function AiDatasetTable() {
           </ul>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

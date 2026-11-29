@@ -3,9 +3,13 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton, Dialog, DialogTrigger, Heading, Modal, ModalOverlay } from "react-aria-components"
-import { ArrowUpRight, X } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import { ArrowUpRight, X, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Navbar: full-screen menu",
@@ -36,12 +40,13 @@ function Burger() {
 }
 
 export default function NavbarMobileDrawer() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <div className="min-h-[520px] bg-background">
       <header className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-8">
-        <a href="#" className="text-xl font-bold tracking-tighter">kiln<span className="text-primary">.</span></a>
+        <a href="#" onClick={go("/")} className="text-xl font-bold tracking-tighter">kiln<span className="text-primary">.</span></a>
         <div className="flex items-center gap-3">
-          <LinkButton href="#" variant="outline" size="sm" className="hidden rounded-full sm:inline-flex">Start a project</LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Start a project", text: "Tell us where to reach you and we\'ll send our project questionnaire.", submit: "Send questionnaire", done: "Questionnaire sent" })} variant="outline" size="sm" className="hidden rounded-full sm:inline-flex">Start a project</LinkButton>
           <DialogTrigger>
             <AriaButton className="group flex h-10 items-center gap-3 rounded-full bg-foreground pl-4 pr-3.5 text-sm font-medium text-background outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
               Menu <Burger />
@@ -63,7 +68,7 @@ export default function NavbarMobileDrawer() {
                           <ul>
                             {LINKS.map((l, i) => (
                               <li key={l.label} className="animate-rise" style={{ animationDelay: `${80 + i * 60}ms` }}>
-                                <a href="#" onClick={close} className="group flex items-start gap-3 py-1 text-5xl font-semibold tracking-tighter outline-none transition-colors hover:text-primary focus-visible:text-primary sm:text-7xl">
+                                <a href="#" onClick={(e) => { go(path(l.label))(e); close() }} className="group flex items-start gap-3 py-1 text-5xl font-semibold tracking-tighter outline-none transition-colors hover:text-primary focus-visible:text-primary sm:text-7xl">
                                   {l.label}
                                   {l.count ? <sup className="mt-2 font-mono text-sm font-normal tracking-normal opacity-60">{l.count}</sup> : null}
                                 </a>
@@ -74,7 +79,7 @@ export default function NavbarMobileDrawer() {
                         <div className="space-y-6 text-sm animate-fade-in" style={{ animationDelay: "350ms" }}>
                           <div>
                             <p className="opacity-50">New business</p>
-                            <a href="#" className="mt-1 inline-flex items-center gap-1 text-lg font-medium hover:text-primary">{CONTACT.email} <ArrowUpRight className="size-4" /></a>
+                            <a href="#" onClick={(e) => { e.preventDefault(); navigator.clipboard?.writeText(CONTACT.email).catch(() => {}); toast.success("Email address copied", { description: CONTACT.email }) }} className="mt-1 inline-flex items-center gap-1 text-lg font-medium hover:text-primary">{CONTACT.email} <ArrowUpRight className="size-4" /></a>
                             <p className="mt-1 opacity-80">{CONTACT.phone}</p>
                           </div>
                           <div>
@@ -82,7 +87,7 @@ export default function NavbarMobileDrawer() {
                             <p className="mt-1 opacity-80">{CONTACT.address}</p>
                           </div>
                           <div className="flex gap-4 border-t border-background/15 pt-6">
-                            {["Instagram", "LinkedIn", "Vimeo"].map((s) => <a key={s} href="#" className="opacity-70 hover:opacity-100">{s}</a>)}
+                            {["Instagram", "LinkedIn", "Vimeo"].map((s) => <a key={s} href="#" onClick={go(`Kiln on ${s}`)} className="opacity-70 hover:opacity-100">{s}</a>)}
                           </div>
                         </div>
                       </div>
@@ -101,6 +106,47 @@ export default function NavbarMobileDrawer() {
         </h1>
         <p className="mt-8 max-w-md text-lg text-muted-foreground">Kiln is an independent design studio for ambitious consumer companies. Booking projects for spring 2027.</p>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
+      <Toaster />
     </div>
   )
 }
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
+  )
+}
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

@@ -47,7 +47,7 @@ export default function Example() {
   })
 
   return (
-    <div className="grid w-[880px] max-w-full grid-cols-[1fr_1.15fr] items-start gap-6">
+    <div className="grid w-[880px] min-w-0 max-w-full grid-cols-1 items-start gap-6 *:min-w-0 @3xl:grid-cols-[1fr_1.15fr]">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium">Integrations <span className="font-normal text-muted-foreground">· {selected === "all" ? INTEGRATIONS.length : selected.size} selected</span></p>
         <GridList aria-label="Integrations" items={INTEGRATIONS} selectionMode="multiple" selectedKeys={selected} onSelectionChange={setSelected}>
@@ -72,7 +72,7 @@ export default function Example() {
             <GridListItem textValue={t.name}>
               <div aria-hidden className={`h-20 rounded-lg bg-gradient-to-br ${COVERS[Number(t.id.slice(1)) - 1]}`} />
               <div className="min-w-0 px-0.5">
-                <div className="truncate font-medium">{t.name}</div>
+                <div className="break-words font-medium">{t.name}</div>
                 <GridListDescription className="text-xs">{t.meta}</GridListDescription>
               </div>
             </GridListItem>
