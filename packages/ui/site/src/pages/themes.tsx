@@ -55,7 +55,7 @@ export default function Themes() {
         </div>
         <div style={vars} className="grid content-start gap-4 rounded-3xl border bg-dots p-4 sm:grid-cols-2 sm:p-6 xl:grid-cols-3">
           {list.map((e) => (
-            <div key={e!.slug} className="flex min-h-48 items-center justify-center overflow-hidden rounded-2xl border bg-background p-5"><Render entry={e!} /></div>
+            <div key={e!.slug} className="@container flex min-h-48 items-center justify-center overflow-hidden rounded-2xl border bg-background p-5"><Render entry={e!} /></div>
           ))}
         </div>
       </div>

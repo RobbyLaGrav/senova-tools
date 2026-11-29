@@ -84,7 +84,7 @@ function ComponentCard({ e }: { e: Entry }) {
   return (
     <A href={`/components/${e.slug}`} className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg">
       <div className="pointer-events-none relative h-52 overflow-hidden bg-dots p-5" inert>
-        <Fit className="size-full"><div className="flex w-full justify-center p-1"><Render entry={e} /></div></Fit>
+        <Fit className="size-full"><div className="@container flex w-full justify-center p-1"><Render entry={e} /></div></Fit>
       </div>
       <div className="border-t px-4 py-3">
         <div className="flex items-center gap-2 text-sm font-medium">{e.meta.title}{e.meta.isNew ? <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">NEW</span> : null}</div>
@@ -208,7 +208,7 @@ export function ComponentPage({ slug }: { slug: string }) {
         </div>
         <div className="mt-3">
           {tab === "Preview" ? (
-            <div className="rounded-2xl border bg-dots p-6 sm:p-10"><Fit mode="width" minHeight={300}><div className="flex min-h-[300px] w-full items-center justify-center"><Render entry={e} /></div></Fit></div>
+            <div className="rounded-2xl border bg-dots p-6 sm:p-10"><Fit mode="width" minHeight={300}><div className="@container flex min-h-[300px] w-full items-center justify-center"><Render entry={e} /></div></Fit></div>
           ) : <Code code={stripHeader(example)} title={`examples/${slug}.tsx`} />}
         </div>
 
@@ -428,7 +428,7 @@ export function View({ kind, slug }: { kind: string; slug: string }) {
   const e = (kind === "blocks" ? blocks : components).find((c) => c.slug === slug)
   if (!e) return <NotFound />
   if (kind === "blocks") return <div id="view-root" data-slug={slug}><Render entry={e} /></div>
-  return <div id="view-root" data-slug={slug} className="flex min-h-screen items-center justify-center p-10"><Render entry={e} /></div>
+  return <div id="view-root" data-slug={slug} className="flex min-h-screen items-center justify-center p-4 sm:p-10"><div className="@container flex w-full justify-center"><Render entry={e} /></div></div>
 }
 
 export function NotFound() {

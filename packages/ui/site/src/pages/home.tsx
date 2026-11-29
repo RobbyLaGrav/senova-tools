@@ -104,7 +104,7 @@ function Bento() {
               <div><div className="text-sm font-medium">{t.e.meta.title}</div><div className="text-xs text-muted-foreground">{t.note}</div></div>
               <A href={`/components/${t.e.slug}`} className="rounded-full border px-2.5 py-0.5 text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground">Code</A>
             </div>
-            <Fit className="min-h-[170px] flex-1 p-5"><div className="flex w-full justify-center"><Render entry={t.e} /></div></Fit>
+            <Fit className="min-h-[170px] flex-1 p-5"><div className="@container flex w-full justify-center"><Render entry={t.e} /></div></Fit>
           </div>
         ))}
       </div>

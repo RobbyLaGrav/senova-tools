@@ -87,7 +87,7 @@ export default function ContentNewsletterSignup() {
                   ))}
                 </div>
               </fieldset>
-              <div className="mt-5 flex items-center gap-3 text-sm">
+              <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
                 <span className="text-muted-foreground">Digest</span>
                 <div role="radiogroup" aria-label="Frequency" className="flex rounded-lg bg-muted p-0.5">
                   {(["weekly", "monthly"] as const).map((f) => (
