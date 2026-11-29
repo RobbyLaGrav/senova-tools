@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
 import { ArrowLeft, ArrowRight, CalendarDays, Check, CornerDownLeft, Inbox, Mail, Pencil, Receipt, Reply, RotateCcw } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
-import { Avatar, AvatarGroup } from "@/components/ui/avatar"
+import { Avatar } from "@/components/ui/avatar"
 import { TextField } from "@/components/ui/text-field"
 import { PasswordField } from "@/components/ui/password-field"
 import { OtpField } from "@/components/ui/otp-field"
@@ -324,10 +324,10 @@ export default function AuthDaylightSignIn() {
         <div className="relative flex h-full flex-col justify-between p-4 text-white sm:p-6 lg:p-10">
           <Wordmark />
           <div>
-            <p className="hidden max-w-[460px] font-display text-[30px] leading-[1.15] tracking-[-0.01em] lg:block xl:text-[36px]">
+            <p className="hidden max-w-[460px] font-display text-[22px] leading-[1.15] tracking-[-0.01em] sm:block lg:text-[30px] xl:text-[36px]">
               Every room ready before the first person walks in.
             </p>
-            <p className="mt-0 text-[11px] leading-snug text-white/75 lg:mt-5">
+            <p className="mt-0 text-[11px] leading-snug text-white/75 sm:mt-2 lg:mt-5">
               Photo: <span className="hidden sm:inline">{PHOTO_CREDIT.title} by </span>{PHOTO_CREDIT.artist}, {PHOTO_CREDIT.license}, via {PHOTO_CREDIT.source}
             </p>
           </div>
@@ -345,17 +345,17 @@ export default function AuthDaylightSignIn() {
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col px-4 pb-10 pt-2 sm:px-8 lg:justify-center lg:pb-16">
+        <div className="flex flex-1 flex-col px-4 pb-10 pt-2 sm:px-8 lg:justify-center lg:pb-10">
           <div className="mx-auto w-full max-w-[420px]">
             <StepIndicator current={opened ? STEPS.length : stepIdx} reached={opened ? -1 : reachedStep} onGo={goStep} />
 
-            <div key={`${screen}-${emailStage}-${opened}`} className="mt-8 animate-fade-in">
+            <div key={`${screen}-${emailStage}-${opened}`} className="mt-7 animate-fade-in">
               {/* 1 · Sign in */}
               {screen === "signin" ? (
                 <>
                   <h1 ref={headingRef} tabIndex={-1} className={heading}>{emailStage === "enter" ? "Welcome back." : "How would you like to sign in?"}</h1>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-foreground/70">
-                    {emailStage === "enter" ? "Sign in to Northwind to see today's jobs, quotes and follow-ups." : <>Signing in as <b className="font-semibold text-foreground">{draft.email}</b>.</>}
+                    {emailStage === "enter" ? "Sign in to Northwind to see today's jobs, quotes and follow-ups." : "A link by email is quickest. No password to remember."}
                   </p>
 
                   {emailStage === "enter" ? (
@@ -485,7 +485,7 @@ export default function AuthDaylightSignIn() {
                         <SuggestionEvidence>
                           <SuggestionEvidenceItem kind="quote" cite={`${INVITE.invitedBy}, workspace settings · ${INVITE.invitedOn}`}>Anyone at {INVITE.domain} can join without an invite.</SuggestionEvidenceItem>
                           <li className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
-                            <AvatarGroup people={INVITE.members.map((name) => ({ name }))} size="sm" className="[&>*]:ring-card" />
+                            <span className="flex gap-1">{INVITE.members.map((m) => <Avatar key={m} name={m} size="xs" />)}</span>
                             {INVITE.members.slice(0, 2).join(", ")} and 1 more
                           </li>
                         </SuggestionEvidence>

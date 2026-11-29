@@ -195,6 +195,7 @@ export default function CrmDaylightPeople() {
   const [checked, setChecked] = React.useState<Set<string>>(new Set())
   const [active, setActive] = React.useState("jamie")
   const [merged, setMerged] = React.useState(false)
+  const [dismissed, setDismissed] = React.useState(false)
   const [emailTo, setEmailTo] = React.useState<string[] | null>(null)
   const [sheetOpen, setSheetOpen] = React.useState(false)
   const [wide, setWide] = React.useState(false)
@@ -320,11 +321,11 @@ export default function CrmDaylightPeople() {
             </h2>
             <p className="mt-2 max-w-[640px] text-[15px] leading-relaxed text-foreground/70">
               {stale.length ? <>{stale.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")} went quiet. </> : null}
-              {duplicate ? "Oakridge has two records that look like the same person." : "No duplicate records found."}
+              {duplicate ? (dismissed ? "The Oakridge duplicate is set aside for now." : "Oakridge has two records that look like the same person.") : "No duplicate records found."}
             </p>
 
             {duplicate ? (
-              <SuggestionCard className="mt-6" aria-label="Suggested merge at Oakridge Apartments" onAccept={merge}
+              <SuggestionCard className="mt-6" aria-label="Suggested merge at Oakridge Apartments" onAccept={merge} onDismiss={() => setDismissed(true)}
                 acceptedMessage="Merged J. Lee into Jamie Lee" acceptedDescription="6 activities moved and both phone numbers kept. 23 people now.">
                 <SuggestionContent media={<Photo name="oakridge" className="size-[72px] rounded-[10px]" />}>
                   <SuggestionHeader noticedAt="07:48" />
@@ -486,7 +487,7 @@ export default function CrmDaylightPeople() {
 
       {/* Person panel: a column on wide screens, a sheet below that. */}
       <aside aria-label="Selected person" className="relative hidden w-[392px] shrink-0 overflow-y-auto border-l bg-card xl:block">
-        {panel()}
+        {wide ? panel() : null}
       </aside>
       <SheetContent isOpen={sheetOpen && !wide} onOpenChange={setSheetOpen} aria-label={sel.name} hideClose className="overflow-hidden">
         {({ close }) => <div data-theme="daylight" className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-card text-foreground">{panel(close)}</div>}
@@ -611,7 +612,7 @@ function PersonPanel({ person, events, notes, onEmail, onAddNote, onClose }: {
                 <span className={cn("relative z-[1] grid size-[23px] shrink-0 place-items-center rounded-full border", e.kind === "assistant" ? "border-transparent bg-info/10 text-info" : "bg-card text-muted-foreground")}><I className="size-3" /></span>
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 items-center gap-2">
-                    <ProvenanceTag kind={e.kind} name={e.who} via={e.via} at={e.at} tooltip={!onClose} className="min-w-0" />
+                    <ProvenanceTag kind={e.kind} name={e.who} via={e.via} at={e.at} className="min-w-0" />
                     {e.from ? <span className="shrink-0 rounded bg-muted px-1 text-[10.5px] text-muted-foreground">from {e.from}</span> : null}
                   </div>
                   <p className="mt-0.5 text-[13px] leading-relaxed">{e.text}</p>
@@ -629,7 +630,7 @@ function PersonPanel({ person, events, notes, onEmail, onAddNote, onClose }: {
             {notes.map((n) => (
               <li key={n.id} className="rounded-xl bg-muted/70 px-3 py-2.5">
                 <p className="text-[13px] leading-relaxed">{n.text}</p>
-                <ProvenanceTag kind="person" name={n.who} at={n.at} tooltip={!onClose} className="mt-1.5" />
+                <ProvenanceTag kind="person" name={n.who} at={n.at} className="mt-1.5" />
               </li>
             ))}
           </ul>
