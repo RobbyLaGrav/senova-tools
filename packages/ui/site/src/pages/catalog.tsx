@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
-import { Monitor, Tablet, Smartphone, ExternalLink, Search } from "@/components/ui/icons"
+import { Monitor, Tablet, Smartphone, ExternalLink, Search, MousePointerClick, TextCursor, CalendarDays, ClipboardList, Layers, Compass, LayoutGrid, Table, Bell, BarChart3, Image as ImageIcon, Type, Sparkle, Bot, Users, PenTool, Wrench, Braces, Menu } from "@/components/ui/icons"
 import { components, blocks, installCommand, REGISTRY_URL, GITHUB_TREE, type Entry } from "@site/registry"
 import { SectionHeading, Lead, Prose, Steps, Step, MetaChips, Chip, PrevNext, OnThisPage, idOf } from "@site/parts/doc"
 import { COMPONENT_SECTIONS, ORDERED_COMPONENT_SLUGS, BLOCK_SECTIONS, placeOf, blockGroup, blockGroupOrder } from "@site/taxonomy"
-import { A } from "@site/router"
+import { A, navigate } from "@site/router"
 import { withBase } from "@site/router"
 import { Render, Code, useRaw, stripHeader, CopyButton, Fit } from "@site/parts/preview"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 
 const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 const bySlug = new Map(components.map((e) => [e.slug, e]))
@@ -17,42 +17,148 @@ const ORDERED: Entry[] = [...ORDERED_COMPONENT_SLUGS.map((s) => bySlug.get(s)).f
 const HOOK_COUNT = components.filter((e) => e.meta.category === "Hooks").length
 const entriesOf = (g: { items: string[] }) => g.items.map((s) => bySlug.get(s)).filter(Boolean) as Entry[]
 
-/** Left navigation for components: sections that fold, with their groups as small labels. */
+const SECTION_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
+  Actions: MousePointerClick, Inputs: TextCursor, Pickers: CalendarDays, Forms: ClipboardList, Overlays: Layers, Navigation: Compass,
+  Layout: LayoutGrid, "Data Display": Table, Feedback: Bell, Charts: BarChart3, Media: ImageIcon, Typography: Type, Motion: Sparkle,
+  AI: Bot, Collaboration: Users, Signature: PenTool, Utilities: Wrench, Hooks: Braces,
+}
+const sectionCount = (sec: (typeof COMPONENT_SECTIONS)[number]) => sec.groups.reduce((n, g) => n + entriesOf(g).length, 0)
+
+/**
+ * Component navigator: a rail that always shows every section (icon + short name) beside a panel with the chosen
+ * section's groups and items. Choosing a section in the rail only changes the panel, so browsing never loses your
+ * place; search covers everything ("/" focuses it, arrows + Enter open a result). On phones it opens as a sheet.
+ */
 function Sidebar({ current }: { current?: string }) {
-  const here = current ? placeOf(current)?.section.name : undefined
-  const [q, setQ] = React.useState("")
-  const ql = q.trim().toLowerCase()
+  const [open, setOpen] = React.useState(false)
   return (
-    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 overflow-y-auto border-r py-6 pr-4 lg:block">
-      <div className="relative mb-4">
-        <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a component" aria-label="Find a component" className="h-8 w-full rounded-lg border bg-background pl-8 pr-2 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
-      </div>
-      <A href="/components" className={cn("mb-3 block rounded-md px-2 py-1 text-sm font-medium transition hover:bg-accent", !current && "bg-accent")}>Overview</A>
-      {COMPONENT_SECTIONS.map((section) => {
-        const groups = section.groups.map((g) => ({ g, items: entriesOf(g).filter((e) => !ql || e.meta.title.toLowerCase().includes(ql) || e.slug.includes(ql)) })).filter((x) => x.items.length)
-        if (!groups.length) return null
-        const count = groups.reduce((n, x) => n + x.items.length, 0)
-        return (
-          <details key={section.name} open={!!ql || section.name === here} className="group/sec mb-1">
-            <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 hover:text-foreground [&::-webkit-details-marker]:hidden">
-              <span>{section.name} <span className="font-normal">{count}</span></span>
-              <span aria-hidden className="text-[10px] transition-transform group-open/sec:rotate-90">›</span>
-            </summary>
-            <div className="mb-3 mt-0.5">
-              {groups.map(({ g, items }) => (
-                <div key={g.name} className="mt-1.5">
-                  {section.groups.length > 1 ? <div className="px-2 pb-0.5 pt-1 text-[11px] font-medium text-muted-foreground/70">{g.name}</div> : null}
-                  {items.map((e) => (
-                    <A key={e.slug} href={`/components/${e.slug}`} aria-current={current === e.slug ? "page" : undefined} className={cn("block truncate rounded-md px-2 py-1 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground", current === e.slug && "bg-accent font-medium text-foreground")}>{e.meta.title}</A>
+    <>
+      <aside aria-label="Components" className="sticky top-0 hidden h-screen shrink-0 border-r lg:flex"><Navigator current={current} /></aside>
+      <button type="button" onClick={() => setOpen(true)} className="fixed bottom-4 left-4 z-40 inline-flex h-10 items-center gap-2 rounded-full border bg-background/95 px-4 text-sm font-medium shadow-lg backdrop-blur lg:hidden">
+        <Menu className="size-4" /> Browse components
+      </button>
+      {open ? (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Browse components" onKeyDown={(e) => { if (e.key === "Escape") setOpen(false) }}>
+          <div className="absolute inset-0 bg-black/30" onClick={() => setOpen(false)} />
+          <div className="absolute inset-y-0 left-0 flex w-[min(340px,92vw)] animate-slide-in-left border-r bg-background shadow-2xl">
+            <Navigator current={current} onNavigate={() => setOpen(false)} autoFocus />
+          </div>
+        </div>
+      ) : null}
+    </>
+  )
+}
+
+function Navigator({ current, onNavigate, autoFocus }: { current?: string; onNavigate?: () => void; autoFocus?: boolean }) {
+  const here = current ? placeOf(current)?.section.name : undefined
+  const [section, setSection] = React.useState(here ?? COMPONENT_SECTIONS[0]!.name)
+  const [q, setQ] = React.useState("")
+  const [hi, setHi] = React.useState(0)
+  const input = React.useRef<HTMLInputElement>(null)
+  const list = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => { if (here) setSection(here) }, [here])
+  React.useEffect(() => { if (autoFocus) input.current?.focus() }, [autoFocus])
+  // "/" focuses the search from anywhere on the page (unless you're typing).
+  React.useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); input.current?.focus() }
+    }
+    addEventListener("keydown", on); return () => removeEventListener("keydown", on)
+  }, [])
+  // Keep the current item in view inside the panel (never scrolls the page).
+  React.useEffect(() => { scrollWithin(list.current?.querySelector("[aria-current=page]"), "nearest") }, [current, section])
+
+  const ql = q.trim().toLowerCase()
+  const results = React.useMemo(() => {
+    if (!ql) return []
+    const out: { e: Entry; where: string; score: number }[] = []
+    for (const sec of COMPONENT_SECTIONS) for (const g of sec.groups) for (const e of entriesOf(g)) {
+      const t = e.meta.title.toLowerCase()
+      const score = t.startsWith(ql) ? 0 : t.includes(ql) ? 1 : e.slug.includes(ql) ? 2 : (e.meta.description + " " + (e.meta.tags ?? []).join(" ")).toLowerCase().includes(ql) ? 3 : -1
+      if (score >= 0) out.push({ e, where: `${sec.name} · ${g.name}`, score })
+    }
+    return out.sort((a, b) => a.score - b.score || a.e.meta.title.localeCompare(b.e.meta.title)).slice(0, 40)
+  }, [ql])
+  React.useEffect(() => setHi(0), [ql])
+  const go = (slug: string) => { navigate(`/components/${slug}`); setQ(""); onNavigate?.() }
+  const sec = COMPONENT_SECTIONS.find((s) => s.name === section) ?? COMPONENT_SECTIONS[0]!
+
+  return (
+    <div className="flex h-full min-h-0 w-full">
+      {/* Rail: every section, always visible */}
+      <nav aria-label="Sections" className="flex w-[76px] shrink-0 flex-col items-stretch gap-0.5 overflow-y-auto border-r bg-muted/30 px-1.5 py-3 [scrollbar-width:none]">
+        <A href="/components" onClick={onNavigate} title="All components" className={cn("flex flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-[10.5px] font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground", !current && "text-foreground")}>
+          <LayoutGrid className="size-[18px]" />All
+        </A>
+        <div className="mx-2 my-1 h-px bg-border" />
+        {COMPONENT_SECTIONS.map((s) => {
+          const I = SECTION_ICON[s.name] ?? LayoutGrid
+          const on = s.name === section && !ql
+          return (
+            <button key={s.name} type="button" onClick={() => { setSection(s.name); setQ("") }} aria-pressed={on} title={`${s.name} · ${sectionCount(s)}`}
+              className={cn("relative flex flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-center text-[10.5px] font-medium leading-tight outline-none transition focus-visible:ring-[3px] focus-visible:ring-ring",
+                on ? "bg-background text-foreground shadow-xs ring-1 ring-border" : "text-muted-foreground hover:bg-accent hover:text-foreground")}>
+              <I className="size-[18px]" />
+              <span className="line-clamp-2 break-words">{s.name}</span>
+              {s.name === here ? <span aria-hidden className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" /> : null}
+            </button>
+          )
+        })}
+      </nav>
+
+      {/* Panel: search, then the chosen section (or search results) */}
+      <div className="flex min-w-0 w-[220px] flex-1 flex-col">
+        <div className="p-3 pb-2">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search components" aria-label="Search components"
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") { e.preventDefault(); setHi((h) => Math.min(h + 1, results.length - 1)) }
+                else if (e.key === "ArrowUp") { e.preventDefault(); setHi((h) => Math.max(h - 1, 0)) }
+                else if (e.key === "Enter" && results[hi]) go(results[hi]!.e.slug)
+                else if (e.key === "Escape") { setQ(""); input.current?.blur() }
+              }}
+              className="h-9 w-full rounded-lg border bg-background pl-8 pr-8 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
+            <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border px-1.5 font-mono text-[10px] text-muted-foreground">/</kbd>
+          </div>
+        </div>
+        <div ref={list} className="min-h-0 flex-1 overflow-y-auto px-2 pb-6">
+          {ql ? (
+            results.length ? (
+              <ul aria-label="Results" className="space-y-px">
+                {results.map((r, i) => (
+                  <li key={r.e.slug}>
+                    <A href={`/components/${r.e.slug}`} onClick={() => { setQ(""); onNavigate?.() }} onMouseEnter={() => setHi(i)}
+                      className={cn("block rounded-md px-2 py-1.5 transition", i === hi ? "bg-accent text-foreground" : "text-muted-foreground")}>
+                      <div className="truncate text-sm font-medium text-foreground">{r.e.meta.title}</div>
+                      <div className="truncate text-[11px] text-muted-foreground">{r.where}</div>
+                    </A>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="px-2 py-6 text-center text-sm text-muted-foreground">Nothing matches “{q}”.</p>
+          ) : (
+            <>
+              <div className="px-2 pb-1 pt-1">
+                <div className="flex items-baseline justify-between"><h2 className="text-sm font-semibold">{sec.name}</h2><span className="text-xs tabular-nums text-muted-foreground">{sectionCount(sec)}</span></div>
+                <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{sec.blurb}</p>
+              </div>
+              {sec.groups.map((g) => (
+                <div key={g.name} className="mt-3">
+                  {sec.groups.length > 1 ? <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">{g.name}</div> : null}
+                  {entriesOf(g).map((e) => (
+                    <A key={e.slug} href={`/components/${e.slug}`} onClick={onNavigate} aria-current={current === e.slug ? "page" : undefined}
+                      className={cn("block truncate rounded-md px-2 py-1 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground", current === e.slug && "bg-accent font-medium text-foreground")}>{e.meta.title}</A>
                   ))}
                 </div>
               ))}
-            </div>
-          </details>
-        )
-      })}
-    </aside>
+              <a href={withBase(`/components#${slugId(sec.name)}`)} onClick={onNavigate} className="mt-4 block px-2 text-xs text-muted-foreground hover:text-foreground">See {sec.name} on one page →</a>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
 
