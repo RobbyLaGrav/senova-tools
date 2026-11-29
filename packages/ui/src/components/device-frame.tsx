@@ -61,10 +61,12 @@ export function DeviceFrame({ device = "phone", width, statusBar, screenClassNam
       {...props}
       className={cn(
         "relative mx-auto shrink-0 bg-foreground shadow-xl ring-1 ring-black/10 [container-type:inline-size] dark:bg-muted dark:ring-white/10",
-        isPhone ? "aspect-[9/19.5] p-[3.2%]" : "aspect-[3/4] p-[3.6%]",
+        isPhone ? "aspect-[9/19.5]" : "aspect-[3/4]",
         className,
       )}
-      style={{ width: w, maxWidth: "100%", borderRadius: w * (isPhone ? 0.16 : 0.07), ...style }}
+      // Bezel padding comes from the frame's own width: a % padding would be measured against the parent and squeeze
+      // the screen inside flex rows.
+      style={{ width: w, maxWidth: "100%", padding: w * (isPhone ? 0.032 : 0.036), borderRadius: w * (isPhone ? 0.16 : 0.07), ...style }}
     >
       {/* side buttons */}
       {isPhone ? (

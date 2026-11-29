@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button as AriaButton, Input, Link as AriaLink, SearchField } from "react-aria-components"
 import { ArrowRight, CreditCard, FileText, Plug, Rocket, Search, ShieldCheck, Users, X, Zap } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -99,7 +99,7 @@ export default function ContentHelpCenter() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c) => (
             <li key={c.id}>
-              <AriaLink href="#" onPress={() => { setTopic(topic === c.title ? null : c.title); setTimeout(() => document.getElementById("help-articles")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0) }} aria-current={topic === c.title ? "true" : undefined} className="group flex h-full flex-col rounded-2xl data-[current]:border-primary/40 border bg-card p-6 outline-none transition-all data-[hovered]:border-primary/30 data-[hovered]:shadow-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+              <AriaLink href="#" onPress={() => { setTopic(topic === c.title ? null : c.title); setTimeout(() => scrollWithin(document.getElementById("help-articles"), "start", "smooth"), 0) }} aria-current={topic === c.title ? "true" : undefined} className="group flex h-full flex-col rounded-2xl data-[current]:border-primary/40 border bg-card p-6 outline-none transition-all data-[hovered]:border-primary/30 data-[hovered]:shadow-md data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                 <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-data-[hovered]:bg-primary group-data-[hovered]:text-primary-foreground"><c.icon className="size-5" /></span>
                 <h4 className="mt-5 font-semibold">{c.title}</h4>
                 <p className="mt-1 flex-1 text-sm text-muted-foreground">{c.body}</p>

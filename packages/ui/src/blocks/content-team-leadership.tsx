@@ -6,7 +6,7 @@ import { Button as AriaButton, Link as AriaLink } from "react-aria-components"
 import { ArrowRight } from "@/components/ui/icons"
 import { LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import { initials } from "@/components/ui/avatar"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -87,7 +87,7 @@ export default function ContentTeamLeadership() {
             {LEADERS.map((l, i) => (
               <AriaButton
                 key={l.name}
-                onPress={() => { setActive(i); setShown((n) => n + 1); document.getElementById("leader-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" }) }}
+                onPress={() => { setActive(i); setShown((n) => n + 1); scrollWithin(document.getElementById("leader-detail"), "nearest", "smooth") }}
                 aria-pressed={active === i}
                 className={cn("group text-left outline-none", i === 0 && "col-span-2 sm:col-span-1")}
               >

@@ -390,7 +390,7 @@ export function ComponentPage({ slug }: { slug: string }) {
                   {[...exportsList, ...helpers].map((x) => (
                     <tr key={x.name} className="border-t align-top">
                       <td className="whitespace-nowrap px-4 py-2.5"><code className="font-mono text-[13px] text-foreground">{x.name}</code>{helpers.includes(x) ? <span className="ml-2 text-[11px] text-muted-foreground">helper</span> : null}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground">{x.doc || "—"}</td>
+                      <td className="min-w-[15rem] px-4 py-2.5 text-muted-foreground">{x.doc || "—"}</td>
                     </tr>
                   ))}
                 </tbody>

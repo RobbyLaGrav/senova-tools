@@ -137,7 +137,7 @@ export function SourceList({
   const compact = density === "compact"
 
   return (
-    <div data-slot="source-list" className={cn("flex w-full min-w-0 flex-col gap-3", className)} {...props}>
+    <div data-slot="source-list" className={cn("@container/sources flex w-full min-w-0 flex-col gap-3", className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h3 className="flex items-center gap-1.5 text-sm font-semibold tracking-tight">
           {title}
@@ -161,7 +161,7 @@ export function SourceList({
               return (
                 <ToggleGroupItem key={t} id={t} aria-label={`${SOURCE_TYPES[t].plural} (${count})`} className="h-7 gap-1 px-2">
                   <I className="size-3.5" />
-                  <span className="hidden sm:inline">{SOURCE_TYPES[t].plural}</span>
+                  <span className="hidden @[500px]/sources:inline">{SOURCE_TYPES[t].plural}</span>
                   <span className="tabular-nums opacity-60">{count}</span>
                 </ToggleGroupItem>
               )
@@ -234,7 +234,7 @@ export function SourceList({
                       )}
                     >
                       {off ? <EyeOff /> : <Eye />}
-                      <span>{off ? "Excluded" : "Exclude"}</span>
+                      <span className={cn(!off && "hidden @[480px]/sources:inline")}>{off ? "Excluded" : "Exclude"}</span>
                     </AriaToggleButton>
                   ) : null}
                 </div>

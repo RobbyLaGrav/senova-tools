@@ -22,11 +22,11 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Inputs",
     blurb: "Fields for typing, choosing and adjusting values.",
     groups: [
-      { name: "Text", items: ["text-field", "textarea-autosize", "input-group", "search-field", "password-field", "otp-field", "tag-field", "mention-textarea", "inline-edit"] },
+      { name: "Text", items: ["text-field", "textarea-autosize", "input-group", "search-field", "password-field", "otp-field", "tag-field", "mention-textarea", "inline-edit", "slug-field"] },
       { name: "Numbers and ranges", items: ["number-field", "currency-field", "phone-field", "slider", "range-slider", "knob", "rating"] },
       { name: "Choices", items: ["checkbox", "checkbox-group", "checkbox-cards", "radio-group", "radio-cards", "switch", "segmented-control"] },
       { name: "Files and drawing", items: ["file-upload", "avatar-upload", "signature-pad"] },
-      { name: "Filters and scheduling", items: ["range-histogram", "recurrence-picker", "duration-field"] },
+      { name: "Filters and scheduling", items: ["range-histogram", "recurrence-picker", "duration-field", "time-range-field"] },
       { name: "Keyboard and labels", items: ["shortcut-recorder", "label-manager", "pin-pad"] },
       { name: "Editors", items: ["markdown-editor", "code-editor"] },
     ],
@@ -35,7 +35,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Pickers",
     blurb: "Choose from a list, a calendar or a colour space.",
     groups: [
-      { name: "Lists", items: ["select", "combobox", "multi-select", "autocomplete", "list-box", "country-select", "timezone-select", "emoji-picker", "icon-picker"] },
+      { name: "Lists", items: ["select", "combobox", "multi-select", "autocomplete", "list-box", "country-select", "timezone-select", "emoji-picker", "icon-picker", "tree-select"] },
       { name: "Date and time", items: ["date-picker", "date-range-picker", "datetime-picker", "date-field", "time-field", "calendar", "range-calendar", "month-picker"] },
       { name: "Colour", items: ["color-picker", "color-field", "color-area", "color-slider", "color-wheel", "color-swatch", "color-swatch-picker"] },
     ],
@@ -44,7 +44,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Forms",
     blurb: "Structure, sections and validation for whole forms.",
     groups: [
-      { name: "Form structure", items: ["form", "fieldset", "form-error-summary", "field-array", "address-field", "autosave-indicator"] },
+      { name: "Form structure", items: ["form", "fieldset", "form-error-summary", "field-array", "address-field", "autosave-indicator", "multi-step-form"] },
       { name: "Builders", items: ["invoice-line-items", "query-builder", "sort-builder"] },
     ],
   },
@@ -52,7 +52,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Overlays",
     blurb: "Layers above the page: dialogs, menus, popovers and notifications.",
     groups: [
-      { name: "Dialogs and panels", items: ["dialog", "alert-dialog", "wizard-dialog", "sheet", "drawer", "action-sheet", "lightbox"] },
+      { name: "Dialogs and panels", items: ["dialog", "alert-dialog", "wizard-dialog", "sheet", "drawer", "action-sheet", "lightbox", "peek-panel"] },
       { name: "Menus", items: ["menu", "context-menu", "menubar", "command"] },
       { name: "Popovers", items: ["popover", "hover-card", "tooltip", "confirm-popover"] },
       { name: "Notifications and guides", items: ["toast", "notification-center", "tour", "keyboard-shortcuts-dialog"] },
@@ -64,7 +64,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     blurb: "Move around an app or a page.",
     groups: [
       { name: "App navigation", items: ["sidebar", "navbar", "mega-menu", "nav-rail", "bottom-nav", "dock", "workspace-switcher"] },
-      { name: "In-page navigation", items: ["tabs", "breadcrumbs", "pagination", "stepper", "tree", "table-of-contents", "link", "deal-stage-stepper"] },
+      { name: "In-page navigation", items: ["tabs", "breadcrumbs", "pagination", "stepper", "tree", "table-of-contents", "link", "deal-stage-stepper", "tabs-overflow", "anchor-nav"] },
       { name: "Action bars", items: ["command-bar", "filter-bar"] },
       { name: "Helpers", items: ["back-to-top", "skip-link"] },
     ],
@@ -73,7 +73,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Layout",
     blurb: "Page structure, grids and containers.",
     groups: [
-      { name: "Page structure", items: ["app-shell", "page-header", "section-header", "container", "card", "split-view", "resizable"] },
+      { name: "Page structure", items: ["app-shell", "page-header", "section-header", "container", "card", "split-view", "resizable", "sticky-action-bar"] },
       { name: "Grids and stacks", items: ["stack", "auto-grid", "bento-grid", "masonry", "aspect-ratio"] },
       { name: "Show and hide", items: ["accordion", "collapsible"] },
       { name: "Details", items: ["separator", "scroll-area", "toolbar"] },
@@ -85,7 +85,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     groups: [
       { name: "Tables and lists", items: ["table", "data-grid", "list", "grid-list", "virtual-list", "sortable-list", "description-list", "tag-group", "spreadsheet"] },
       { name: "Boards and schedules", items: ["kanban", "calendar-view", "week-view", "gantt", "timeline", "activity-feed", "org-chart"] },
-      { name: "People and numbers", items: ["avatar", "user-card", "record-header", "badge", "stat", "countdown"] },
+      { name: "People and numbers", items: ["avatar", "user-card", "record-header", "badge", "stat", "countdown", "kpi-card", "property-grid", "leaderboard"] },
       { name: "Code and files", items: ["code-block", "json-viewer", "diff-viewer", "file-item"] },
     ],
   },
@@ -115,7 +115,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Media",
     blurb: "Images, players, device frames, icons and illustrations.",
     groups: [
-      { name: "Images", items: ["image", "gallery", "carousel", "image-compare"] },
+      { name: "Images", items: ["image", "gallery", "carousel", "image-compare", "image-cropper"] },
       { name: "Players", items: ["video-player", "audio-player"] },
       { name: "Frames", items: ["browser-frame", "device-frame"] },
       { name: "Icons and illustrations", items: ["icons", "spot"] },
@@ -146,8 +146,8 @@ export const COMPONENT_SECTIONS: Section[] = [
     blurb: "Interface parts for AI products: composers, streaming messages, tools and agents.",
     groups: [
       { name: "Composer", items: ["prompt-input", "suggestion-chips", "model-picker", "context-meter"] },
-      { name: "Messages", items: ["chat-thread", "ai-message", "streaming-text", "citation"] },
-      { name: "Agent", items: ["tool-call-card", "reasoning-trace", "agent-plan", "approval-card", "voice-orb", "suggestion-card", "change-preview", "provenance-tag"] },
+      { name: "Messages", items: ["chat-thread", "ai-message", "streaming-text", "citation", "ai-summary-card", "source-list"] },
+      { name: "Agent", items: ["tool-call-card", "reasoning-trace", "agent-plan", "approval-card", "voice-orb", "suggestion-card", "change-preview", "provenance-tag", "confidence-meter"] },
     ],
   },
   {

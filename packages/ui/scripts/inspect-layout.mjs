@@ -29,13 +29,17 @@ export function inspect(selector = "#view-root") {
     const crop = (x) => (clipBox ? new DOMRect(Math.max(x.left, clipBox.left), Math.max(x.top, clipBox.top), Math.min(x.right, clipBox.right) - Math.max(x.left, clipBox.left), Math.min(x.bottom, clipBox.bottom) - Math.max(x.top, clipBox.top)) : x)
     const rects = [...r.getClientRects()].filter((x) => x.width > 1 && x.height > 1).map(crop).filter((x) => x.width > 1 && x.height > 1)
     if (!rects.length) continue
-    texts.push({ t, el, rects })
+    // Text inside a sticky or fixed bar (a save bar, a sticky header) floats over scrolling content by design.
+    let pinned = null
+    for (let q = el; q && q !== rootEl; q = q.parentElement) { const pos = getComputedStyle(q).position; if (pos === "sticky" || pos === "fixed") { pinned = q; break } }
+    texts.push({ t, el, rects, pinned })
     const words = t.split(/\s+/).length
     if (words >= 3 && rects.length >= words && rects.every((x) => x.width < 90)) problems.push(`one word per line: "${t.slice(0, 40)}"`)
   }
   for (let a = 0; a < texts.length; a++) for (let b = a + 1; b < texts.length; b++) {
     const A = texts[a], B = texts[b]
     if (A.el === B.el || A.el.contains(B.el) || B.el.contains(A.el)) continue
+    if (A.pinned !== B.pinned) continue // one floats over the other on purpose
     for (const ra of A.rects) for (const rb of B.rects) {
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top)
       if (w > 4 && h > 4 && w * h > 0.3 * Math.min(ra.width * ra.height, rb.width * rb.height)) { problems.push(`text overlaps: "${A.t.slice(0, 25)}" × "${B.t.slice(0, 25)}"`); a = b = texts.length; break }

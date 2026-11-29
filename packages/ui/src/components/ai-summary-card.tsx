@@ -282,10 +282,10 @@ export function AiSummaryCard({
             {title}
             {subject ? <span className="min-w-0 truncate text-sm font-normal text-muted-foreground">{subject}</span> : null}
           </h3>
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
-            <span className="font-medium text-info">AI-generated</span>
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground" aria-live="polite">
+            <span className="whitespace-nowrap font-medium text-info">AI-generated</span>
             <span aria-hidden>·</span>
-            <span className="min-w-0 truncate tabular-nums">{metaLine}</span>
+            <span className="tabular-nums">{metaLine}</span>
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
