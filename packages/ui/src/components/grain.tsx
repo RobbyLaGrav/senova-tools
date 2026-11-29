@@ -25,7 +25,7 @@ const KEYFRAMES =
  */
 export function Grain({ opacity = 0.12, frequency = 0.85, tile = 180, animate = true, fixed, className, style, ...props }: GrainProps) {
   // Turbulence becomes the alpha channel of black specks, so the overlay never tints the content.
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${tile}' height='${tile}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${tile}' height='${tile}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -1.05'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`
   const url = `url("data:image/svg+xml;utf8,${svg.replace(/</g, "%3C").replace(/>/g, "%3E").replace(/"/g, "'")}")`
   return (
     <div

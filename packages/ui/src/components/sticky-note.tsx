@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 export type StickyNoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "violet"
 
-export interface StickyNoteProps extends React.ComponentProps<"div"> {
+export interface StickyNoteProps extends Omit<React.ComponentProps<"div">, "title" | "color"> {
   /** Paper colour, mixed from theme tokens. Default "yellow". */
   color?: StickyNoteColor
   /** Tilt in degrees; straightens a little on hover. Default -2. */

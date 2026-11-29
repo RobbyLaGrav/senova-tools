@@ -16,7 +16,7 @@ export const meta = {
 } satisfies Meta
 
 const LIMIT = 200_000
-const START = { system: 3_200, history: 96_400, files: 41_800, tools: 12_600 }
+const START = { system: 3_200, history: 111_400, files: 41_800, tools: 12_600 }
 
 export default function Example() {
   const [t, setT] = React.useState(START)

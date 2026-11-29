@@ -124,8 +124,8 @@ export function BinaryField({
         if (e < 0.02) { energy[i] = 0; continue }
         any = true
         if (!reduce && Math.random() < e * e * 0.1) glyphs[i] = Math.floor(Math.random() * chars.length)
-        ctx!.fillStyle = e > 0.65 ? accent : ink
-        ctx!.globalAlpha = e ** 1.2 * 0.9
+        ctx!.fillStyle = e > 0.55 ? accent : ink
+        ctx!.globalAlpha = Math.min(1, e ** 1.1 * 1.05)
         ctx!.fillText(chars[glyphs[i]!] ?? "0", (i % cols) * cell + cell / 2, Math.floor(i / cols) * cell + cell / 2)
         energy[i] = e * fade
       }

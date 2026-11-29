@@ -185,8 +185,10 @@ export function InvoiceLineItems({ value, defaultValue = [], onChange, currency 
           <dt className="text-muted-foreground">Subtotal</dt><dd className="text-right">{money.format(totals.subtotal)}</dd>
           {totals.discount ? <><dt className="text-muted-foreground">Discounts</dt><dd className="text-right text-success">−{money.format(totals.discount)}</dd></> : null}
           <dt className="text-muted-foreground">Tax</dt><dd className="text-right">{money.format(totals.tax)}</dd>
-          <dt className="mt-1.5 border-t pt-2 font-semibold">Total due</dt>
-          <dd className="mt-1.5 border-t pt-2 text-right text-lg font-semibold tracking-tight">{money.format(totals.total)}</dd>
+          <div className="col-span-2 mt-1.5 flex items-baseline justify-between border-t pt-2">
+            <dt className="font-semibold">Total due</dt>
+            <dd className="text-right text-lg font-semibold tracking-tight">{money.format(totals.total)}</dd>
+          </div>
         </dl>
       </div>
     </div>
