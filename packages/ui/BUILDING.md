@@ -72,7 +72,9 @@ export default function Example() { ... }
 - `meta` must be a plain object literal (strings, arrays, numbers, booleans): it is parsed without running the file.
 - The example renders centred in a preview about 900px wide and 380px tall (it may be taller). Show the component's range: main variants and states, in a tidy composition.
 - Realistic content: real-looking names, numbers, product copy. Never lorem ipsum, never "Item 1".
-- Must render with no props from outside and no errors or warnings in the console. Interactive pieces should actually work.
+- Must render with no props from outside and no errors or warnings in the console.
+- **Every control shows what it does.** No dead buttons: destructive actions (Delete, Remove, Revoke, Archive) open a confirm (AlertDialog or confirm-popover) and then really remove the item; Save / Send / Submit show the result (a toast from `@/components/ui/toast`, a success state or the data updating); toggles toggle; formatting buttons really format the text; copy copies; links in a demo go somewhere or show a toast. `scripts/audit-dead-buttons.mjs` clicks every button and lists the ones that change nothing.
+- **Fits its frame:** no horizontal overflow at the ~880px preview width or at 390px (`scripts/audit-fit.mjs`).
 
 ## Blocks
 
@@ -93,7 +95,7 @@ export default function PricingThreeTiers() { ... }
 - Built from `@/components/ui/*` components wherever one fits. Small private sub-components inside the block file are fine.
 - Data lives in typed constants at the top of the file so agents can swap it.
 - No external images or network requests. Use gradients, inline SVG, CSS mockups, initials avatars (`Avatar`), and generated patterns. Product screenshots: build a small faithful CSS mockup.
-- Application blocks (dashboards, CRM, settings...) must be interactive where it is cheap: tabs switch, filters filter, checkboxes check, dialogs open.
+- Application blocks (dashboards, CRM, settings...) must be interactive: tabs switch, filters filter, checkboxes check, dialogs open, and every button does something visible (same rule as examples; destructive actions confirm first).
 - Copy should sound like a real, good product. Distinct brand names per block (Northwind, Lumen, Acme, Halcyon, Orbit, Fieldnote...).
 
 ## Quality bar

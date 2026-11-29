@@ -13,7 +13,7 @@ export const idOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 /** Section heading with a small mono index ("02") and a hairline under it. */
 export function SectionHeading({ index, children, id, className }: { index?: number; children: string; id?: string; className?: string }) {
   return (
-    <h2 id={id ?? idOf(children)} className={cn("mt-14 flex scroll-mt-24 items-baseline gap-3 border-b pb-2.5 text-[1.375rem] font-semibold tracking-tight", className)}>
+    <h2 id={id ?? idOf(children)} className={cn("mt-14 flex scroll-mt-6 items-baseline gap-3 border-b pb-2.5 text-[1.375rem] font-semibold tracking-tight", className)}>
       {index !== undefined ? <span aria-hidden className="font-mono text-xs font-medium tabular-nums text-primary">{String(index).padStart(2, "0")}</span> : null}
       {children}
     </h2>
@@ -76,7 +76,7 @@ export function PrevNext({ prev, next }: { prev?: { href: string; title: string 
 }
 
 /** "On this page" rail that highlights the section in view. */
-export function OnThisPage({ items, top = "top-24" }: { items: { id: string; text: string }[]; top?: string }) {
+export function OnThisPage({ items, top = "top-0" }: { items: { id: string; text: string }[]; top?: string }) {
   const [active, setActive] = React.useState(items[0]?.id)
   React.useEffect(() => {
     const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[]

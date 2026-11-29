@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ArrowRight, Braces, Globe2, Hand, Keyboard, Languages, LayoutTemplate, Palette, Plug, ScanEye, Sparkles, Terminal, Wand2, Zap } from "@/components/ui/icons"
 import { components, blocks, all, sourceCount, REGISTRY_URL, type Entry } from "@site/registry"
-import { Render, CopyButton } from "@site/parts/preview"
+import { Render, CopyButton, Fit } from "@site/parts/preview"
 import { THEMES, useTheme } from "@site/parts/shell"
 import { Hero } from "@site/brand/hero"
 import { A } from "@site/router"
@@ -57,7 +57,7 @@ function Install() {
 
 function TheaterSection() {
   return (
-    <section id="theater" className="relative mx-auto mt-24 max-w-6xl scroll-mt-24 px-4 sm:px-6">
+    <section id="theater" className="relative mx-auto mt-24 max-w-6xl scroll-mt-6 px-4 sm:px-6">
       <div className="mb-10 text-center">
         <div className="font-hand text-xl text-primary">watch an agent build with it</div>
         <h2 className="mt-1 text-4xl font-bold tracking-[-0.035em] sm:text-5xl">Describe it. <span className="bg-gradient-to-r from-brand-from to-brand-to bg-clip-text text-transparent">It assembles.</span></h2>
@@ -88,7 +88,7 @@ function Bento() {
     return e ? { ...t, e } : null
   }).filter(Boolean) as (Tile & { e: Entry })[]
   return (
-    <section id="parts" className="mx-auto mt-28 max-w-[1300px] scroll-mt-24 px-4 sm:px-6">
+    <section id="parts" className="mx-auto mt-28 max-w-[1300px] scroll-mt-6 px-4 sm:px-6">
       <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">01 · The parts</div>
@@ -104,7 +104,7 @@ function Bento() {
               <div><div className="text-sm font-medium">{t.e.meta.title}</div><div className="text-xs text-muted-foreground">{t.note}</div></div>
               <A href={`/components/${t.e.slug}`} className="rounded-full border px-2.5 py-0.5 text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground">Code</A>
             </div>
-            <div className="flex flex-1 items-center justify-center overflow-hidden p-5 [&>*]:max-w-full"><Render entry={t.e} /></div>
+            <Fit className="min-h-[170px] flex-1 p-5"><div className="flex w-full justify-center"><Render entry={t.e} /></div></Fit>
           </div>
         ))}
       </div>

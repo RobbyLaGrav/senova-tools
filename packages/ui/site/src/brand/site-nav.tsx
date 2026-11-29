@@ -13,7 +13,6 @@ import { Button as AriaButton } from "react-aria-components"
 import { cn } from "@/lib/utils"
 import { A } from "@site/router"
 import { SenovaLogo } from "@site/brand/senova-logo"
-import { useAutoHide } from "@site/brand/use-auto-hide"
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -45,16 +44,13 @@ export interface SiteNavProps {
 }
 
 export function SiteNav({ pathname, items, cta, dark, onToggleDark, onSearch, theme, themes, onTheme }: SiteNavProps) {
-  const [hidden, setHidden] = useAutoHide()
-
+  // The header sits at the top of the page and scrolls away with it (no sticky, no hide-on-scroll).
   return (
     <motion.header
-      className="site-brand site-nav sticky top-3 z-50 px-3 text-ink sm:top-4 sm:px-6"
-      initial={{ y: -90, opacity: 0 }}
-      animate={hidden ? { y: "-140%", opacity: 0 } : { y: 0, opacity: 1 }}
-      transition={{ duration: hidden ? 0.35 : 0.5, ease }}
-      // Keyboard users tabbing into the nav always get it back.
-      onFocusCapture={() => setHidden(false)}
+      className="site-brand site-nav relative z-50 px-3 pt-3 text-ink sm:px-6 sm:pt-4"
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease }}
     >
       <nav
         aria-label="Main"

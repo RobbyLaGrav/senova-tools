@@ -50,7 +50,7 @@ export default function Icons() {
           {[["Outline", false], ["Duotone", true]].map(([l, v]) => <button key={String(l)} onClick={() => setDuo(v as boolean)} className={cn("rounded-lg px-3 py-1", duo === v ? "bg-background font-medium shadow-sm" : "text-muted-foreground")}>{l as string}</button>)}
         </div>
       </div>
-      <div className="sticky top-14 z-20 -mx-4 mt-8 flex flex-wrap items-center gap-4 border-b bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-0 z-20 -mx-4 mt-8 flex flex-wrap items-center gap-4 border-b bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${ROWS.length} icons…`} className="h-10 w-full max-w-xs rounded-xl border bg-background px-3 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
         <label className="flex items-center gap-2 text-xs text-muted-foreground">Stroke <input type="range" min={1} max={2.5} step={0.25} value={sw} onChange={(e) => setSw(+e.target.value)} className="w-24 accent-[var(--color-primary)]" /><span className="w-8 font-mono">{sw}</span></label>
         <label className="flex items-center gap-2 text-xs text-muted-foreground">Size <input type="range" min={16} max={40} step={4} value={size} onChange={(e) => setSize(+e.target.value)} className="w-24 accent-[var(--color-primary)]" /><span className="w-8 font-mono">{size}</span></label>

@@ -131,7 +131,7 @@ export default function Docs({ page = "introduction" }: { page?: string }) {
   const heads = useHeadings(key)
   return (
     <div className="mx-auto flex max-w-[1240px] gap-12 px-4 sm:px-6">
-      <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-52 shrink-0 overflow-y-auto py-10 md:block">
+      <aside className="sticky top-0 hidden h-screen w-52 shrink-0 overflow-y-auto py-10 md:block">
         {PAGE_GROUPS.map((g, gi) => (
           <div key={g.name} className={gi ? "mt-6" : undefined}>
             <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g.name}</div>
