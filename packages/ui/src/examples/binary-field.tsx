@@ -22,7 +22,7 @@ const STATS = [
 export default function Example() {
   return (
     <div className="relative isolate flex h-[380px] w-full max-w-[860px] flex-col items-center justify-center overflow-hidden rounded-2xl border bg-card px-6 text-center shadow-sm">
-      <BinaryField ambient={0.6} cell={12} className="-z-10" />
+      <BinaryField ambient={0.6} cell={12} radius={90} fade={0.95} color="color-mix(in oklch, var(--foreground) 60%, transparent)" className="-z-10" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,var(--card)_10%,transparent_55%)]" />
       <p className="font-hand text-xl text-primary">move your cursor across the field</p>
       <WordRise as="h2" text="Every request leaves" accent="a trace." className="mt-1 font-display text-5xl tracking-tight sm:text-6xl" />

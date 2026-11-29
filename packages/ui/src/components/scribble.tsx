@@ -108,7 +108,7 @@ const INSET: Record<ScribbleType, string> = {
   underline: "-inset-x-[0.15em] top-0 -bottom-[0.3em]",
   strike: "-inset-x-[0.1em] inset-y-0",
   box: "-inset-x-[0.35em] -inset-y-[0.12em]",
-  circle: "-inset-x-[0.5em] -inset-y-[0.3em]",
+  circle: "-inset-x-[0.32em] -inset-y-[0.22em]",
   highlight: "-inset-x-[0.15em] inset-y-0",
 }
 
@@ -144,11 +144,11 @@ export function Scribble({
   return (
     <span ref={ref} data-slot="scribble" className={cn("relative inline-block", highlight && "isolate", className)} {...props}>
       <style href="senova-scribble" precedence="senova">{KEYFRAMES}</style>
+      <span aria-hidden className={cn("pointer-events-none absolute", INSET[type], highlight ? "-z-10" : "z-10")}>
       <svg
-        aria-hidden
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className={cn("pointer-events-none absolute overflow-visible", INSET[type], highlight ? "-z-10" : "z-10")}
+        className="absolute inset-0 size-full overflow-visible"
         style={{
           color: ink,
           ...(highlight && run
@@ -183,6 +183,7 @@ export function Scribble({
           ),
         )}
       </svg>
+      </span>
       {children}
     </span>
   )

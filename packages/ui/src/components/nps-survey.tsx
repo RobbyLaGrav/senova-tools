@@ -38,6 +38,8 @@ export interface NpsSurveyProps extends Omit<React.ComponentProps<"div">, "onSub
   onDismiss?: () => void
   /** Text on the thank-you screen. */
   thankYou?: React.ReactNode
+  /** Preselected score (e.g. from a 0-10 link in an email). */
+  defaultScore?: number
 }
 
 /** 0-6 detractor, 7-8 passive, 9-10 promoter. */
@@ -69,10 +71,11 @@ export function NpsSurvey({
   onSubmit,
   onDismiss,
   thankYou,
+  defaultScore,
   className,
   ...props
 }: NpsSurveyProps) {
-  const [score, setScore] = React.useState<number | null>(null)
+  const [score, setScore] = React.useState<number | null>(defaultScore ?? null)
   const [comment, setComment] = React.useState("")
   const [reasons, setReasons] = React.useState<string[]>([])
   const [pending, setPending] = React.useState(false)

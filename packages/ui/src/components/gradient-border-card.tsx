@@ -8,7 +8,7 @@ export interface GradientBorderCardProps extends React.ComponentProps<"div"> {
   colors?: string[]
   /** Seconds per full turn of the border; 0 stops it. Default 8. */
   duration?: number
-  /** Border thickness in px. Default 1.5. */
+  /** Border thickness in px. Default 2. */
   borderWidth?: number
   /** Soft outer halo and inner glow when hovered or focused within. Default true. */
   glow?: boolean
@@ -29,7 +29,7 @@ const DEFAULT_COLORS = ["var(--brand-from)", "var(--brand-to)", "var(--chart-5)"
  * Reduced motion keeps a still gradient.
  */
 export function GradientBorderCard({
-  colors = DEFAULT_COLORS, duration = 8, borderWidth = 1.5, glow = true, hoverOnly = false, className, style, children, ...props
+  colors = DEFAULT_COLORS, duration = 8, borderWidth = 2, glow = true, hoverOnly = false, className, style, children, ...props
 }: GradientBorderCardProps) {
   const loop = colors[0] === colors[colors.length - 1] ? colors : [...colors, colors[0]]
   const conic = `conic-gradient(from var(--senova-gb-angle), ${loop.join(", ")})`

@@ -42,8 +42,8 @@ export function StickyNote({ color = "yellow", rotate = -2, tape = "top", curl =
     "linear-gradient(160deg, color-mix(in oklch, white 45%, transparent) 0%, transparent 38%)",
     `linear-gradient(to bottom, transparent 70%, color-mix(in oklch, ${tone} 14%, transparent))`,
     // Fibres: two fine offset lattices at prime pitches so they never read as a grid.
-    "radial-gradient(circle at 30% 40%, color-mix(in oklch, black 7%, transparent) 0.5px, transparent 1px) 0 0 / 3px 3px",
-    "radial-gradient(circle at 60% 70%, color-mix(in oklch, white 30%, transparent) 0.6px, transparent 1.2px) 1px 2px / 5px 5px",
+    "radial-gradient(circle at 30% 40%, color-mix(in oklch, black 4%, transparent) 0.5px, transparent 1px) 0 0 / 3px 3px",
+    "radial-gradient(circle at 60% 70%, color-mix(in oklch, white 18%, transparent) 0.6px, transparent 1.2px) 1px 2px / 5px 5px",
   ].join(", ")
 
   return (
@@ -87,8 +87,8 @@ export function StickyNote({ color = "yellow", rotate = -2, tape = "top", curl =
           aria-hidden
           className="absolute right-0 bottom-0 size-7"
           style={{
-            background: `linear-gradient(315deg, var(--background) 45%, color-mix(in oklch, ${tone} 30%, black) 48%, color-mix(in oklch, ${tone} 22%, white) 56%, ${paper} 80%)`,
-            boxShadow: "-2px -2px 4px color-mix(in oklch, black 8%, transparent)",
+            background: `linear-gradient(315deg, var(--background) 48%, color-mix(in oklch, black 14%, transparent) 50%, color-mix(in oklch, ${tone} 16%, white) 53%, ${paper} 95%)`,
+            filter: "drop-shadow(-1px -1px 1.5px color-mix(in oklch, black 10%, transparent))",
             borderTopLeftRadius: "60% 20%",
           }}
         />

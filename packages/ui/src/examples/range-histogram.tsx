@@ -20,7 +20,7 @@ function prices() {
   const rand = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296)
   return Array.from({ length: 1240 }, () => {
     const g = Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand())
-    return Math.round(Math.min(600, Math.max(40, Math.exp(5.05 + 0.48 * g))))
+    return Math.round(Math.min(480, Math.max(40, Math.exp(5.05 + 0.48 * g))))
   })
 }
 const PRICES = prices()
@@ -35,12 +35,12 @@ export default function Example() {
         <h3 className="text-sm font-semibold tracking-tight">Price per night</h3>
         <p className="text-xs text-muted-foreground">Nightly prices before fees and taxes</p>
       </div>
-      <RangeHistogram label="Price range" values={PRICES} minValue={40} maxValue={600} step={5} value={range} onChange={setRange} formatOptions={USD} noun="stays" />
+      <RangeHistogram label="Price range" values={PRICES} minValue={40} maxValue={480} step={5} value={range} onChange={setRange} formatOptions={USD} noun="stays" />
       <div className="mt-5 flex items-center justify-between border-t pt-4">
-        <Button variant="ghost" size="sm" isDisabled={range[0] === 40 && range[1] === 600} onPress={() => setRange([40, 600])}>
+        <Button variant="ghost" size="sm" isDisabled={range[0] === 40 && range[1] === 480} onPress={() => setRange([40, 480])}>
           Reset
         </Button>
-        <Button size="sm" onPress={() => toast.success(`Showing ${count} stays`, { description: `$${range[0]} to $${range[1]}${range[1] >= 600 ? "+" : ""} per night` })}>
+        <Button size="sm" onPress={() => toast.success(`Showing ${count} stays`, { description: `$${range[0]} to $${range[1]}${range[1] >= 480 ? "+" : ""} per night` })}>
           Show {count} stays
         </Button>
       </div>
