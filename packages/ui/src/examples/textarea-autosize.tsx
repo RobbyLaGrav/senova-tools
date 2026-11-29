@@ -21,7 +21,7 @@ export default function Example() {
   const [files, setFiles] = useState<string[]>([])
   const [picking, setPicking] = useState(false)
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl items-start gap-8 @xl:grid-cols-2 @xl:gap-10">
       <TextareaAutosize
         label="Bio"
         defaultValue="Product designer at Northwind. Previously building design systems at Lumen. I care about type, motion and accessible defaults."
@@ -31,6 +31,7 @@ export default function Example() {
         minRows={3}
       />
       <div className="flex flex-col gap-2">
+        <span className="text-sm font-medium">Message Orbit</span>
         <div className="rounded-2xl border bg-card p-2 shadow-sm transition-shadow focus-within:shadow-md">
           <TextareaAutosize
             aria-label="Message"

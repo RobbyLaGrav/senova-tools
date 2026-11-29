@@ -17,6 +17,15 @@ const PALETTE = [
   { name: "Moss", scale: ["#eef7ec", "#d3ecce", "#a9d9a0", "#76c06a", "#52a246", "#3f8136", "#33652e"] },
 ]
 
+const SIZES = [
+  { label: "xs", size: "xs", shape: "circle", color: "#6d5dfc" },
+  { label: "sm", size: "sm", shape: "circle", color: "#6d5dfc" },
+  { label: "md", size: "md", shape: "circle", color: "#6d5dfc" },
+  { label: "lg", size: "lg", shape: "square", color: "#6d5dfc" },
+  { label: "xl · 45%", size: "xl", shape: undefined, color: "rgba(109, 93, 252, 0.45)", name: "Iris at 45% opacity" },
+  { label: "xl · 20%", size: "xl", shape: "circle", color: "hsla(150, 70%, 45%, 0.2)" },
+] as const
+
 export default function Example() {
   return (
     <div className="flex min-w-0 max-w-full flex-col items-center gap-8">
@@ -36,12 +45,12 @@ export default function Example() {
         ))}
       </div>
       <div className="flex flex-wrap items-end justify-center gap-4">
-        <ColorSwatch color="#6d5dfc" size="xs" shape="circle" />
-        <ColorSwatch color="#6d5dfc" size="sm" shape="circle" />
-        <ColorSwatch color="#6d5dfc" size="md" shape="circle" />
-        <ColorSwatch color="#6d5dfc" size="lg" shape="square" />
-        <ColorSwatch color="rgba(109, 93, 252, 0.45)" size="xl" colorName="Iris at 45% opacity" />
-        <ColorSwatch color="hsla(150, 70%, 45%, 0.2)" size="xl" shape="circle" />
+        {SIZES.map((x) => (
+          <div key={x.label} className="flex flex-col items-center gap-1.5">
+            <ColorSwatch color={x.color} size={x.size} shape={x.shape} colorName={"name" in x ? x.name : undefined} />
+            <span className="font-mono text-[10px] text-muted-foreground">{x.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   )

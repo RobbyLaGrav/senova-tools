@@ -17,7 +17,7 @@ export default function Example() {
   const [volume, setVolume] = useState(64)
   const VolumeIcon = volume === 0 ? VolumeX : volume < 50 ? Volume1 : Volume2
   return (
-    <div className="grid w-full max-w-2xl gap-x-12 gap-y-9 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-x-12 gap-y-9 @xl:grid-cols-2">
       <Slider
         label={<span className="inline-flex items-center gap-1.5"><VolumeIcon className="size-4 text-muted-foreground" aria-hidden /> Volume</span>}
         value={volume}

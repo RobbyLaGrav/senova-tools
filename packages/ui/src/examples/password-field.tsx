@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl items-start gap-8 @xl:grid-cols-2 @xl:gap-10">
       <div className="rounded-xl border bg-card p-5 shadow-xs">
         <p className="font-semibold tracking-tight">Create your account</p>
         <p className="mb-4 mt-1 text-sm text-muted-foreground">Choose a password for Lumen.</p>
@@ -22,7 +22,7 @@ export default function Example() {
       <div className="flex flex-col gap-6">
         <PasswordField label="Current password" defaultValue="hunter2-but-longer" />
         <PasswordField label="Confirm password" defaultValue="Northwind" isInvalid errorMessage="Passwords don’t match." />
-        <PasswordField label="Vault PIN" placeholder="••••" description="Six digits you don’t use elsewhere." showStrength rules={[{ label: "Six digits", test: (v) => /^\d{6}$/.test(v) }]} />
+        <PasswordField label="Vault PIN" placeholder="••••" description="Six digits you don’t use elsewhere." inputMode="numeric" />
       </div>
     </div>
   )

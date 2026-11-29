@@ -46,15 +46,23 @@ const DEALS = [
 export default function Example() {
   const [active, setActive] = React.useState("Pipeline")
   const [deals, setDeals] = React.useState(DEALS)
+  // In a narrow frame (a tile, a split screen) start with the sidebar collapsed to icons so the page keeps its room.
+  const frame = React.useRef<HTMLDivElement>(null)
+  const [open, setOpen] = React.useState(true)
+  React.useLayoutEffect(() => {
+    if (frame.current && frame.current.clientWidth < 600) setOpen(false)
+  }, [])
   const addDeal = () => {
     const n = deals.length - DEALS.length + 1
     setDeals((d) => [{ company: `New deal ${n}`, owner: "Jordan Reyes", stage: "Discovery", value: "$0", tone: "secondary" as const }, ...d])
     toast.success("Deal created", { description: `“New deal ${n}” added to Discovery. Fill in the company and value.` })
   }
   return (
-    <div className="w-full max-w-5xl overflow-hidden rounded-xl border shadow-sm">
+    <div ref={frame} className="w-full max-w-5xl overflow-hidden rounded-xl border shadow-sm">
       <AppShell
-        className="h-[600px]"
+        className="h-[560px]"
+        open={open}
+        onOpenChange={setOpen}
         sidebar={
           <>
             <SidebarHeader>
@@ -117,10 +125,11 @@ export default function Example() {
         actions={
           <>
             <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast.info("2 new notifications", { description: "Northwind replied to your proposal · Fieldnote signed." })}><Bell /></Button>
-            <Button size="sm" className="hidden sm:inline-flex" onPress={addDeal}><Plus /> New deal</Button>
+            <Button size="sm" onPress={addDeal}><Plus /> <span className="hidden sm:inline">New deal</span></Button>
           </>
         }
       >
+        <div className="@container flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">{active}</h1>
@@ -128,7 +137,7 @@ export default function Example() {
           </div>
           <Badge variant="soft">Forecast $864k</Badge>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 @lg:grid-cols-3">
           {[
             ["Win rate", "32.4%", "+2.1 pts"],
             ["Avg. deal size", "$31.8k", "+$1.2k"],
@@ -136,7 +145,7 @@ export default function Example() {
           ].map(([k, v, d]) => (
             <div key={k} className="rounded-xl border bg-card p-4">
               <div className="text-xs text-muted-foreground">{k}</div>
-              <div className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{v}</div>
+              <div className="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tabular-nums">{v}</div>
               <div className="mt-1 flex items-center gap-1 text-xs text-success"><ArrowUpRight className="size-3" />{d}</div>
             </div>
           ))}
@@ -150,10 +159,11 @@ export default function Example() {
                 <div className="truncate font-medium">{d.company}</div>
                 <div className="truncate text-xs text-muted-foreground">{d.owner}</div>
               </div>
-              <Badge variant={d.tone} className="hidden sm:inline-flex">{d.stage}</Badge>
+              <Badge variant={d.tone} className="hidden @md:inline-flex">{d.stage}</Badge>
               <div className="w-20 text-right font-medium tabular-nums">{d.value}</div>
             </div>
           ))}
+        </div>
         </div>
       </AppShell>
       <Toaster />

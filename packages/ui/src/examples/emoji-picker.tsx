@@ -31,7 +31,7 @@ export default function Example() {
     })
   }
   return (
-    <div className="flex w-full max-w-3xl flex-col items-center gap-6 md:flex-row md:items-start md:justify-center">
+    <div className="flex w-full max-w-3xl flex-col items-center gap-6 @2xl:flex-row @2xl:items-start @2xl:justify-center">
       <div className="w-full max-w-sm rounded-xl border bg-card p-4 shadow-xs">
         <div className="flex gap-3">
           <Avatar name="Lena Fischer" size="sm" />

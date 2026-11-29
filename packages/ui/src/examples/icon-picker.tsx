@@ -16,7 +16,7 @@ export default function Example() {
   const [icon, setIcon] = React.useState<string | null>("rocket")
   const Icon = icon ? PICKER_ICONS[icon] : null
   return (
-    <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
+    <div className="flex flex-col items-center gap-8 @2xl:flex-row @2xl:items-start">
       <div className="flex w-64 flex-col gap-5">
         <div className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-xs">
           <div className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white shadow-md shadow-brand-to/20">

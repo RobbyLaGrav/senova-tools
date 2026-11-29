@@ -56,7 +56,7 @@ export default function Example() {
           <h3 className="text-sm font-semibold tracking-tight">Working hours · Crew B, Austin</h3>
           <p className="text-xs text-muted-foreground">15-minute steps, from 5 AM. Night shifts may end the next day.</p>
         </div>
-        <div className="sm:text-right">
+        <div className="@xl:text-right">
           <div className="text-xl font-semibold tabular-nums tracking-tight">{formatMinutes(total)}</div>
           <div className="text-xs text-muted-foreground">
             per week · {openDays} {openDays === 1 ? "day" : "days"}
@@ -69,10 +69,10 @@ export default function Example() {
           const row = rows[day]
           const mins = minutesOf(day)
           return (
-            <li key={day} className="grid items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_5.5rem]">
-              <div className="flex items-center justify-between gap-3 sm:justify-start">
+            <li key={day} className="grid items-center gap-x-4 gap-y-2 px-5 py-3 @xl:grid-cols-[7rem_minmax(0,1fr)_5.5rem]">
+              <div className="flex items-center justify-between gap-3 @xl:justify-start">
                 <span className={cn("text-sm font-medium", row.closed && "text-muted-foreground")}>{day}</span>
-                <Switch size="sm" isSelected={row.closed} onChange={(closed) => update(day, { closed })} className="sm:hidden" aria-label={`${day} closed`}>
+                <Switch size="sm" isSelected={row.closed} onChange={(closed) => update(day, { closed })} className="@xl:hidden" aria-label={`${day} closed`}>
                   Closed
                 </Switch>
               </div>
@@ -91,12 +91,12 @@ export default function Example() {
                   showDuration
                 />
               )}
-              <div className="hidden items-center gap-2 sm:flex">
+              <div className="hidden items-center gap-2 @xl:flex">
                 <Switch size="sm" isSelected={row.closed} onChange={(closed) => update(day, { closed })} aria-label={`${day} closed`}>
                   Closed
                 </Switch>
               </div>
-              <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted sm:col-span-3">
+              <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted @xl:col-span-3">
                 <div className="h-full rounded-full bg-primary/45 transition-[width] duration-500 ease-out-expo" style={{ width: `${(mins / longest) * 100}%` }} />
               </div>
             </li>

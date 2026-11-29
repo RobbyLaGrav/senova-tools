@@ -22,13 +22,13 @@ export default function Example() {
   const [log, setLog] = React.useState<{ task: string; minutes: number }[]>([{ task: "Checkout tax rounding", minutes: 45 }])
   const total = log.reduce((a, l) => a + l.minutes, 0)
   return (
-    <div className="grid w-full max-w-2xl gap-6 rounded-2xl border bg-card p-5 shadow-xs sm:grid-cols-[1fr_15rem]">
+    <div className="grid w-full max-w-2xl gap-6 rounded-2xl border bg-card p-5 shadow-xs @xl:grid-cols-[1fr_15rem]">
       <div className="flex flex-col gap-3">
         <div>
           <h3 className="text-sm font-semibold tracking-tight">Log time · ENG-1182</h3>
           <p className="text-xs text-muted-foreground">Fix flaky webhook retries</p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 @md:grid-cols-2">
           <DurationField label="Time spent" value={spent} onChange={setSpent} description="Try 1:45 or 2h 10m" />
           <DurationField label="Original estimate" value={estimate} onChange={setEstimate} bareUnit="hours" step={30} description="A bare number means hours" />
         </div>

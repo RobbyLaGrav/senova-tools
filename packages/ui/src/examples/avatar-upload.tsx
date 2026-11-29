@@ -28,9 +28,15 @@ export default function Example() {
         <AvatarUpload name="Maya Okafor" defaultSrc={PORTRAIT} onChange={setFile} size="lg" />
         {file ? <p className="mt-3 text-xs text-muted-foreground">Ready to upload: {file.name}</p> : null}
       </div>
-      <div className="flex flex-wrap items-center gap-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
         <AvatarUpload name="Northwind Labs" shape="square" description="Workspace logo, shown in the sidebar." />
-        <AvatarUpload name="Diego Alvarez" size="sm" showActions={false} />
+        <div className="flex items-center gap-3">
+          <AvatarUpload name="Diego Alvarez" size="sm" showActions={false} />
+          <div className="text-sm">
+            <p className="font-medium">Diego Alvarez</p>
+            <p className="text-xs text-muted-foreground">Tap the photo to change it</p>
+          </div>
+        </div>
       </div>
     </div>
   )

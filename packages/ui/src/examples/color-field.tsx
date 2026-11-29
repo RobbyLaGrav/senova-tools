@@ -17,15 +17,13 @@ export default function Example() {
   const [brand, setBrand] = useState<Color | null>(parseColor("#F26B3A"))
   const [hsl, setHsl] = useState<Color | null>(parseColor("hsl(220, 75%, 55%)"))
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
-      <div className="flex flex-col gap-5">
+    <div className="grid w-full max-w-2xl items-start gap-x-10 gap-y-6 sm:grid-cols-2">
+      <div className="flex flex-col gap-3">
         <ColorField label="Brand colour" value={brand} onChange={setBrand} description="Used for buttons, links and focus rings." />
         <div className="flex items-center gap-3 rounded-xl border bg-card p-3 shadow-xs">
           <span className="rounded-md px-3 py-1.5 text-sm font-medium text-white shadow-sm" style={{ background: brand?.toString("css") ?? "transparent" }}>Get started</span>
           <span className="text-sm font-medium underline underline-offset-4" style={{ color: brand?.toString("css") }}>Read the docs</span>
         </div>
-        <ColorField label="Background" defaultValue="#0F172A" />
-        <ColorField label="Accent" placeholder="e.g. #22C55E" isInvalid errorMessage="Enter a valid hex colour." />
       </div>
       <div className="flex flex-col gap-3">
         <span className="text-sm font-medium">Edit by channel</span>
@@ -34,8 +32,10 @@ export default function Example() {
           <ColorField label="Sat." channel="saturation" value={hsl} onChange={setHsl} />
           <ColorField label="Light." channel="lightness" value={hsl} onChange={setHsl} />
         </div>
-        <div className="h-16 rounded-xl shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]" style={{ background: hsl?.toString("css") }} />
+        <div className="h-12 rounded-xl ring-1 ring-inset ring-foreground/10" style={{ background: hsl?.toString("css") }} />
       </div>
+      <ColorField label="Background" defaultValue="#0F172A" />
+      <ColorField label="Accent" placeholder="e.g. #22C55E" isInvalid errorMessage="Enter a valid hex colour." />
     </div>
   )
 }

@@ -18,7 +18,7 @@ export default function Example() {
   const fee = amount * 0.012
   const fmt = (n: number) => new Intl.NumberFormat("en", { style: "currency", currency }).format(n)
   return (
-    <div className="grid w-full max-w-2xl items-start gap-10 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-2">
       <div className="rounded-xl border bg-card p-5 shadow-xs">
         <CurrencyField label="You send" value={amount} onChange={setAmount} currency={currency} onCurrencyChange={setCurrency} />
         <dl className="mt-4 flex flex-col gap-2 border-t pt-4 text-sm">

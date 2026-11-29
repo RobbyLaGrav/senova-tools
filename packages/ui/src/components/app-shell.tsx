@@ -69,20 +69,21 @@ export function AppShellHeader({ breadcrumbs, search, actions, className, childr
   return (
     <header
       data-slot="app-shell-header"
-      className={cn("sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur-md sm:px-4", className)}
+      className={cn("@container/app-header sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur-md sm:px-4", className)}
       {...props}
     >
+      {/* Sizes follow the header's own width (not the viewport) so the bar holds together beside an open sidebar. */}
       <SidebarTrigger className="-ml-1" />
       {breadcrumbs ? (
         <>
-          <div aria-hidden className="mx-1 hidden h-4 w-px bg-border sm:block" />
-          <div className="hidden min-w-0 flex-1 sm:block">{breadcrumbs}</div>
+          <div aria-hidden className="mx-1 hidden h-4 w-px bg-border @xl/app-header:block" />
+          <div className="hidden min-w-0 flex-1 @xl/app-header:block">{breadcrumbs}</div>
         </>
       ) : (
         <div className="flex-1" />
       )}
       {children}
-      {search ? <div className="flex min-w-0 flex-1 justify-end sm:flex-none">{search}</div> : null}
+      {search ? <div className="flex min-w-0 flex-1 justify-end">{search}</div> : null}
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
     </header>
   )

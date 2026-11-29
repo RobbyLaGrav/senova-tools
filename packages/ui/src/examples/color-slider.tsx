@@ -41,9 +41,12 @@ export default function Example() {
         <ColorSlider label="Green" channel="green" value={rgb} onChange={setRgb} />
         <ColorSlider label="Blue" channel="blue" value={rgb} onChange={setRgb} />
       </div>
-      <div className="flex gap-4 justify-self-center">
-        <ColorSlider aria-label="Hue" channel="hue" orientation="vertical" defaultValue="hsl(280, 80%, 55%)" showValue={false} />
-        <ColorSlider aria-label="Opacity" channel="alpha" orientation="vertical" defaultValue="hsla(280, 80%, 55%, 0.6)" showValue={false} />
+      <div className="flex flex-col items-center gap-2 justify-self-center">
+        <div className="flex gap-4">
+          <ColorSlider aria-label="Hue" channel="hue" orientation="vertical" defaultValue="hsl(280, 80%, 55%)" showValue={false} />
+          <ColorSlider aria-label="Opacity" channel="alpha" orientation="vertical" defaultValue="hsla(280, 80%, 55%, 0.6)" showValue={false} />
+        </div>
+        <span className="text-xs text-muted-foreground">Vertical</span>
       </div>
     </div>
   )

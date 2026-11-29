@@ -94,6 +94,25 @@ export function InvoiceLineItems({ value, defaultValue = [], onChange, currency 
   const pct: Intl.NumberFormatOptions = { style: "percent", maximumFractionDigits: 2 }
   const [focusRow, setFocusRow] = React.useState<string | null>(null)
   const tableRef = React.useRef<HTMLTableElement>(null)
+  // Which edges of the table scroller hide columns, so a fade shows there is more to scroll to on narrow screens.
+  const scrollerRef = React.useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = React.useState({ start: false, end: false })
+  const measure = React.useCallback(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    const x = Math.abs(el.scrollLeft)
+    const start = x > 1
+    const end = x < el.scrollWidth - el.clientWidth - 1
+    setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
+  }, [])
+  React.useLayoutEffect(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [measure])
 
   const commit = (next: LineItem[]) => {
     if (value === undefined) setInner(next)
@@ -122,16 +141,25 @@ export function InvoiceLineItems({ value, defaultValue = [], onChange, currency 
   return (
     <div className={cn("w-full overflow-hidden rounded-xl border bg-card", className)} {...props}>
       {/* relative: the sr-only header labels are absolutely positioned and must stay inside the scroller, not widen the page. */}
-      <div className="relative overflow-x-auto">
-        <table ref={tableRef} className="w-full min-w-[40rem] border-collapse text-sm">
+      <div
+        ref={scrollerRef}
+        onScroll={measure}
+        className={cn(
+          "relative overflow-x-auto",
+          edges.start && edges.end && "[mask-image:linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%-2rem),transparent)]",
+          !edges.start && edges.end && "[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]",
+          edges.start && !edges.end && "[mask-image:linear-gradient(to_right,transparent,black_1.5rem)]",
+        )}
+      >
+        <table ref={tableRef} className="w-full min-w-[42rem] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-muted/40 text-left text-xs font-medium text-muted-foreground">
-              <th className="w-16 py-2 pl-2 font-medium"><span className="sr-only">Order</span></th>
+              <th className="w-14 py-2 pl-2 font-medium"><span className="sr-only">Order</span></th>
               <th className="px-2 py-2 font-medium">Description</th>
-              <th className="w-16 px-2 py-2 text-right font-medium">Qty</th>
-              <th className="w-28 px-2 py-2 text-right font-medium">Unit price</th>
-              {simple ? null : <th className="w-20 px-2 py-2 text-right font-medium">Disc.</th>}
-              {simple ? null : <th className="w-20 px-2 py-2 text-right font-medium">Tax</th>}
+              <th className="w-14 px-2 py-2 text-right font-medium">Qty</th>
+              <th className="w-24 px-2 py-2 text-right font-medium">Unit price</th>
+              {simple ? null : <th className="w-16 px-2 py-2 text-right font-medium">Disc.</th>}
+              {simple ? null : <th className="w-[4.5rem] px-2 py-2 text-right font-medium">Tax</th>}
               <th className="w-28 px-3 py-2 text-right font-medium">Amount</th>
               <th className="w-10"><span className="sr-only">Remove</span></th>
             </tr>

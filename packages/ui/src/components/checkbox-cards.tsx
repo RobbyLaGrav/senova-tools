@@ -16,7 +16,9 @@ export interface CheckboxCardsProps extends Omit<CheckboxGroupProps, "children">
   children: React.ReactNode
 }
 
-const cols = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" }
+// Columns follow the width the group actually gets (container queries), not the viewport, so a narrow
+// card or sidebar never squeezes three columns into a few hundred pixels.
+const cols = { 1: "", 2: "@sm:grid-cols-2", 3: "@lg:grid-cols-3", 4: "@md:grid-cols-2 @2xl:grid-cols-4" }
 
 /**
  * A grid of selectable cards backed by a checkbox group (multi-select with icons and descriptions).
@@ -24,7 +26,7 @@ const cols = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4:
  */
 export function CheckboxCards({ label, description, errorMessage, columns = 3, className, children, ...props }: CheckboxCardsProps) {
   return (
-    <CheckboxGroup {...props} className={composeRenderProps(className, (c) => cn("flex w-full flex-col gap-2", c))}>
+    <CheckboxGroup {...props} className={composeRenderProps(className, (c) => cn("@container flex w-full flex-col gap-2", c))}>
       {label ? <Label>{label}</Label> : null}
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <div className={cn("mt-1 grid grid-cols-1 gap-3", cols[columns])}>{children}</div>

@@ -181,26 +181,29 @@ function RuleRow({ rule, fields, onChange, onRemove }: { rule: QueryRule; fields
   const field = fields.find((f) => f.id === rule.field) ?? fields[0]!
   const op = opOf(field, rule.operator) ?? QUERY_OPERATORS[field.type][0]!
   return (
-    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-      <Select
-        aria-label="Field"
-        selectedKey={field.id}
-        onSelectionChange={(k) => { const f = fields.find((x) => x.id === k); if (f && f.id !== field.id) onChange({ ...createRule(f), id: rule.id }) }}
-        className="w-40 max-w-full [&_button]:font-medium"
-      >
-        {fields.map((f) => <SelectItem key={f.id} id={f.id}>{f.label}</SelectItem>)}
-      </Select>
-      <Select aria-label="Operator" selectedKey={op.id} onSelectionChange={(k) => onChange({ ...rule, operator: String(k), ...(opOf(field, String(k))?.arity === 0 ? { value: null, value2: null } : {}) })} className="w-36 max-w-full">
-        {QUERY_OPERATORS[field.type].map((o) => <SelectItem key={o.id} id={o.id}>{o.label}</SelectItem>)}
-      </Select>
-      {op.arity >= 1 ? <ValueInput field={field} label={`${field.label} value`} value={rule.value} onChange={(value) => onChange({ ...rule, value })} /> : null}
-      {op.arity === 2 ? (
-        <>
-          <span className="text-xs text-muted-foreground">and</span>
-          <ValueInput field={field} label={`${field.label} upper value`} value={rule.value2} onChange={(value2) => onChange({ ...rule, value2 })} />
-        </>
-      ) : null}
-      <AriaButton aria-label={`Remove ${field.label} filter`} onPress={onRemove} className={cn(removeBtn, "ml-auto")}><X /></AriaButton>
+    // The remove button sits outside the wrapping controls so it stays on the first line instead of dropping onto a line of its own.
+    <div className="flex min-w-0 flex-1 items-start gap-2">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        <Select
+          aria-label="Field"
+          selectedKey={field.id}
+          onSelectionChange={(k) => { const f = fields.find((x) => x.id === k); if (f && f.id !== field.id) onChange({ ...createRule(f), id: rule.id }) }}
+          className="w-40 max-w-full [&_button]:font-medium"
+        >
+          {fields.map((f) => <SelectItem key={f.id} id={f.id}>{f.label}</SelectItem>)}
+        </Select>
+        <Select aria-label="Operator" selectedKey={op.id} onSelectionChange={(k) => onChange({ ...rule, operator: String(k), ...(opOf(field, String(k))?.arity === 0 ? { value: null, value2: null } : {}) })} className="w-36 max-w-full">
+          {QUERY_OPERATORS[field.type].map((o) => <SelectItem key={o.id} id={o.id}>{o.label}</SelectItem>)}
+        </Select>
+        {op.arity >= 1 ? <ValueInput field={field} label={`${field.label} value`} value={rule.value} onChange={(value) => onChange({ ...rule, value })} /> : null}
+        {op.arity === 2 ? (
+          <>
+            <span className="text-xs text-muted-foreground">and</span>
+            <ValueInput field={field} label={`${field.label} upper value`} value={rule.value2} onChange={(value2) => onChange({ ...rule, value2 })} />
+          </>
+        ) : null}
+      </div>
+      <AriaButton aria-label={`Remove ${field.label} filter`} onPress={onRemove} className={removeBtn}><X /></AriaButton>
     </div>
   )
 }

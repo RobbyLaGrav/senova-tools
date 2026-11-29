@@ -69,6 +69,8 @@ export const calendarCellStyles = cn(
   "data-[invalid]:data-[selected]:bg-destructive data-[invalid]:data-[selected]:text-destructive-foreground",
   "data-[today]:font-semibold data-[today]:text-primary data-[today]:data-[selected]:text-primary-foreground",
   "after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current after:opacity-0 data-[today]:after:opacity-100",
+  // Today repeated as a spill-over day in the next month's grid stays faded, so it reads as today only once.
+  "data-[outside-month]:data-[today]:font-normal data-[outside-month]:data-[today]:text-muted-foreground/40 data-[outside-month]:data-[today]:after:opacity-0",
 )
 
 /** The weekday header row and day cells for one month, offset by `offset` months from the first visible month. */
