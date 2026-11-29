@@ -319,7 +319,7 @@ const GUTTER_W = 44
 
 const numFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 })
 const curFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
-const pctFmt = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 })
+const pctFmt = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 3 })
 
 /** Format a computed value for display. */
 export function formatCell(v: CellValue, format: ColumnFormat = "auto"): string {
@@ -411,8 +411,15 @@ export function Spreadsheet({
     scrollIntoView(t)
   }
 
+  // Set synchronously so keys typed before the editor mounts are appended, not lost.
+  const editingRef = React.useRef(false)
+  React.useEffect(() => {
+    editingRef.current = !!editing
+  }, [editing])
+
   const startEdit = (mode: "enter" | "edit", initial?: string, from: "cell" | "bar" = "cell") => {
     if (isReadOnly) return
+    editingRef.current = true
     setDraft(initial ?? cells[activeName] ?? "")
     setEditing({ mode, from })
     if (from === "cell") requestAnimationFrame(() => {
@@ -470,7 +477,10 @@ export function Spreadsheet({
   }
 
   const onGridKeyDown = (e: React.KeyboardEvent) => {
-    if (editing) return
+    // Keys from the cell editor bubble up here; the editor handles them.
+    if (e.target !== e.currentTarget) return
+    // Editing has started but the editor isn't focused yet: only collect typed characters.
+    if (editingRef.current && e.key.length !== 1) return
     const mod = e.metaKey || e.ctrlKey
     const step = (dc: number, dr: number) => {
       e.preventDefault()
@@ -524,7 +534,8 @@ export function Spreadsheet({
     }
     if (!mod && !e.altKey && e.key.length === 1) {
       e.preventDefault()
-      startEdit("enter", e.key)
+      if (editingRef.current) setDraft((d) => d + e.key)
+      else startEdit("enter", e.key)
     }
   }
 

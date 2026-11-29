@@ -7,6 +7,10 @@ import { Bell, CircleCheck, Clock, ExternalLink, GitBranch, GitCommit as GitComm
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Popover, PopoverTrigger } from "@/components/ui/popover"
+import { SearchField } from "@/components/ui/search-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { StatusDot } from "@/components/ui/status-dot"
@@ -41,8 +45,78 @@ const DEPLOYS = [
   { id: "dpl_7Mm4", message: "Edge-cache product listing pages", branch: "main", author: "Ava Lin", age: "5h", env: "Production", status: "ready" },
 ] as const
 
+const OLDER_DEPLOYS = [
+  { id: "dpl_7Kc8", message: "Product page skeletons", branch: "feat/skeletons", author: "Theo Park", age: "1d", env: "Preview", status: "ready" },
+  { id: "dpl_7Jd2", message: "Rotate Stripe webhook secret", branch: "main", author: "Jonah Ward", age: "2d", env: "Production", status: "ready" },
+  { id: "dpl_7Hb5", message: "Try new font loading strategy", branch: "exp/fonts", author: "Ava Lin", age: "3d", env: "Preview", status: "error" },
+] as const
+
+const NOTIFICATIONS = [
+  { title: "Deployment failed on fix/rounding", detail: "dpl_7Pa1 · Jonah Ward", time: "2h" },
+  { title: "Usage at 80% of Pro bandwidth", detail: "acme-retail", time: "5h" },
+  { title: "Theo Park joined acme-retail", detail: "Team", time: "1d" },
+]
+
+/** The notifications panel opened by the bell: a short feed with Mark all read, which also clears the bell's dot. */
+function NotificationsPanel({ read, onMarkRead }: { read: boolean; onMarkRead: () => void }) {
+  return (
+    <Popover placement="bottom end" aria-label="Notifications" className="w-80 max-w-[calc(100vw-2rem)] p-0">
+      <div className="flex items-center justify-between border-b px-4 py-3">
+        <p className="text-sm font-semibold">Notifications</p>
+        <Button variant="ghost" size="xs" isDisabled={read} onPress={onMarkRead}>Mark all read</Button>
+      </div>
+      <ul className="divide-y">
+        {NOTIFICATIONS.map((n) => (
+          <li key={n.title} className="flex gap-3 px-4 py-3 text-sm">
+            <span aria-hidden className={read ? "mt-1.5 size-2 shrink-0 rounded-full" : "mt-1.5 size-2 shrink-0 rounded-full bg-primary"} />
+            <span className="min-w-0">
+              <span className="block font-medium">{n.title}</span>
+              <span className="block text-xs text-muted-foreground">{n.detail} · {n.time}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Popover>
+  )
+}
+
+/** A quick-find dialog: type to filter, Enter or click opens a result. */
+function SearchDialog({ trigger, items, placeholder, onPick }: { trigger: React.ReactElement; items: { id: string; label: string; hint?: string }[]; placeholder: string; onPick: (id: string) => void }) {
+  const [q, setQ] = React.useState("")
+  const results = items.filter((i) => `${i.label} ${i.hint ?? ""}`.toLowerCase().includes(q.toLowerCase())).slice(0, 8)
+  return (
+    <Dialog onOpenChange={(o) => o && setQ("")}>
+      {trigger}
+      <DialogContent size="md" aria-label={placeholder} hideClose className="mt-[10vh] self-start">
+        {({ close }) => (
+          <>
+            <SearchField aria-label={placeholder} placeholder={placeholder} value={q} onChange={setQ} autoFocus onSubmit={() => { if (results[0]) { onPick(results[0].id); close() } }} />
+            <ul className="-mx-2 max-h-72 overflow-y-auto">
+              {results.map((r) => (
+                <li key={r.id}>
+                  <AriaButton onPress={() => { onPick(r.id); close() }} className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-sm outline-none data-[hovered]:bg-accent data-[focus-visible]:bg-accent">
+                    <span className="truncate">{r.label}</span>
+                    {r.hint ? <span className="shrink-0 text-xs text-muted-foreground">{r.hint}</span> : null}
+                  </AriaButton>
+                </li>
+              ))}
+              {!results.length ? <li className="px-2 py-6 text-center text-sm text-muted-foreground">No results for “{q}”</li> : null}
+            </ul>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export default function ShellTopNav() {
   const [primary, setPrimary] = React.useState("Projects")
+  const [refresh, setRefresh] = React.useState(0)
+  const [read, setRead] = React.useState(false)
+  const [showAll, setShowAll] = React.useState(false)
+  const deploys = showAll ? [...DEPLOYS, ...OLDER_DEPLOYS] : DEPLOYS
+  // Clicking the section you're already in reloads it.
+  const go = (p: string) => (p === primary ? setRefresh((n) => n + 1) : setPrimary(p))
 
   return (
     <div className="flex min-h-svh flex-col bg-muted/30 text-foreground">
@@ -64,7 +138,7 @@ export default function ShellTopNav() {
             {PRIMARY.map((p) => (
               <AriaButton
                 key={p}
-                onPress={() => setPrimary(p)}
+                onPress={() => go(p)}
                 aria-current={primary === p ? "page" : undefined}
                 className={cn(
                   "h-8 rounded-md px-3 text-sm outline-none transition-colors data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring",
@@ -76,20 +150,34 @@ export default function ShellTopNav() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
-            <AriaButton className="hidden h-8 items-center gap-2 rounded-lg border bg-muted/40 px-2.5 text-sm text-muted-foreground outline-none data-[hovered]:bg-muted md:flex">
-              <Search className="size-4" /> Find…
-              <Kbd size="sm">⌘K</Kbd>
-            </AriaButton>
-            <Button variant="ghost" size="icon-sm" aria-label="Notifications">
-              <Bell />
-            </Button>
+            <SearchDialog
+              placeholder="Find projects, deployments and settings"
+              items={[...PRIMARY.map((x) => ({ id: `nav:${x}`, label: x, hint: "Go to" })), ...[...DEPLOYS, ...OLDER_DEPLOYS].map((d) => ({ id: d.id, label: d.message, hint: d.id }))]}
+              onPick={(id) => {
+                if (id.startsWith("nav:")) go(id.slice(4))
+                else toast.info(`Opening ${id}`, { description: [...DEPLOYS, ...OLDER_DEPLOYS].find((d) => d.id === id)?.message })
+              }}
+              trigger={
+                <AriaButton className="hidden h-8 items-center gap-2 rounded-lg border bg-muted/40 px-2.5 text-sm text-muted-foreground outline-none data-[hovered]:bg-muted md:flex">
+                  <Search className="size-4" /> Find…
+                  <Kbd size="sm">⌘K</Kbd>
+                </AriaButton>
+              }
+            />
+            <PopoverTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="Notifications" className="relative">
+                <Bell />
+                {!read ? <span aria-hidden className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" /> : null}
+              </Button>
+              <NotificationsPanel read={read} onMarkRead={() => setRead(true)} />
+            </PopoverTrigger>
             <Avatar name="Ava Lin" size="sm" />
             <MenuTrigger>
               <Button variant="ghost" size="icon-sm" aria-label="Open navigation" className="lg:hidden">
                 <MenuIcon />
               </Button>
               <MenuPopover placement="bottom end">
-                <Menu aria-label="Primary" onAction={(k) => setPrimary(String(k))}>
+                <Menu aria-label="Primary" onAction={(k) => go(String(k))}>
                   {PRIMARY.map((p) => (
                     <MenuItem key={p} id={p}>{p}</MenuItem>
                   ))}
@@ -114,7 +202,7 @@ export default function ShellTopNav() {
         </Tabs>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main key={`${primary}-${refresh}`} className="mx-auto flex w-full animate-fade-in max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">storefront</h1>
@@ -123,10 +211,10 @@ export default function ShellTopNav() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onPress={() => toast.info("acme/storefront", { description: "The repository opens on GitHub in a new tab." })}>
               <GitHubIcon /> Repository
             </Button>
-            <Button size="sm">
+            <Button size="sm" onPress={() => toast.info("Opening shop.acme.com", { description: "The production deployment opens in a new tab." })}>
               <ExternalLink /> Visit
             </Button>
           </div>
@@ -198,10 +286,10 @@ export default function ShellTopNav() {
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold">Recent deployments</h2>
-            <Button variant="link" size="sm">View all</Button>
+            <Button variant="link" size="sm" onPress={() => setShowAll((s) => !s)}>{showAll ? "Show recent" : "View all"}</Button>
           </div>
           <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
-            {DEPLOYS.map((d) => (
+            {deploys.map((d) => (
               <li key={d.id} className="flex items-center gap-3 px-4 py-3 text-sm">
                 {d.status === "ready" ? <CircleCheck className="size-4 shrink-0 text-success" /> : <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-white">!</span>}
                 <div className="min-w-0 flex-1">
@@ -218,6 +306,7 @@ export default function ShellTopNav() {
           </ul>
         </section>
       </main>
+      <Toaster />
     </div>
   )
 }

@@ -50,7 +50,7 @@ export default function Example() {
         onCellsChange={setCells}
         columns={5}
         rows={12}
-        columnWidths={{ A: 168, B: 72, C: 128, D: 132, E: 96 }}
+        columnWidths={{ A: 190, B: 80, C: 136, D: 152, E: 100 }}
         columnFormats={{ C: "currency", D: "currency" }}
         emphasisRows={[1, 7, 9]}
         height={320}

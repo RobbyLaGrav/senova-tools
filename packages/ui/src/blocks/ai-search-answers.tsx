@@ -60,7 +60,7 @@ export default function AiSearchAnswers() {
   const [blank, setBlank] = React.useState(false)
   const [tab, setTab] = React.useState<string>("answer")
   const [helpful, setHelpful] = React.useState(false)
-  const followRef = React.useRef<HTMLInputElement>(null)
+  const followRef = React.useRef<HTMLFormElement>(null)
 
   React.useEffect(() => {
     if (shown >= ANSWER.length) return
@@ -74,7 +74,7 @@ export default function AiSearchAnswers() {
     <div className="min-h-[860px] bg-background">
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b bg-background/85 px-4 py-3 backdrop-blur sm:px-8">
         <span className="flex items-center gap-2 font-semibold tracking-tight"><span className="flex size-7 items-center justify-center rounded-full border-2 border-primary"><span className="size-2 rounded-full bg-primary" /></span><span className="hidden sm:inline">Lookout</span></span>
-        <div className="ml-auto flex gap-1"><Button variant="ghost" size="sm" onPress={() => { void navigator.clipboard?.writeText(`https://lookout.search/s/${query.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`).catch(() => {}); toast.success("Link copied", { description: "Anyone with the link can see this answer and its sources." }) }}><Share /> <span className="hidden sm:inline">Share</span></Button><Button variant="outline" size="sm" onPress={() => { setBlank(true); setQuery("Ask anything"); setFollow(""); setTimeout(() => followRef.current?.focus(), 0) }}><Plus /> New</Button></div>
+        <div className="ml-auto flex gap-1"><Button variant="ghost" size="sm" onPress={() => { void navigator.clipboard?.writeText(`https://lookout.search/s/${query.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`).catch(() => {}); toast.success("Link copied", { description: "Anyone with the link can see this answer and its sources." }) }}><Share /> <span className="hidden sm:inline">Share</span></Button><Button variant="outline" size="sm" onPress={() => { setBlank(true); setQuery("Ask anything"); setFollow(""); setTimeout(() => followRef.current?.querySelector("input")?.focus(), 0) }}><Plus /> New</Button></div>
       </header>
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_280px]">
@@ -145,8 +145,8 @@ export default function AiSearchAnswers() {
             </TabPanel>
           </Tabs>
 
-          <form onSubmit={(e) => { e.preventDefault(); ask(follow) }} className="sticky bottom-4 mt-10 flex items-center gap-2 rounded-full border bg-card p-1.5 pl-5 shadow-lg">
-            <Input ref={followRef} aria-label="Ask a follow-up" placeholder={blank ? "Ask anything…" : "Ask a follow-up…"} value={follow} onChange={(e) => setFollow(e.target.value)} className="h-9 border-0 bg-transparent px-0 shadow-none data-[focused]:ring-0" />
+          <form ref={followRef} onSubmit={(e) => { e.preventDefault(); ask(follow) }} className="sticky bottom-4 mt-10 flex items-center gap-2 rounded-full border bg-card p-1.5 pl-5 shadow-lg">
+            <Input aria-label="Ask a follow-up" placeholder={blank ? "Ask anything…" : "Ask a follow-up…"} value={follow} onChange={(e) => setFollow(e.target.value)} className="h-9 border-0 bg-transparent px-0 shadow-none data-[focused]:ring-0" />
             <Button type="submit" size="icon-sm" className="shrink-0 rounded-full" aria-label="Ask" isDisabled={!follow.trim()}><ArrowUp /></Button>
           </form>
         </main>

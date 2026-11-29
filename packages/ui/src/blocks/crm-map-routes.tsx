@@ -8,6 +8,8 @@ import { AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
+import { Toaster, toast } from "@/components/ui/toast"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -60,6 +62,27 @@ const STATUS: Record<StopStatus, { label: string; variant: "success" | "info" | 
 }
 
 const HQ = { x: 58, y: 70 }
+
+const legLength = (pts: { x: number; y: number }[]) => pts.slice(1).reduce((t, p, i) => t + Math.hypot(p.x - pts[i]!.x, p.y - pts[i]!.y), 0)
+
+/** Keeps finished and on-site stops in place and re-orders the rest nearest-first; ETAs and statuses stay with their slot. */
+function optimise(route: RouteDef): RouteDef {
+  const fixed = route.stops.filter((s) => s.status === "done" || s.status === "enroute")
+  const rest = route.stops.filter((s) => !fixed.includes(s))
+  const ordered: Stop[] = []
+  let at: { x: number; y: number } = fixed[fixed.length - 1] ?? HQ
+  const pool = [...rest]
+  while (pool.length) {
+    pool.sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y))
+    at = pool.shift()!
+    ordered.push(at as Stop)
+  }
+  const slots = rest.map((s) => ({ eta: s.eta, status: s.status }))
+  const stops = [...fixed, ...ordered.map((s, i) => ({ ...s, ...slots[i]! }))]
+  const before = legLength([HQ, ...route.stops])
+  const after = legLength([HQ, ...stops])
+  return { ...route, stops, miles: Math.round(route.miles * (after / before) * 10) / 10 }
+}
 
 function MapView({ route, selected, onSelect }: { route: RouteDef; selected: string | null; onSelect: (id: string) => void }) {
   const pts = [HQ, ...route.stops]
@@ -131,26 +154,44 @@ function MapView({ route, selected, onSelect }: { route: RouteDef; selected: str
 }
 
 export default function CrmMapRoutes() {
+  const [routes, setRoutes] = React.useState(ROUTES)
   const [routeId, setRouteId] = React.useState("a")
-  const route = ROUTES.find((r) => r.id === routeId)!
+  const route = routes.find((r) => r.id === routeId)!
   const [selected, setSelected] = React.useState<string | null>("a3")
+  const [optimisedAt, setOptimisedAt] = React.useState("6:40 AM")
+  const [optimising, setOptimising] = React.useState(false)
+  const [sentAt, setSentAt] = React.useState<string | null>(null)
+  const reoptimise = () => {
+    setOptimising(true)
+    window.setTimeout(() => {
+      const next = routes.map(optimise)
+      const saved = routes.reduce((t, r) => t + r.miles, 0) - next.reduce((t, r) => t + r.miles, 0)
+      setRoutes(next)
+      setOptimising(false)
+      setOptimisedAt("just now")
+      setSentAt(null)
+      toast.success(saved > 0.05 ? `Routes re-optimised · ${saved.toFixed(1)} mi saved` : "Routes re-optimised", { description: saved > 0.05 ? "Remaining stops re-ordered nearest-first." : "Every route is already in the shortest order." })
+    }, 800)
+  }
 
   return (
     <div className="flex min-h-[760px] flex-col bg-background text-foreground">
       <header className="flex flex-wrap items-center gap-3 border-b px-4 py-3 sm:px-6">
         <div className="mr-auto">
           <h1 className="flex items-center gap-2 text-lg font-semibold tracking-tight"><Route className="size-5 text-primary" />Routes · Wednesday, Dec 2</h1>
-          <p className="text-xs text-muted-foreground">{ROUTES.reduce((s, r) => s + r.stops.length, 0)} stops across {ROUTES.length} crews · optimised 6:40 AM</p>
+          <p className="text-xs text-muted-foreground">{routes.reduce((s, r) => s + r.stops.length, 0)} stops across {routes.length} crews · optimised {optimisedAt}{sentAt ? ` · sent to crews ${sentAt}` : ""}</p>
         </div>
-        <Button variant="outline" size="sm">Re-optimise</Button>
-        <Button size="sm"><Send /> Send to crews</Button>
+        <Button variant="outline" size="sm" isPending={optimising} onPress={reoptimise}>Re-optimise</Button>
+        <ConfirmPopover title="Send today’s routes?" description={`Texts each crew lead their stops, ETAs and notes (${routes.length} crews).`} confirmLabel="Send" variant="default" placement="bottom end" onConfirm={() => { setSentAt("just now"); toast.success("Routes sent to 3 crews", { description: "Crew leads get an SMS with a link to their route." }) }}>
+          <Button size="sm"><Send /> Send to crews</Button>
+        </ConfirmPopover>
       </header>
 
       <div className="grid flex-1 gap-4 p-4 sm:p-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-4">
           <Tabs selectedKey={routeId} onSelectionChange={(k) => { setRouteId(String(k)); setSelected(null) }}>
             <TabList aria-label="Crew route">
-              {ROUTES.map((r) => (
+              {routes.map((r) => (
                 <Tab key={r.id} id={r.id} count={r.stops.length}>
                   <span className="size-2 rounded-full" style={{ background: r.color }} />
                   {r.crew}
@@ -165,7 +206,7 @@ export default function CrmMapRoutes() {
               <div className="truncate font-medium">{route.members.join(", ")}</div>
               <div className="text-xs text-muted-foreground">{route.van}</div>
             </div>
-            <Button variant="ghost" size="icon-sm" aria-label="Call crew"><Phone /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Call crew" onPress={() => toast(`Calling ${route.members[0]}…`, { description: `${route.crew} lead · ${route.van}` })}><Phone /></Button>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
@@ -212,6 +253,7 @@ export default function CrmMapRoutes() {
           <MapView route={route} selected={selected} onSelect={setSelected} />
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

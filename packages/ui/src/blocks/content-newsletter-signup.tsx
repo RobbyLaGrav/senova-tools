@@ -40,6 +40,7 @@ const ISSUE = {
 export default function ContentNewsletterSignup() {
   const [topics, setTopics] = React.useState<Set<string>>(new Set(["product", "eng"]))
   const [freq, setFreq] = React.useState<"weekly" | "monthly">("weekly")
+  const [pulse, setPulse] = React.useState(0)
   const [done, setDone] = React.useState<string | null>(null)
 
   const toggle = (id: string, on: boolean) => setTopics((s) => { const n = new Set(s); if (on) n.add(id); else n.delete(id); return n })
@@ -90,11 +91,12 @@ export default function ContentNewsletterSignup() {
                 <span className="text-muted-foreground">Digest</span>
                 <div role="radiogroup" aria-label="Frequency" className="flex rounded-lg bg-muted p-0.5">
                   {(["weekly", "monthly"] as const).map((f) => (
-                    <button key={f} type="button" role="radio" aria-checked={freq === f} onClick={() => setFreq(f)} className={cn("rounded-md px-3 py-1 text-sm font-medium capitalize outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring", freq === f ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
+                    <button key={f} type="button" role="radio" aria-checked={freq === f} onClick={() => { setFreq(f); setPulse((p) => p + 1) }} className={cn("rounded-md px-3 py-1 text-sm font-medium capitalize outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring", freq === f ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
                       {f}
                     </button>
                   ))}
                 </div>
+                <span key={pulse} className={cn("text-xs text-muted-foreground", pulse > 0 && "animate-fade-in")}>{freq === "weekly" ? "Thursdays, 8am" : "First Monday of the month"}</span>
               </div>
               <div className="mt-6 flex flex-col gap-2 sm:flex-row">
                 <Input name="email" type="email" required aria-label="Email address" placeholder="you@example.com" className="h-11 w-full sm:flex-1" />

@@ -65,7 +65,7 @@ export default function ContentBlogGrid() {
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">The Halcyon Journal</h2>
             <p className="mt-3 max-w-xl text-lg text-muted-foreground">Engineering deep-dives, product news and the occasional opinion from the team.</p>
           </div>
-          <Button variant="outline" size="sm"><Rss />Subscribe via RSS</Button>
+          <Button variant="outline" size="sm" onPress={() => { void navigator.clipboard?.writeText("https://blog.example.com/rss.xml").catch(() => {}); toast.success("RSS feed URL copied", { description: "Paste it into your feed reader." }) }}><Rss />Subscribe via RSS</Button>
         </div>
 
         <Tabs selectedKey={cat} onSelectionChange={(k) => { setCat(String(k)); setShowAll(false) }} className="mt-10">
@@ -77,7 +77,7 @@ export default function ContentBlogGrid() {
         <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => (
             <li key={p.slug} className="animate-fade-in">
-              <AriaLink href="#" className="group flex h-full flex-col outline-none">
+              <AriaLink href="#" onPress={() => toast(`Opening “${p.title}”`, { description: `${p.minutes} min read` })} className="group flex h-full flex-col outline-none">
                 <div className="overflow-hidden rounded-2xl ring-offset-2 ring-offset-background group-data-[focus-visible]:ring-2 group-data-[focus-visible]:ring-ring">
                   <Cover art={p.art} className="aspect-[16/9] transition-transform duration-500 ease-out-expo group-data-[hovered]:scale-[1.04]" />
                 </div>

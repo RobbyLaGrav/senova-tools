@@ -47,7 +47,7 @@ export default function Example() {
   })
 
   return (
-    <div className="grid w-[880px] max-w-full grid-cols-[1fr_1.15fr] items-start gap-6">
+    <div className="grid w-[880px] max-w-full grid-cols-1 items-start gap-6 sm:grid-cols-[1fr_1.15fr]">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium">Integrations <span className="font-normal text-muted-foreground">· {selected === "all" ? INTEGRATIONS.length : selected.size} selected</span></p>
         <GridList aria-label="Integrations" items={INTEGRATIONS} selectionMode="multiple" selectedKeys={selected} onSelectionChange={setSelected}>

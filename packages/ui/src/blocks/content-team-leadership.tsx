@@ -47,6 +47,7 @@ function Portrait({ leader, large, className }: { leader: Leader; large?: boolea
 
 export default function ContentTeamLeadership() {
   const [active, setActive] = React.useState(0)
+  const [shown, setShown] = React.useState(0)
   const leader = LEADERS[active]
 
   return (
@@ -60,7 +61,7 @@ export default function ContentTeamLeadership() {
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <article key={leader.name} className="animate-fade-in">
+          <article id="leader-detail" key={`${leader.name}-${shown}`} className="animate-fade-in">
             <Portrait leader={leader} large className="aspect-[4/5] w-full rounded-3xl shadow-xl" />
             <div className="mt-6 flex items-start justify-between gap-4">
               <div>
@@ -69,7 +70,7 @@ export default function ContentTeamLeadership() {
               </div>
               <div className="flex gap-1">
                 {[{ l: "LinkedIn", I: LinkedInIcon }, { l: "X", I: XIcon }].map(({ l, I }) => (
-                  <AriaLink key={l} href="#" aria-label={`${leader.name} on ${l}`} className="grid size-9 place-items-center rounded-full border text-muted-foreground outline-none transition-colors data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+                  <AriaLink key={l} href="#" onPress={() => toast(`Opening ${leader.name} on ${l}`)} aria-label={`${leader.name} on ${l}`} className="grid size-9 place-items-center rounded-full border text-muted-foreground outline-none transition-colors data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                     <I className="size-4" />
                   </AriaLink>
                 ))}
@@ -86,7 +87,7 @@ export default function ContentTeamLeadership() {
             {LEADERS.map((l, i) => (
               <AriaButton
                 key={l.name}
-                onPress={() => setActive(i)}
+                onPress={() => { setActive(i); setShown((n) => n + 1); document.getElementById("leader-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" }) }}
                 aria-pressed={active === i}
                 className={cn("group text-left outline-none", i === 0 && "col-span-2 sm:col-span-1")}
               >

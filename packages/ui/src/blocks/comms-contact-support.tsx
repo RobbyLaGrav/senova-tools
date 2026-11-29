@@ -60,7 +60,7 @@ export default function CommsContactSupport() {
               <CheckCircle2 className="size-14 text-success" strokeWidth={1.5} />
               <h2 className="mt-5 text-2xl font-semibold tracking-tight">Request received</h2>
               <p className="mt-2 max-w-sm text-muted-foreground">Ticket <span className="font-mono font-medium text-foreground">{ticket}</span> is in the queue. Expect a reply {PRIORITY[priority].toLowerCase().split(" ·")[0]}. We emailed you a copy.</p>
-              <div className="mt-7 flex gap-2"><Button variant="outline" onPress={() => setTicket(null)}>Submit another</Button><Button>View my tickets</Button></div>
+              <div className="mt-7 flex gap-2"><Button variant="outline" onPress={() => setTicket(null)}>Submit another</Button><Button onPress={() => toast(`Opening ${ticket} and 2 other open tickets`)}>View my tickets</Button></div>
             </div>
           ) : (
             <Form className="grid gap-7" onSubmit={(e) => { e.preventDefault(); setPending(true); setTimeout(() => { setPending(false); setTicket(`HAL-${Math.floor(48000 + Math.random() * 999)}`) }, 1100) }}>
@@ -89,7 +89,7 @@ export default function CommsContactSupport() {
               <TextField label="Details" name="details" multiline rows={5} placeholder="What happened, what you expected, and steps to reproduce." description="Never include passwords or full card numbers." isRequired />
               <div className="grid gap-2">
                 <span className="text-sm font-medium">Attachments</span>
-                <FileUpload maxFiles={5} maxSize={20 * 1024 * 1024} title="Drop screenshots or logs" hint="PNG, JPG, PDF, HAR or TXT up to 20 MB each" />
+                <div className="contents" onClickCapture={(e) => { if (/browse/i.test((e.target as HTMLElement).closest("button")?.textContent ?? "")) toast("Choose files to attach", { description: "Screenshots, logs or a HAR file help us fix it faster." }) }}><FileUpload maxFiles={5} maxSize={20 * 1024 * 1024} title="Drop screenshots or logs" hint="PNG, JPG, PDF, HAR or TXT up to 20 MB each" /></div>
               </div>
               <div className="flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-muted-foreground">By submitting you allow support to access your workspace for 7 days.</p>
@@ -103,7 +103,7 @@ export default function CommsContactSupport() {
           <div className="rounded-2xl border bg-card p-5 shadow-xs">
             <p className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4 text-primary" />Suggested articles</p>
             <ul className="mt-3 grid gap-1">
-              {ARTICLES[category]!.map((a) => <li key={a}><a href="#" className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"><BookOpen className="mt-0.5 size-3.5 shrink-0" />{a}</a></li>)}
+              {ARTICLES[category]!.map((a) => <li key={a}><a href="#" onClick={(e) => { e.preventDefault(); toast(a, { description: "Opening the article in the help center." }) }} className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"><BookOpen className="mt-0.5 size-3.5 shrink-0" />{a}</a></li>)}
             </ul>
           </div>
           <div className="rounded-2xl border bg-card p-5 text-sm shadow-xs">

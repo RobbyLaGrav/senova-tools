@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Link as AriaLink } from "react-aria-components"
-import { ArrowLeft, Bookmark, Heart, Link2 } from "@/components/ui/icons"
+import { ArrowLeft, Bookmark, Check, Heart, Link2 } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
@@ -77,11 +77,21 @@ function ShareButton({ label, children, onPress, active }: { label: string; chil
 export default function ContentBlogArticle() {
   const [liked, setLiked] = React.useState(false)
   const [saved, setSaved] = React.useState(false)
+  const [copied, setCopied] = React.useState(false)
+  const share = (to: "X" | "LinkedIn" | "link") => {
+    const url = typeof location !== "undefined" ? location.href.split("#")[0]! : ""
+    if (to === "link") {
+      void navigator.clipboard?.writeText(url).catch(() => {})
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+      toast.success("Link copied")
+    } else toast(`Sharing to ${to}`, { description: "A share window opens with the title and link filled in." })
+  }
 
   return (
     <article className="bg-background px-4 py-12 sm:px-6 lg:py-16">
       <header className="mx-auto max-w-3xl text-center">
-        <AriaLink href="#" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+        <AriaLink href="#" onPress={() => toast("Back to the Journal")} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
           <ArrowLeft className="size-3.5" /> Journal
         </AriaLink>
         <p className="mt-8 text-sm font-medium text-primary">{ARTICLE.category}</p>
@@ -121,9 +131,9 @@ export default function ContentBlogArticle() {
             <ShareButton label={liked ? "Unlike" : "Like"} active={liked} onPress={() => setLiked((v) => !v)}><Heart className={cn(liked && "fill-current")} /></ShareButton>
             <ShareButton label={saved ? "Remove bookmark" : "Bookmark"} active={saved} onPress={() => setSaved((v) => !v)}><Bookmark className={cn(saved && "fill-current")} /></ShareButton>
             <div className="my-1 h-px bg-border" />
-            <ShareButton label="Share on X"><XIcon /></ShareButton>
-            <ShareButton label="Share on LinkedIn"><LinkedInIcon /></ShareButton>
-            <ShareButton label="Copy link"><Link2 /></ShareButton>
+            <ShareButton label="Share on X" onPress={() => share("X")}><XIcon /></ShareButton>
+            <ShareButton label="Share on LinkedIn" onPress={() => share("LinkedIn")}><LinkedInIcon /></ShareButton>
+            <ShareButton label="Copy link" active={copied} onPress={() => share("link")}>{copied ? <Check /> : <Link2 />}</ShareButton>
           </div>
         </aside>
 
@@ -164,7 +174,7 @@ export default function ContentBlogArticle() {
               </tbody>
             </table>
             <h2 id="a-next">What's next</h2>
-            <p>Next quarter we're moving the editor's plugin system to the same model, so a plugin only loads when you use it. If that kind of work excites you, <a href="#">we're hiring</a>.</p>
+            <p>Next quarter we're moving the editor's plugin system to the same model, so a plugin only loads when you use it. If that kind of work excites you, <a href="#" onClick={(e) => { e.preventDefault(); toast("Opening careers", { description: "6 open roles in engineering." }) }}>we're hiring</a>.</p>
           </Prose>
 
           <div className="mx-auto mt-12 flex max-w-[68ch] flex-col gap-5 rounded-2xl border bg-card p-6 sm:flex-row sm:items-center">
@@ -179,8 +189,8 @@ export default function ContentBlogArticle() {
 
           <div className="mx-auto mt-6 flex max-w-[68ch] items-center justify-center gap-2 lg:hidden">
             <ShareButton label={liked ? "Unlike" : "Like"} active={liked} onPress={() => setLiked((v) => !v)}><Heart className={cn(liked && "fill-current")} /></ShareButton>
-            <ShareButton label="Share on X"><XIcon /></ShareButton>
-            <ShareButton label="Copy link"><Link2 /></ShareButton>
+            <ShareButton label="Share on X" onPress={() => share("X")}><XIcon /></ShareButton>
+            <ShareButton label="Copy link" active={copied} onPress={() => share("link")}>{copied ? <Check /> : <Link2 />}</ShareButton>
           </div>
         </div>
 
@@ -194,7 +204,7 @@ export default function ContentBlogArticle() {
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
           {RELATED.map((r) => (
             <li key={r.title}>
-              <AriaLink href="#" className="group block outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+              <AriaLink href="#" onPress={() => toast(`Opening “${r.title}”`, { description: `${r.minutes} min read` })} className="group block outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
                 <div aria-hidden className="aspect-[16/9] rounded-2xl transition-transform duration-500 ease-out-expo group-data-[hovered]:scale-[1.02]" style={{ background: `linear-gradient(135deg, oklch(0.75 0.12 ${r.hue}), oklch(0.45 0.14 ${(r.hue + 40) % 360}))` }} />
                 <p className="mt-4 text-xs text-muted-foreground"><span className="font-medium text-primary">{r.tag}</span> · {r.minutes} min read</p>
                 <p className="mt-1 font-semibold tracking-tight group-data-[hovered]:underline">{r.title}</p>

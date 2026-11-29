@@ -48,7 +48,7 @@ function Phone({ children, title }: { children: React.ReactNode; title: string }
 
 export default function Example() {
   const [a, setA] = React.useState("inbox")
-  const [b, setB] = React.useState("home")
+  const [b, setB] = React.useState("explore")
   return (
     <div className="flex flex-wrap items-center justify-center gap-8">
       <Phone title={ITEMS.find((i) => i.id === a)!.label}>

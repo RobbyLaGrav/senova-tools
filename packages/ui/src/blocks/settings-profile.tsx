@@ -10,6 +10,7 @@ import { InputGroup, InputAddon } from "@/components/ui/input-group"
 import { AvatarUpload } from "@/components/ui/avatar-upload"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import type { Meta } from "@/lib/meta"
@@ -70,7 +71,7 @@ export default function SettingsProfile() {
           }}
         >
           <FormSection title="Photo" description="Shown on your profile, comments and mentions.">
-            <AvatarUpload name={v.name} size="lg" shape="square" />
+            <AvatarUpload name={v.name} size="lg" shape="square" onChange={(f) => toast.success(f ? "Profile photo updated" : "Profile photo removed")} />
           </FormSection>
           <FormSection title="Basics" description="Your name and handle are visible to everyone in your workspaces.">
             <FormGrid>
@@ -117,6 +118,7 @@ export default function SettingsProfile() {
           </div>
         </Form>
       </div>
+      <Toaster />
     </div>
   )
 }

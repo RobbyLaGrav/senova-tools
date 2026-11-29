@@ -59,6 +59,7 @@ function Social({ label, children }: { label: string; children: React.ReactNode 
 
 export default function ContentTeamGrid() {
   const [dept, setDept] = React.useState<(typeof DEPARTMENTS)[number]>("All")
+  const [refresh, setRefresh] = React.useState(0)
   const people = TEAM.filter((p) => dept === "All" || p.dept === dept)
 
   return (
@@ -76,7 +77,7 @@ export default function ContentTeamGrid() {
               return (
                 <AriaButton
                   key={d}
-                  onPress={() => setDept(d)}
+                  onPress={() => { setDept(d); setRefresh((n) => n + 1) }}
                   aria-pressed={dept === d}
                   className={cn(
                     "flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring",
@@ -91,7 +92,7 @@ export default function ContentTeamGrid() {
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul key={refresh} className={cn("mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4", refresh > 0 && "animate-fade-in")}>
           {people.map((p) => (
             <li key={p.name} className="group relative flex animate-fade-in flex-col rounded-2xl border bg-card p-5 transition-shadow hover:shadow-md">
               <div className="flex items-start justify-between">

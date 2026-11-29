@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn, formatCurrency, formatCompact } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -83,6 +84,15 @@ export default function CrmSalesForecast() {
   const commit = f.months.reduce((s, m) => s + m.commit, 0)
   const best = f.months.reduce((s, m) => s + m.best, 0)
   const gap = Math.max(0, f.quota - closed - commit)
+  const exportCsv = () => {
+    const rows = [["Rep", "Region", "Quota", "Closed", "Commit", "Best case"], ...reps.map((r) => [r.name, r.region, r.quota, r.closed, r.commit, r.best])]
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }))
+    a.download = `forecast-${q}.csv`
+    a.click()
+    URL.revokeObjectURL(a.href)
+    toast.success(`Exported forecast-${q}.csv`, { description: `${f.label} · ${reps.length} reps` })
+  }
 
   return (
     <div className="min-h-[860px] bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
@@ -97,7 +107,7 @@ export default function CrmSalesForecast() {
               <SegmentedControlItem value="q4">Q4 FY26</SegmentedControlItem>
               <SegmentedControlItem value="q1">Q1 FY27</SegmentedControlItem>
             </SegmentedControl>
-            <Button variant="outline" size="sm"><Download /> Export</Button>
+            <Button variant="outline" size="sm" onPress={exportCsv}><Download /> Export</Button>
           </div>
         </div>
 
@@ -200,6 +210,7 @@ export default function CrmSalesForecast() {
           </div>
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -73,6 +73,7 @@ const statusMeta: Record<TrackerStatus, { label: string; cls: string }> = {
 
 export default function ContentStatusPage() {
   const [range, setRange] = React.useState("90")
+  const [subscribed, setSubscribed] = React.useState(false)
   const days = Number(range)
   const degraded = COMPONENTS.filter((c) => c.status !== "operational")
 
@@ -81,7 +82,7 @@ export default function ContentStatusPage() {
       <div className="mx-auto max-w-4xl">
         <header className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-lg font-semibold tracking-tight"><span className="grid size-7 place-items-center rounded-lg bg-foreground text-xs font-bold text-background">R</span>Relay Status</span>
-          <Button variant="outline" size="sm"><Bell />Subscribe to updates</Button>
+          <Button variant={subscribed ? "soft" : "outline"} size="sm" onPress={() => { setSubscribed(!subscribed); if (subscribed) toast("Unsubscribed from status updates"); else toast.success("Subscribed to status updates", { description: "We'll email you when an incident starts or is resolved." }) }}><Bell />{subscribed ? "Subscribed" : "Subscribe to updates"}</Button>
         </header>
 
         <div className={cn("mt-8 flex items-center gap-4 rounded-2xl border p-5 shadow-xs", degraded.length ? "border-warning/40 bg-warning/[0.08]" : "border-success/30 bg-success/[0.07]")}>

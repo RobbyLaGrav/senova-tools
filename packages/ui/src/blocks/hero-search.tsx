@@ -6,6 +6,7 @@ import { Button as AriaButton, SearchField, Input as AriaInput } from "react-ari
 import { ArrowRight, BookOpen, Box, CornerDownLeft, LayoutTemplate, Palette, Puzzle, Search, Type, X } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Hero: search-first marketplace",
@@ -79,12 +80,22 @@ export default function HeroSearch() {
 
       <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {CATEGORIES.map((c) => (
-          <a key={c.label} href="#" className="group flex flex-col gap-3 rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <a key={c.label} href="#" onClick={go(`/browse${path(c.label)}`)} className="group flex flex-col gap-3 rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-md">
             <span className={cn("grid size-9 place-items-center rounded-lg", c.tone)}><c.icon className="size-4" /></span>
             <span><span className="block text-sm font-medium">{c.label}</span><span className="flex items-center justify-between text-xs text-muted-foreground">{c.count} items<ArrowRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" /></span></span>
           </a>
         ))}
       </div>
+      <Toaster />
     </section>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

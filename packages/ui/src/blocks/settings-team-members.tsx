@@ -8,9 +8,12 @@ import { TagField } from "@/components/ui/tag-field"
 import { Select, SelectItem } from "@/components/ui/select"
 import { SearchField } from "@/components/ui/search-field"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { CopyButton } from "@/components/ui/copy-button"
+import { AlertDialog } from "@/components/ui/alert-dialog"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { Menu, MenuItem, MenuPopover, MenuSeparator, MenuTrigger } from "@/components/ui/menu"
 import type { Meta } from "@/lib/meta"
 
@@ -54,6 +57,7 @@ export default function SettingsTeamMembers() {
   const [role, setRole] = React.useState<Role>("member")
   const [query, setQuery] = React.useState("")
   const [sent, setSent] = React.useState<string | null>(null)
+  const [removing, setRemoving] = React.useState<(typeof MEMBERS)[number] | null>(null)
   const rows = members.filter((m) => (m.name + m.email).toLowerCase().includes(query.toLowerCase()))
 
   const send = () => {
@@ -121,7 +125,17 @@ export default function SettingsTeamMembers() {
                 <MenuTrigger>
                   <Button variant="ghost" size="icon-sm" aria-label={`More actions for ${m.name}`} isDisabled={m.role === "owner"}><MoreHorizontal /></Button>
                   <MenuPopover placement="bottom end">
-                    <Menu aria-label="Member actions" onAction={(k) => { if (k === "remove") setMembers((all) => all.filter((x) => x.id !== m.id)) }}>
+                    <Menu
+                      aria-label="Member actions"
+                      onAction={(k) => {
+                        if (k === "remove") setRemoving(m)
+                        else if (k === "email") toast.success(`Email drafted to ${m.name}`, { description: m.email })
+                        else if (k === "transfer") {
+                          setMembers((all) => all.map((x) => (x.id === m.id ? { ...x, role: "owner" } : x.role === "owner" ? { ...x, role: "admin" } : x)))
+                          toast.success(`${m.name} is now the owner`, { description: "You're now an admin." })
+                        }
+                      }}
+                    >
                       <MenuItem id="email" icon={<Mail className="size-4" />}>Send email</MenuItem>
                       <MenuItem id="transfer">Make owner</MenuItem>
                       <MenuSeparator />
@@ -145,8 +159,16 @@ export default function SettingsTeamMembers() {
                     <p className="truncate text-sm font-medium">{i.email}</p>
                     <p className="truncate text-xs text-muted-foreground">Invited as {i.role} by {i.by} · {i.sent}</p>
                   </div>
-                  <AriaButton className="hidden items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground outline-none data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring sm:flex"><RotateCw className="size-3" /> Resend</AriaButton>
-                  <Button variant="ghost" size="icon-xs" aria-label={`Revoke invite for ${i.email}`} onPress={() => setInvites((all) => all.filter((x) => x.email !== i.email))}><X /></Button>
+                  <AriaButton onPress={() => { setInvites((all) => all.map((x) => (x.email === i.email ? { ...x, sent: "just now" } : x))); toast.success(`Invite resent to ${i.email}`) }} className="hidden items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground outline-none data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring sm:flex"><RotateCw className="size-3" /> Resend</AriaButton>
+                  <ConfirmPopover
+                    title="Revoke this invite?"
+                    description={`The link sent to ${i.email} stops working.`}
+                    confirmLabel="Revoke"
+                    placement="left"
+                    onConfirm={() => { setInvites((all) => all.filter((x) => x.email !== i.email)); toast(`Invite for ${i.email} revoked`) }}
+                  >
+                    <Button variant="ghost" size="icon-xs" aria-label={`Revoke invite for ${i.email}`}><X /></Button>
+                  </ConfirmPopover>
                 </li>
               ))}
             </ul>
@@ -155,6 +177,20 @@ export default function SettingsTeamMembers() {
           )}
         </section>
       </div>
+      <Toaster />
+      <AlertDialog
+        isOpen={!!removing}
+        onOpenChange={(o) => !o && setRemoving(null)}
+        title={`Remove ${removing?.name ?? "member"}?`}
+        description="They lose access to every space right away. Their docs stay in the workspace."
+        confirmLabel="Remove member"
+        onConfirm={() => {
+          const m = removing
+          if (!m) return
+          setMembers((all) => all.filter((x) => x.id !== m.id))
+          toast(`${m.name} removed`, { action: { label: "Undo", onAction: () => setMembers((all) => [...all, m]) } })
+        }}
+      />
     </div>
   )
 }

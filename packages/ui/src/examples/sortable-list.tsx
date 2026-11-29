@@ -25,9 +25,9 @@ const STAGES = [
 export default function Example() {
   const [stages, setStages] = React.useState(STAGES)
   return (
-    <div className="grid w-[720px] max-w-full grid-cols-[1.4fr_1fr] items-start gap-6">
+    <div className="grid w-[720px] max-w-full grid-cols-1 items-start gap-6 sm:grid-cols-[1.4fr_1fr]">
       <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="text-sm font-medium">Pipeline stages</p>
           <p className="text-xs text-muted-foreground">Drag or use the keyboard to reorder</p>
         </div>

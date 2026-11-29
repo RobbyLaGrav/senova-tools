@@ -78,7 +78,7 @@ export default function CrmContactDetail() {
   const [draft, setDraft] = React.useState("")
   const [activity, setActivity] = React.useState(ACTIVITY)
   const [emails, setEmails] = React.useState(EMAILS)
-  const [tab, setTab] = React.useState<React.Key>("activity")
+  const [tab, setTab] = React.useState<string | number>("activity")
   const [compose, setCompose] = React.useState<null | { kind: "email" | "text"; subject: string }>(null)
   const [body, setBody] = React.useState("")
   const [deleteOpen, setDeleteOpen] = React.useState(false)

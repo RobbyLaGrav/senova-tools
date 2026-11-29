@@ -2,10 +2,13 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { ArrowRight, MessageCircle } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import { ArrowRight, MessageCircle, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: headline with logo marquee",
@@ -30,6 +33,7 @@ const LOGOS: Logo[] = [
 ]
 
 export default function HeroLogoMarquee() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="relative isolate overflow-hidden bg-background py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[28rem] bg-[radial-gradient(ellipse_50%_80%_at_50%_0%,color-mix(in_oklch,var(--color-info)_14%,transparent),transparent)]" />
@@ -38,8 +42,8 @@ export default function HeroLogoMarquee() {
         <h1 className="mt-6 text-balance text-5xl font-semibold tracking-tighter sm:text-7xl">Every conversation, <span className="relative whitespace-nowrap"><span className="relative z-10">one inbox</span><span aria-hidden className="absolute inset-x-0 bottom-1 -z-0 h-4 -skew-x-6 bg-info/25 sm:h-6" /></span>.</h1>
         <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-muted-foreground">Email, chat, WhatsApp and SMS land in one shared queue with AI drafts that sound like your best agent on their best day.</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <LinkButton href="#" size="xl" className="bg-foreground text-background data-[hovered]:bg-foreground/90">Start for free<ArrowRight /></LinkButton>
-          <LinkButton href="#" size="xl" variant="outline">Talk to sales</LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Start for free", text: "Free forever for up to 3 seats. We\'ll send a link to set up your inbox.", submit: "Create account", done: "Check your inbox" })} size="xl" className="bg-foreground text-background data-[hovered]:bg-foreground/90">Start for free<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Talk to sales", text: "Tell us where to reach you and our team will reply within one business day.", submit: "Contact sales", done: "Thanks, we\'ll be in touch" })} size="xl" variant="outline">Talk to sales</LinkButton>
         </div>
       </div>
 
@@ -53,6 +57,37 @@ export default function HeroLogoMarquee() {
           </ul>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

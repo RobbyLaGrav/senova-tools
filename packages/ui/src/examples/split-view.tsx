@@ -5,6 +5,8 @@ import { Archive, Inbox, Reply, Star } from "@/components/ui/icons"
 import { SplitView, SplitViewBackButton, SplitViewDetail, SplitViewEmpty, SplitViewList } from "@/components/ui/split-view"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -26,23 +28,37 @@ const MAIL = [
 export default function Example() {
   const [selected, setSelected] = React.useState<string | null>("1")
   const [narrow, setNarrow] = React.useState(false)
-  const mail = MAIL.find((m) => m.id === selected)
+  const [mails, setMails] = React.useState(MAIL)
+  const [starred, setStarred] = React.useState<Set<string>>(() => new Set())
+  const mail = mails.find((m) => m.id === selected)
+  const unread = mails.filter((m) => m.unread).length
+  const open = (id: string) => {
+    setSelected(id)
+    setMails((list) => list.map((m) => (m.id === id ? { ...m, unread: false } : m)))
+  }
+  const archive = (id: string) => {
+    const idx = mails.findIndex((m) => m.id === id)
+    const rest = mails.filter((m) => m.id !== id)
+    setMails(rest)
+    setSelected(rest[Math.min(idx, rest.length - 1)]?.id ?? null)
+    toast.success("Conversation archived")
+  }
   return (
     <div className="flex w-full max-w-4xl flex-col items-center gap-3">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         Preview width:
-        <Button size="xs" variant={narrow ? "ghost" : "secondary"} onPress={() => setNarrow(false)}>Wide</Button>
         <Button size="xs" variant={narrow ? "secondary" : "ghost"} onPress={() => setNarrow(true)}>Phone</Button>
+        <Button size="xs" variant={narrow ? "ghost" : "secondary"} onPress={() => setNarrow(false)}>Wide</Button>
       </div>
       <div className={cn("h-[380px] w-full overflow-hidden rounded-xl border bg-card shadow-xs transition-[max-width] duration-500 ease-out-expo", narrow ? "max-w-[360px]" : "max-w-4xl")}>
         <SplitView hasSelection={!!mail} onBack={() => setSelected(null)} listWidth="20rem">
           <SplitViewList>
-            <div className="flex items-center gap-2 border-b px-4 py-3 text-sm font-semibold"><Inbox className="size-4" /> Inbox <span className="ml-auto text-xs font-normal text-muted-foreground">2 unread</span></div>
+            <div className="flex items-center gap-2 border-b px-4 py-3 text-sm font-semibold"><Inbox className="size-4" /> Inbox <span className="ml-auto text-xs font-normal text-muted-foreground">{unread} unread</span></div>
             <ul aria-label="Messages">
-              {MAIL.map((m) => (
+              {mails.map((m) => (
                 <li key={m.id}>
                   <button
-                    onClick={() => setSelected(m.id)}
+                    onClick={() => open(m.id)}
                     aria-current={m.id === selected ? "true" : undefined}
                     className={cn("flex w-full flex-col gap-1 border-b px-4 py-3 text-left outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", m.id === selected && "bg-primary/5")}
                   >
@@ -64,9 +80,19 @@ export default function Example() {
                 <div className="flex items-center gap-1 border-b px-4 py-2">
                   <SplitViewBackButton>Inbox</SplitViewBackButton>
                   <div className="ml-auto flex gap-1">
-                    <Button variant="ghost" size="icon-sm" aria-label="Star"><Star /></Button>
-                    <Button variant="ghost" size="icon-sm" aria-label="Archive"><Archive /></Button>
-                    <Button variant="ghost" size="icon-sm" aria-label="Reply"><Reply /></Button>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={starred.has(mail.id) ? "Unstar" : "Star"}
+                      aria-pressed={starred.has(mail.id)}
+                      onPress={() => setStarred((s) => { const n = new Set(s); if (n.has(mail.id)) n.delete(mail.id); else n.add(mail.id); return n })}
+                    >
+                      <Star className={starred.has(mail.id) ? "fill-warning text-warning" : undefined} />
+                    </Button>
+                    <ConfirmPopover title="Archive this conversation?" description="It leaves your inbox. Find it again in Archive." confirmLabel="Archive" placement="bottom end" onConfirm={() => archive(mail.id)}>
+                      <Button variant="ghost" size="icon-sm" aria-label="Archive"><Archive /></Button>
+                    </ConfirmPopover>
+                    <Button variant="ghost" size="icon-sm" aria-label="Reply" onPress={() => toast.info(`Replying to ${mail.from}`, { description: `Re: ${mail.subject}` })}><Reply /></Button>
                   </div>
                 </div>
                 <div className="p-5">
@@ -87,6 +113,7 @@ export default function Example() {
           </SplitViewDetail>
         </SplitView>
       </div>
+      <Toaster />
     </div>
   )
 }

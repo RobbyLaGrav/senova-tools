@@ -37,10 +37,17 @@ export function AvatarUpload({ name, defaultSrc, onChange, maxSize = 5 * 1024 * 
   const [src, setSrc] = React.useState<string | undefined>(defaultSrc)
   const [error, setError] = React.useState<string | null>(null)
   const objectUrl = React.useRef<string | null>(null)
+  // While the system file dialog is open, highlight the avatar and say so, so the press visibly did something.
+  const [picking, setPicking] = React.useState(false)
+  const startPicking = () => {
+    setPicking(true)
+    window.addEventListener("focus", () => window.setTimeout(() => setPicking(false), 300), { once: true })
+  }
 
   React.useEffect(() => () => { if (objectUrl.current) URL.revokeObjectURL(objectUrl.current) }, [])
 
   const pick = (file: File | undefined) => {
+    setPicking(false)
     if (!file) return
     if (!file.type.startsWith("image/")) { setError("Choose an image file."); return }
     if (file.size > maxSize) { setError(`Image must be under ${Math.round(maxSize / 1024 / 1024)} MB.`); return }
@@ -70,10 +77,12 @@ export function AvatarUpload({ name, defaultSrc, onChange, maxSize = 5 * 1024 * 
         <FileTrigger acceptedFileTypes={["image/*"]} onSelect={(l) => pick(l?.[0])}>
           <AriaButton
             aria-label={src ? `Change photo for ${name}` : `Upload photo for ${name}`}
+            onPress={startPicking}
+            data-picking={picking || undefined}
             className={cn(
               "relative flex cursor-pointer items-center justify-center overflow-hidden font-semibold outline-none ring-offset-2 ring-offset-background",
               "transition-[box-shadow,transform] duration-200 data-[pressed]:scale-95 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
-              "group-data-[drop-target]/av:ring-[3px] group-data-[drop-target]/av:ring-primary",
+              "group-data-[drop-target]/av:ring-[3px] group-data-[drop-target]/av:ring-primary data-[picking]:ring-[3px] data-[picking]:ring-primary/60",
               radius,
               sizes[size],
             )}
@@ -93,10 +102,10 @@ export function AvatarUpload({ name, defaultSrc, onChange, maxSize = 5 * 1024 * 
         ) : null}
       </DropZone>
       {showActions ? (
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <FileTrigger acceptedFileTypes={["image/*"]} onSelect={(l) => pick(l?.[0])}>
-              <AriaButton className={buttonVariants({ variant: "outline", size: "sm" })}>{src ? "Change photo" : "Upload photo"}</AriaButton>
+              <AriaButton onPress={startPicking} className={buttonVariants({ variant: "outline", size: "sm" })}>{src ? "Change photo" : "Upload photo"}</AriaButton>
             </FileTrigger>
             {src ? (
               <AriaButton onPress={remove} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-muted-foreground")}>
@@ -104,7 +113,7 @@ export function AvatarUpload({ name, defaultSrc, onChange, maxSize = 5 * 1024 * 
               </AriaButton>
             ) : null}
           </div>
-          {error ? <p role="alert" className="text-xs font-medium text-destructive">{error}</p> : description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+          {error ? <p role="alert" className="text-xs font-medium text-destructive">{error}</p> : picking ? <p className="text-xs text-primary" aria-live="polite">Choose an image in the dialog…</p> : description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
         </div>
       ) : null}
     </div>

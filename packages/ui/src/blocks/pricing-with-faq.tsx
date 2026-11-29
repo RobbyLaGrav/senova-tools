@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
+import * as React from "react"
 import { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading } from "react-aria-components"
-import { Check, Plus } from "@/components/ui/icons"
+import { Check, Plus, CircleCheck } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: plans with FAQ",
@@ -33,6 +37,7 @@ const FAQS = [
 ]
 
 export default function PricingWithFaq() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -51,7 +56,7 @@ export default function PricingWithFaq() {
                 </div>
                 <p className="mt-4"><span className="text-4xl font-semibold tracking-tight">${p.price}</span><span className="text-sm text-muted-foreground"> / month</span></p>
                 <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
-                <Button variant={p.featured ? "default" : "outline"} className="mt-6 w-full">{p.cta}</Button>
+                <Button variant={p.featured ? "default" : "outline"} className="mt-6 w-full" onPress={() => setCta(p.price === 0 ? { title: "Create a form", text: "Free for 1,000 responses a month. We'll send a link to your first form.", submit: "Create account", done: "Check your inbox" } : { title: p.cta, text: `14 days free, then $${p.price}/mo for ${p.tagline}.`, submit: "Start free trial", done: "Your trial has started" })}>{p.cta}</Button>
               </div>
             ))}
           </div>
@@ -64,7 +69,7 @@ export default function PricingWithFaq() {
           <div>
             <h3 className="text-2xl font-semibold tracking-tight">Billing questions</h3>
             <p className="mt-3 text-sm text-muted-foreground">Can't find your answer? Chat with a human, average reply in 4 minutes.</p>
-            <Button variant="link" className="mt-2">Open chat</Button>
+            <Button variant="link" className="mt-2" onPress={() => setCta({ title: "Chat with billing", text: "Leave your email and a human will reply here in about 4 minutes.", submit: "Start chat", done: "Chat started" })}>Open chat</Button>
           </div>
           <DisclosureGroup defaultExpandedKeys={["0"]} className="divide-y border-y">
             {FAQS.map((f, i) => (
@@ -83,6 +88,37 @@ export default function PricingWithFaq() {
           </DisclosureGroup>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

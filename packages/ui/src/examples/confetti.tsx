@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { PartyPopper, Rocket, Sparkles } from "@/components/ui/icons"
 import { ConfettiButton, fire, fireworks, sideCannons } from "@/components/ui/confetti"
+import * as React from "react"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
 
@@ -14,6 +15,7 @@ export const meta = {
 } satisfies Meta
 
 export default function Example() {
+  const [last, setLast] = React.useState<string | null>(null)
   return (
     <div className="flex w-full max-w-lg flex-col items-center gap-8 text-center">
       <div className="flex flex-col items-center rounded-2xl border bg-card px-10 py-8 shadow-md">
@@ -27,11 +29,12 @@ export default function Example() {
         </ConfettiButton>
       </div>
       <div className="flex flex-wrap justify-center gap-2">
-        <Button variant="outline" onPress={() => fire({ particleCount: 160, spread: 90 })}>Burst</Button>
-        <Button variant="outline" onPress={() => sideCannons()}>Side cannons</Button>
-        <Button variant="outline" onPress={() => fireworks(2400)}><Sparkles /> Fireworks</Button>
-        <Button variant="outline" onPress={() => fire({ shapes: ["circle"], scalar: 1.6, particleCount: 60, colors: ["var(--warning)", "var(--chart-4)"] })}>Gold</Button>
+        <Button variant="outline" onPress={() => { setLast("Burst"); void fire({ particleCount: 160, spread: 90 }) }}>Burst</Button>
+        <Button variant="outline" onPress={() => { setLast("Side cannons"); void sideCannons() }}>Side cannons</Button>
+        <Button variant="outline" onPress={() => { setLast("Fireworks"); void fireworks(2400) }}><Sparkles /> Fireworks</Button>
+        <Button variant="outline" onPress={() => { setLast("Gold"); void fire({ shapes: ["circle"], scalar: 1.6, particleCount: 60, colors: ["var(--warning)", "var(--chart-4)"] }) }}>Gold</Button>
       </div>
+      <p className="-mt-5 h-4 text-xs text-muted-foreground" aria-live="polite">{last ? `${last} fired` : ""}</p>
     </div>
   )
 }

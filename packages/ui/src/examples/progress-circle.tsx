@@ -14,7 +14,7 @@ export const meta = {
 export default function Example() {
   return (
     <div className="flex w-[760px] max-w-full flex-col items-center gap-10">
-      <div className="flex items-end justify-center gap-10">
+      <div className="flex flex-wrap items-end justify-center gap-x-10 gap-y-6">
         <ProgressCircle aria-label="Quota attainment" value={72} size="xl" label="Quota attainment">
           <span className="text-2xl font-semibold tabular-nums tracking-tight">72%</span>
           <span className="text-[11px] text-muted-foreground">$1.44M of $2M</span>
@@ -26,7 +26,7 @@ export default function Example() {
         <ProgressCircle aria-label="Error budget burned" value={38} size="md" tone="destructive" label="Error budget" />
         <ProgressCircle aria-label="Loading" isIndeterminate size="md" tone="info" label="Loading" />
       </div>
-      <div className="flex items-center gap-6 rounded-xl border bg-card px-5 py-3 shadow-xs">
+      <div className="flex flex-col gap-3 rounded-xl border bg-card px-5 py-3 shadow-xs sm:flex-row sm:items-center sm:gap-6">
         <div className="flex items-center gap-2 text-sm">
           <ProgressCircle aria-label="Upload progress" value={64} size="xs" /> Uploading Q4-board-deck.pdf
         </div>

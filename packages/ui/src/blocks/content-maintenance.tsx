@@ -56,7 +56,7 @@ export default function ContentMaintenance() {
             </dl>
             <div className="space-y-4">
               <Switch isSelected={notify} onChange={setNotify} description="We'll send one email, nothing else." labelPosition="start">Email me when Lumen is back</Switch>
-              <AriaLink href="#" className="inline-flex items-center gap-1 text-sm font-medium text-primary outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">Follow on status.lumen.app<ArrowUpRight className="size-3.5" /></AriaLink>
+              <AriaLink href="#" onPress={() => toast("Opening status.lumen.app", { description: "Live progress for this maintenance window." })} className="inline-flex items-center gap-1 text-sm font-medium text-primary outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">Follow on status.lumen.app<ArrowUpRight className="size-3.5" /></AriaLink>
             </div>
           </div>
 

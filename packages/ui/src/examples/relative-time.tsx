@@ -23,7 +23,7 @@ export default function Example() {
     { who: "Priya Raman", what: "invited 4 people", at: base - 9 * 86_400_000 },
   ]
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-[1.5fr_1fr]">
+    <div className="grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-[1.5fr_1fr]">
       <ul className="divide-y rounded-xl border bg-card shadow-xs">
         {events.map((e) => (
           <li key={e.who} className="flex items-center gap-3 px-4 py-3 text-sm">

@@ -8,8 +8,12 @@ import { Select, SelectItem, SelectSection, SelectHeader } from "@/components/ui
 import { TextField } from "@/components/ui/text-field"
 import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
+import { AvatarUpload } from "@/components/ui/avatar-upload"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { UsageMeter } from "@/components/ui/usage-meter"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import type { Meta } from "@/lib/meta"
@@ -56,12 +60,19 @@ function Row({ title, hint, children }: { title: string; hint: string; children:
 
 export default function SettingsLayoutTabs() {
   const [tab, setTab] = React.useState<string>("profile")
+  const INITIAL = { first: "Grace", last: "Moyo", email: "grace@mosaichealth.org", role: "Clinical operations lead" }
+  const [saved, setSaved] = React.useState(INITIAL)
+  const [profile, setProfile] = React.useState(INITIAL)
+  const [photo, setPhoto] = React.useState<string | undefined>(undefined)
+  const [photoDraft, setPhotoDraft] = React.useState<string | undefined>(undefined)
+  const dirty = JSON.stringify(profile) !== JSON.stringify(saved)
+  const field = (k: keyof typeof INITIAL) => ({ value: profile[k], onChange: (v: string) => setProfile((p) => ({ ...p, [k]: v })) })
 
   return (
     <div className="min-h-svh bg-background">
       <div className="border-b">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 sm:px-8">
-          <Button variant="ghost" size="icon-sm" aria-label="Back to app"><ArrowLeft /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Back to app" onPress={() => toast.info("Back to Mosaic Health", { description: dirty ? "Unsaved profile changes were kept as a draft." : "Your settings are saved." })}><ArrowLeft /></Button>
           <h1 className="text-lg font-semibold tracking-tight">Settings</h1>
           <Badge variant="outline" size="sm" className="ml-auto">Mosaic Health · Business</Badge>
         </div>
@@ -89,16 +100,43 @@ export default function SettingsLayoutTabs() {
           </div>
 
           <TabPanel id="profile">
-            <Panel title="Profile" description="How you appear to teammates." footer={<><Button variant="outline">Cancel</Button><Button>Save</Button></>}>
+            <Panel title="Profile" description="How you appear to teammates." footer={<><Button variant="outline" onPress={() => { setProfile(saved); toast(dirty ? "Changes discarded" : "Nothing to discard") }}>Cancel</Button><Button onPress={() => { setSaved(profile); toast.success("Profile saved", { description: `${profile.first} ${profile.last} · ${profile.role}` }) }}>Save</Button></>}>
               <div className="flex items-center gap-4">
-                <Avatar name="Grace Moyo" size="xl" />
-                <div className="flex gap-2"><Button variant="outline" size="sm">Change photo</Button><Button variant="ghost" size="sm">Remove</Button></div>
+                <Avatar name={`${saved.first} ${saved.last}`} src={photo} size="xl" />
+                <div className="flex gap-2">
+                  <Dialog onOpenChange={(o) => o && setPhotoDraft(undefined)}>
+                    <Button variant="outline" size="sm">Change photo</Button>
+                    <DialogContent size="sm">
+                      {({ close }) => (
+                        <>
+                          <DialogHeader>
+                            <DialogTitle>Change photo</DialogTitle>
+                            <DialogDescription>Click or drop an image. Teammates see it next to your name.</DialogDescription>
+                          </DialogHeader>
+                          <AvatarUpload name={`${saved.first} ${saved.last}`} size="lg" showActions={false} onChange={(f) => setPhotoDraft(f ? URL.createObjectURL(f) : undefined)} />
+                          <DialogFooter>
+                            <Button variant="outline" onPress={close}>Cancel</Button>
+                            <Button isDisabled={!photoDraft} onPress={() => { setPhoto(photoDraft); close(); toast.success("Photo updated") }}>Save photo</Button>
+                          </DialogFooter>
+                        </>
+                      )}
+                    </DialogContent>
+                  </Dialog>
+                  <ConfirmPopover
+                    title="Remove your photo?"
+                    description="Teammates will see your initials instead."
+                    confirmLabel="Remove"
+                    onConfirm={() => { setPhoto(undefined); toast("Photo removed") }}
+                  >
+                    <Button variant="ghost" size="sm">Remove</Button>
+                  </ConfirmPopover>
+                </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <TextField label="First name" defaultValue="Grace" />
-                <TextField label="Last name" defaultValue="Moyo" />
-                <TextField label="Email" type="email" defaultValue="grace@mosaichealth.org" className="sm:col-span-2" description="Used for sign-in and notifications." />
-                <TextField label="Role" defaultValue="Clinical operations lead" className="sm:col-span-2" />
+                <TextField label="First name" {...field("first")} />
+                <TextField label="Last name" {...field("last")} />
+                <TextField label="Email" type="email" {...field("email")} className="sm:col-span-2" description="Used for sign-in and notifications." />
+                <TextField label="Role" {...field("role")} className="sm:col-span-2" />
               </div>
             </Panel>
           </TabPanel>
@@ -120,13 +158,13 @@ export default function SettingsLayoutTabs() {
           <TabPanel id="security">
             <Panel title="Security" description="Protect your account.">
               <Row title="Two-factor authentication" hint="Authenticator app · enabled Mar 2026"><Badge variant="success" dot>On</Badge></Row>
-              <Row title="Passkeys" hint="Sign in with Touch ID or a security key."><Button variant="outline" size="sm">Add passkey</Button></Row>
-              <Row title="Password" hint="Last changed 4 months ago."><Button variant="outline" size="sm">Change</Button></Row>
-              <Row title="Active sessions" hint="3 devices, last active 2 minutes ago."><Button variant="outline" size="sm">Review</Button></Row>
+              <Row title="Passkeys" hint="Sign in with Touch ID or a security key."><Button variant="outline" size="sm" onPress={() => toast.success("Passkey added", { description: "You can now sign in with Touch ID on this Mac." })}>Add passkey</Button></Row>
+              <Row title="Password" hint="Last changed 4 months ago."><Button variant="outline" size="sm" onPress={() => toast.success("Password reset email sent", { description: `Check ${saved.email} for a link.` })}>Change</Button></Row>
+              <Row title="Active sessions" hint="3 devices, last active 2 minutes ago."><Button variant="outline" size="sm" onPress={() => toast.info("3 active sessions", { description: "This Mac · iPhone 16 · Chrome on Windows" })}>Review</Button></Row>
             </Panel>
           </TabPanel>
           <TabPanel id="members">
-            <Panel title="Members" description="42 people have access to Mosaic Health." footer={<Button>Invite people</Button>}>
+            <Panel title="Members" description="42 people have access to Mosaic Health." footer={<Button onPress={() => toast.success("Invite link copied", { description: "New people join Mosaic Health as Members." })}>Invite people</Button>}>
               <ul className="divide-y rounded-xl border">
                 {[["Grace Moyo", "Owner"], ["Ben Adler", "Admin"], ["Lucia Ortiz", "Member"], ["Kenji Watanabe", "Member"]].map(([n, r]) => (
                   <li key={n} className="flex items-center gap-3 px-4 py-3 text-sm"><Avatar name={n} size="sm" /><span className="flex-1 font-medium">{n}</span><span className="text-muted-foreground">{r}</span></li>
@@ -137,7 +175,7 @@ export default function SettingsLayoutTabs() {
           <TabPanel id="billing">
             <Panel title="Billing" description="Business plan · renews January 4, 2027.">
               <UsageMeter bare items={[{ label: "Seats", used: 42, limit: 50 }, { label: "Storage", used: 318, limit: 500, unit: "GB" }, { label: "Automations", used: 9200, limit: 10000 }]} />
-              <Row title="Payment method" hint="Visa ending in 4242"><Button variant="outline" size="sm">Update</Button></Row>
+              <Row title="Payment method" hint="Visa ending in 4242"><Button variant="outline" size="sm" onPress={() => toast.success("Payment method updated", { description: "Invoices will be charged to the new card." })}>Update</Button></Row>
             </Panel>
           </TabPanel>
           <TabPanel id="integrations">
@@ -148,13 +186,14 @@ export default function SettingsLayoutTabs() {
             </Panel>
           </TabPanel>
           <TabPanel id="api">
-            <Panel title="API keys" description="Programmatic access to your workspace." footer={<Button>Create key</Button>}>
+            <Panel title="API keys" description="Programmatic access to your workspace." footer={<Button onPress={() => toast.success("API key created", { description: "sk_live_4b1e… copied to your clipboard. It won’t be shown again." })}>Create key</Button>}>
               <div className="rounded-xl border bg-muted/40 p-4 font-mono text-xs">sk_live_9c2f•••••••••••• <span className="ml-2 font-sans text-muted-foreground">Created Sep 2, last used today</span></div>
             </Panel>
           </TabPanel>
         </Tabs>
         <p className="sr-only" aria-live="polite">{ALL.find((a) => a.id === tab)?.label} settings</p>
       </div>
+      <Toaster />
     </div>
   )
 }

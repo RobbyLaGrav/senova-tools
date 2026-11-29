@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
+import * as React from "react"
 import { DiffViewer } from "@/components/ui/diff-viewer"
 import type { Meta } from "@/lib/meta"
 
@@ -40,9 +41,11 @@ const NEW = `{
 }`
 
 export default function Example() {
+  // Side by side where there is room, unified on phones.
+  const [wide] = React.useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches)
   return (
     <div className="w-[860px] max-w-full">
-      <DiffViewer filename="workflows/lead-routing.json" language="json" oldValue={OLD} newValue={NEW} context={2} />
+      <DiffViewer filename="workflows/lead-routing.json" language="json" oldValue={OLD} newValue={NEW} context={2} defaultMode={wide ? "split" : "unified"} />
     </div>
   )
 }

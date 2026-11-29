@@ -60,7 +60,7 @@ export default function ContentComingSoon() {
 
         <div className="mt-12 flex justify-center gap-2">
           {[{ l: "X", I: XIcon }, { l: "GitHub", I: GitHubIcon }, { l: "LinkedIn", I: LinkedInIcon }].map(({ l, I }) => (
-            <AriaLink key={l} href="#" aria-label={`Halcyon on ${l}`} className="grid size-9 place-items-center rounded-full border border-white/10 text-muted-foreground outline-none transition-colors data-[hovered]:border-white/30 data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            <AriaLink key={l} href="#" onPress={() => toast(`Opening Halcyon on ${l}`, { description: "Follow along for launch updates." })} aria-label={`Halcyon on ${l}`} className="grid size-9 place-items-center rounded-full border border-white/10 text-muted-foreground outline-none transition-colors data-[hovered]:border-white/30 data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               <I className="size-4" />
             </AriaLink>
           ))}

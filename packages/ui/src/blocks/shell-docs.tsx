@@ -8,6 +8,10 @@ import { GitHubIcon } from "@/components/ui/brand-icons"
 import { TableOfContents } from "@/components/ui/table-of-contents"
 import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
+import { SearchField } from "@/components/ui/search-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
@@ -42,7 +46,15 @@ function Code({ lang, children }: { lang: string; children: string }) {
     <div className="my-5 overflow-hidden rounded-xl border bg-muted/40">
       <div className="flex items-center justify-between border-b px-4 py-2 text-xs text-muted-foreground">
         <span className="font-mono">{lang}</span>
-        <span>Copy</span>
+        <AriaButton
+          className="rounded outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"
+          onPress={() => {
+            void navigator.clipboard?.writeText(children).catch(() => {})
+            toast.success(`Copied ${lang}`)
+          }}
+        >
+          Copy
+        </AriaButton>
       </div>
       <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-foreground/90">{children}</pre>
     </div>
@@ -77,10 +89,42 @@ function NavTree({ active, onSelect }: { active: string; onSelect: (s: string) =
   )
 }
 
+/** A quick-find dialog: type to filter, Enter or click opens a result. */
+function SearchDialog({ trigger, items, placeholder, onPick }: { trigger: React.ReactElement; items: { id: string; label: string; hint?: string }[]; placeholder: string; onPick: (id: string) => void }) {
+  const [q, setQ] = React.useState("")
+  const results = items.filter((i) => `${i.label} ${i.hint ?? ""}`.toLowerCase().includes(q.toLowerCase())).slice(0, 8)
+  return (
+    <Dialog onOpenChange={(o) => o && setQ("")}>
+      {trigger}
+      <DialogContent size="md" aria-label={placeholder} hideClose className="mt-[10vh] self-start">
+        {({ close }) => (
+          <>
+            <SearchField aria-label={placeholder} placeholder={placeholder} value={q} onChange={setQ} autoFocus onSubmit={() => { if (results[0]) { onPick(results[0].id); close() } }} />
+            <ul className="-mx-2 max-h-72 overflow-y-auto">
+              {results.map((r) => (
+                <li key={r.id}>
+                  <AriaButton onPress={() => { onPick(r.id); close() }} className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-sm outline-none data-[hovered]:bg-accent data-[focus-visible]:bg-accent">
+                    <span className="truncate">{r.label}</span>
+                    {r.hint ? <span className="shrink-0 text-xs text-muted-foreground">{r.hint}</span> : null}
+                  </AriaButton>
+                </li>
+              ))}
+              {!results.length ? <li className="px-2 py-6 text-center text-sm text-muted-foreground">No results for “{q}”</li> : null}
+            </ul>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export default function ShellDocs() {
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const [active, setActive] = React.useState("Webhooks")
   const [drawer, setDrawer] = React.useState(false)
+  const [version, setVersion] = React.useState("v3.2")
+  const [helpful, setHelpful] = React.useState<"yes" | "no" | null>(null)
+  const group = NAV.find((g) => g.items.includes(active))?.group ?? "Core concepts"
 
   return (
     <div className="flex h-svh min-h-[640px] flex-col bg-background text-foreground">
@@ -92,20 +136,38 @@ export default function ShellDocs() {
           <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><BookOpen className="size-4" /></span>
           Ledgerly <span className="font-normal text-muted-foreground">Docs</span>
         </span>
-        <AriaButton className="hidden items-center gap-1 rounded-md border px-2 py-0.5 text-xs text-muted-foreground outline-none sm:flex">
-          v3.2 <ChevronDown className="size-3" />
-        </AriaButton>
-        <AriaButton className="ml-auto flex h-8 w-9 items-center justify-center gap-2 rounded-lg border bg-muted/40 text-sm text-muted-foreground outline-none data-[hovered]:bg-muted sm:w-64 sm:justify-start sm:px-2.5" aria-label="Search docs">
-          <Search className="size-4 shrink-0" />
-          <span className="hidden flex-1 text-left sm:inline">Search documentation…</span>
-          <Kbd size="sm" className="hidden sm:inline-flex">⌘K</Kbd>
-        </AriaButton>
+        <MenuTrigger>
+          <AriaButton className="hidden items-center gap-1 rounded-md border px-2 py-0.5 text-xs text-muted-foreground outline-none sm:flex">
+            {version} <ChevronDown className="size-3" />
+          </AriaButton>
+          <MenuPopover placement="bottom start" className="min-w-36">
+            <Menu aria-label="Docs version" selectionMode="single" selectedKeys={[version]} onAction={(k) => { setVersion(String(k)); if (k !== "v3.2") toast.info(`Showing docs for ${k}`, { description: "Some pages differ from the latest release." }) }}>
+              <MenuItem id="v3.2">v3.2 (latest)</MenuItem>
+              <MenuItem id="v3.1">v3.1</MenuItem>
+              <MenuItem id="v2.x">v2.x (legacy)</MenuItem>
+            </Menu>
+          </MenuPopover>
+        </MenuTrigger>
+        <div className="ml-auto">
+          <SearchDialog
+            placeholder="Search documentation"
+            items={NAV.flatMap((g) => g.items.map((i) => ({ id: i, label: i, hint: g.group })))}
+            onPick={setActive}
+            trigger={
+              <AriaButton className="flex h-8 w-9 items-center justify-center gap-2 rounded-lg border bg-muted/40 text-sm text-muted-foreground outline-none data-[hovered]:bg-muted sm:w-64 sm:justify-start sm:px-2.5" aria-label="Search docs">
+                <Search className="size-4 shrink-0" />
+                <span className="hidden flex-1 text-left sm:inline">Search documentation…</span>
+                <Kbd size="sm" className="hidden sm:inline-flex">⌘K</Kbd>
+              </AriaButton>
+            }
+          />
+        </div>
         <nav className="hidden items-center gap-4 text-sm text-muted-foreground md:flex">
           <span>Guides</span>
           <span className="text-foreground">API</span>
           <span>Changelog</span>
         </nav>
-        <Button variant="ghost" size="icon-sm" aria-label="GitHub" className="hidden sm:inline-flex"><GitHubIcon /></Button>
+        <Button variant="ghost" size="icon-sm" aria-label="GitHub" className="hidden sm:inline-flex" onPress={() => toast.info("ledgerly/ledgerly-node", { description: "The SDK repository opens on GitHub in a new tab." })}><GitHubIcon /></Button>
       </header>
 
       <div className="flex min-h-0 flex-1">
@@ -116,7 +178,7 @@ export default function ShellDocs() {
         <div ref={scrollRef} className="min-w-0 flex-1 overflow-y-auto scroll-smooth">
           <div className="mx-auto flex max-w-5xl gap-10 px-4 py-8 sm:px-8 lg:py-10">
             <article className="min-w-0 max-w-[68ch] flex-1">
-              <Breadcrumbs items={[{ label: "Core concepts", href: "#" }, { label: active }]} />
+              <Breadcrumbs items={[{ id: "group", label: group, href: "#" }, { id: "page", label: active }]} onAction={(k) => { if (k === "group") setActive(NAV.find((g) => g.group === group)!.items[0]) }} />
               <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{active}</h1>
               <p className="mt-3 text-lg text-muted-foreground">Receive signed, real-time notifications when invoices are paid, subscriptions change or payouts land.</p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -176,11 +238,11 @@ app.post("/webhooks", raw(), (req, res) => {
 
               <div className="mt-12 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  Was this page helpful?
-                  <Button variant="outline" size="icon-xs" aria-label="Yes"><ThumbsUp /></Button>
-                  <Button variant="outline" size="icon-xs" aria-label="No"><ThumbsDown /></Button>
+                  {helpful ? "Thanks for the feedback!" : "Was this page helpful?"}
+                  <Button variant={helpful === "yes" ? "default" : "outline"} size="icon-xs" aria-label="Yes" aria-pressed={helpful === "yes"} onPress={() => setHelpful("yes")}><ThumbsUp /></Button>
+                  <Button variant={helpful === "no" ? "default" : "outline"} size="icon-xs" aria-label="No" aria-pressed={helpful === "no"} onPress={() => { setHelpful("no"); toast("Sorry about that", { description: "Your feedback goes straight to the docs team." }) }}><ThumbsDown /></Button>
                 </div>
-                <Button variant="link" size="sm"><Pencil /> Edit this page</Button>
+                <Button variant="link" size="sm" onPress={() => toast.info("Edit on GitHub", { description: `docs/${active.toLowerCase().replace(/\s+/g, "-")}.mdx opens in the editor.` })}><Pencil /> Edit this page</Button>
               </div>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <AriaButton onPress={() => setActive("Authentication")} className="rounded-xl border p-4 text-left outline-none data-[hovered]:border-foreground/25">
@@ -211,6 +273,7 @@ app.post("/webhooks", raw(), (req, res) => {
           </AriaDialog>
         </Modal>
       </ModalOverlay>
+      <Toaster />
     </div>
   )
 }

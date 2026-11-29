@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { DataPagination, Pagination } from "@/components/ui/pagination"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -13,10 +14,12 @@ export const meta = {
 } satisfies Meta
 
 export default function Example() {
-  const [page, setPage] = React.useState(1)
+  const [page, setPage] = React.useState(2)
   const [pageSize, setPageSize] = React.useState(20)
   const [page2, setPage2] = React.useState(7)
   const [page3, setPage3] = React.useState(3)
+  // One neighbour each side of the current page where there is room; just the current page on phones.
+  const roomy = useMediaQuery("(min-width: 480px)")
   return (
     <div className="flex w-full max-w-3xl flex-col gap-8">
       <div className="rounded-xl border bg-card">
@@ -34,7 +37,7 @@ export default function Example() {
         <DataPagination className="border-t px-4 py-3" page={page} pageSize={pageSize} total={248} noun="invoices" onPageChange={setPage} onPageSizeChange={setPageSize} />
       </div>
       <div className="flex flex-col items-center gap-5">
-        <Pagination page={page2} totalPages={24} onPageChange={setPage2} showEdges />
+        <Pagination page={page2} totalPages={24} onPageChange={setPage2} showEdges siblings={roomy ? 1 : 0} />
         <Pagination page={page3} totalPages={12} onPageChange={setPage3} variant="compact" />
       </div>
     </div>

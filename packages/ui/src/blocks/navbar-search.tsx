@@ -10,6 +10,7 @@ import { type Icon as LucideIcon } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Navbar: with search",
@@ -52,6 +53,8 @@ const RESULTS: { section: string; items: Result[] }[] = [
 const NAV = ["Docs", "API", "Examples", "Changelog"]
 
 export default function NavbarSearch() {
+  const [nav, setNav] = React.useState(0)
+  const [doc, setDoc] = React.useState(1)
   const [open, setOpen] = React.useState(false)
   const [mac, setMac] = React.useState(true)
   const { contains } = useFilter({ sensitivity: "base" })
@@ -69,13 +72,13 @@ export default function NavbarSearch() {
     <div className="min-h-[520px] bg-background">
       <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-          <a href="#" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
+          <a href="#" onClick={go("/")} className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
             <span className="grid size-7 place-items-center rounded-lg bg-primary text-primary-foreground"><span className="font-mono text-xs font-bold">{">_"}</span></span>
             <span className="hidden sm:inline">Conduit</span>
             <span className="hidden rounded-md border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">docs</span>
           </a>
           <nav aria-label="Main" className="hidden gap-1 lg:flex">
-            {NAV.map((n, i) => <a key={n} href="#" className={cn("rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground", i === 0 ? "font-medium text-foreground" : "text-muted-foreground")}>{n}</a>)}
+            {NAV.map((n, i) => <a key={n} href="#" onClick={(e) => { go(path(n))(e); setNav(i) }} aria-current={i === nav ? "page" : undefined} className={cn("rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground", i === nav ? "font-medium text-foreground" : "text-muted-foreground")}>{n}</a>)}
           </nav>
 
           <AriaButton
@@ -90,7 +93,7 @@ export default function NavbarSearch() {
           </AriaButton>
 
           <div className="flex shrink-0 items-center gap-1 lg:ml-auto">
-            <a href="#" aria-label="Notifications" className="relative grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
+            <a href="#" onClick={go("/notifications")} aria-label="Notifications" className="relative grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
               <Bell className="size-4" /><span className="absolute right-2 top-2 size-1.5 rounded-full bg-primary" />
             </a>
             <Avatar name="Jordan Ellis" size="sm" />
@@ -139,7 +142,7 @@ export default function NavbarSearch() {
         <aside className="hidden space-y-1 text-sm lg:block">
           <p className="mb-2 text-xs font-medium text-muted-foreground">Getting started</p>
           {["Introduction", "Quickstart", "Concepts", "Local development"].map((x, i) => (
-            <a key={x} href="#" className={cn("block rounded-md px-2 py-1.5", i === 1 ? "bg-accent font-medium" : "text-muted-foreground hover:text-foreground")}>{x}</a>
+            <a key={x} href="#" onClick={(e) => { go(`/docs${path(x)}`)(e); setDoc(i) }} aria-current={i === doc ? "page" : undefined} className={cn("block rounded-md px-2 py-1.5", i === doc ? "bg-accent font-medium" : "text-muted-foreground hover:text-foreground")}>{x}</a>
           ))}
         </aside>
         <article>
@@ -149,6 +152,16 @@ export default function NavbarSearch() {
           <pre className="mt-6 max-w-xl overflow-x-auto rounded-xl border bg-muted/50 p-4 font-mono text-xs leading-6"><code>npx conduit@latest init{"\n"}npx conduit dev</code></pre>
         </article>
       </div>
+      <Toaster />
     </div>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

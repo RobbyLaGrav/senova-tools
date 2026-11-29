@@ -15,7 +15,7 @@ export const meta = {
 } satisfies Meta
 
 export default function Example() {
-  const [align, setAlign] = useState<Set<Key>>(new Set(["left"]))
+  const [align, setAlign] = useState<Set<Key>>(new Set(["justify"]))
   const [marks, setMarks] = useState<Set<Key>>(new Set(["bold"]))
   return (
     <div className="flex flex-col items-center gap-6">

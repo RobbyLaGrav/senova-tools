@@ -10,6 +10,10 @@ import { Select, SelectItem } from "@/components/ui/select"
 import { TextField } from "@/components/ui/text-field"
 import { Rating } from "@/components/ui/rating"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
+import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -40,6 +44,20 @@ const INVOICES = [
   { id: "INV-1978", date: "Oct 9", amount: 148, status: "paid" as const },
 ]
 
+const SLOTS = [
+  { id: "fri", date: "Friday, Dec 4", short: "Dec 4", day: "Fri", window: "9:00 – 11:30 AM" },
+  { id: "fri-pm", date: "Friday, Dec 4", short: "Dec 4", day: "Fri", window: "1:00 – 3:30 PM" },
+  { id: "mon", date: "Monday, Dec 7", short: "Dec 7", day: "Mon", window: "9:00 – 11:30 AM" },
+  { id: "tue", date: "Tuesday, Dec 8", short: "Dec 8", day: "Tue", window: "12:00 – 2:30 PM" },
+]
+
+const EXTRAS = [
+  { id: "oven", label: "Inside the oven", price: 25 },
+  { id: "fridge", label: "Inside the fridge", price: 20 },
+  { id: "windows", label: "Interior windows", price: 40 },
+  { id: "laundry", label: "Wash & fold one load", price: 18 },
+]
+
 const REQUEST_TYPES = ["Add a one-time extra", "Reschedule a visit", "Pause my plan", "Billing question", "Something else"]
 
 export default function CrmCustomerPortal() {
@@ -48,6 +66,34 @@ export default function CrmCustomerPortal() {
   const [sent, setSent] = React.useState(false)
   const [type, setType] = React.useState<string>(REQUEST_TYPES[0]!)
   const due = invoices.filter((i) => i.status === "due")
+  const [slot, setSlot] = React.useState("fri")
+  const [pickSlot, setPickSlot] = React.useState("fri")
+  const [extras, setExtras] = React.useState<string[]>([])
+  const [pickExtras, setPickExtras] = React.useState<string[]>([])
+  const [signedOut, setSignedOut] = React.useState(false)
+  const formRef = React.useRef<HTMLElement>(null)
+  const next = SLOTS.find((x) => x.id === slot)!
+  const extraLabel = extras.length ? ` + ${EXTRAS.filter((e) => extras.includes(e.id)).map((e) => e.label.toLowerCase()).join(", ")}` : ""
+  const visits = VISITS.map((v, i) => (i === 0 ? { ...v, date: next.short, day: next.day, service: `${v.service}${extraLabel}` } : v))
+  const messageUs = () => {
+    setSent(false)
+    setType("Something else")
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+    window.setTimeout(() => formRef.current?.querySelector<HTMLInputElement>("input")?.focus(), 300)
+  }
+
+  if (signedOut) {
+    return (
+      <div className="flex min-h-[920px] items-start justify-center bg-muted/30 px-4 pt-32 text-foreground">
+        <div className="max-w-sm animate-fade-in rounded-2xl border bg-card p-8 text-center shadow-xs">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white"><Sparkles className="size-5" /></span>
+          <h1 className="mt-4 text-xl font-semibold tracking-tight">You’re signed out</h1>
+          <p className="mt-1 text-sm text-muted-foreground">See you next time, {CUSTOMER.first}.</p>
+          <Button className="mt-6 w-full" onPress={() => setSignedOut(false)}>Sign in again</Button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-[920px] bg-muted/30 text-foreground">
@@ -57,9 +103,11 @@ export default function CrmCustomerPortal() {
           <span className="font-semibold">Brightside</span>
           <span className="hidden text-sm text-muted-foreground sm:inline">Client portal</span>
           <div className="ml-auto flex items-center gap-2">
-            <Button variant="ghost" size="sm" className="hidden sm:inline-flex"><MessageCircle /> Message us</Button>
+            <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onPress={messageUs}><MessageCircle /> Message us</Button>
             <Avatar name={CUSTOMER.name} size="sm" />
-            <Button variant="ghost" size="icon-sm" aria-label="Sign out"><LogOut /></Button>
+            <ConfirmPopover title="Sign out?" description="You’ll need your email link to sign back in." confirmLabel="Sign out" variant="default" placement="bottom end" onConfirm={() => setSignedOut(true)}>
+              <Button variant="ghost" size="icon-sm" aria-label="Sign out"><LogOut /></Button>
+            </ConfirmPopover>
           </div>
         </div>
       </header>
@@ -76,19 +124,66 @@ export default function CrmCustomerPortal() {
           <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="text-sm text-white/80">Your next clean</div>
-              <div className="mt-1 text-3xl font-semibold tracking-tight">{NEXT.date}</div>
+              <div className="mt-1 text-3xl font-semibold tracking-tight">{next.date}</div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/90">
-                <span className="inline-flex items-center gap-1.5"><Clock className="size-4" />Arrival {NEXT.window}</span>
+                <span className="inline-flex items-center gap-1.5"><Clock className="size-4" />Arrival {next.window}</span>
                 <span className="inline-flex items-center gap-1.5"><KeyRound className="size-4" />{NEXT.notes}</span>
               </div>
               <div className="mt-4 flex items-center gap-3">
                 <div className="flex -space-x-2">{NEXT.crew.map((c) => <Avatar key={c} name={c} size="sm" className="rounded-full ring-2 ring-white/70" />)}</div>
                 <span className="text-sm text-white/90">{NEXT.crew.join(" & ")} · your regular crew</span>
+                {extras.length ? <Badge className="border-white/30 bg-white/15 text-white" variant="outline">+{extras.length} extra{extras.length > 1 ? "s" : ""}</Badge> : null}
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="glass" className="text-white"><RefreshCw /> Reschedule</Button>
-              <Button className="bg-white text-foreground shadow-sm data-[hovered]:bg-white/90"><Sparkles /> Add an extra</Button>
+              <Dialog onOpenChange={(o) => { if (o) setPickSlot(slot) }}>
+                <Button variant="glass" className="text-white"><RefreshCw /> Reschedule</Button>
+                <DialogContent size="sm">
+                  {({ close }) => (
+                    <>
+                      <DialogHeader>
+                        <DialogTitle>Reschedule your next clean</DialogTitle>
+                        <DialogDescription>Pick a new arrival window. {NEXT.crew.join(" & ")} will be there.</DialogDescription>
+                      </DialogHeader>
+                      <div className="flex flex-col gap-2">
+                        {SLOTS.map((x) => (
+                          <Button key={x.id} variant={pickSlot === x.id ? "soft" : "outline"} className="justify-between" onPress={() => setPickSlot(x.id)} aria-pressed={pickSlot === x.id}>
+                            <span>{x.date}</span><span className="text-muted-foreground">{x.window}</span>
+                          </Button>
+                        ))}
+                      </div>
+                      <DialogFooter>
+                        <Button variant="outline" onPress={close}>Cancel</Button>
+                        <Button onPress={() => { const x = SLOTS.find((y) => y.id === pickSlot)!; setSlot(pickSlot); toast.success("Visit rescheduled", { description: `${x.date} · ${x.window}` }); close() }}>Confirm</Button>
+                      </DialogFooter>
+                    </>
+                  )}
+                </DialogContent>
+              </Dialog>
+              <Dialog onOpenChange={(o) => { if (o) setPickExtras(extras) }}>
+                <Button className="bg-white text-foreground shadow-sm data-[hovered]:bg-white/90"><Sparkles /> Add an extra</Button>
+                <DialogContent size="sm">
+                  {({ close }) => (
+                    <>
+                      <DialogHeader>
+                        <DialogTitle>Add extras to {next.date.split(",")[0]}</DialogTitle>
+                        <DialogDescription>Billed with your next invoice.</DialogDescription>
+                      </DialogHeader>
+                      <div className="flex flex-col gap-3">
+                        {EXTRAS.map((e) => (
+                          <Checkbox key={e.id} isSelected={pickExtras.includes(e.id)} onChange={(v) => setPickExtras((p) => (v ? [...p, e.id] : p.filter((x) => x !== e.id)))}>
+                            <span className="flex w-full justify-between gap-4"><span>{e.label}</span><span className="tabular-nums text-muted-foreground">+${e.price}</span></span>
+                          </Checkbox>
+                        ))}
+                      </div>
+                      <DialogFooter>
+                        <Button variant="outline" onPress={close}>Cancel</Button>
+                        <Button onPress={() => { setExtras(pickExtras); const add = EXTRAS.filter((e) => pickExtras.includes(e.id)).reduce((t, e) => t + e.price, 0); toast.success(pickExtras.length ? `Extras saved · +$${add}` : "Extras removed", { description: next.date }); close() }}>Save extras</Button>
+                      </DialogFooter>
+                    </>
+                  )}
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
         </section>
@@ -101,7 +196,7 @@ export default function CrmCustomerPortal() {
             </TabList>
             <TabPanel id="visits">
               <ul className="divide-y">
-                {VISITS.map((v) => (
+                {visits.map((v) => (
                   <li key={v.date} className="flex items-center gap-4 py-3">
                     <div className={cn("flex size-12 shrink-0 flex-col items-center justify-center rounded-xl border", v.status === "Skipped" && "opacity-50")}>
                       <span className="text-[10px] font-medium uppercase text-muted-foreground">{v.day}</span>
@@ -156,7 +251,7 @@ export default function CrmCustomerPortal() {
           </div>
         </div>
 
-        <section className="rounded-2xl border bg-card p-5 sm:p-6">
+        <section ref={formRef} className="rounded-2xl border bg-card p-5 sm:p-6">
           {sent ? (
             <div className="flex animate-fade-in items-center gap-3 text-sm">
               <CheckCircle2 className="size-5 text-success" />
@@ -178,6 +273,7 @@ export default function CrmCustomerPortal() {
           )}
         </section>
       </main>
+      <Toaster />
     </div>
   )
 }

@@ -24,10 +24,11 @@ export const meta = {
 
 export default function Example() {
   const [last, setLast] = React.useState<string | null>(null)
+  const [selected, setSelected] = React.useState(false)
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-3">
       <ContextMenu>
-        <ContextMenuArea aria-label="Q4 planning file. Open the context menu for actions." className="group w-full border bg-card p-5 shadow-xs data-[pressed]:bg-accent/40">
+        <ContextMenuArea aria-label="Q4 planning file. Open the context menu for actions." aria-pressed={selected} onClick={() => setSelected((s) => !s)} className={`group w-full border bg-card p-5 shadow-xs data-[pressed]:bg-accent/40 ${selected ? "ring-2 ring-primary/60" : ""}`}>
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white shadow-md shadow-brand-to/20">
               <Folder className="size-5" />
@@ -70,7 +71,7 @@ export default function Example() {
         </ContextMenuPopover>
       </ContextMenu>
       <p className="h-5 text-sm text-muted-foreground" aria-live="polite">
-        {last ? <>Chose <span className="font-medium text-foreground">{last}</span></> : null}
+        {last ? <>Chose <span className="font-medium text-foreground">{last}</span></> : selected ? "Q4 planning selected. Right-click it for actions." : null}
       </p>
     </div>
   )

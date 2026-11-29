@@ -6,6 +6,7 @@ import { FilterBar, type FilterField, type FilterValue } from "@/components/ui/f
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -47,7 +48,7 @@ export default function Example() {
             <input aria-label="Search issues" placeholder="Search issues…" className="w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground/70" />
           </label>
         }
-        actions={<Button size="sm" variant="outline">Export</Button>}
+        actions={<Button size="sm" variant="outline" onPress={() => toast.success(`Exported ${rows.length} issues`, { description: "issues.csv with the current filters applied." })}>Export</Button>}
         summary={`${rows.length} of ${ISSUES.length} issues`}
       />
       <div className="divide-y rounded-lg border">
@@ -61,6 +62,7 @@ export default function Example() {
         ))}
         {!rows.length ? <div className="p-6 text-center text-sm text-muted-foreground">No issues match these filters.</div> : null}
       </div>
+      <Toaster />
     </div>
   )
 }

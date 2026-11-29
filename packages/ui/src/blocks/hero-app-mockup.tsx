@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, BarChart3, Bell, Compass, Home, LineChart, Search, Users } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, BarChart3, Bell, Compass, Home, LineChart, Search, Users, CircleCheck, Play } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: tilted dashboard mockup",
@@ -82,6 +86,8 @@ function Dashboard() {
 }
 
 export default function HeroAppMockup() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
+  const [video, setVideo] = React.useState(false)
   return (
     <section className="relative isolate overflow-hidden bg-background px-4 pt-20 sm:px-6 sm:pt-28">
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[36rem] bg-gradient-to-b from-primary/[0.07] to-transparent" />
@@ -90,8 +96,8 @@ export default function HeroAppMockup() {
         <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Know exactly why users stay</h1>
         <p className="mx-auto mt-5 max-w-xl text-pretty text-lg text-muted-foreground">Orbit connects every click to revenue, so your next roadmap is a spreadsheet of facts instead of a meeting of opinions.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <LinkButton href="#" size="lg">Try Orbit free<ArrowRight /></LinkButton>
-          <LinkButton href="#" size="lg" variant="outline">See a live demo</LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Try Orbit free", text: "Full access for 14 days. No credit card needed.", submit: "Try Orbit free", done: "Your trial has started" })} size="lg">Try Orbit free<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => setVideo(true)} size="lg" variant="outline">See a live demo</LinkButton>
         </div>
       </div>
       <div className="relative isolate mx-auto mt-16 max-w-6xl [perspective:2000px]">
@@ -101,6 +107,53 @@ export default function HeroAppMockup() {
         </div>
         <div aria-hidden className="pointer-events-none absolute -inset-x-16 -bottom-px h-56 bg-gradient-to-t from-background to-transparent" />
       </div>
+      <VideoDialog title="Orbit live demo" isOpen={video} onOpenChange={setVideo} />
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
+  )
+}
+
+/** Demo: the tour opens in a dialog. Swap the placeholder for <VideoPlayer src="..."> with your recording. */
+function VideoDialog({ title, isOpen, onOpenChange }: { title: string; isOpen: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <DialogContent size="lg" isOpen={isOpen} onOpenChange={onOpenChange}>
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
+      <div className="relative grid aspect-video place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white">
+        <span className="grid size-16 place-items-center rounded-full bg-white/20 backdrop-blur"><Play className="size-7" /></span>
+        <span className="absolute bottom-3 left-3 rounded-md bg-black/40 px-2 py-0.5 font-mono text-xs">Video placeholder</span>
+      </div>
+    </DialogContent>
   )
 }

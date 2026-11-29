@@ -43,7 +43,10 @@ const KIND_STYLE: Record<Kind, { badge: "info" | "destructive" | "warning" | "su
   Concision: { badge: "success", mark: "decoration-success bg-success/10" },
 }
 
-function Paragraph({ text, open, active, onFocus }: { text: string; open: Suggestion[]; active: number | null; onFocus: (id: number) => void }) {
+type Fmt = { heading?: boolean; bold?: boolean; italic?: boolean; link?: boolean; list?: boolean; quote?: boolean }
+type Snap = { doc: string[]; open: Suggestion[]; fmts: Record<number, Fmt> }
+
+function Paragraph({ text, open, active, onFocus, fmt = {}, selected, onSelect }: { text: string; open: Suggestion[]; active: number | null; onFocus: (id: number) => void; fmt?: Fmt; selected?: boolean; onSelect?: () => void }) {
   const nodes: React.ReactNode[] = []
   let rest = text
   let k = 0
@@ -57,7 +60,7 @@ function Paragraph({ text, open, active, onFocus }: { text: string; open: Sugges
         key={k++}
         role="button"
         tabIndex={0}
-        onClick={() => onFocus(h.s.id)}
+        onClick={(e) => { e.stopPropagation(); onSelect?.(); onFocus(h.s.id) }}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFocus(h.s.id) } }}
         className={cn("cursor-pointer rounded-sm text-inherit underline decoration-2 underline-offset-4 transition-colors", KIND_STYLE[h.s.kind].mark, active === h.s.id && "ring-2 ring-primary/40")}
       >
@@ -66,7 +69,11 @@ function Paragraph({ text, open, active, onFocus }: { text: string; open: Sugges
     )
     rest = rest.slice(h.i + h.s.find.length)
   }
-  return <p className="leading-8">{nodes}</p>
+  const cls = cn("leading-8 transition-colors", fmt.bold && "font-semibold text-foreground", fmt.italic && "italic", fmt.link && "text-primary underline decoration-primary/40 underline-offset-4", fmt.heading && "font-display text-2xl leading-snug tracking-tight text-foreground", selected && "-mx-2 rounded-md bg-primary/[0.04] px-2")
+  const body = fmt.heading ? <h2 onClick={onSelect} className={cls}>{nodes}</h2> : <p onClick={onSelect} className={cls}>{nodes}</p>
+  if (fmt.list) return <ul className="list-disc pl-6 marker:text-muted-foreground"><li>{body}</li></ul>
+  if (fmt.quote) return <blockquote className="border-l-4 border-primary/40 pl-4 text-muted-foreground">{body}</blockquote>
+  return body
 }
 
 export default function AiWritingAssistant() {
@@ -74,14 +81,37 @@ export default function AiWritingAssistant() {
   const [open, setOpen] = React.useState(SUGGESTIONS)
   const [active, setActive] = React.useState<number | null>(1)
   const [goal, setGoal] = React.useState("formal")
+  const [fmts, setFmts] = React.useState<Record<number, Fmt>>({})
+  const [sel, setSel] = React.useState<number | null>(null)
+  const [past, setPast] = React.useState<Snap[]>([])
+  const [future, setFuture] = React.useState<Snap[]>([])
+  const snap = (): Snap => ({ doc, open, fmts })
+  const remember = () => { setPast((p) => [...p.slice(-49), snap()]); setFuture([]) }
+  const restore = (s: Snap) => { setDoc(s.doc); setOpen(s.open); setFmts(s.fmts) }
+  const undo = () => { const s = past[past.length - 1]; if (!s) return toast("Nothing to undo"); setFuture((f) => [snap(), ...f]); setPast((p) => p.slice(0, -1)); restore(s) }
+  const redo = () => { const s = future[0]; if (!s) return toast("Nothing to redo"); setPast((p) => [...p, snap()]); setFuture((f) => f.slice(1)); restore(s) }
+  const target = sel ?? 0
+  const cur = fmts[target] ?? {}
+  const format = (key: keyof Fmt) => {
+    remember()
+    setSel(target)
+    setFmts((f) => {
+      const was = f[target] ?? {}
+      const next: Fmt = { ...was, [key]: !was[key] }
+      if (key === "list" && next.list) next.quote = false
+      if (key === "quote" && next.quote) next.list = false
+      return { ...f, [target]: next }
+    })
+  }
   const resolved = SUGGESTIONS.length - open.length
   const score = 68 + resolved * 6
 
   const accept = (s: Suggestion) => {
+    remember()
     setDoc((d) => d.map((p) => p.replace(s.find, s.replace)))
     setOpen((o) => o.filter((x) => x.id !== s.id))
   }
-  const dismiss = (s: Suggestion) => setOpen((o) => o.filter((x) => x.id !== s.id))
+  const dismiss = (s: Suggestion) => { remember(); setOpen((o) => o.filter((x) => x.id !== s.id)) }
   const words = doc.join(" ").split(/\s+/).length
 
   return (
@@ -94,18 +124,18 @@ export default function AiWritingAssistant() {
         </div>
         <div className="border-b px-3 py-2 sm:px-6">
           <Toolbar aria-label="Formatting" variant="ghost">
-            <ToolbarGroup aria-label="History"><ToolbarButton tooltip="Undo" shortcut="⌘Z"><Undo2 /></ToolbarButton><ToolbarButton tooltip="Redo" shortcut="⇧⌘Z"><Redo2 /></ToolbarButton></ToolbarGroup>
+            <ToolbarGroup aria-label="History"><ToolbarButton tooltip="Undo" shortcut="⌘Z" onPress={undo}><Undo2 /></ToolbarButton><ToolbarButton tooltip="Redo" shortcut="⇧⌘Z" onPress={redo}><Redo2 /></ToolbarButton></ToolbarGroup>
             <ToolbarSeparator />
-            <ToolbarGroup aria-label="Text"><ToolbarToggle tooltip="Heading"><Heading2 /></ToolbarToggle><ToolbarToggle tooltip="Bold" shortcut="⌘B"><Bold /></ToolbarToggle><ToolbarToggle tooltip="Italic" shortcut="⌘I"><Italic /></ToolbarToggle></ToolbarGroup>
+            <ToolbarGroup aria-label="Text"><ToolbarToggle tooltip="Heading" isSelected={!!cur.heading} onChange={() => format("heading")}><Heading2 /></ToolbarToggle><ToolbarToggle tooltip="Bold" shortcut="⌘B" isSelected={!!cur.bold} onChange={() => format("bold")}><Bold /></ToolbarToggle><ToolbarToggle tooltip="Italic" shortcut="⌘I" isSelected={!!cur.italic} onChange={() => format("italic")}><Italic /></ToolbarToggle></ToolbarGroup>
             <ToolbarSeparator />
-            <ToolbarGroup aria-label="Insert"><ToolbarButton tooltip="Link"><Link2 /></ToolbarButton><ToolbarButton tooltip="List"><List /></ToolbarButton><ToolbarButton tooltip="Quote"><Quote /></ToolbarButton></ToolbarGroup>
+            <ToolbarGroup aria-label="Insert"><ToolbarButton tooltip="Link" aria-pressed={!!cur.link} onPress={() => format("link")}><Link2 /></ToolbarButton><ToolbarButton tooltip="List" aria-pressed={!!cur.list} onPress={() => format("list")}><List /></ToolbarButton><ToolbarButton tooltip="Quote" aria-pressed={!!cur.quote} onPress={() => format("quote")}><Quote /></ToolbarButton></ToolbarGroup>
           </Toolbar>
         </div>
         <article className="mx-auto w-full max-w-2xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Internal memo · Nov 28, 2026</p>
           <h1 className="mt-3 font-display text-4xl tracking-tight">Onboarding results and what's next</h1>
           <div className="mt-8 grid gap-5 text-[17px] text-foreground/90">
-            {doc.map((p, i) => <Paragraph key={i} text={p} open={open} active={active} onFocus={setActive} />)}
+            {doc.map((p, i) => <Paragraph key={i} text={p} open={open} active={active} onFocus={(id) => setActive((a) => (a === id ? null : id))} fmt={fmts[i]} selected={sel === i} onSelect={() => setSel(i)} />)}
           </div>
           <p className="mt-10 text-xs text-muted-foreground tabular-nums">{words} words · {Math.max(1, Math.round(words / 200))} min read</p>
         </article>
@@ -151,7 +181,7 @@ export default function AiWritingAssistant() {
             <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-8 text-center">
               <span className="flex size-10 items-center justify-center rounded-full bg-success/12 text-success"><Check className="size-5" /></span>
               <p className="text-sm text-muted-foreground">All suggestions handled.</p>
-              <Button size="sm" variant="outline" onPress={() => { setDoc(DOC); setOpen(SUGGESTIONS) }}>Reset demo</Button>
+              <Button size="sm" variant="outline" onPress={() => { setDoc(DOC); setOpen(SUGGESTIONS); setFmts({}); setPast([]); setFuture([]) }}>Reset demo</Button>
             </div>
           ) : null}
         </div>

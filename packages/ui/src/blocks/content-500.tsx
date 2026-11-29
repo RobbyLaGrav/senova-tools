@@ -55,7 +55,7 @@ export default function Content500() {
               <RotateCw className={cn(state === "retrying" && "animate-spin")} />
               {state === "retrying" ? "Retrying…" : "Try again"}
             </Button>
-            <AriaLink href="#" className="inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-medium outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            <AriaLink href="#" onPress={() => toast.warning("Status: investigating", { description: "Elevated error rates on the API since 14:02 UTC. Next update in 15 minutes." })} className="inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-medium outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-warning opacity-70" /><span className="relative inline-flex size-2 rounded-full bg-warning" /></span>
               Status: investigating
               <ArrowUpRight className="size-3.5 text-muted-foreground" />

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Spot, spots, type SpotName, type SpotTone } from "@/components/ui/spot"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import type { Meta } from "@/lib/meta"
 
@@ -37,13 +38,14 @@ export default function Example() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm">Create a task</Button>
-            <Button size="sm" variant="outline">View completed</Button>
+            <Button size="sm" onPress={() => toast.success("Task created", { description: "“Untitled task” is assigned to you." })}>Create a task</Button>
+            <Button size="sm" variant="outline" onPress={() => toast.info("Showing completed tasks", { description: "You finished 14 tasks this week." })}>View completed</Button>
           </div>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="-mx-1 max-w-full overflow-x-auto px-1 py-1 [scrollbar-width:none]">
         <SegmentedControl aria-label="Tone" size="sm" value={tone} onChange={(v) => setTone(v as SpotTone)}>
           {TONES.map((t) => (
             <SegmentedControlItem key={t} value={t}>
@@ -51,6 +53,7 @@ export default function Example() {
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
+        </div>
         <Button size="sm" variant="ghost" onPress={() => setAll((a) => !a)}>
           {all ? "Show featured" : `Show all ${Object.keys(spots).length}`}
         </Button>
@@ -64,6 +67,7 @@ export default function Example() {
           </figure>
         ))}
       </div>
+      <Toaster />
     </div>
   )
 }

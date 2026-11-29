@@ -3,6 +3,7 @@
 import { Bell, Download, Settings } from "@/components/ui/icons"
 import { VisuallyHidden } from "@/components/ui/visually-hidden"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -25,9 +26,9 @@ export default function Example() {
         <div className="flex items-center justify-between">
           <span className="font-semibold tracking-tight">Northwind</span>
           <div className="flex gap-1">
-            <Button variant="ghost" size="icon-sm"><Bell /><VisuallyHidden>Notifications (3 unread)</VisuallyHidden></Button>
-            <Button variant="ghost" size="icon-sm"><Download /><VisuallyHidden>Download report</VisuallyHidden></Button>
-            <Button variant="ghost" size="icon-sm"><Settings /><VisuallyHidden>Settings</VisuallyHidden></Button>
+            <Button variant="ghost" size="icon-sm" onPress={() => toast.info("3 unread notifications", { description: "Priya mentioned you in “Q4 forecast”." })}><Bell /><VisuallyHidden>Notifications (3 unread)</VisuallyHidden></Button>
+            <Button variant="ghost" size="icon-sm" onPress={() => toast.success("report-nov.pdf downloaded")}><Download /><VisuallyHidden>Download report</VisuallyHidden></Button>
+            <Button variant="ghost" size="icon-sm" onPress={() => toast.info("Opening settings")}><Settings /><VisuallyHidden>Settings</VisuallyHidden></Button>
           </div>
         </div>
       </div>
@@ -39,6 +40,7 @@ export default function Example() {
         Total due: <span aria-hidden>$1,240</span>
         <VisuallyHidden>one thousand two hundred forty dollars</VisuallyHidden>
       </p>
+      <Toaster />
     </div>
   )
 }

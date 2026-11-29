@@ -99,7 +99,15 @@ export function FileUpload({ accept, maxSize, maxFiles, allowsMultiple = true, o
     })
   }
 
+  // While the system file dialog is open, say so: the page itself gives no other sign that Browse did anything.
+  const [picking, setPicking] = React.useState(false)
+  const startPicking = () => {
+    setPicking(true)
+    window.addEventListener("focus", () => window.setTimeout(() => setPicking(false), 300), { once: true })
+  }
+
   const addFiles = (files: File[]) => {
+    setPicking(false)
     setRejection(null)
     const room = maxFiles != null ? Math.max(0, maxFiles - itemsRef.current.length) : Infinity
     const errors: string[] = []
@@ -133,11 +141,12 @@ export function FileUpload({ accept, maxSize, maxFiles, allowsMultiple = true, o
         onDrop={onDrop}
         getDropOperation={() => "copy"}
         aria-label="File upload drop zone"
+        data-picking={picking || undefined}
         className={cn(
           "group/drop relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-input bg-muted/30 px-6 py-9 text-center outline-none",
           "transition-[border-color,background-color,box-shadow] duration-200",
           "data-[hovered]:border-foreground/25 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50",
-          "data-[drop-target]:border-primary data-[drop-target]:bg-primary/5",
+          "data-[drop-target]:border-primary data-[drop-target]:bg-primary/5 data-[picking]:border-primary/50 data-[picking]:bg-primary/[0.03]",
           "data-[disabled]:opacity-50",
         )}
       >
@@ -149,10 +158,10 @@ export function FileUpload({ accept, maxSize, maxFiles, allowsMultiple = true, o
             <span className="group-data-[drop-target]/drop:hidden">{title}</span>
             <span className="hidden text-primary group-data-[drop-target]/drop:inline">Release to upload</span>
           </Text>
-          {hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
+          {picking ? <span className="text-xs text-primary" aria-live="polite">Choose files in the dialog…</span> : hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
         </div>
         <FileTrigger acceptedFileTypes={accept} allowsMultiple={allowsMultiple} onSelect={(list) => list && addFiles(Array.from(list))}>
-          <AriaButton isDisabled={isDisabled} className={buttonVariants({ variant: "outline", size: "sm" })}>Browse files</AriaButton>
+          <AriaButton isDisabled={isDisabled} onPress={startPicking} className={buttonVariants({ variant: "outline", size: "sm" })}>Browse files</AriaButton>
         </FileTrigger>
       </DropZone>
 

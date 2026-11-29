@@ -25,6 +25,7 @@ const SLIDES = [
 ]
 
 export default function TestimonialsCarousel() {
+  const [pulse, setPulse] = React.useState(0)
   const [index, setIndex] = React.useState(0)
   const go = (d: number) => setIndex((i) => (i + d + SLIDES.length) % SLIDES.length)
   const s = SLIDES[index]!
@@ -62,7 +63,7 @@ export default function TestimonialsCarousel() {
                 className={cn("relative grid w-full shrink-0 gap-8 bg-gradient-to-br to-transparent p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-end", sl.hue)}
               >
                 <span aria-hidden className="pointer-events-none absolute left-5 top-0 font-display text-[9rem] leading-none text-primary/15 sm:left-8">“</span>
-                <blockquote className="relative pt-6 text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl">{sl.quote}</blockquote>
+                <blockquote key={i === index ? pulse : undefined} className={cn("relative pt-6 text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl", pulse > 0 && i === index && "animate-rise")}>{sl.quote}</blockquote>
                 <figcaption className="flex items-center gap-4 md:flex-col md:items-end md:text-right">
                   <Avatar name={sl.name} size="xl" className="rounded-full ring-4 ring-background" />
                   <div>
@@ -84,7 +85,7 @@ export default function TestimonialsCarousel() {
                 type="button"
                 aria-label={`Go to testimonial ${i + 1}`}
                 aria-current={i === index}
-                onClick={() => setIndex(i)}
+                onClick={() => { if (i === index) setPulse((p) => p + 1); else setIndex(i) }}
                 className={cn("h-1.5 rounded-full transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring", i === index ? "w-8 bg-foreground" : "w-3 bg-border hover:bg-muted-foreground")}
               />
             ))}

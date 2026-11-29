@@ -3,11 +3,14 @@
 "use client"
 import * as React from "react"
 import { ToggleButton, ToggleButtonGroup, type Key } from "react-aria-components"
-import { Check, Sparkles } from "@/components/ui/icons"
+import { Check, Sparkles, CircleCheck } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Pricing: three tiers with toggle",
@@ -48,6 +51,7 @@ const PLANS = [
 ]
 
 export default function PricingThreeTiersToggle() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   const [billing, setBilling] = React.useState<Billing>("yearly")
   const onChange = (keys: Set<Key>) => {
     const k = [...keys][0]
@@ -116,7 +120,7 @@ export default function PricingThreeTiersToggle() {
                 <p className="mt-1 h-4 text-xs text-muted-foreground">
                   {plan.price === 0 ? "Free forever" : billing === "yearly" ? <><s className="opacity-70">${plan.price}</s> billed ${monthly * 12} yearly</> : "billed monthly"}
                 </p>
-                <Button variant={plan.featured ? "default" : "outline"} size="lg" className="mt-7 w-full">{plan.cta}</Button>
+                <Button variant={plan.featured ? "default" : "outline"} size="lg" className="mt-7 w-full" onPress={() => setCta(plan.price === 0 ? { title: "Start for free", text: "Free forever for small teams. We'll send a link to set up your workspace.", submit: "Create account", done: "Check your inbox" } : plan.cta === "Talk to sales" ? { title: "Talk to sales", text: "Tell us where to reach you and our team will reply within one business day.", submit: "Contact sales", done: "Thanks, we'll be in touch" } : { title: `${plan.cta} of ${plan.name}`, text: `14 days free, then $${monthly}/mo billed ${billing}.`, submit: "Start free trial", done: "Your trial has started" })}>{plan.cta}</Button>
                 <ul className="mt-8 space-y-3 border-t pt-8 text-sm">
                   {plan.features.map((f) => (
                     <li key={f} className="flex gap-3">
@@ -129,8 +133,39 @@ export default function PricingThreeTiersToggle() {
             )
           })}
         </div>
-        <p className="mt-14 text-center text-sm text-muted-foreground">Prices in USD. Nonprofits and education get 50% off. <a href="#" className="font-medium text-foreground underline underline-offset-4">Apply here</a>.</p>
+        <p className="mt-14 text-center text-sm text-muted-foreground">Prices in USD. Nonprofits and education get 50% off. <a href="#" onClick={(e) => { e.preventDefault(); setCta({ title: "Apply for 50% off", text: "For nonprofits and education. Use your organisation email and we'll verify it.", submit: "Apply", done: "Application received" }) }} className="font-medium text-foreground underline underline-offset-4">Apply here</a>.</p>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Navbar } from "@/components/ui/navbar"
 import { Button, LinkButton } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -42,7 +43,7 @@ export default function Example() {
           actions={
             <>
               <LinkButton href="#signin" variant="ghost" size="sm">Sign in</LinkButton>
-              <Button size="sm">Start free trial</Button>
+              <Button size="sm" onPress={() => toast.success("Your 14-day trial has started", { description: "No card needed. We sent a sign-in link to your inbox." })}>Start free trial</Button>
             </>
           }
         />
@@ -60,9 +61,10 @@ export default function Example() {
             { label: "Pricing", href: "#pricing" },
             { label: "Blog", href: "#blog" },
           ]}
-          actions={<Button size="sm" variant="default" className="rounded-xl">Get the app</Button>}
+          actions={<Button size="sm" variant="default" className="rounded-xl" onPress={() => toast.info("Opening the download page", { description: "Orbit for macOS, Windows, iOS and Android." })}>Get the app</Button>}
         />
       </div>
+      <Toaster />
     </div>
   )
 }

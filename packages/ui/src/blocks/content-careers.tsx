@@ -2,7 +2,9 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Button as AriaButton, Link as AriaLink } from "react-aria-components"
+import { Button as AriaButton, Form, Link as AriaLink } from "react-aria-components"
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { ArrowRight, Briefcase as BriefcaseBusiness, Globe2, HeartPulse, Laptop, Plane, Sprout, Wallet, SearchX } from "@/components/ui/icons"
 import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectItem } from "@/components/ui/select"
@@ -58,6 +60,8 @@ export default function ContentCareers() {
       (!q || r.title.toLowerCase().includes(q) || r.team.toLowerCase().includes(q)),
   )
   const groups = TEAMS.filter((t): t is Team => t !== "All").map((t) => ({ team: t, roles: filtered.filter((r) => r.team === t) })).filter((g) => g.roles.length)
+  const [refresh, setRefresh] = React.useState(0)
+  const [applied, setApplied] = React.useState(false)
   const reset = () => { setQuery(""); setTeam("All"); setLocation("Anywhere") }
 
   return (
@@ -91,7 +95,7 @@ export default function ContentCareers() {
               {TEAMS.map((t) => (
                 <AriaButton
                   key={t}
-                  onPress={() => setTeam(t)}
+                  onPress={() => { setTeam(t); setRefresh((n) => n + 1) }}
                   aria-pressed={team === t}
                   className={cn("h-8 shrink-0 rounded-lg px-3 text-sm font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", team === t ? "bg-background text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground data-[hovered]:text-foreground")}
                 >
@@ -104,7 +108,7 @@ export default function ContentCareers() {
             </Select>
           </div>
 
-          <div className="mt-6 space-y-6">
+          <div key={refresh} className={cn("mt-6 space-y-6", refresh > 0 && "animate-fade-in")}>
             {groups.length === 0 ? (
               <div className="flex flex-col items-center rounded-2xl border border-dashed bg-background px-6 py-14 text-center">
                 <SearchX className="size-8 text-muted-foreground" />
@@ -122,7 +126,7 @@ export default function ContentCareers() {
                   <ul className="divide-y overflow-hidden rounded-2xl border bg-background">
                     {g.roles.map((r) => (
                       <li key={r.id}>
-                        <AriaLink href="#" className="group flex flex-col gap-2 px-5 py-4 outline-none transition-colors data-[hovered]:bg-muted/50 data-[focus-visible]:bg-muted sm:flex-row sm:items-center sm:gap-6">
+                        <AriaLink href="#" onPress={() => toast(`Opening ${r.title}`, { description: `${r.location} · ${r.salary}` })} className="group flex flex-col gap-2 px-5 py-4 outline-none transition-colors data-[hovered]:bg-muted/50 data-[focus-visible]:bg-muted sm:flex-row sm:items-center sm:gap-6">
                           <div className="min-w-0 flex-1">
                             <p className="flex items-center gap-2 font-medium">
                               <span className="truncate">{r.title}</span>
@@ -152,7 +156,23 @@ export default function ContentCareers() {
               <p className="text-sm text-muted-foreground">We read every open application, usually within a week.</p>
             </div>
           </div>
-          <Button variant="outline">Send an open application</Button>
+          <Dialog>
+            <Button variant="outline" isDisabled={applied}>{applied ? "Application sent" : "Send an open application"}</Button>
+            <DialogContent aria-label="Open application">
+              {({ close }) => (
+                <Form onSubmit={(e) => { e.preventDefault(); setApplied(true); close(); toast.success("Application sent", { description: "We'll reply within a week." }) }}>
+                  <DialogHeader><DialogTitle>Send an open application</DialogTitle></DialogHeader>
+                  <DialogBody className="grid gap-4">
+                    <TextField label="Name" name="name" isRequired autoFocus />
+                    <TextField label="Email" name="email" type="email" isRequired />
+                    <TextField label="LinkedIn or portfolio" name="link" type="url" placeholder="https://" />
+                    <TextField label="What would you like to work on?" name="note" multiline rows={3} />
+                  </DialogBody>
+                  <DialogFooter><Button variant="outline" onPress={close}>Cancel</Button><Button type="submit">Send application</Button></DialogFooter>
+                </Form>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
       <Toaster />

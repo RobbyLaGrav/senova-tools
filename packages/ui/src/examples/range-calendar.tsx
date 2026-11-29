@@ -5,6 +5,7 @@ import { getLocalTimeZone, today } from "@internationalized/date"
 import type { DateRange } from "react-aria-components"
 import { useLocale } from "react-aria-components"
 import { RangeCalendar } from "@/components/ui/range-calendar"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -18,6 +19,8 @@ export const meta = {
 export default function Example() {
   const now = today(getLocalTimeZone())
   const { locale } = useLocale()
+  // Two months side by side where they fit, one on phones.
+  const twoUp = useMediaQuery("(min-width: 640px)")
   const [range, setRange] = React.useState<DateRange | null>({ start: now.add({ days: 4 }), end: now.add({ days: 9 }) })
   const fmt = (d: DateRange["start"]) => d.toDate(getLocalTimeZone()).toLocaleDateString(locale, { month: "short", day: "numeric" })
   const nights = range ? range.end.compare(range.start) : 0
@@ -25,7 +28,7 @@ export default function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="rounded-2xl border bg-card p-4 shadow-sm">
-        <RangeCalendar aria-label="Stay dates" visibleMonths={2} value={range} onChange={setRange} minValue={now} />
+        <RangeCalendar aria-label="Stay dates" visibleMonths={twoUp ? 2 : 1} value={range} onChange={setRange} minValue={now} />
       </div>
       <p className="text-sm text-muted-foreground" aria-live="polite">
         {range ? (

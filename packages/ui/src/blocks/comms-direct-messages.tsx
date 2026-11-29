@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"
 import { Input } from "@/components/ui/text-field"
+import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
@@ -55,6 +56,19 @@ export default function CommsDirectMessages() {
     setDraft("")
   }
   const list = convos.filter((x) => x.name.toLowerCase().includes(q.toLowerCase()))
+  const [call, setCall] = React.useState<"voice" | "video" | null>(null)
+  const [recording, setRecording] = React.useState(false)
+  const push = (m: Omit<Msg, "id" | "time" | "me">, last: string) => {
+    if (!c) return
+    setConvos((all) => all.map((x) => (x.id === c.id ? { ...x, typing: false, last: `You: ${last}`, time: "now", msgs: [...x.msgs, { id: Date.now(), me: true, time: "now", ...m }] } : x)))
+  }
+  const startChat = (name: string) => {
+    const existing = convos.find((x) => x.name === name)
+    if (existing) return open(existing.id)
+    const id = `n-${Date.now()}`
+    setConvos((all) => [{ id, name, status: "online", last: "Say hi 👋", time: "now", msgs: [] }, ...all])
+    setActive(id)
+  }
 
   return (
     <div className="flex h-[780px] justify-center bg-muted/40 md:p-6">
@@ -62,7 +76,16 @@ export default function CommsDirectMessages() {
         <section aria-label="Conversations" className={cn("w-full flex-col md:flex md:w-80 md:shrink-0 md:border-r", c ? "hidden" : "flex")}>
           <div className="flex items-center justify-between px-4 pb-2 pt-5">
             <h1 className="text-2xl font-bold tracking-tight">Messages</h1>
-            <Button variant="ghost" size="icon-sm" aria-label="New message"><PenSquare /></Button>
+            <MenuTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="New message"><PenSquare /></Button>
+              <MenuPopover placement="bottom end">
+                <Menu aria-label="New message to" onAction={(k) => startChat(String(k))}>
+                  <MenuSection title="New message to">
+                    {["Noah Kim", "Priya Shah", "Elena Marsh"].map((n) => <MenuItem key={n} id={n} icon={<Avatar name={n} size="xs" />}>{n}</MenuItem>)}
+                  </MenuSection>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
           </div>
           <div className="px-4 pb-3"><SearchField aria-label="Search" placeholder="Search" pill size="sm" value={q} onChange={setQ} /></div>
           <div className="flex gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
@@ -96,9 +119,16 @@ export default function CommsDirectMessages() {
               <Button variant="ghost" size="icon-sm" aria-label="Back" className="md:hidden" onPress={() => setActive(null)}><ChevronLeft className="!size-5" /></Button>
               <Avatar name={c.name} size="sm" status={c.status === "offline" ? undefined : c.status} />
               <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{c.name}</p><p className="text-xs text-muted-foreground">{c.typing ? "typing…" : c.status === "online" ? "Active now" : c.status === "away" ? "Away" : "Last seen recently"}</p></div>
-              <Button variant="ghost" size="icon-sm" aria-label="Voice call"><Phone /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Video call"><Video /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label="Voice call" aria-pressed={call === "voice"} onPress={() => setCall("voice")}><Phone /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label="Video call" aria-pressed={call === "video"} onPress={() => setCall("video")}><Video /></Button>
             </header>
+            {call ? (
+              <div role="status" className="flex animate-fade-in items-center gap-3 border-b bg-success/10 px-4 py-2 text-sm">
+                <span className="size-2 animate-pulse rounded-full bg-success" />
+                <span className="min-w-0 flex-1 truncate">{call === "video" ? "Video" : "Voice"} calling {c.name}…</span>
+                <Button size="xs" variant="destructive" onPress={() => { setCall(null); toast(`Call with ${c.name} ended`) }}>End</Button>
+              </div>
+            ) : null}
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6">
               <p className="mb-4 text-center text-xs text-muted-foreground">Today</p>
               <div className="grid gap-0.5">
@@ -127,12 +157,21 @@ export default function CommsDirectMessages() {
               <div ref={end} />
             </div>
             <form onSubmit={(e) => { e.preventDefault(); send() }} className="flex items-center gap-1.5 border-t p-2.5">
-              <Button variant="ghost" size="icon-sm" aria-label="More" className="rounded-full"><Plus /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Camera" className="hidden rounded-full sm:inline-flex"><Camera /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Photo" className="hidden rounded-full sm:inline-flex"><ImageIcon /></Button>
+              <MenuTrigger>
+                <Button variant="ghost" size="icon-sm" aria-label="More" className="rounded-full"><Plus /></Button>
+                <MenuPopover placement="top start">
+                  <Menu aria-label="Share" onAction={(k) => (k === "loc" ? push({ text: "📍 Shared a location · Harbor Market" }, "shared a location") : k === "file" ? push({ text: "📎 trip-itinerary.pdf" }, "sent a file") : push({ text: "📊 Poll: Dinner at 7 or 8?" }, "started a poll"))}>
+                    <MenuItem id="loc">Location</MenuItem>
+                    <MenuItem id="file">File</MenuItem>
+                    <MenuItem id="poll">Poll</MenuItem>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="Camera" className="hidden rounded-full sm:inline-flex" onPress={() => push({ photo: "from-rose-200 via-orange-100 to-amber-300" }, "sent a photo")}><Camera /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label="Photo" className="hidden rounded-full sm:inline-flex" onPress={() => push({ photo: "from-emerald-200 via-teal-100 to-sky-300" }, "sent a photo")}><ImageIcon /></Button>
               <div className="flex flex-1 items-center rounded-full border bg-background pl-4 pr-1 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30">
-                <Input aria-label="Message" placeholder="Message" value={draft} onChange={(e) => setDraft(e.target.value)} className="h-9 border-0 bg-transparent px-0 shadow-none data-[focused]:ring-0" />
-                {draft.trim() ? <Button type="submit" size="icon-xs" aria-label="Send" className="rounded-full"><ArrowUp /></Button> : <Button size="icon-xs" variant="ghost" aria-label="Voice message" className="rounded-full"><Mic /></Button>}
+                <Input aria-label="Message" placeholder={recording ? "Recording… tap the mic to send" : "Message"} value={draft} onChange={(e) => setDraft(e.target.value)} className="h-9 border-0 bg-transparent px-0 shadow-none data-[focused]:ring-0" />
+                {draft.trim() ? <Button type="submit" size="icon-xs" aria-label="Send" className="rounded-full"><ArrowUp /></Button> : <Button size="icon-xs" variant="ghost" aria-label={recording ? "Send voice message" : "Voice message"} aria-pressed={recording} className={cn("rounded-full", recording && "animate-pulse bg-destructive/10 text-destructive")} onPress={() => { if (recording) push({ text: "🎤 Voice message · 0:04" }, "voice message"); setRecording((r) => !r) }}><Mic /></Button>}
               </div>
             </form>
           </section>

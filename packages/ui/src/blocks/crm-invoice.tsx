@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
 import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -42,6 +44,7 @@ export default function CrmInvoice() {
   const [paid, setPaid] = React.useState(false)
   const [method, setMethod] = React.useState("card")
   const [paying, setPaying] = React.useState(false)
+  const [reminded, setReminded] = React.useState(false)
   const subtotal = LINES.reduce((s, l) => s + l.qty * l.rate, 0)
   const tax = subtotal * TAX
   const total = subtotal + tax
@@ -53,9 +56,11 @@ export default function CrmInvoice() {
         <div className="mb-4 flex flex-wrap items-center gap-2 print:hidden">
           <Badge variant={paid ? "success" : "warning"} size="lg" dot>{paid ? "Paid · Nov 28" : "Due in 3 days"}</Badge>
           <div className="ml-auto flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onPress={() => window.print()}><Printer /> Print</Button>
-            <Button variant="outline" size="sm"><Download /> PDF</Button>
-            <Button variant="outline" size="sm"><Send /> Send reminder</Button>
+            <Button variant="outline" size="sm" onPress={() => { toast(`Printing ${INVOICE.number}`, { description: "Opening your browser’s print dialog." }); window.setTimeout(() => window.print(), 50) }}><Printer /> Print</Button>
+            <Button variant="outline" size="sm" onPress={() => toast.promise(new Promise((res) => window.setTimeout(res, 900)), { loading: `Preparing ${INVOICE.number}.pdf…`, success: `${INVOICE.number}.pdf downloaded`, error: "Couldn’t create the PDF" })}><Download /> PDF</Button>
+            <ConfirmPopover title="Send a payment reminder?" description={`Emails the invoice and a pay link for ${fmt(total)}.`} confirmLabel="Send reminder" variant="default" placement="bottom end" onConfirm={() => { setReminded(true); toast.success("Reminder sent", { description: `${INVOICE.number} · ${fmt(total)} due in 3 days` }) }}>
+              <Button variant="outline" size="sm" isDisabled={paid}>{reminded ? <><CheckCircle2 /> Reminder sent</> : <><Send /> Send reminder</>}</Button>
+            </ConfirmPopover>
           </div>
         </div>
 
@@ -183,6 +188,7 @@ export default function CrmInvoice() {
           </div>
         </article>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -26,7 +26,7 @@ export interface BannerProps extends React.ComponentProps<"div">, VariantProps<t
   /** Short badge before the message, e.g. "New". */
   eyebrow?: React.ReactNode
   /** Trailing link. */
-  link?: { href: string; label: React.ReactNode }
+  link?: { href: string; label: React.ReactNode; onPress?: () => void }
   /** Trailing custom action (button) instead of a link. */
   action?: React.ReactNode
   dismissible?: boolean
@@ -51,6 +51,7 @@ export function Banner({ variant = "default", icon, eyebrow, link, action, dismi
         {link ? (
           <AriaLink
             href={link.href}
+            onPress={link.onPress}
             className={cn(
               "group inline-flex items-center gap-1 rounded-sm font-semibold underline-offset-4 outline-none data-[hovered]:underline data-[focus-visible]:ring-2",
               loud ? "data-[focus-visible]:ring-white/70" : "text-primary data-[focus-visible]:ring-ring",

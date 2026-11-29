@@ -4,6 +4,7 @@ import * as React from "react"
 import { BarChart3, Plus, Search, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Tour, type TourStep } from "@/components/ui/tour"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -35,7 +36,7 @@ export default function Example() {
             <kbd className="ml-auto font-sans text-[11px]">⌘K</kbd>
           </div>
           <div ref={create} className="rounded-lg">
-            <Button size="sm"><Plus /> New project</Button>
+            <Button size="sm" onPress={() => toast.success("Project created", { description: "“Untitled project” was added to your workspace." })}><Plus /> New project</Button>
           </div>
         </div>
         <div className="grid gap-4 p-4 sm:grid-cols-[1fr_1.4fr]">
@@ -61,6 +62,7 @@ export default function Example() {
         <Button variant="gradient" onPress={() => setOpen(true)}><Sparkles /> Take the tour</Button>
         {done ? <span className="text-sm text-muted-foreground">Tour completed. Nice!</span> : null}
       </div>
+      <Toaster />
       <Tour steps={steps} isOpen={open} onOpenChange={setOpen} onFinish={() => setDone(true)} />
     </div>
   )

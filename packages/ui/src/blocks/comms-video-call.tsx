@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { ToggleButton } from "@/components/ui/toggle-button"
 import { Input } from "@/components/ui/text-field"
 import { initials } from "@/components/ui/avatar"
+import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
@@ -46,6 +47,7 @@ export default function CommsVideoCall() {
   const [left, setLeft] = React.useState(false)
   const [burst, setBurst] = React.useState<{ id: number; e: string } | null>(null)
   const [secs, setSecs] = React.useState(1462)
+  const [layout, setLayout] = React.useState<"tiled" | "spotlight">("tiled")
 
   React.useEffect(() => {
     const t = setInterval(() => setSpeaker((s) => [1, 3, 5, 1][([1, 3, 5].indexOf(s) + 1) % 3]!), 2600)
@@ -61,7 +63,8 @@ export default function CommsVideoCall() {
       <div className="flex min-h-[780px] flex-col items-center justify-center gap-4 bg-zinc-950 text-white">
         <p className="text-2xl font-semibold tracking-tight">You left the meeting</p>
         <p className="text-sm text-white/60">Q4 growth review · {fmt}</p>
-        <div className="flex gap-2"><Button variant="secondary" onPress={() => setLeft(false)}>Rejoin</Button><Button variant="ghost" className="text-white data-[hovered]:bg-white/10 data-[hovered]:text-white">Back to home</Button></div>
+        <div className="flex gap-2"><Button variant="secondary" onPress={() => setLeft(false)}>Rejoin</Button><Button variant="ghost" className="text-white data-[hovered]:bg-white/10 data-[hovered]:text-white" onPress={() => toast("Back to home", { description: "Your recording will be ready in a few minutes." })}>Back to home</Button></div>
+        <Toaster />
       </div>
     )
   }
@@ -74,12 +77,32 @@ export default function CommsVideoCall() {
         <span className="flex items-center gap-1.5 rounded-md bg-red-500/15 px-2 py-1 text-xs font-medium text-red-400"><span className="size-1.5 animate-pulse rounded-full bg-red-500" />REC</span>
         <h1 className="truncate text-sm font-medium">Q4 growth review</h1>
         <span className="text-sm tabular-nums text-white/50">{fmt}</span>
-        <div className="ml-auto flex items-center gap-1"><Button size="sm" variant="ghost" className="text-white/80 data-[hovered]:bg-white/10 data-[hovered]:text-white"><LayoutGrid /> <span className="hidden sm:inline">Layout</span></Button><Button size="sm" variant="ghost" className="text-white/80 data-[hovered]:bg-white/10 data-[hovered]:text-white"><Users /> {people.length}</Button></div>
+        <div className="ml-auto flex items-center gap-1">
+          <MenuTrigger>
+            <Button size="sm" variant="ghost" className="text-white/80 data-[hovered]:bg-white/10 data-[hovered]:text-white"><LayoutGrid /> <span className="hidden sm:inline">Layout</span></Button>
+            <MenuPopover placement="bottom end">
+              <Menu aria-label="Layout" selectionMode="single" selectedKeys={[layout]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setLayout(String(v) as "tiled" | "spotlight") }}>
+                <MenuItem id="tiled" description="Everyone the same size">Tiled</MenuItem>
+                <MenuItem id="spotlight" description="Only the active speaker">Spotlight</MenuItem>
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger>
+          <MenuTrigger>
+            <Button size="sm" variant="ghost" aria-label={`${people.length} participants`} className="text-white/80 data-[hovered]:bg-white/10 data-[hovered]:text-white"><Users /> {people.length}</Button>
+            <MenuPopover placement="bottom end" className="w-60">
+              <Menu aria-label="Participants" onAction={(k) => toast(`Asked ${String(k)} to unmute`)}>
+                <MenuSection title={`In this call (${people.length})`}>
+                  {people.map((p) => <MenuItem key={p.name} id={p.name} icon={p.muted ? <MicOff className="size-4 text-destructive" /> : <Mic className="size-4" />} description={p.muted ? "Muted · ask to unmute" : "Speaking allowed"}>{p.name}</MenuItem>)}
+                </MenuSection>
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger>
+        </div>
       </header>
 
       <div className="flex min-h-0 flex-1 gap-3 px-3 pb-3">
-        <div className="relative grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
-          {people.map((p, i) => (
+        <div className={cn("relative grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3", layout === "spotlight" && "!grid-cols-1")}>
+          {people.map((p, i) => layout === "spotlight" && speaker !== i ? null : (
             <div key={p.name} className={cn("relative flex min-h-0 items-center justify-center overflow-hidden rounded-2xl bg-zinc-900 ring-2 transition-[box-shadow] duration-300", speaker === i && !p.muted ? "ring-emerald-400" : "ring-transparent")}>
               {i === 0 && !cam ? (
                 <span className="flex size-16 items-center justify-center rounded-full bg-zinc-700 text-xl font-semibold sm:size-20">{initials("Sam Rivera")}</span>
@@ -122,7 +145,16 @@ export default function CommsVideoCall() {
         <ToggleButton aria-label="Raise hand" isSelected={hand} onChange={setHand} className={cn(tool, "data-[selected]:bg-amber-400 data-[selected]:text-zinc-900")}><Hand /></ToggleButton>
         <Button aria-label="Send reaction" className={tool} variant="ghost" size="icon" onPress={() => setBurst({ id: Date.now(), e: ["🎉", "👏", "❤️", "😂"][Math.floor(Math.random() * 4)]! })}><Smile /></Button>
         <ToggleButton aria-label="Chat" isSelected={chat} onChange={setChat} className={cn(tool, "data-[selected]:bg-white data-[selected]:text-zinc-900")}><MessageSquare /></ToggleButton>
-        <Button aria-label="More options" className={cn(tool, "hidden sm:inline-flex")} variant="ghost" size="icon"><MoreVertical /></Button>
+        <MenuTrigger>
+          <Button aria-label="More options" className={cn(tool, "hidden sm:inline-flex")} variant="ghost" size="icon"><MoreVertical /></Button>
+          <MenuPopover placement="top">
+            <Menu aria-label="More options" onAction={(k) => toast(k === "captions" ? "Live captions on" : k === "blur" ? "Background blurred" : "Meeting link copied")}>
+              <MenuItem id="captions">Turn on captions</MenuItem>
+              <MenuItem id="blur">Blur background</MenuItem>
+              <MenuItem id="link">Copy meeting link</MenuItem>
+            </Menu>
+          </MenuPopover>
+        </MenuTrigger>
         <Button aria-label="Leave call" variant="destructive" className="h-11 rounded-full px-5 [&_svg]:size-5" onPress={() => setLeft(true)}><PhoneOff /><span className="hidden sm:inline">Leave</span></Button>
       </div>
       <Toaster />

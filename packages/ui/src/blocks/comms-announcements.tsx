@@ -63,7 +63,7 @@ export default function CommsAnnouncements() {
             <p className="flex items-center gap-2 text-sm font-medium text-primary"><Bell className="size-4" />What's new at Orbit</p>
             <h1 className="mt-2 text-4xl font-semibold tracking-tight">Changelog</h1>
           </div>
-          <Button variant="outline" size="sm"><Rss /> RSS</Button>
+          <Button variant="outline" size="sm" onPress={() => { void navigator.clipboard?.writeText("https://orbit.app/changelog/rss.xml").catch(() => {}); toast.success("RSS feed URL copied", { description: "Paste it into your feed reader." }) }}><Rss /> RSS</Button>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-muted/40 p-4">

@@ -3,6 +3,7 @@
 import { ArrowRight } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Testimonials: single large quote",
@@ -63,10 +64,11 @@ export default function TestimonialsSingleLarge() {
               <p className="font-semibold">{QUOTE.name}</p>
               <p className="text-sm text-muted-foreground">{QUOTE.role}, {QUOTE.company}</p>
             </div>
-            <LinkButton href="#" variant="outline" className="w-fit">Read the case study <ArrowRight /></LinkButton>
+            <LinkButton href="#" onPress={() => toast(`Would open the ${QUOTE.company} case study`)} variant="outline" className="w-fit">Read the case study <ArrowRight /></LinkButton>
           </figcaption>
         </figure>
       </div>
+      <Toaster />
     </section>
   )
 }

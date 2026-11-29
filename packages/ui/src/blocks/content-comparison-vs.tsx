@@ -119,7 +119,7 @@ export default function ContentComparisonVs() {
 
         <div className={cn("mt-12 flex flex-col items-center gap-4 text-center")}>
           <p className="text-muted-foreground">Switching? Import your {THEM.name} workspace in about two minutes, pages and permissions included.</p>
-          <LinkButton href="#" size="lg">Try {US.name} free<ArrowRight /></LinkButton>
+          <LinkButton href="#" size="lg" onPress={() => toast.success(`Your ${US.name} trial has started`, { description: "14 days of every feature, no card needed." })}>Try {US.name} free<ArrowRight /></LinkButton>
         </div>
       </div>
       <Toaster />

@@ -10,6 +10,12 @@ import { Button } from "@/components/ui/button"
 import { SearchField } from "@/components/ui/search-field"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { NumberField } from "@/components/ui/number-field"
+import { Select, SelectItem } from "@/components/ui/select"
+import { Form } from "@/components/ui/form"
 import { cn, formatCurrency } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -92,6 +98,7 @@ export default function CrmPipelineBoard() {
   const [owners, setOwners] = React.useState<Set<string>>(new Set())
   const [query, setQuery] = React.useState("")
   const [view, setView] = React.useState("board")
+  const [nd, setNd] = React.useState({ stage: "lead", owner: OWNERS[0]!, type: "Commercial" as Deal["type"], value: 5000 })
 
   const visible = deals.filter(
     (d) => (owners.size === 0 || owners.has(d.owner)) && (!query || `${d.name} ${d.company}`.toLowerCase().includes(query.toLowerCase())),
@@ -121,7 +128,52 @@ export default function CrmPipelineBoard() {
               <SegmentedControlItem value="board" icon={<LayoutGrid />} aria-label="Board" />
               <SegmentedControlItem value="list" icon={<List />} aria-label="List" />
             </SegmentedControl>
-            <Button size="sm"><Plus /> New deal</Button>
+            <Dialog onOpenChange={(o) => { if (o) setNd({ stage: "lead", owner: OWNERS[0]!, type: "Commercial", value: 5000 }) }}>
+              <Button size="sm"><Plus /> New deal</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <Form
+                    className="gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const f = new FormData(e.currentTarget)
+                      const deal: Deal = { id: `d${Date.now()}`, columnId: nd.stage, name: String(f.get("name")).trim(), company: String(f.get("company")).trim() || "New client", value: nd.value, owner: nd.owner, close: String(f.get("close")).trim() || "Dec 31", type: nd.type }
+                      setDeals((all) => [deal, ...all])
+                      setQuery("")
+                      setOwners(new Set())
+                      toast.success(`Deal “${deal.name}” added`, { description: `${formatCurrency(deal.value)} · ${STAGES.find((s) => s.id === deal.columnId)!.title}` })
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>New deal</DialogTitle>
+                      <DialogDescription>It appears at the top of its stage.</DialogDescription>
+                    </DialogHeader>
+                    <TextField name="name" label="Deal name" placeholder="Weekly office clean" isRequired autoFocus />
+                    <TextField name="company" label="Company or client" placeholder="Riverside Dental" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <NumberField label="Value" value={nd.value} onChange={(v) => setNd((x) => ({ ...x, value: v }))} minValue={0} step={500} formatOptions={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} />
+                      <TextField name="close" label="Close date" placeholder="Dec 31" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Select label="Stage" selectedKey={nd.stage} onSelectionChange={(k) => setNd((x) => ({ ...x, stage: String(k) }))}>
+                        {STAGES.map((s) => <SelectItem key={s.id} id={s.id}>{s.title}</SelectItem>)}
+                      </Select>
+                      <Select label="Owner" selectedKey={nd.owner} onSelectionChange={(k) => setNd((x) => ({ ...x, owner: String(k) }))}>
+                        {OWNERS.map((o) => <SelectItem key={o} id={o}>{o}</SelectItem>)}
+                      </Select>
+                    </div>
+                    <Select label="Type" selectedKey={nd.type} onSelectionChange={(k) => setNd((x) => ({ ...x, type: k as Deal["type"] }))}>
+                      {(["Commercial", "Residential", "Post-construction"] as const).map((t) => <SelectItem key={t} id={t}>{t}</SelectItem>)}
+                    </Select>
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit">Create deal</Button>
+                    </DialogFooter>
+                  </Form>
+                )}
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
 
@@ -195,6 +247,7 @@ export default function CrmPipelineBoard() {
           </div>
         )}
       </div>
+      <Toaster />
     </div>
   )
 }

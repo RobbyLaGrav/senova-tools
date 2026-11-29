@@ -225,6 +225,7 @@ export function LabelPicker({ labels, value, onChange, onCreate, className, ...p
               aria-label="Labels"
               items={shown}
               selectionMode="multiple"
+              escapeKeyBehavior="none"
               selectedKeys={new Set(value)}
               onSelectionChange={(keys) => {
                 if (keys === "all") return

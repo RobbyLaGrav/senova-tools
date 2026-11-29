@@ -11,6 +11,7 @@ import { Select, SelectItem } from "@/components/ui/select"
 import { Progress } from "@/components/ui/progress"
 import { RadioGroup, Radio } from "@/components/ui/radio-group"
 import { Checkbox } from "@/components/ui/checkbox"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -58,6 +59,20 @@ export default function CrmImportWizard() {
 
   const mappedCount = Object.values(mapping).filter(Boolean).length
   const accept = (name: string) => setFile({ name, size: "Ready to map" })
+  const [closed, setClosed] = React.useState(false)
+
+  if (closed) {
+    return (
+      <div className="flex min-h-[780px] items-start justify-center bg-muted/30 px-4 pt-32 text-foreground">
+        <div className="max-w-sm animate-fade-in rounded-2xl border bg-card p-8 text-center shadow-xs">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground"><FileSpreadsheet className="size-5" /></span>
+          <h1 className="mt-4 text-lg font-semibold tracking-tight">Import closed</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{step === 3 ? "Your import keeps running. We’ll email you when it’s done." : "Nothing was imported."}</p>
+          <Button className="mt-6 w-full" onPress={() => { setClosed(false); if (step === 3) return; setStep(0) }}>{step === 3 ? "Back to import" : "Start a new import"}</Button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-[780px] bg-muted/30 px-4 py-8 text-foreground sm:px-6">
@@ -67,7 +82,13 @@ export default function CrmImportWizard() {
             <h1 className="text-xl font-semibold tracking-tight">Import contacts</h1>
             <p className="text-sm text-muted-foreground">Bring your client list over from Jobber, Housecall Pro or a spreadsheet.</p>
           </div>
-          <Button variant="ghost" size="icon-sm" aria-label="Close"><X /></Button>
+          {step === 3 ? (
+            <Button variant="ghost" size="icon-sm" aria-label="Close" onPress={() => setClosed(true)}><X /></Button>
+          ) : (
+            <ConfirmPopover title="Cancel this import?" description="Your file and column mapping will be discarded." confirmLabel="Cancel import" cancelLabel="Keep going" placement="bottom end" onConfirm={() => setClosed(true)}>
+              <Button variant="ghost" size="icon-sm" aria-label="Close"><X /></Button>
+            </ConfirmPopover>
+          )}
         </div>
 
         <div className="overflow-x-auto rounded-t-2xl border border-b-0 bg-card px-4 py-5 sm:px-8">

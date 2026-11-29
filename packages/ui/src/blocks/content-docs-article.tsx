@@ -63,7 +63,9 @@ const OPTIONS = [
   { name: "retryOn", type: "(err) => boolean", def: "() => true", desc: "Return false to fail immediately." },
 ]
 
-function Sidebar({ className }: { className?: string }) {
+const FLAT = NAV.flatMap((g) => g.items.map((title) => ({ title, group: g.group })))
+
+function Sidebar({ className, active = ACTIVE, onSelect }: { className?: string; active?: string; onSelect?: (page: string) => void }) {
   return (
     <nav aria-label="Documentation" className={cn("text-sm", className)}>
       {NAV.map((g) => (
@@ -74,8 +76,9 @@ function Sidebar({ className }: { className?: string }) {
               <li key={it}>
                 <AriaLink
                   href="#"
-                  aria-current={it === ACTIVE ? "page" : undefined}
-                  className={cn("-ml-px block border-l px-3 py-1.5 outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", it === ACTIVE ? "border-primary font-medium text-primary" : "border-transparent text-muted-foreground data-[hovered]:border-foreground/30 data-[hovered]:text-foreground")}
+                  onPress={() => onSelect?.(it)}
+                  aria-current={it === active ? "page" : undefined}
+                  className={cn("-ml-px block border-l px-3 py-1.5 outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", it === active ? "border-primary font-medium text-primary" : "border-transparent text-muted-foreground data-[hovered]:border-foreground/30 data-[hovered]:text-foreground")}
                 >
                   {it}
                 </AriaLink>
@@ -91,6 +94,13 @@ function Sidebar({ className }: { className?: string }) {
 export default function ContentDocsArticle() {
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [vote, setVote] = React.useState<"up" | "down" | null>(null)
+  const [page, setPage] = React.useState(ACTIVE)
+  const at = FLAT.findIndex((p) => p.title === page)
+  const group = FLAT[at]!.group
+  const prev = FLAT[at - 1]
+  const next = FLAT[at + 1]
+  const [visit, setVisit] = React.useState(0)
+  const go = (p: string) => { setPage(p); setVisit((v) => v + 1); setVote(null); setMenuOpen(false); if (typeof window !== "undefined") window.scrollTo({ top: 0 }) }
 
   return (
     <div className="bg-background">
@@ -103,17 +113,27 @@ export default function ContentDocsArticle() {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_minmax(0,1fr)_13rem]">
         <aside className="hidden lg:block">
-          <Sidebar className="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto py-8" />
+          <Sidebar active={page} onSelect={go} className="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto py-8" />
         </aside>
 
         <main className="min-w-0 py-8">
           <AriaButton onPress={() => setMenuOpen((v) => !v)} aria-expanded={menuOpen} className="mb-6 flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring lg:hidden">
             <MenuIcon className="size-4" />Menu<ChevronDown className={cn("ml-auto size-4 transition-transform", menuOpen && "rotate-180")} />
           </AriaButton>
-          {menuOpen ? <Sidebar className="mb-8 animate-fade-in rounded-xl border p-4 lg:hidden" /> : null}
+          {menuOpen ? <Sidebar active={page} onSelect={go} className="mb-8 animate-fade-in rounded-xl border p-4 lg:hidden" /> : null}
 
-          <Breadcrumbs items={[{ id: "docs", label: "Docs", href: "#" }, { id: "core", label: "Core concepts", href: "#" }, { id: "page", label: ACTIVE }]} />
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight">Retries &amp; backoff</h1>
+          <Breadcrumbs onAction={(k) => go(k === "docs" ? FLAT[0]!.title : FLAT.find((p) => p.group === group)!.title)} items={[{ id: "docs", label: "Docs", href: "#" }, { id: "group", label: group, href: "#" }, { id: "page", label: page }]} />
+          {page !== ACTIVE ? (
+            <div key={`${page}-${visit}`} className="animate-fade-in">
+              <h1 className="mt-4 text-4xl font-semibold tracking-tight">{page}</h1>
+              <p className="mt-3 max-w-2xl text-lg text-muted-foreground">Part of {group}. This page walks through {page.toLowerCase()} in Relay, with examples you can copy.</p>
+              <div className="mt-10 max-w-3xl space-y-4 text-[15px] leading-7 text-foreground/90">
+                <p>Relay keeps background work simple: define a queue, push jobs to it and let workers process them with retries, scheduling and observability built in.</p>
+                <Callout type="tip">Looking for retry settings? See <AriaLink href="#" onPress={() => go(ACTIVE)} className="font-medium text-primary outline-none data-[hovered]:underline">Retries &amp; backoff</AriaLink>.</Callout>
+              </div>
+            </div>
+          ) : <>
+          <h1 key={visit} className={cn("mt-4 text-4xl font-semibold tracking-tight", visit > 0 && "animate-fade-in")}>Retries &amp; backoff</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">Make jobs resilient to flaky networks and rate limits with automatic retries, exponential backoff and dead-letter queues.</p>
 
           <div className="mt-10 max-w-3xl space-y-6 text-[15px] leading-7 text-foreground/90">
@@ -160,6 +180,7 @@ export default function ContentDocsArticle() {
             <Callout type="note">Dead-lettered jobs are kept for 14 days on Pro and 90 days on Enterprise.</Callout>
           </div>
 
+          </>}
           <div className="mt-12 flex max-w-3xl flex-col gap-4 border-t pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2 text-muted-foreground">
               {vote ? <span className="text-foreground">Thanks for the feedback!</span> : <span>Was this page helpful?</span>}
@@ -169,18 +190,18 @@ export default function ContentDocsArticle() {
                 </AriaButton>
               ))}
             </div>
-            <AriaLink href="#" className="flex items-center gap-1.5 text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><Pencil className="size-3.5" />Edit this page on GitHub</AriaLink>
+            <AriaLink href="#" onPress={() => toast("Opening the editor on GitHub", { description: `docs/${group.toLowerCase().replace(/\s+/g, "-")}/${page.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.mdx` })} className="flex items-center gap-1.5 text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"><Pencil className="size-3.5" />Edit this page on GitHub</AriaLink>
           </div>
 
           <div className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
-            <AriaLink href="#" className="group rounded-xl border p-4 outline-none transition-colors data-[hovered]:border-primary/40 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+            {prev ? <AriaLink href="#" onPress={() => go(prev.title)} className="group rounded-xl border p-4 outline-none transition-colors data-[hovered]:border-primary/40 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               <span className="flex items-center gap-1 text-xs text-muted-foreground"><ArrowLeft className="size-3 transition-transform group-data-[hovered]:-translate-x-0.5" />Previous</span>
-              <span className="mt-1 block font-medium">Workers</span>
-            </AriaLink>
-            <AriaLink href="#" className="group rounded-xl border p-4 text-right outline-none transition-colors data-[hovered]:border-primary/40 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
+              <span className="mt-1 block font-medium">{prev.title}</span>
+            </AriaLink> : <span />}
+            {next ? <AriaLink href="#" onPress={() => go(next.title)} className="group rounded-xl border p-4 text-right outline-none transition-colors data-[hovered]:border-primary/40 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
               <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">Next<ArrowRight className="size-3 transition-transform group-data-[hovered]:translate-x-0.5" /></span>
-              <span className="mt-1 block font-medium">Scheduling</span>
-            </AriaLink>
+              <span className="mt-1 block font-medium">{next.title}</span>
+            </AriaLink> : null}
           </div>
         </main>
 

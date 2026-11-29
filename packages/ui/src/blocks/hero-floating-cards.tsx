@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
-import { ArrowRight, CalendarCheck, CheckCircle2, Clock, PartyPopper, TrendingUp } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import * as React from "react"
+import { ArrowRight, CalendarCheck, CheckCircle2, Clock, PartyPopper, TrendingUp, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Hero: headline with floating UI cards",
@@ -56,6 +60,7 @@ const Cards = {
 }
 
 export default function HeroFloatingCards() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   return (
     <section className="relative isolate overflow-hidden bg-background px-4 py-20 sm:px-6 lg:py-32">
       <div aria-hidden className="absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,var(--color-border)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
@@ -71,8 +76,8 @@ export default function HeroFloatingCards() {
           <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-6xl">People ops on autopilot</h1>
           <p className="mx-auto mt-5 max-w-md text-pretty text-lg text-muted-foreground">Hiring, onboarding, payroll and time off in one calm workspace. Your team gets answers; you get Fridays back.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <LinkButton href="#" size="lg" className="rounded-full">Start a 14-day trial<ArrowRight /></LinkButton>
-            <LinkButton href="#" size="lg" variant="outline" className="rounded-full">Get a demo</LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Start a 14-day trial", text: "Full access for 14 days. No credit card needed.", submit: "Start free trial", done: "Your trial has started" })} size="lg" className="rounded-full">Start a 14-day trial<ArrowRight /></LinkButton>
+            <LinkButton href="#" onPress={() => setCta({ title: "Get a demo", text: "A 30-minute walkthrough with our team, tailored to your setup.", submit: "Request demo", done: "Demo requested" })} size="lg" variant="outline" className="rounded-full">Get a demo</LinkButton>
           </div>
         </div>
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:hidden">
@@ -80,6 +85,37 @@ export default function HeroFloatingCards() {
           <Float className="[animation:none]">{Cards.timeoff}</Float>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

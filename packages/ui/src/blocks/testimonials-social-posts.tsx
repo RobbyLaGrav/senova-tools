@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
+import * as React from "react"
 import { BadgeCheck, Heart, MessageCircle, Repeat2, ThumbsUp } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Testimonials: social posts",
@@ -38,7 +40,7 @@ function Rich({ text }: { text: string }) {
 function PostCard({ p }: { p: Post }) {
   const isX = p.network === "x"
   return (
-    <a href="#" className="block break-inside-avoid rounded-2xl border bg-card p-5 outline-none transition-colors hover:border-foreground/20 focus-visible:ring-[3px] focus-visible:ring-ring">
+    <a href="#" onClick={go(`${p.name}'s post on ${isX ? "X" : "LinkedIn"}`)} className="block break-inside-avoid rounded-2xl border bg-card p-5 outline-none transition-colors hover:border-foreground/20 focus-visible:ring-[3px] focus-visible:ring-ring">
       <div className="flex items-start gap-3">
         <Avatar name={p.name} size="md" shape={isX ? "circle" : "square"} />
         <div className="min-w-0 flex-1">
@@ -72,6 +74,15 @@ export default function TestimonialsSocialPosts() {
           {POSTS.map((p) => <PostCard key={p.name} p={p} />)}
         </div>
       </div>
+      <Toaster />
     </section>
   )
+}
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
 }

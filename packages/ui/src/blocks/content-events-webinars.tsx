@@ -3,7 +3,7 @@
 "use client"
 import * as React from "react"
 import { Button as AriaButton } from "react-aria-components"
-import { CalendarPlus, Check, Clock, MapPin, Play, Video } from "@/components/ui/icons"
+import { CalendarPlus, Check, Clock, MapPin, Pause, Play, Video } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Countdown } from "@/components/ui/countdown"
@@ -41,7 +41,9 @@ const kindStyle: Record<Kind, string> = { Webinar: "bg-info/12 text-info", Works
 
 export default function ContentEventsWebinars() {
   const [kind, setKind] = React.useState<Kind | "All">("All")
+  const [refresh, setRefresh] = React.useState(0)
   const [reg, setReg] = React.useState<Set<string>>(new Set())
+  const [playing, setPlaying] = React.useState<string | null>(null)
   const toggle = (id: string) => setReg((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   const events = EVENTS.filter((e) => kind === "All" || e.kind === kind)
 
@@ -76,11 +78,11 @@ export default function ContentEventsWebinars() {
           <h3 className="text-xl font-semibold tracking-tight">Upcoming</h3>
           <div role="group" aria-label="Event type" className="flex gap-1 rounded-lg bg-muted p-0.5">
             {(["All", "Webinar", "Workshop", "In person"] as const).map((k) => (
-              <AriaButton key={k} onPress={() => setKind(k)} aria-pressed={kind === k} className={cn("rounded-md px-3 py-1 text-sm font-medium outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", kind === k ? "bg-background shadow-sm" : "text-muted-foreground data-[hovered]:text-foreground")}>{k}</AriaButton>
+              <AriaButton key={k} onPress={() => { setKind(k); setRefresh((n) => n + 1) }} aria-pressed={kind === k} className={cn("rounded-md px-3 py-1 text-sm font-medium outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", kind === k ? "bg-background shadow-sm" : "text-muted-foreground data-[hovered]:text-foreground")}>{k}</AriaButton>
             ))}
           </div>
         </div>
-        <ul className="mt-5 divide-y rounded-2xl border">
+        <ul key={refresh} className={cn("mt-5 divide-y rounded-2xl border", refresh > 0 && "animate-fade-in")}>
           {events.map((e) => {
             const on = reg.has(e.id)
             return (
@@ -115,9 +117,10 @@ export default function ContentEventsWebinars() {
         <ul className="mt-5 grid gap-5 md:grid-cols-3">
           {RECORDINGS.map((r) => (
             <li key={r.title}>
-              <AriaButton className="group w-full text-left outline-none">
+              <AriaButton aria-pressed={playing === r.title} onPress={() => setPlaying((p) => (p === r.title ? null : r.title))} className="group w-full text-left outline-none">
                 <div className="relative grid aspect-video place-items-center overflow-hidden rounded-2xl ring-offset-2 ring-offset-background group-data-[focus-visible]:ring-2 group-data-[focus-visible]:ring-ring" style={{ background: `linear-gradient(135deg, oklch(0.7 0.13 ${r.hue}), oklch(0.35 0.12 ${(r.hue + 40) % 360}))` }}>
-                  <span className="grid size-12 place-items-center rounded-full bg-white/90 text-black shadow-lg transition-transform group-data-[hovered]:scale-110"><Play className="ml-0.5 size-5 fill-current" /></span>
+                  <span className="grid size-12 place-items-center rounded-full bg-white/90 text-black shadow-lg transition-transform group-data-[hovered]:scale-110">{playing === r.title ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}</span>
+                  {playing === r.title ? <span className="absolute inset-x-0 bottom-0 h-1 bg-white/25"><span className="block h-full w-1/3 animate-pulse bg-white" /></span> : null}
                   <span className="absolute bottom-3 right-3 rounded-md bg-black/50 px-1.5 py-0.5 text-xs font-medium text-white backdrop-blur">{r.len}</span>
                 </div>
                 <p className="mt-3 font-medium leading-snug group-data-[hovered]:underline">{r.title}</p>

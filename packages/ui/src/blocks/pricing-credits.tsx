@@ -7,6 +7,7 @@ import { Coins, Image as ImageIcon, Lock, Sparkles, Video, Wand2 } from "@/compo
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Pricing: credit packs",
@@ -90,12 +91,13 @@ export default function PricingCredits() {
                 <span className="text-sm text-muted-foreground">Total</span>
                 <span className="text-2xl font-semibold tabular-nums">${pack.price}.00</span>
               </div>
-              <Button size="lg" className="mt-4 w-full">Buy credits</Button>
+              <Button size="lg" className="mt-4 w-full" onPress={() => { toast.promise(new Promise((done) => setTimeout(done, 900)), { loading: "Opening secure checkout…", success: `${total.toLocaleString("en-US")} credits added to your balance`, error: "Payment failed" }) }}>Buy credits</Button>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3" /> Secure checkout · VAT calculated at payment</p>
             </div>
           </aside>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

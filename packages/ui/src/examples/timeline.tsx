@@ -16,7 +16,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-[820px] max-w-full grid-cols-[1.3fr_1fr] gap-10">
+    <div className="grid w-[820px] max-w-full grid-cols-1 gap-10 sm:grid-cols-[1.3fr_1fr]">
       <Timeline>
         <TimelineItem icon={<Mail />} tone="outline" title="Intro email sent to Elena Rossi" time="Nov 12">
           Subject: “Northwind × Lumen: renewal and 40 new seats”

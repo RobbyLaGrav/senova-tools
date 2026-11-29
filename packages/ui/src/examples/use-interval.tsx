@@ -32,7 +32,7 @@ export default function Example() {
       </div>
       <div className="flex gap-1 rounded-lg bg-muted p-0.5 text-xs">
         {[1000, 2000, 4000].map((s) => (
-          <ToggleButton key={s} isSelected={speed === s} onChange={() => setSpeed(s)} className="rounded-md px-2.5 py-1 font-medium text-muted-foreground outline-none data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-sm data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{s / 1000}× speed</ToggleButton>
+          <ToggleButton key={s} isSelected={speed === s} onChange={() => { setSpeed(s); setRunning(true) }} className="rounded-md px-2.5 py-1 font-medium text-muted-foreground outline-none data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-sm data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">{s / 1000}× speed</ToggleButton>
         ))}
       </div>
       {laps.length ? (

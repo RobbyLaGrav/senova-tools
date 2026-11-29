@@ -19,10 +19,10 @@ export default function Example() {
           <p className="text-sm font-medium">Appearance</p>
           <p className="text-xs text-muted-foreground">Choose how Halcyon looks on this device.</p>
         </div>
-        <ThemeToggle showLabels size="sm" />
+        <ThemeToggle showLabels size="sm" defaultTheme="system" />
       </div>
       <div className="flex items-center gap-6">
-        <ThemeToggle />
+        <ThemeToggle defaultTheme="system" />
         <ThemeToggleButton />
         <ThemeToggleButton size="sm" />
       </div>

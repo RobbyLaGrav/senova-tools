@@ -9,6 +9,10 @@ import { SearchField } from "@/components/ui/search-field"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { ConfirmPopover } from "@/components/ui/confirm-popover"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -63,6 +67,8 @@ export default function SettingsIntegrations() {
   const [connected, setConnected] = React.useState<Record<string, boolean>>(() => Object.fromEntries(APPS.map((a) => [a.id, a.connected])))
   const [cat, setCat] = React.useState<string>("all")
   const [query, setQuery] = React.useState("")
+  const [autoSync, setAutoSync] = React.useState<Record<string, boolean>>({})
+  const [request, setRequest] = React.useState("")
   const apps = APPS.filter((a) => (cat === "all" || a.category === cat) && (a.name + a.desc).toLowerCase().includes(query.toLowerCase()))
   const count = Object.values(connected).filter(Boolean).length
 
@@ -103,7 +109,38 @@ export default function SettingsIntegrations() {
                   ) : (
                     <span className="text-muted-foreground">Not connected</span>
                   )}
-                  {on ? <Button variant="ghost" size="xs"><Settings2 /> Configure</Button> : <Button variant="ghost" size="xs">Learn more <ExternalLink /></Button>}
+                  {on ? (
+                    <Dialog>
+                      <Button variant="ghost" size="xs"><Settings2 /> Configure</Button>
+                      <DialogContent size="sm">
+                        {({ close }) => (
+                          <>
+                            <DialogHeader>
+                              <DialogTitle>{a.name} settings</DialogTitle>
+                              <DialogDescription>Connected{a.account ? ` as ${a.account}` : ""}.</DialogDescription>
+                            </DialogHeader>
+                            <div className="flex items-center justify-between gap-4 text-sm">
+                              <span>Sync automatically every 15 minutes</span>
+                              <Switch aria-label="Sync automatically" isSelected={autoSync[a.id] ?? true} onChange={(v) => setAutoSync((s) => ({ ...s, [a.id]: v }))} />
+                            </div>
+                            <DialogFooter className="sm:justify-between">
+                              <ConfirmPopover
+                                title={`Disconnect ${a.name}?`}
+                                description="Syncing stops right away. You can reconnect at any time."
+                                confirmLabel="Disconnect"
+                                onConfirm={() => { setConnected((c) => ({ ...c, [a.id]: false })); close(); toast(`${a.name} disconnected`) }}
+                              >
+                                <Button variant="ghost" className="text-destructive">Disconnect</Button>
+                              </ConfirmPopover>
+                              <Button onPress={() => { close(); toast.success(`${a.name} settings saved`) }}>Save</Button>
+                            </DialogFooter>
+                          </>
+                        )}
+                      </DialogContent>
+                    </Dialog>
+                  ) : (
+                    <Button variant="ghost" size="xs" onPress={() => toast.info(a.name, { description: `${a.desc} Turn on the switch to connect.` })}>Learn more <ExternalLink /></Button>
+                  )}
                 </div>
               </article>
             )
@@ -117,9 +154,34 @@ export default function SettingsIntegrations() {
             <p className="text-sm font-medium">Don't see your tool?</p>
             <p className="text-sm text-muted-foreground">Build your own with webhooks and the REST API, or request an integration.</p>
           </div>
-          <Button variant="outline" size="sm">Request integration</Button>
+          <Dialog onOpenChange={(o) => o && setRequest("")}>
+            <Button variant="outline" size="sm">Request integration</Button>
+            <DialogContent size="sm">
+              {({ close }) => (
+                <form
+                  className="flex flex-col gap-4"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    close()
+                    toast.success(`Request for ${request.trim()} sent`, { description: "We'll email you when it ships." })
+                  }}
+                >
+                  <DialogHeader>
+                    <DialogTitle>Request an integration</DialogTitle>
+                    <DialogDescription>Tell us which tool you use. Popular requests are built first.</DialogDescription>
+                  </DialogHeader>
+                  <TextField label="Tool name" value={request} onChange={setRequest} placeholder="HubSpot" isRequired autoFocus />
+                  <DialogFooter>
+                    <Button variant="outline" onPress={close}>Cancel</Button>
+                    <Button type="submit" isDisabled={!request.trim()}>Send request</Button>
+                  </DialogFooter>
+                </form>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

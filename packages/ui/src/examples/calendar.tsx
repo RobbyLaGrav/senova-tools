@@ -4,6 +4,7 @@ import * as React from "react"
 import { getLocalTimeZone, today, type DateValue } from "@internationalized/date"
 import { useLocale } from "react-aria-components"
 import { Calendar } from "@/components/ui/calendar"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -17,6 +18,8 @@ export const meta = {
 export default function Example() {
   const now = today(getLocalTimeZone())
   const { locale } = useLocale()
+  // Two months side by side where they fit, one on phones.
+  const twoUp = useMediaQuery("(min-width: 640px)")
   const [value, setValue] = React.useState<DateValue>(now.add({ days: 4 }))
   const booked = [1, 5, 6, 9, 13, 20].map((days) => now.add({ days }))
   const isUnavailable = (d: DateValue) => booked.some((b) => b.compare(d) === 0)
@@ -25,7 +28,7 @@ export default function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="rounded-2xl border bg-card p-4 shadow-sm">
-        <Calendar aria-label="Appointment date" visibleMonths={2} defaultFocusedValue={now} value={value} onChange={setValue} minValue={now} isDateUnavailable={isUnavailable} />
+        <Calendar aria-label="Appointment date" visibleMonths={twoUp ? 2 : 1} defaultFocusedValue={now} value={value} onChange={setValue} minValue={now} isDateUnavailable={isUnavailable} />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
         <span aria-live="polite">Selected: <span className="font-medium text-foreground">{label}</span></span>

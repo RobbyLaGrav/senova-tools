@@ -82,7 +82,7 @@ export default function CrmCompanyProfile() {
   const total = data.reduce((s, d) => s + d.recurring + d.oneOff, 0)
   const [people, setPeople] = React.useState(PEOPLE)
   const [deals, setDeals] = React.useState(DEALS)
-  const [tab, setTab] = React.useState<React.Key>("deals")
+  const [tab, setTab] = React.useState<string | number>("deals")
   const [archiveOpen, setArchiveOpen] = React.useState(false)
   const [archived, setArchived] = React.useState(false)
   const [stage, setStage] = React.useState("Discovery")

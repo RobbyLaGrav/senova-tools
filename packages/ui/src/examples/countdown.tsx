@@ -18,11 +18,11 @@ export default function Example() {
   const [now] = React.useState(() => Date.now())
   return (
     <div className="flex w-[720px] max-w-full flex-col items-center gap-8">
-      <div className="flex flex-col items-center gap-4 rounded-2xl border bg-gradient-to-b from-primary/[0.06] to-transparent px-10 py-8">
+      <div className="flex flex-col items-center gap-4 rounded-2xl border bg-gradient-to-b from-primary/[0.06] to-transparent px-3 py-8 sm:px-10">
         <p className="text-sm font-medium text-primary">Lumen Summit 2027 · Lisbon</p>
         <Countdown target={now + ((12 * 24 + 7) * 3600 + 42 * 60 + 18) * 1000} size="lg" />
       </div>
-      <div className="flex items-center gap-10">
+      <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
         <Countdown variant="minimal" size="sm" hideDays target={now + (5 * 3600 + 13 * 60 + 9) * 1000} />
         <div className="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm shadow-xs">
           <Clock className="size-4 text-warning" />

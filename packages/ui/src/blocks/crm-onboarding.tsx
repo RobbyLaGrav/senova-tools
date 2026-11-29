@@ -10,6 +10,8 @@ import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ProgressCircle } from "@/components/ui/progress-circle"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -44,6 +46,9 @@ export default function CrmOnboarding() {
   ]
 
   const pct = Math.round((done.size / STEPS.length) * 100)
+  const [callSlot, setCallSlot] = React.useState<string | null>(null)
+  const [pickSlot, setPickSlot] = React.useState("Thu, Dec 3 · 10:00 AM")
+  const [importAsked, setImportAsked] = React.useState(false)
 
   return (
     <div className="min-h-[860px] bg-background text-foreground">
@@ -126,15 +131,41 @@ export default function CrmOnboarding() {
           <section className="rounded-2xl border bg-card p-4">
             <h2 className="text-sm font-semibold">Need a hand?</h2>
             <ul className="mt-2 flex flex-col">
-              {[{ i: <BookOpen />, l: "Help center" }, { i: <CalendarDays />, l: "Book a free setup call" }, { i: <Upload />, l: "We’ll import for you" }].map((r) => (
-                <li key={r.l}>
-                  <Button variant="ghost" size="sm" className="w-full justify-start px-2 text-muted-foreground">{r.i}{r.l}<ArrowRight className="ml-auto" /></Button>
-                </li>
-              ))}
+              <li>
+                <Button variant="ghost" size="sm" className="w-full justify-start px-2 text-muted-foreground" onPress={() => toast("Opening the help center", { description: "Guides for quotes, scheduling, invoicing and the client portal." })}><BookOpen />Help center<ArrowRight className="ml-auto" /></Button>
+              </li>
+              <li>
+                <Dialog>
+                  <Button variant="ghost" size="sm" className="w-full justify-start px-2 text-muted-foreground"><CalendarDays />{callSlot ? `Setup call · ${callSlot.split(" · ")[0]}` : "Book a free setup call"}<ArrowRight className="ml-auto" /></Button>
+                  <DialogContent size="sm">
+                    {({ close }) => (
+                      <>
+                        <DialogHeader>
+                          <DialogTitle>Book a free setup call</DialogTitle>
+                          <DialogDescription>30 minutes with a Brightside specialist over video.</DialogDescription>
+                        </DialogHeader>
+                        <div className="flex flex-col gap-2">
+                          {["Wed, Dec 2 · 2:00 PM", "Thu, Dec 3 · 10:00 AM", "Fri, Dec 4 · 1:30 PM"].map((x) => (
+                            <Button key={x} variant={pickSlot === x ? "soft" : "outline"} aria-pressed={pickSlot === x} onPress={() => setPickSlot(x)}>{x}</Button>
+                          ))}
+                        </div>
+                        <DialogFooter>
+                          <Button variant="outline" onPress={close}>Cancel</Button>
+                          <Button onPress={() => { setCallSlot(pickSlot); toast.success("Setup call booked", { description: `${pickSlot} · invite sent to maya@brightside.clean` }); close() }}>Book call</Button>
+                        </DialogFooter>
+                      </>
+                    )}
+                  </DialogContent>
+                </Dialog>
+              </li>
+              <li>
+                <Button variant="ghost" size="sm" className="w-full justify-start px-2 text-muted-foreground" isDisabled={importAsked} onPress={() => { setImportAsked(true); toast.success("Import request sent", { description: "A specialist will email you within one business day to collect your file." }) }}><Upload />{importAsked ? "Import requested" : "We’ll import for you"}<ArrowRight className="ml-auto" /></Button>
+              </li>
             </ul>
           </section>
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

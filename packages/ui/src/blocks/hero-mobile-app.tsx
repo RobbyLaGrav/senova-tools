@@ -5,6 +5,7 @@ import { Droplets, Flame, Footprints, Moon, Star } from "@/components/ui/icons"
 import { AppleIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Hero: mobile app with phone mockup",
@@ -32,7 +33,7 @@ function GooglePlayIcon(props: React.SVGProps<SVGSVGElement>) {
 
 function StoreButton({ href, icon, top, bottom }: { href: string; icon: React.ReactNode; top: string; bottom: string }) {
   return (
-    <a href={href} className="inline-flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background transition-transform hover:-translate-y-0.5">
+    <a href={href} onClick={(e) => { e.preventDefault(); toast(`Would open Morrow on ${bottom}`) }} className="inline-flex h-14 items-center gap-3 rounded-xl bg-foreground px-5 text-background transition-transform hover:-translate-y-0.5">
       {icon}<span className="text-left leading-tight"><span className="block text-[10px] opacity-75">{top}</span><span className="block text-lg font-semibold tracking-tight">{bottom}</span></span>
     </a>
   )
@@ -99,6 +100,7 @@ export default function HeroMobileApp() {
           </Phone>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

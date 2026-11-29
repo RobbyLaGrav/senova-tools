@@ -9,6 +9,8 @@ import { InputGroup, InputAddon } from "@/components/ui/input-group"
 import { AvatarUpload } from "@/components/ui/avatar-upload"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
+import { AlertDialog, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import type { Meta } from "@/lib/meta"
 
@@ -31,6 +33,9 @@ export default function SettingsWorkspace() {
   const [confirm, setConfirm] = React.useState("")
   const [deleted, setDeleted] = React.useState(false)
   const [saved, setSaved] = React.useState(false)
+  const [owner, setOwner] = React.useState("Priya Raman")
+  const [nextOwner, setNextOwner] = React.useState("Marcus Bell")
+  const [archived, setArchived] = React.useState(false)
 
   React.useEffect(() => {
     if (!/^[a-z0-9-]{3,32}$/.test(slug)) {
@@ -72,7 +77,7 @@ export default function SettingsWorkspace() {
           }}
         >
           <FormSection title="Identity" description="How your workspace appears to members and in invite emails.">
-            <AvatarUpload name={name || "Workspace"} shape="square" description="Square SVG or PNG, at least 256×256." />
+            <AvatarUpload name={name || "Workspace"} shape="square" description="Square SVG or PNG, at least 256×256." onChange={(f) => toast.success(f ? "Workspace logo updated" : "Workspace logo removed")} />
             <TextField label="Workspace name" value={name} onChange={(v) => { setName(v); setSaved(false) }} isRequired />
             <InputGroup
               label="Workspace URL"
@@ -122,16 +127,48 @@ export default function SettingsWorkspace() {
             <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-medium">Transfer ownership</p>
-                <p className="text-sm text-muted-foreground">Give another admin full control, including billing.</p>
+                <p className="text-sm text-muted-foreground">Give another admin full control, including billing. Current owner: {owner}.</p>
               </div>
-              <Button variant="outline" size="sm">Transfer</Button>
+              <Dialog>
+                <Button variant="outline" size="sm">Transfer</Button>
+                <DialogContent role="alertdialog" size="sm">
+                  {({ close }) => (
+                    <>
+                      <DialogHeader>
+                        <DialogTitle>Transfer ownership?</DialogTitle>
+                        <DialogDescription>The new owner gets full control, including billing. You'll stay on as an admin.</DialogDescription>
+                      </DialogHeader>
+                      <Select label="New owner" selectedKey={nextOwner} onSelectionChange={(k) => setNextOwner(String(k))}>
+                        {["Marcus Bell", "Elena Duarte", "Priya Raman"].filter((n) => n !== owner).map((n) => <SelectItem key={n} id={n}>{n}</SelectItem>)}
+                      </Select>
+                      <DialogFooter>
+                        <Button variant="outline" onPress={close}>Cancel</Button>
+                        <Button variant="destructive" isDisabled={nextOwner === owner} onPress={() => { setOwner(nextOwner); close(); toast.success(`${nextOwner} now owns ${name || WORKSPACE}`, { description: "We emailed them and the other admins." }) }}>Transfer ownership</Button>
+                      </DialogFooter>
+                    </>
+                  )}
+                </DialogContent>
+              </Dialog>
             </div>
             <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-medium">Archive workspace</p>
-                <p className="text-sm text-muted-foreground">Make it read-only. You can unarchive at any time.</p>
+                <p className="text-sm text-muted-foreground">{archived ? "Archived: members can read but not edit." : "Make it read-only. You can unarchive at any time."}</p>
               </div>
-              <Button variant="outline" size="sm"><Globe /> Archive</Button>
+              {archived ? (
+                <Button variant="outline" size="sm" onPress={() => { setArchived(false); toast.success(`${name || WORKSPACE} unarchived`) }}><Globe /> Unarchive</Button>
+              ) : (
+                <AlertDialogTrigger>
+                  <Button variant="outline" size="sm"><Globe /> Archive</Button>
+                  <AlertDialog
+                    variant="default"
+                    title={`Archive ${name || WORKSPACE}?`}
+                    description="Everyone keeps read access, but nobody can edit docs, comment or run automations until it's unarchived."
+                    confirmLabel="Archive workspace"
+                    onConfirm={() => { setArchived(true); toast(`${name || WORKSPACE} archived`, { description: "It's now read-only.", action: { label: "Undo", onAction: () => setArchived(false) } }) }}
+                  />
+                </AlertDialogTrigger>
+              )}
             </div>
             <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -166,6 +203,7 @@ export default function SettingsWorkspace() {
           </div>
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

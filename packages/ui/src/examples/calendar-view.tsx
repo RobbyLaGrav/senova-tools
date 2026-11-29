@@ -35,7 +35,7 @@ const SEEDS: Seed[] = [
 ]
 
 export default function Example() {
-  const [events] = React.useState<CalendarEvent[]>(() => {
+  const [events, setEvents] = React.useState<CalendarEvent[]>(() => {
     const now = new Date()
     return SEEDS.map(([day, hour, title, tone], i) => {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, hour ?? 0, hour ? (i % 2) * 30 : 0)
@@ -49,7 +49,19 @@ export default function Example() {
         events={events}
         onEventPress={(e) => setPicked(`Opened “${e.title}”`)}
         onDayPress={(d) => setPicked(`Selected ${d.toDateString()}`)}
-        actions={<Button size="sm"><Plus /> New event</Button>}
+        actions={
+          <Button
+            size="sm"
+            onPress={() => {
+              const now = new Date()
+              const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 10, 0)
+              setEvents((list) => [...list, { id: list.length, title: "New event", start, allDay: false, tone: "primary" }])
+              setPicked(`Created “New event” on ${start.toDateString()} at 10:00`)
+            }}
+          >
+            <Plus /> New event
+          </Button>
+        }
       />
       <p className="text-xs text-muted-foreground">{picked}</p>
     </div>
