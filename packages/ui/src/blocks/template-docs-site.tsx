@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { GitHubIcon } from "@/components/ui/brand-icons"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -103,7 +103,7 @@ export default function TemplateDocsSite() {
   const go = (id: string, section?: string) => {
     setPageId(id); setHelpful(null)
     requestAnimationFrame(() => {
-      if (section) document.getElementById(`ds-${section}`)?.scrollIntoView({ block: "start" })
+      if (section) scrollWithin(document.getElementById(`ds-${section}`), "start")
       else scroller.current?.scrollTo({ top: 0 })
     })
   }

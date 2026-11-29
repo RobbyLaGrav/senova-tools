@@ -8,7 +8,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"
 import { Input } from "@/components/ui/text-field"
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -46,7 +46,7 @@ export default function CommsDirectMessages() {
   const [draft, setDraft] = React.useState("")
   const end = React.useRef<HTMLDivElement>(null)
   const c = convos.find((x) => x.id === active)
-  React.useEffect(() => { end.current?.scrollIntoView({ block: "end" }) }, [c?.msgs.length, active])
+  React.useEffect(() => { scrollWithin(end.current, "end") }, [c?.msgs.length, active])
 
   const open = (id: string) => { setActive(id); setConvos((all) => all.map((x) => (x.id === id ? { ...x, unread: 0 } : x))) }
   const send = () => {

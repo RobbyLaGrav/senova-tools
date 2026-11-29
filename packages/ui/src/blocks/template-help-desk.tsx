@@ -18,7 +18,7 @@ import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTi
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectItem } from "@/components/ui/select"
 import { TextField as UiTextField } from "@/components/ui/text-field"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
@@ -98,7 +98,7 @@ function Thread({ t, onBack, onUpdate }: { t: Ticket; onBack: () => void; onUpda
   const [mode, setMode] = React.useState("reply")
   const [text, setText] = React.useState("")
   const endRef = React.useRef<HTMLDivElement>(null)
-  React.useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }) }, [t.messages.length])
+  React.useEffect(() => { scrollWithin(endRef.current, "end") }, [t.messages.length])
   const send = (solve?: boolean) => {
     const body = text.trim()
     const msgs = body ? [...t.messages, { from: mode === "note" ? "note" as const : "agent" as const, who: "You", text: body, time: "now" }] : t.messages

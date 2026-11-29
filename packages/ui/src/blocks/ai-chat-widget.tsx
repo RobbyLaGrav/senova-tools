@@ -6,7 +6,7 @@ import { ArrowUp, ChevronDown, MessageCircle, Paperclip, Sparkles, ThumbsDown, T
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/text-field"
-import { cn } from "@/lib/utils"
+import { cn, scrollWithin } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -35,7 +35,7 @@ export default function AiChatWidget() {
   const [unread, setUnread] = React.useState(0)
   const [rated, setRated] = React.useState<"up" | "down" | null>(null)
   const end = React.useRef<HTMLDivElement>(null)
-  React.useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }) }, [msgs, typing])
+  React.useEffect(() => { scrollWithin(end.current, "nearest") }, [msgs, typing])
 
   const send = (text: string) => {
     if (!text.trim()) return

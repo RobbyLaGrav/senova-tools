@@ -48,6 +48,7 @@ This is the contract every component, example and block follows. Read it fully b
 - One-line JSDoc on every main export saying what it is and the key usage rule. That text feeds the docs and AI agents.
 - **Icons:** import from `@/components/ui/icons` (Senova Icons, 900+ original icons, names like `ArrowRight`, `ChevronDown`, `Search`, `Trash2`; browse at /icons). Add `animate` for motion and `variant="duotone"` for tiles. Brand marks (GitHub, Google, X, LinkedIn, Apple) are in `@/components/ui/brand-icons`. Need a new icon? Add it to `src/icons/*.ts` following ICONS.md.
 - React 19: `ref` is a regular prop; no `forwardRef` needed.
+- **Never `el.scrollIntoView()` to follow content** (a chat sticking to its newest message, jumping to a section): it also scrolls every page around it, including the docs page that embeds the block in an iframe, so the visitor gets yanked down the page. Use `scrollWithin(el, "end" | "start" | "nearest")` from `@/lib/utils`, which only moves the element's own scrolling box.
 - React Aria slider and colour thumbs already position themselves with `translate(-50%, -50%)`: don't add `-translate-x/y-1/2` or they sit offset.
 - In react-aria-components 1.22+, prefer the field APIs (`CheckboxField`/`CheckboxButton`, `RadioField`/`RadioButton`, `SwitchField`/`SwitchButton`); the old Checkbox/Radio/Switch are deprecated. Import hooks like `useControlledState` from their own entry points, not the `react-stately` root.
 
