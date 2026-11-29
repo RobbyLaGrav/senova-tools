@@ -199,6 +199,7 @@ export const BLOCK_SECTIONS: { name: string; blurb: string }[] = [
   { name: "Communication", blurb: "Mail, chat, calls, comments and notifications." },
   { name: "Productivity", blurb: "Boards, calendars, notes, files and planning." },
   { name: "Content", blurb: "About, blog, docs, help centre and status pages." },
+  { name: "Mobile apps", blurb: "Complete phone apps with tab bars, pushed screens and sheets, shown in a device frame." },
 ]
 
 /** Sub-groups for blocks, read from the slug's first word (hero-…, pricing-…). Categories without a match stay whole. */

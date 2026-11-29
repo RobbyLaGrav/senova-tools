@@ -20,7 +20,7 @@ const entriesOf = (g: { items: string[] }) => g.items.map((s) => bySlug.get(s)).
 const SECTION_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   Actions: MousePointerClick, Inputs: TextCursor, Pickers: CalendarDays, Forms: ClipboardList, Overlays: Layers, Navigation: Compass,
   Layout: LayoutGrid, "Data Display": Table, Feedback: Bell, Charts: BarChart3, Media: ImageIcon, Typography: Type, Motion: Sparkle,
-  AI: Bot, Collaboration: Users, Signature: PenTool, Utilities: Wrench, Hooks: Braces,
+  AI: Bot, Collaboration: Users, Signature: PenTool, Mobile: Smartphone, Utilities: Wrench, Hooks: Braces,
 }
 /** "CRM: team feed grouped by day" → "Team feed grouped by day": the section already says which kind it is. */
 const shortTitle = (t: string) => { const x = t.replace(/^[^:]{2,24}: /, ""); return x.charAt(0).toUpperCase() + x.slice(1) }
@@ -28,7 +28,7 @@ type NavSection = { name: string; blurb: string; icon: React.ComponentType<{ cla
 type NavKind = "components" | "blocks"
 const BLOCK_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   Marketing: Megaphone, "Application Shells": PanelLeft, Dashboard: LayoutDashboard, CRM: Building2, "E-commerce": ShoppingBag, Auth: Lock,
-  Settings: SettingsIcon, AI: Bot, Communication: MessageSquare, Productivity: KanbanIcon, Content: FileText,
+  Settings: SettingsIcon, AI: Bot, Communication: MessageSquare, Productivity: KanbanIcon, Content: FileText, "Mobile apps": Smartphone,
 }
 let navCache: Partial<Record<NavKind, NavSection[]>> = {}
 function navSections(kind: NavKind): NavSection[] {
