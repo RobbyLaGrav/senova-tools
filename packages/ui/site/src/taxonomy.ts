@@ -93,8 +93,8 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Feedback",
     blurb: "Status, progress and loading states.",
     groups: [
-      { name: "Messages", items: ["alert", "banner", "callout", "result", "empty-state", "status-dot"] },
-      { name: "Progress", items: ["progress", "progress-circle", "meter", "usage-meter", "checklist"] },
+      { name: "Messages", items: ["alert", "banner", "callout", "offline-banner", "inline-confirm", "result", "empty-state", "status-dot"] },
+      { name: "Progress", items: ["progress", "progress-circle", "meter", "usage-meter", "upload-queue", "checklist"] },
       { name: "Loading", items: ["spinner", "skeleton", "loading-overlay"] },
       { name: "Surveys", items: ["nps-survey", "feedback-widget"] },
     ],
@@ -104,9 +104,9 @@ export const COMPONENT_SECTIONS: Section[] = [
     blurb: "Hand-built SVG charts with tooltips, legends and keyboard access.",
     groups: [
       { name: "Trends", items: ["line-chart", "area-chart", "sparkline"] },
-      { name: "Comparisons", items: ["bar-chart", "bar-list", "funnel-chart", "radar-chart", "scatter-chart"] },
-      { name: "Parts of a whole", items: ["donut-chart", "pie-chart", "gauge", "activity-rings"] },
-      { name: "Activity", items: ["heatmap", "tracker"] },
+      { name: "Comparisons", items: ["bar-chart", "combo-chart", "bar-list", "funnel-chart", "radar-chart", "scatter-chart"] },
+      { name: "Parts of a whole", items: ["donut-chart", "pie-chart", "gauge", "bullet-chart", "activity-rings"] },
+      { name: "Activity", items: ["heatmap", "cohort-table", "tracker"] },
       { name: "Building blocks", items: ["chart-card", "chart"] },
       { name: "Flows and hierarchy", items: ["sankey-chart", "treemap-chart"] },
     ],

@@ -25,6 +25,8 @@ export interface InlineConfirmProps extends Omit<React.ComponentProps<"div">, "c
   cancelLabel?: React.ReactNode
   onConfirm?: () => void
   onCancel?: () => void
+  /** Called when the confirm opens or closes (for layouts that make room for it). */
+  onOpenChange?: (open: boolean) => void
   /** Revert to the trigger after this many ms without an answer. Default 5000; 0 never reverts. */
   timeout?: number
   /** Press and hold the trigger to confirm instead of a two-step confirm. */
@@ -64,6 +66,7 @@ export function InlineConfirm({
   cancelLabel = "Cancel",
   onConfirm,
   onCancel,
+  onOpenChange,
   timeout = 5000,
   holdToConfirm,
   holdDuration = 1200,
@@ -96,9 +99,10 @@ export function InlineConfirm({
   const close = React.useCallback((confirmed: boolean) => {
     returnFocus.current = !!rootRef.current?.contains(document.activeElement)
     setOpen(false)
+    onOpenChange?.(false)
     if (confirmed) onConfirm?.()
     else onCancel?.()
-  }, [onConfirm, onCancel])
+  }, [onConfirm, onCancel, onOpenChange])
 
   // The countdown: ticks while open.
   React.useEffect(() => {
@@ -180,6 +184,7 @@ export function InlineConfirm({
           onPress={() => {
             setLeft(timeout)
             setOpen(true)
+            onOpenChange?.(true)
           }}
           className={cn(
             appearance === "ghost" && "text-muted-foreground data-[hovered]:text-foreground",

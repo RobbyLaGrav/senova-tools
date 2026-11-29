@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
+import { MiddleTruncate } from "@/components/ui/file-preview"
 import * as React from "react"
 import { ProgressBar } from "react-aria-components"
 import { cva } from "class-variance-authority"
@@ -59,20 +60,6 @@ export function formatEta(seconds: number) {
   return `about ${Math.round(seconds / 3600)} h left`
 }
 
-/** Splits a file name so the end (and extension) stays visible when the middle is cut: "Q3-board-de…v7.pptx". */
-export function MiddleTruncate({ text, tail = 8, className }: { text: string; tail?: number; className?: string }) {
-  const dot = text.lastIndexOf(".")
-  const keep = Math.max(tail, dot > 0 ? text.length - dot + 3 : tail)
-  if (text.length <= keep + 4) return <span className={cn("truncate", className)} title={text}>{text}</span>
-  const head = text.slice(0, text.length - keep)
-  const end = text.slice(text.length - keep)
-  return (
-    <span className={cn("flex min-w-0", className)} title={text}>
-      <span className="truncate">{head}</span>
-      <span className="shrink-0 whitespace-pre">{end}</span>
-    </span>
-  )
-}
 
 export const uploadStateVariants = cva("inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs [&_svg]:size-3.5 [&_svg]:shrink-0", {
   variants: {
@@ -145,7 +132,7 @@ function UploadRow({ item, ...h }: { item: UploadQueueItem } & Pick<UploadQueueP
         <FileIcon name={item.name} />
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <MiddleTruncate text={item.name} className={cn("text-sm font-medium", state === "cancelled" && "line-through decoration-muted-foreground/60")} />
+        <MiddleTruncate text={item.name} tail={8} className={cn("text-sm font-medium", state === "cancelled" && "line-through decoration-muted-foreground/60")} />
         {showBar ? (
           <ProgressBar aria-label={`Uploading ${item.name}`} value={pct} className="block">
             <div className="h-1 overflow-hidden rounded-full bg-muted">

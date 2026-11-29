@@ -38,6 +38,7 @@ export default function Example() {
   const [files, setFiles] = React.useState(FILES)
   const [selected, setSelected] = React.useState<Set<string>>(() => new Set(["f2", "f3", "f4"]))
   const [archived, setArchived] = React.useState(false)
+  const [bulkOpen, setBulkOpen] = React.useState(false)
 
   const remove = (ids: string[]) => {
     const before = files
@@ -50,13 +51,15 @@ export default function Example() {
     })
   }
 
-  const toggle = (id: string, on: boolean) =>
+  const toggle = (id: string, on: boolean) => {
+    setBulkOpen(false)
     setSelected((s) => {
       const next = new Set(s)
       if (on) next.add(id)
       else next.delete(id)
       return next
     })
+  }
 
   const count = selected.size
   const allSelected = files.length > 0 && count === files.length
@@ -70,12 +73,15 @@ export default function Example() {
             isSelected={allSelected}
             isIndeterminate={count > 0 && !allSelected}
             isDisabled={!files.length}
-            onChange={(on) => setSelected(on ? new Set(files.map((f) => f.id)) : new Set())}
+            onChange={(on) => {
+              setBulkOpen(false)
+              setSelected(on ? new Set(files.map((f) => f.id)) : new Set())
+            }}
           >
-            <span className="whitespace-nowrap text-sm font-medium tabular-nums">{count ? <>{count}<span className="hidden sm:inline"> selected</span></> : "Launch assets"}</span>
+            <span className="whitespace-nowrap text-sm font-medium tabular-nums">{count ? <>{count}<span className={bulkOpen ? "hidden sm:inline" : undefined}> selected</span></> : "Launch assets"}</span>
           </Checkbox>
           {count ? (
-            <InlineConfirm key={count} size="sm" message={count === 1 ? "Delete 1 file?" : `Delete ${count} files?`} confirmLabel="Delete" onConfirm={() => remove([...selected])}>
+            <InlineConfirm key={count} size="sm" message={count === 1 ? "Delete 1 file?" : `Delete ${count} files?`} confirmLabel="Delete" onOpenChange={setBulkOpen} onConfirm={() => remove([...selected])}>
               <Trash2 /> Delete
             </InlineConfirm>
           ) : (
