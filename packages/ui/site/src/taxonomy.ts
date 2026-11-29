@@ -44,7 +44,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     name: "Forms",
     blurb: "Structure, sections and validation for whole forms.",
     groups: [
-      { name: "Form structure", items: ["form", "fieldset", "form-error-summary"] },
+      { name: "Form structure", items: ["form", "fieldset", "form-error-summary", "field-array", "address-field", "autosave-indicator"] },
       { name: "Builders", items: ["invoice-line-items", "query-builder", "sort-builder"] },
     ],
   },
@@ -85,7 +85,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     groups: [
       { name: "Tables and lists", items: ["table", "data-grid", "list", "grid-list", "virtual-list", "sortable-list", "description-list", "tag-group", "spreadsheet"] },
       { name: "Boards and schedules", items: ["kanban", "calendar-view", "week-view", "gantt", "timeline", "activity-feed", "org-chart"] },
-      { name: "People and numbers", items: ["avatar", "user-card", "badge", "stat", "countdown"] },
+      { name: "People and numbers", items: ["avatar", "user-card", "record-header", "badge", "stat", "countdown"] },
       { name: "Code and files", items: ["code-block", "json-viewer", "diff-viewer", "file-item"] },
     ],
   },
@@ -120,13 +120,14 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Frames", items: ["browser-frame", "device-frame"] },
       { name: "Icons and illustrations", items: ["icons", "spot"] },
       { name: "Codes", items: ["qr-code"] },
+      { name: "Files", items: ["file-preview"] },
     ],
   },
   {
     name: "Typography",
     blurb: "Text styles and formatted values.",
     groups: [
-      { name: "Text", items: ["typography", "prose", "markdown", "blockquote", "highlight", "gradient-text", "truncate"] },
+      { name: "Text", items: ["typography", "prose", "markdown", "blockquote", "pull-quote", "footnotes", "highlight", "gradient-text", "truncate"] },
       { name: "Values", items: ["number", "relative-time", "kbd"] },
     ],
   },
@@ -146,7 +147,7 @@ export const COMPONENT_SECTIONS: Section[] = [
     groups: [
       { name: "Composer", items: ["prompt-input", "suggestion-chips", "model-picker", "context-meter"] },
       { name: "Messages", items: ["chat-thread", "ai-message", "streaming-text", "citation"] },
-      { name: "Agent", items: ["tool-call-card", "reasoning-trace", "agent-plan", "approval-card", "voice-orb"] },
+      { name: "Agent", items: ["tool-call-card", "reasoning-trace", "agent-plan", "approval-card", "voice-orb", "suggestion-card", "change-preview", "provenance-tag"] },
     ],
   },
   {
@@ -154,7 +155,9 @@ export const COMPONENT_SECTIONS: Section[] = [
     blurb: "Multiplayer presence, discussion and scheduling.",
     groups: [
       { name: "Presence", items: ["presence-avatars", "live-cursors"] },
-      { name: "Discussion", items: ["comment-thread", "reactions-bar"] },
+      { name: "Discussion", items: ["comment-thread", "reactions-bar", "comment-pin"] },
+      { name: "Sharing", items: ["share-dialog"] },
+      { name: "History", items: ["version-history"] },
       { name: "Scheduling", items: ["availability-grid", "slot-picker"] },
     ],
   },

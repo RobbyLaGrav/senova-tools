@@ -30,12 +30,18 @@ const sectionCount = (sec: (typeof COMPONENT_SECTIONS)[number]) => sec.groups.re
  * place; search covers everything ("/" focuses it, arrows + Enter open a result). On phones it opens as a sheet.
  */
 function Sidebar({ current }: { current?: string }) {
+  return <aside aria-label="Components" className="sticky top-0 hidden h-screen shrink-0 border-r lg:flex"><Navigator current={current} /></aside>
+}
+
+/** Phones and tablets: an inline "Browse components" button at the top of the page that opens the navigator as a sheet. */
+function MobileBrowse({ current }: { current?: string }) {
   const [open, setOpen] = React.useState(false)
+  const here = current ? placeOf(current) : undefined
   return (
     <>
-      <aside aria-label="Components" className="sticky top-0 hidden h-screen shrink-0 border-r lg:flex"><Navigator current={current} /></aside>
-      <button type="button" onClick={() => setOpen(true)} className="fixed bottom-4 left-4 z-40 inline-flex h-10 items-center gap-2 rounded-full border bg-background/95 px-4 text-sm font-medium shadow-lg backdrop-blur lg:hidden">
+      <button type="button" onClick={() => setOpen(true)} className="mb-5 flex h-10 w-full items-center gap-2 rounded-xl border bg-background px-3 text-sm font-medium lg:hidden">
         <Menu className="size-4" /> Browse components
+        {here ? <span className="ml-auto truncate text-xs font-normal text-muted-foreground">{here.section.name} · {here.group.name}</span> : null}
       </button>
       {open ? (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Browse components" onKeyDown={(e) => { if (e.key === "Escape") setOpen(false) }}>
@@ -219,6 +225,7 @@ export function ComponentsIndex() {
     <div className="mx-auto flex max-w-[1400px] gap-10 px-4 sm:px-6">
       <Sidebar />
       <main className="min-w-0 flex-1 py-10">
+        <MobileBrowse />
         <h1 className="text-4xl font-semibold tracking-tight">Components</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">{components.length - HOOK_COUNT} accessible components and {HOOK_COUNT} hooks in {COMPONENT_SECTIONS.length} sections, each split into small groups of related parts. Every one handles keyboard, screen readers, touch, RTL and dark mode.</p>
         <div className="mt-8 flex flex-col gap-4">
@@ -294,6 +301,7 @@ export function ComponentPage({ slug }: { slug: string }) {
     <div className="mx-auto flex max-w-[1400px] gap-10 px-4 sm:px-6">
       <Sidebar current={slug} />
       <main className="min-w-0 max-w-[52rem] flex-1 py-10">
+        <MobileBrowse current={slug} />
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
           <A href="/components" className="hover:text-foreground">Components</A><span aria-hidden>/</span>
           {place ? <><a href={withBase(`/components#${slugId(place.section.name)}`)} className="hover:text-foreground">{place.section.name}</a>{place.section.groups.length > 1 ? <><span aria-hidden>/</span><span>{place.group.name}</span></> : null}</> : <span>{m.category}</span>}
@@ -361,7 +369,7 @@ export function ComponentPage({ slug }: { slug: string }) {
         {(m.exports ?? []).length ? (
           <>
             <SectionHeading index={n("API reference")}>API reference</SectionHeading>
-            <div className="mt-5 overflow-hidden rounded-xl border">
+            <div className="mt-5 overflow-x-auto rounded-xl border">
               <table className="w-full text-left text-sm">
                 <thead className="bg-muted/50 text-xs text-muted-foreground"><tr><th className="px-4 py-2.5 font-medium">Export</th><th className="px-4 py-2.5 font-medium">What it is</th></tr></thead>
                 <tbody>
