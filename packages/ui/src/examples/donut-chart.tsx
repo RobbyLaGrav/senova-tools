@@ -27,7 +27,7 @@ const DEVICES = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl items-start gap-10 @2xl:grid-cols-[1.6fr_1fr]">
+    <div className="grid w-full max-w-4xl items-start gap-8 @2xl:grid-cols-[1.9fr_1fr]">
       <div>
         <h3 className="mb-3 text-sm font-medium">Cloud spend · November</h3>
         <DonutChart data={SPEND} valueFormat="currency" centerLabel="This month" label="Cloud spend by service" height={220} />

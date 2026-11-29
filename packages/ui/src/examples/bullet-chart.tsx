@@ -79,7 +79,7 @@ export default function Example() {
   const onTrack = KPIS.filter((k) => bulletRating(k[period].value, k[period].ranges, k.invert) === "good").length
 
   return (
-    <div className="grid w-full max-w-4xl grid-cols-1 gap-4 @3xl:grid-cols-[minmax(0,1fr)_17rem]">
+    <div className="grid w-full max-w-4xl grid-cols-1 gap-4 @2xl:grid-cols-[minmax(0,1fr)_15rem]">
       <section aria-labelledby="bullet-team" className="min-w-0 rounded-xl border bg-card p-5 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

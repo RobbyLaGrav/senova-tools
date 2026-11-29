@@ -42,7 +42,7 @@ function PhoneApp() {
 function LaptopApp() {
   return (
     <div className="flex size-full text-[9px]">
-      <div className="hidden w-1/5 flex-col gap-1.5 border-r bg-muted/50 p-2.5 @md:flex">
+      <div className="hidden w-1/4 flex-col gap-1.5 border-r bg-muted/50 p-2.5 @xs:flex">
         <div className="mb-1 h-2 w-3/4 rounded-full bg-gradient-to-r from-brand-from to-brand-to" />
         {["Overview", "Customers", "Billing", "Reports", "Settings"].map((l, i) => (
           <span key={l} className={i === 0 ? "truncate rounded bg-background px-1.5 py-1 font-medium shadow-xs" : "truncate px-1.5 py-1 text-muted-foreground"}>{l}</span>
