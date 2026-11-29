@@ -68,15 +68,17 @@ function TheaterSection() {
 }
 
 type Tile = { slug: string; span: string; note: string }
+// Spans on a 6-column grid. Each tile renders its example at real size (scaled only by width, never by a fixed
+// tile height), so text stays readable and nothing is cut off; rows grow to their tallest tile.
 const BENTO: Tile[] = [
-  { slug: "kanban", span: "md:col-span-4 md:row-span-2", note: "Drag cards between columns, with keyboard too." },
-  { slug: "date-range-picker", span: "md:col-span-2 md:row-span-2", note: "Presets, two months, every locale." },
+  { slug: "kanban", span: "md:col-span-6", note: "Drag cards between columns, with keyboard too." },
   { slug: "line-chart", span: "md:col-span-3", note: "Hand-built SVG charts. Zero dependencies." },
   { slug: "command", span: "md:col-span-3", note: "⌘K palette with groups and shortcuts." },
-  { slug: "otp-field", span: "md:col-span-2", note: "Paste a code, it just works." },
-  { slug: "color-picker", span: "md:col-span-2", note: "Area, hue, hex, swatches." },
-  { slug: "segmented-control", span: "md:col-span-2", note: "Animated selection pill." },
-  { slug: "data-grid", span: "md:col-span-6 md:row-span-2", note: "Search, sort, select, bulk actions, column visibility, pagination." },
+  { slug: "color-picker", span: "md:col-span-3", note: "Area, hue, hex, swatches." },
+  { slug: "date-range-picker", span: "md:col-span-3", note: "Presets, two months, every locale." },
+  { slug: "otp-field", span: "md:col-span-3", note: "Paste a code, it just works." },
+  { slug: "segmented-control", span: "md:col-span-3", note: "Animated selection pill." },
+  { slug: "data-grid", span: "md:col-span-6", note: "Search, sort, select, bulk actions, column visibility, pagination." },
 ]
 
 function Bento() {
@@ -97,14 +99,14 @@ function Bento() {
         </div>
         <LinkButton href="/components" variant="outline">All {components.length - hookCount} components <ArrowRight /></LinkButton>
       </div>
-      <div className="mt-10 grid auto-rows-[minmax(210px,auto)] gap-3 md:grid-cols-6">
+      <div className="mt-10 grid gap-3 md:grid-cols-6">
         {tiles.map((t) => (
           <div key={t.e.slug} className={cn("reveal-scale group relative flex flex-col overflow-hidden rounded-3xl border bg-card", t.span)}>
             <div className="flex items-start justify-between gap-3 px-5 pt-4">
               <div><div className="text-sm font-medium">{t.e.meta.title}</div><div className="text-xs text-muted-foreground">{t.note}</div></div>
               <A href={`/components/${t.e.slug}`} className="rounded-full border px-2.5 py-0.5 text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground">Code</A>
             </div>
-            <Fit className="min-h-[170px] flex-1 p-5"><div className="@container flex w-full justify-center"><Render entry={t.e} /></div></Fit>
+            <div className="flex flex-1 flex-col justify-center px-3 pb-4 pt-3 sm:px-5"><Fit mode="width" minHeight={140}><div className="@container flex w-full justify-center"><Render entry={t.e} /></div></Fit></div>
           </div>
         ))}
       </div>
