@@ -76,3 +76,23 @@ export function firstDoc(code: string): string | null {
   const m = code.match(/\/\*\*\s*\n?\s*\*?\s*([^\n*][^\n]*)/)
   return m ? m[1]!.replace(/\*\/\s*$/, "").trim() : null
 }
+
+/** Each exported function/const/class with the first sentence of the JSDoc right above it ("" when none). */
+export function parseExportDocs(code: string): { name: string; doc: string }[] {
+  const docs = new Map<string, string>()
+  for (const m of code.matchAll(/\/\*\*([\s\S]*?)\*\/\s*export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/g)) {
+    const text = m[1]!.split("\n").map((l) => l.replace(/^\s*\*\s?/, "").trim()).filter((l) => l && !l.startsWith("@")).join(" ")
+    const first = text.match(/^(.+?[.!?])(\s|$)/)?.[1] ?? text
+    docs.set(m[2]!, first.slice(0, 220))
+  }
+  // Re-exports: `export { ListBoxItem as SelectItem } from "@/components/ui/list-box"`.
+  for (const m of code.matchAll(/export\s+\{([^}]+)\}\s+from\s+["']([^"']+)["']/g)) {
+    const from = m[2]!.split("/").pop()!
+    for (const part of m[1]!.split(",")) {
+      const [orig, alias] = part.trim().replace(/^type\s+/, "").split(/\s+as\s+/).map((x) => x.trim())
+      const name = alias ?? orig
+      if (name && !docs.has(name)) docs.set(name, alias ? `Same as ${orig} from ${from}.` : `Re-exported from ${from}.`)
+    }
+  }
+  return parseExports(code).map((name) => ({ name, doc: docs.get(name) ?? "" }))
+}

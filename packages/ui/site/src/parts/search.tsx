@@ -4,13 +4,28 @@ import * as React from "react"
 import { Autocomplete, Dialog, Input, Menu, MenuItem, Modal, ModalOverlay, SearchField, useFilter, Header, MenuSection, Collection } from "react-aria-components"
 import { Search, Box, LayoutTemplate } from "@/components/ui/icons"
 import { components, blocks } from "@site/registry"
+import { placeOf, blockGroup } from "@site/taxonomy"
 import { navigate } from "@site/router"
 
 export function CommandSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const { contains } = useFilter({ sensitivity: "base" })
   const sections = React.useMemo(() => [
-    { id: "components", name: "Components", items: components.map((c) => ({ id: "/components/" + c.slug, title: c.meta.title, sub: c.meta.category, text: c.meta.title + " " + (c.meta.tags ?? []).join(" ") + " " + c.meta.category, block: false })) },
-    { id: "blocks", name: "Blocks", items: blocks.map((c) => ({ id: "/blocks/" + c.slug, title: c.meta.title, sub: c.meta.category, text: c.meta.title + " " + (c.meta.tags ?? []).join(" ") + " " + c.meta.category, block: true })) },
+    {
+      id: "components", name: "Components",
+      items: [...components].sort((a, b) => (placeOf(a.slug)?.order ?? 1e9) - (placeOf(b.slug)?.order ?? 1e9)).map((c) => {
+        const p = placeOf(c.slug)
+        const sub = p ? (p.section.groups.length > 1 ? `${p.section.name} · ${p.group.name}` : p.section.name) : c.meta.category
+        return { id: "/components/" + c.slug, title: c.meta.title, sub, text: `${c.meta.title} ${(c.meta.tags ?? []).join(" ")} ${sub}`, block: false }
+      }),
+    },
+    {
+      id: "blocks", name: "Blocks",
+      items: blocks.map((c) => {
+        const tpl = c.meta.category === "Templates"
+        const sub = tpl ? "Template" : c.meta.category === "Marketing" ? `Marketing · ${blockGroup(c.slug, c.meta.category)}` : c.meta.category
+        return { id: (tpl ? "/templates/" : "/blocks/") + c.slug, title: c.meta.title, sub, text: `${c.meta.title} ${(c.meta.tags ?? []).join(" ")} ${sub}`, block: true }
+      }),
+    },
   ], [])
   return (
     <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm data-[entering]:animate-fade-in data-[exiting]:animate-fade-out">

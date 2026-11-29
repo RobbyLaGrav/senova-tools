@@ -12,7 +12,7 @@ This is the contract every component, example and block follows. Read it fully b
 | Block (section, page or whole app) | `src/blocks/<slug>.tsx` | `export const meta = {...} satisfies Meta` and a default export (the block) |
 
 - `<slug>` is kebab-case. An example's slug must equal its component's file name (`components/date-picker.tsx` ↔ `examples/date-picker.tsx`); a hook's example is `examples/use-<name>.tsx`.
-- The docs site discovers files by glob. Never edit an index, the site, or the registry: adding the file publishes it.
+- The docs site discovers files by glob; don't edit the registry. One exception: add every new example's slug to a group in `site/src/taxonomy.ts` (the sidebar, index pages, breadcrumbs and Related links read it, and a test fails if a slug is missing or listed twice). Blocks are grouped automatically by category, and Marketing blocks by their slug's first word (hero-, pricing-...).
 - Each component file is one registry item. Put each distinct, separately useful component in its own file (`line-chart.tsx`, `bar-chart.tsx`), with shared internals in a file both import (`chart.tsx`).
 
 ## Every source file

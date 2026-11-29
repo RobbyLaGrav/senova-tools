@@ -2,72 +2,144 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
 import { Monitor, Tablet, Smartphone, ExternalLink, Search } from "@/components/ui/icons"
-import { components, blocks, groupBy, installCommand, type Entry } from "@site/registry"
-import { COMPONENT_CATEGORIES, BLOCK_CATEGORIES } from "@/lib/meta"
+import { components, blocks, installCommand, REGISTRY_URL, GITHUB_TREE, type Entry } from "@site/registry"
+import { SectionHeading, Lead, Prose, Steps, Step, MetaChips, Chip, PrevNext, OnThisPage, idOf } from "@site/parts/doc"
+import { COMPONENT_SECTIONS, ORDERED_COMPONENT_SLUGS, BLOCK_SECTIONS, placeOf, blockGroup, blockGroupOrder } from "@site/taxonomy"
 import { A } from "@site/router"
 import { withBase } from "@site/router"
 import { Render, Code, useRaw, stripHeader, CopyButton } from "@site/parts/preview"
 import { cn } from "@/lib/utils"
 
-function Sidebar({ list, current, base, order }: { list: Entry[]; current?: string; base: string; order: readonly string[] }) {
-  const groups = groupBy(list)
+const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+const bySlug = new Map(components.map((e) => [e.slug, e]))
+/** Components in taxonomy reading order (anything missing from the taxonomy goes last). */
+const ORDERED: Entry[] = [...ORDERED_COMPONENT_SLUGS.map((s) => bySlug.get(s)).filter(Boolean) as Entry[], ...components.filter((e) => !placeOf(e.slug))]
+const HOOK_COUNT = components.filter((e) => e.meta.category === "Hooks").length
+const entriesOf = (g: { items: string[] }) => g.items.map((s) => bySlug.get(s)).filter(Boolean) as Entry[]
+
+/** Left navigation for components: sections that fold, with their groups as small labels. */
+function Sidebar({ current }: { current?: string }) {
+  const here = current ? placeOf(current)?.section.name : undefined
+  const [q, setQ] = React.useState("")
+  const ql = q.trim().toLowerCase()
   return (
-    <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r py-6 pr-4 lg:block">
-      {order.filter((c) => groups.has(c)).map((cat) => (
-        <div key={cat} className="mb-5">
-          <div className="mb-1.5 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{cat} <span className="font-normal">{groups.get(cat)!.length}</span></div>
-          {groups.get(cat)!.map((e) => (
-            <A key={e.slug} href={`${base}/${e.slug}`} className={cn("block truncate rounded-md px-2 py-1 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground", current === e.slug && "bg-accent font-medium text-foreground")}>{e.meta.title}</A>
-          ))}
-        </div>
-      ))}
+    <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-60 shrink-0 overflow-y-auto border-r py-6 pr-4 lg:block">
+      <div className="relative mb-4">
+        <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a component" aria-label="Find a component" className="h-8 w-full rounded-lg border bg-background pl-8 pr-2 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
+      </div>
+      <A href="/components" className={cn("mb-3 block rounded-md px-2 py-1 text-sm font-medium transition hover:bg-accent", !current && "bg-accent")}>Overview</A>
+      {COMPONENT_SECTIONS.map((section) => {
+        const groups = section.groups.map((g) => ({ g, items: entriesOf(g).filter((e) => !ql || e.meta.title.toLowerCase().includes(ql) || e.slug.includes(ql)) })).filter((x) => x.items.length)
+        if (!groups.length) return null
+        const count = groups.reduce((n, x) => n + x.items.length, 0)
+        return (
+          <details key={section.name} open={!!ql || section.name === here} className="group/sec mb-1">
+            <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 hover:text-foreground [&::-webkit-details-marker]:hidden">
+              <span>{section.name} <span className="font-normal">{count}</span></span>
+              <span aria-hidden className="text-[10px] transition-transform group-open/sec:rotate-90">›</span>
+            </summary>
+            <div className="mb-3 mt-0.5">
+              {groups.map(({ g, items }) => (
+                <div key={g.name} className="mt-1.5">
+                  {section.groups.length > 1 ? <div className="px-2 pb-0.5 pt-1 text-[11px] font-medium text-muted-foreground/70">{g.name}</div> : null}
+                  {items.map((e) => (
+                    <A key={e.slug} href={`/components/${e.slug}`} aria-current={current === e.slug ? "page" : undefined} className={cn("block truncate rounded-md px-2 py-1 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground", current === e.slug && "bg-accent font-medium text-foreground")}>{e.meta.title}</A>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </details>
+        )
+      })}
     </aside>
   )
 }
 
-function Filter({ q, setQ, cats, cat, setCat, count, label }: { q: string; setQ: (s: string) => void; cats: string[]; cat: string; setCat: (s: string) => void; count: number; label: string }) {
+function SearchBox({ q, setQ, placeholder }: { q: string; setQ: (s: string) => void; placeholder: string }) {
   return (
-    <div className="mb-8 flex flex-col gap-4">
-      <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Filter ${count} ${label}…`} className="h-10 w-full rounded-xl border bg-background pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
-      </div>
-      <div className="flex flex-wrap gap-1.5">
-        {["All", ...cats].map((c) => (
-          <button key={c} onClick={() => setCat(c)} className={cn("rounded-full border px-3 py-1 text-xs transition", cat === c ? "border-foreground bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{c}</button>
-        ))}
-      </div>
+    <div className="relative max-w-md">
+      <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="h-10 w-full rounded-xl border bg-background pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
     </div>
   )
 }
 
-const match = (e: Entry, q: string, cat: string) =>
-  (cat === "All" || e.meta.category === cat) && (!q || (e.meta.title + " " + e.meta.description + " " + (e.meta.tags ?? []).join(" ")).toLowerCase().includes(q.toLowerCase()))
+/** Chips that jump to a section on the page. */
+function JumpTo({ items }: { items: { name: string; count: number }[] }) {
+  return (
+    <nav aria-label="Sections" className="flex flex-wrap gap-1.5">
+      {items.map((s) => (
+        <a key={s.name} href={`#${slugId(s.name)}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(slugId(s.name))?.scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", `#${slugId(s.name)}`) }} className="rounded-full border px-3 py-1 text-xs text-muted-foreground transition hover:text-foreground">
+          {s.name} <span className="opacity-60">{s.count}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+const match = (e: Entry, q: string) => !q || (e.meta.title + " " + e.meta.description + " " + (e.meta.tags ?? []).join(" ") + " " + e.slug).toLowerCase().includes(q.toLowerCase())
+
+function ComponentCard({ e }: { e: Entry }) {
+  return (
+    <A href={`/components/${e.slug}`} className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg">
+      <div className="pointer-events-none relative flex h-52 items-center justify-center overflow-hidden bg-dots p-6 [&>*]:origin-center [&>*]:scale-[0.85]" inert>
+        <Render entry={e} />
+      </div>
+      <div className="border-t px-4 py-3">
+        <div className="flex items-center gap-2 text-sm font-medium">{e.meta.title}{e.meta.isNew ? <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">NEW</span> : null}</div>
+        <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{e.meta.description}</div>
+      </div>
+    </A>
+  )
+}
+
+/** Renders its children only once scrolled near, so the index doesn't mount 200 live previews at once. */
+function WhenNear({ children, minHeight }: { children: React.ReactNode; minHeight: number }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [on, setOn] = React.useState(false)
+  React.useEffect(() => {
+    const io = new IntersectionObserver(([x]) => { if (x?.isIntersecting) { setOn(true); io.disconnect() } }, { rootMargin: "600px" })
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref} style={on ? undefined : { minHeight }}>{on ? children : null}</div>
+}
 
 export function ComponentsIndex() {
-  const [q, setQ] = React.useState(""); const [cat, setCat] = React.useState("All")
-  const cats = COMPONENT_CATEGORIES.filter((c) => components.some((e) => e.meta.category === c))
-  const list = components.filter((e) => match(e, q, cat))
+  const [q, setQ] = React.useState("")
+  const results = q ? ORDERED.filter((e) => match(e, q)) : []
   return (
     <div className="mx-auto flex max-w-[1400px] gap-10 px-4 sm:px-6">
-      <Sidebar list={components} base="/components" order={COMPONENT_CATEGORIES} />
+      <Sidebar />
       <main className="min-w-0 flex-1 py-10">
         <h1 className="text-4xl font-semibold tracking-tight">Components</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">{components.length} accessible primitives and patterns. Every one handles keyboard, screen readers, touch, RTL and dark mode.</p>
-        <div className="mt-8"><Filter q={q} setQ={setQ} cats={cats} cat={cat} setCat={setCat} count={components.length} label="components" /></div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {list.map((e) => (
-            <A key={e.slug} href={`/components/${e.slug}`} className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg">
-              <div className="pointer-events-none relative flex h-52 items-center justify-center overflow-hidden bg-dots p-6 [&>*]:origin-center [&>*]:scale-[0.85]" inert>
-                <Render entry={e} />
-              </div>
-              <div className="border-t px-4 py-3">
-                <div className="flex items-center gap-2 text-sm font-medium">{e.meta.title}{e.meta.isNew ? <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">NEW</span> : null}</div>
-                <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{e.meta.description}</div>
-              </div>
-            </A>
-          ))}
+        <p className="mt-2 max-w-2xl text-muted-foreground">{components.length - HOOK_COUNT} accessible components and {HOOK_COUNT} hooks in {COMPONENT_SECTIONS.length} sections, each split into small groups of related parts. Every one handles keyboard, screen readers, touch, RTL and dark mode.</p>
+        <div className="mt-8 flex flex-col gap-4">
+          <SearchBox q={q} setQ={setQ} placeholder={`Search ${components.length - HOOK_COUNT} components and ${HOOK_COUNT} hooks…`} />
+          {!q ? <JumpTo items={COMPONENT_SECTIONS.map((s) => ({ name: s.name, count: s.groups.reduce((n, g) => n + entriesOf(g).length, 0) }))} /> : null}
         </div>
+        {q ? (
+          <section className="mt-8">
+            <h2 className="mb-4 text-sm text-muted-foreground">{results.length} result{results.length === 1 ? "" : "s"} for “{q}”</h2>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{results.map((e) => <ComponentCard key={e.slug} e={e} />)}</div>
+          </section>
+        ) : (
+          COMPONENT_SECTIONS.map((section) => (
+            <section key={section.name} id={slugId(section.name)} className="mt-14 scroll-mt-24">
+              <h2 className="text-2xl font-semibold tracking-tight">{section.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{section.blurb}</p>
+              {section.groups.map((g) => (
+                <div key={g.name} className="mt-6">
+                  {section.groups.length > 1 ? <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g.name}</h3> : null}
+                  <WhenNear minHeight={280}>
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{entriesOf(g).map((e) => <ComponentCard key={e.slug} e={e} />)}</div>
+                  </WhenNear>
+                </div>
+              ))}
+            </section>
+          ))
+        )}
       </main>
     </div>
   )
@@ -90,66 +162,188 @@ function Install({ slug }: { slug: string }) {
   )
 }
 
+const titleOf = (slug: string) => bySlug.get(slug)?.meta.title ?? slug.replace(/(^|-)(\w)/g, (_, d: string, c: string) => (d ? " " : "") + c.toUpperCase())
+
 export function ComponentPage({ slug }: { slug: string }) {
   const e = components.find((c) => c.slug === slug)
   const [tab, setTab] = React.useState("Preview")
+  const [how, setHow] = React.useState("CLI")
   const example = useRaw(e?.example)
   const source = useRaw(e?.sources[0]?.load)
   if (!e) return <NotFound />
-  const i = components.indexOf(e)
-  const prev = components[i - 1], next = components[i + 1]
+  const m = e.meta
+  const place = placeOf(slug)
+  const i = ORDERED.indexOf(e)
+  const prev = ORDERED[i - 1], next = ORDERED[i + 1]
+  const related = place ? entriesOf(place.group).filter((x) => x.slug !== slug) : []
+  const isHook = m.category === "Hooks"
+  const importPath = isHook ? `@/hooks/${slug}` : `@/components/ui/${slug}`
+  const exportsList = (m.exports ?? []).filter((x) => !/^[a-z]+Variants$|Styles$|^[a-z]/.test(x.name) || isHook)
+  const helpers = (m.exports ?? []).filter((x) => !exportsList.includes(x))
+  const importLine = exportsList.length ? `import { ${exportsList.slice(0, 6).map((x) => x.name).join(", ")} } from "${importPath}"` : ""
+  const uses = (m.uses ?? []).filter((u) => u !== slug)
+  const sections: string[] = ["Preview", "Installation", ...(importLine ? ["Usage"] : []), ...(m.agent ? ["When to use"] : []), ...(m.aria ? ["Accessibility"] : []), ...((m.exports ?? []).length ? ["API reference"] : []), ...(uses.length || (m.npm ?? []).length ? ["Dependencies"] : []), ...(related.length ? ["Related"] : [])]
+  const n = (title: string) => sections.indexOf(title) + 1
   return (
     <div className="mx-auto flex max-w-[1400px] gap-10 px-4 sm:px-6">
-      <Sidebar list={components} current={slug} base="/components" order={COMPONENT_CATEGORIES} />
-      <main className="min-w-0 flex-1 py-10">
-        <div className="text-sm text-muted-foreground"><A href="/components" className="hover:text-foreground">Components</A> / {e.meta.category}</div>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{e.meta.title}</h1>
-        <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{e.meta.description}</p>
-        <div className="mt-8 flex items-center justify-between gap-4">
+      <Sidebar current={slug} />
+      <main className="min-w-0 max-w-[52rem] flex-1 py-10">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
+          <A href="/components" className="hover:text-foreground">Components</A><span aria-hidden>/</span>
+          {place ? <><a href={withBase(`/components#${slugId(place.section.name)}`)} className="hover:text-foreground">{place.section.name}</a>{place.section.groups.length > 1 ? <><span aria-hidden>/</span><span>{place.group.name}</span></> : null}</> : <span>{m.category}</span>}
+        </nav>
+        <h1 className="mt-3 text-[2.5rem] font-semibold leading-tight tracking-tight">{m.title}</h1>
+        <Lead>{m.description}</Lead>
+        <MetaChips>
+          {m.aria ? <Chip tone="primary">React Aria</Chip> : null}
+          {isHook ? <Chip>Hook</Chip> : <Chip>{m.file?.endsWith(".ts") ? "TypeScript" : "React + TypeScript"}</Chip>}
+          {m.file ? <Chip href={`${GITHUB_TREE}/${m.file}`} external>Source <ExternalLink className="size-3" /></Chip> : null}
+          <Chip href={`${REGISTRY_URL}/${slug}.json`} external>Registry JSON <ExternalLink className="size-3" /></Chip>
+        </MetaChips>
+
+        <SectionHeading index={n("Preview")}>Preview</SectionHeading>
+        <div className="mt-5 flex items-center justify-between gap-4">
           <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
-          <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open <ExternalLink className="size-3" /></a>
+          <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open in new tab <ExternalLink className="size-3" /></a>
         </div>
         <div className="mt-3">
           {tab === "Preview" ? (
-            <div className="flex min-h-[380px] items-center justify-center rounded-2xl border bg-dots p-10"><div className="w-full flex justify-center"><Render entry={e} /></div></div>
-          ) : <Code code={stripHeader(example)} />}
+            <div className="flex min-h-[380px] items-center justify-center rounded-2xl border bg-dots p-10"><div className="flex w-full justify-center"><Render entry={e} /></div></div>
+          ) : <Code code={stripHeader(example)} title={`examples/${slug}.tsx`} />}
         </div>
-        <h2 className="mt-12 text-xl font-semibold tracking-tight">Installation</h2>
-        <div className="mt-3"><Install slug={slug} /></div>
-        {e.meta.agent ? (
+
+        <SectionHeading index={n("Installation")}>Installation</SectionHeading>
+        <div className="mt-5"><Tabs tabs={["CLI", "Manual"]} value={how} onChange={setHow} /></div>
+        {how === "CLI" ? (
+          <div className="mt-3"><Install slug={slug} /><Prose className="text-sm">Adds the file{uses.length ? `, the ${uses.length} part${uses.length === 1 ? "" : "s"} it uses` : ""} and its npm packages. First time? Install the theme once: <code>npx shadcn@latest add {REGISTRY_URL}/theme.json</code>.</Prose></div>
+        ) : (
+          <Steps>
+            {(m.npm ?? []).length ? <Step title="Install the packages it needs"><Code className="mt-1" code={`npm install ${(m.npm ?? []).join(" ")}`} /></Step> : null}
+            {uses.length ? <Step title="Add the parts it builds on">{uses.map((u, k) => <React.Fragment key={u}>{k ? ", " : ""}{bySlug.has(u) ? <A href={`/components/${u}`} className="text-primary underline-offset-4 hover:underline">{titleOf(u)}</A> : <span className="text-foreground">{titleOf(u)}</span>}</React.Fragment>)}. The CLI adds them for you.</Step> : null}
+            <Step title={`Copy the source into ${isHook ? "hooks" : "components/ui"}/${m.file?.split("/").pop() ?? slug + ".tsx"}`}>{source ? <Code className="mt-1" title={m.file} code={stripHeader(source)} /> : null}</Step>
+            <Step title="Check the import paths">Imports use <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">@/lib/utils</code> and <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">@/components/ui/…</code>, the same aliases as a shadcn project.</Step>
+          </Steps>
+        )}
+
+        {importLine ? (
           <>
-            <h2 className="mt-12 text-xl font-semibold tracking-tight">Usage guidance</h2>
-            <div className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm leading-relaxed"><span className="mr-2 rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-primary">for agents</span>{e.meta.agent}</div>
+            <SectionHeading index={n("Usage")}>Usage</SectionHeading>
+            <Code className="mt-5" code={importLine} />
+            <Prose className="text-sm">The full working example is under <button onClick={() => { setTab("Code"); document.getElementById("preview")?.scrollIntoView({ behavior: "smooth" }) }} className="font-medium text-foreground underline underline-offset-4">Code</button> in the preview above.</Prose>
           </>
         ) : null}
-        {source ? (
+
+        {m.agent ? (
           <>
-            <h2 className="mt-12 text-xl font-semibold tracking-tight">Source</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Copy it into your project and make it yours.</p>
-            <Code className="mt-3" title={e.sources[0].name} code={stripHeader(source)} />
+            <SectionHeading index={n("When to use")}>When to use</SectionHeading>
+            <div className="mt-5 rounded-xl border-l-2 border-primary bg-primary/[0.04] px-5 py-4 text-[15px] leading-relaxed">{m.agent}</div>
+            <p className="mt-2 font-hand text-base text-muted-foreground">coding agents read this note too</p>
           </>
         ) : null}
-        <div className="mt-16 flex justify-between border-t pt-6 text-sm">
-          {prev ? <A href={`/components/${prev.slug}`} className="text-muted-foreground hover:text-foreground">← {prev.meta.title}</A> : <span />}
-          {next ? <A href={`/components/${next.slug}`} className="text-muted-foreground hover:text-foreground">{next.meta.title} →</A> : <span />}
-        </div>
+
+        {m.aria ? (
+          <>
+            <SectionHeading index={n("Accessibility")}>Accessibility</SectionHeading>
+            <ul className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+              {["Built on React Aria: roles, labels and states follow WAI-ARIA patterns.", "Full keyboard support, with focus rings shown only for keyboard users.", "Works with screen readers, touch and pen, and in right-to-left layouts.", "Give it a visible label or an aria-label; icon-only buttons need aria-label."].map((t) => (
+                <li key={t} className="flex gap-2.5 rounded-lg border bg-card px-3.5 py-2.5"><span aria-hidden className="mt-0.5 text-primary">✓</span>{t}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {(m.exports ?? []).length ? (
+          <>
+            <SectionHeading index={n("API reference")}>API reference</SectionHeading>
+            <div className="mt-5 overflow-hidden rounded-xl border">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-muted/50 text-xs text-muted-foreground"><tr><th className="px-4 py-2.5 font-medium">Export</th><th className="px-4 py-2.5 font-medium">What it is</th></tr></thead>
+                <tbody>
+                  {[...exportsList, ...helpers].map((x) => (
+                    <tr key={x.name} className="border-t align-top">
+                      <td className="whitespace-nowrap px-4 py-2.5"><code className="font-mono text-[13px] text-foreground">{x.name}</code>{helpers.includes(x) ? <span className="ml-2 text-[11px] text-muted-foreground">helper</span> : null}</td>
+                      <td className="px-4 py-2.5 text-muted-foreground">{x.doc || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Prose className="text-sm">Every component also accepts <code>className</code> and the props of the element or React Aria component it wraps.</Prose>
+          </>
+        ) : null}
+
+        {uses.length || (m.npm ?? []).length ? (
+          <>
+            <SectionHeading index={n("Dependencies")}>Dependencies</SectionHeading>
+            <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+              {uses.length ? <div><dt className="text-xs font-medium text-muted-foreground">Built on</dt><dd className="mt-2 flex flex-wrap gap-1.5">{uses.map((u) => <Chip key={u} href={bySlug.has(u) ? `/components/${u}` : undefined}>{titleOf(u)}</Chip>)}</dd></div> : null}
+              {(m.npm ?? []).length ? <div><dt className="text-xs font-medium text-muted-foreground">npm packages</dt><dd className="mt-2 flex flex-wrap gap-1.5">{(m.npm ?? []).map((p) => <Chip key={p} href={`https://www.npmjs.com/package/${p}`} external>{p}</Chip>)}</dd></div> : null}
+            </dl>
+          </>
+        ) : null}
+
+        {related.length ? (
+          <>
+            <SectionHeading index={n("Related")}>Related</SectionHeading>
+            <div className="mt-5 grid gap-2 sm:grid-cols-2">
+              {related.map((r) => (
+                <A key={r.slug} href={`/components/${r.slug}`} className="rounded-xl border bg-card px-4 py-3 transition hover:border-foreground/25">
+                  <div className="text-sm font-medium">{r.meta.title}</div>
+                  <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{r.meta.description}</div>
+                </A>
+              ))}
+            </div>
+          </>
+        ) : null}
+
+        <PrevNext prev={prev ? { href: `/components/${prev.slug}`, title: prev.meta.title } : undefined} next={next ? { href: `/components/${next.slug}`, title: next.meta.title } : undefined} />
       </main>
+      <OnThisPage items={sections.map((t) => ({ id: idOf(t), text: t }))} />
     </div>
   )
 }
 
+const BLOCK_LIST = blocks.filter((e) => e.meta.category !== "Templates")
+function blockSections() {
+  return BLOCK_SECTIONS.map((s) => {
+    const inSection = BLOCK_LIST.filter((e) => e.meta.category === s.name)
+    const groups = new Map<string, Entry[]>()
+    for (const e of inSection) { const g = blockGroup(e.slug, s.name); groups.set(g, [...(groups.get(g) ?? []), e]) }
+    return { ...s, count: inSection.length, groups: [...groups.entries()].sort(([a], [b]) => blockGroupOrder(a) - blockGroupOrder(b)) }
+  }).filter((s) => s.count)
+}
+
 export function BlocksIndex() {
-  const [q, setQ] = React.useState(""); const [cat, setCat] = React.useState("All")
-  const cats = BLOCK_CATEGORIES.filter((c) => blocks.some((e) => e.meta.category === c && c !== "Templates"))
-  const list = blocks.filter((e) => e.meta.category !== "Templates" && match(e, q, cat))
+  const [q, setQ] = React.useState("")
+  const sections = React.useMemo(blockSections, [])
+  const results = q ? BLOCK_LIST.filter((e) => match(e, q)) : []
   return (
     <main className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
       <h1 className="text-4xl font-semibold tracking-tight">Blocks</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">Production-ready sections and screens. Landing pages, dashboards, CRM, auth, settings, commerce and AI. Copy one, or ask your agent to.</p>
-      <div className="mt-8"><Filter q={q} setQ={setQ} cats={cats} cat={cat} setCat={setCat} count={list.length} label="blocks" /></div>
-      <div className="grid gap-6 md:grid-cols-2">
-        {list.map((e) => <BlockCard key={e.slug} e={e} />)}
+      <p className="mt-2 max-w-2xl text-muted-foreground">{BLOCK_LIST.length} production-ready sections and screens in {sections.length} sections: landing pages, dashboards, CRM, auth, settings, commerce and AI. Copy one, or ask your agent to. Whole apps are under <A href="/templates" className="text-primary underline-offset-4 hover:underline">Templates</A>.</p>
+      <div className="mt-8 flex flex-col gap-4">
+        <SearchBox q={q} setQ={setQ} placeholder={`Search ${BLOCK_LIST.length} blocks…`} />
+        {!q ? <JumpTo items={sections.map((s) => ({ name: s.name, count: s.count }))} /> : null}
       </div>
+      {q ? (
+        <section className="mt-8">
+          <h2 className="mb-4 text-sm text-muted-foreground">{results.length} result{results.length === 1 ? "" : "s"} for “{q}”</h2>
+          <div className="grid gap-6 md:grid-cols-2">{results.map((e) => <BlockCard key={e.slug} e={e} />)}</div>
+        </section>
+      ) : (
+        sections.map((s) => (
+          <section key={s.name} id={slugId(s.name)} className="mt-14 scroll-mt-24">
+            <h2 className="text-2xl font-semibold tracking-tight">{s.name} <span className="text-base font-normal text-muted-foreground">{s.count}</span></h2>
+            <p className="mt-1 text-sm text-muted-foreground">{s.blurb}</p>
+            {s.groups.map(([g, list]) => (
+              <div key={g} className="mt-6">
+                {s.groups.length > 1 ? <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g} <span className="font-normal">{list.length}</span></h3> : null}
+                <div className="grid gap-6 md:grid-cols-2">{list.map((e) => <BlockCard key={e.slug} e={e} />)}</div>
+              </div>
+            ))}
+          </section>
+        ))
+      )}
     </main>
   )
 }
@@ -168,7 +362,7 @@ export function BlockCard({ e, base = "/blocks" }: { e: Entry; base?: string }) 
         {visible ? <iframe title={e.meta.title} src={withBase(`/view/blocks/${e.slug}`)} loading="lazy" className="pointer-events-none absolute left-0 top-0 h-[250%] w-[250%] origin-top-left scale-[0.4] border-0" tabIndex={-1} /> : null}
       </div>
       <div className="mt-3 flex items-center justify-between">
-        <div><div className="text-sm font-medium">{e.meta.title}</div><div className="text-xs text-muted-foreground">{e.meta.category}</div></div>
+        <div><div className="text-sm font-medium">{e.meta.title}</div><div className="text-xs text-muted-foreground">{e.meta.category === "Marketing" ? blockGroup(e.slug, e.meta.category) : e.meta.category}</div></div>
       </div>
     </A>
   )
@@ -182,7 +376,7 @@ export function BlockPage({ slug, base = "/blocks" }: { slug: string; base?: str
   if (!e) return <NotFound />
   return (
     <main className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
-      <div className="text-sm text-muted-foreground"><A href={base} className="hover:text-foreground">{base === "/templates" ? "Templates" : "Blocks"}</A> / {e.meta.category}</div>
+      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><A href={base} className="hover:text-foreground">{base === "/templates" ? "Templates" : "Blocks"}</A>{base === "/templates" ? null : <> / <a href={withBase(`/blocks#${slugId(e.meta.category)}`)} className="hover:text-foreground">{e.meta.category}</a>{e.meta.category === "Marketing" ? <> / {blockGroup(e.slug, e.meta.category)}</> : null}</>}</nav>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">{e.meta.title}</h1>
       <p className="mt-2 max-w-3xl text-muted-foreground">{e.meta.description}</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -206,7 +400,27 @@ export function BlockPage({ slug, base = "/blocks" }: { slug: string; base?: str
         ) : <Code code={stripHeader(code)} />}
       </div>
       {e.meta.agent ? <div className="mt-6 rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm"><span className="mr-2 rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-primary">for agents</span>{e.meta.agent}</div> : null}
+      <RelatedBlocks e={e} base={base} />
     </main>
+  )
+}
+
+function RelatedBlocks({ e, base }: { e: Entry; base: string }) {
+  const group = blockGroup(e.slug, e.meta.category)
+  const list = blocks.filter((b) => b.slug !== e.slug && b.meta.category === e.meta.category && blockGroup(b.slug, b.meta.category) === group)
+  if (!list.length) return null
+  return (
+    <section className="mt-12">
+      <h2 className="text-xl font-semibold tracking-tight">More {group === e.meta.category ? e.meta.category : group.toLowerCase()}</h2>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        {list.slice(0, 9).map((r) => (
+          <A key={r.slug} href={`${base}/${r.slug}`} className="rounded-xl border bg-card px-4 py-3 transition hover:border-primary/40 hover:shadow-sm">
+            <div className="text-sm font-medium">{r.meta.title}</div>
+            <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{r.meta.description}</div>
+          </A>
+        ))}
+      </div>
+    </section>
   )
 }
 
