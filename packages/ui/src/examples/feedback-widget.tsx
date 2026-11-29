@@ -25,7 +25,7 @@ export default function Example() {
   const [log, setLog] = React.useState<FeedbackPayload[]>([])
   return (
     <div className="relative flex h-[440px] w-full max-w-[860px] overflow-hidden rounded-2xl border bg-background shadow-sm">
-      <aside className="hidden w-44 shrink-0 flex-col gap-1 border-r bg-muted/30 p-3 sm:flex">
+      <aside className="hidden w-44 shrink-0 flex-col gap-1 border-r bg-muted/30 p-3 @xl:flex">
         <p className="px-2 pb-2 text-sm font-semibold tracking-tight">Brightside Ops</p>
         {NAV.map((n, i) => (
           <span key={n.label} className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-sm ${i === 1 ? "bg-accent font-medium" : "text-muted-foreground"}`}>
@@ -41,12 +41,11 @@ export default function Example() {
           ))}
         </div>
         <div className="mt-4 text-xs text-muted-foreground" aria-live="polite">
-          {log.length ? `Received ${log.length} ${log.length === 1 ? "note" : "notes"}. Last: ${log[0]!.message || "(no text)"}${log[0]!.includeScreenshot ? " · with screenshot" : ""}` : "No feedback received yet."}
+          {log.length ? `Received ${log.length} ${log.length === 1 ? "note" : "notes"}. Last: ${log[0]!.message || "(no text)"}${log[0]!.includeScreenshot ? " · with screenshot" : ""}` : "No feedback received yet. Press Feedback in the corner to send a note."}
         </div>
       </main>
       <FeedbackWidget
         strategy="absolute"
-        defaultOpen
         onSubmit={(f) => new Promise((r) => setTimeout(() => { setLog((l) => [f, ...l]); r(null) }, 700))}
       />
     </div>

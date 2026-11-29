@@ -35,7 +35,7 @@ export default function Example() {
           {WORDS.map((w) => <SegmentedControlItem key={w} value={w}>{w}</SegmentedControlItem>)}
         </SegmentedControl>
       </Annotation>
-      <ReactiveWordmark key={word} text={word.toUpperCase()} fontFamily="'Bricolage Grotesque', var(--font-sans)" className="w-full text-[clamp(4rem,15vw,10.5rem)]" fade />
+      <ReactiveWordmark key={word} text={word.toUpperCase()} fontFamily="'Bricolage Grotesque', var(--font-sans)" className="w-full text-[clamp(3rem,23cqw,10.5rem)]" fade />
       <p className="max-w-md text-center text-sm text-muted-foreground">Weight and width follow the cursor letter by letter, on a spring. Screen readers hear one word.</p>
     </div>
   )

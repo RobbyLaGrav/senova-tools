@@ -27,7 +27,7 @@ const TICKETS = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-8 md:grid-cols-2">
+    <div className="grid w-full max-w-4xl gap-8 @2xl:grid-cols-2">
       <div>
         <h3 className="text-sm font-medium">Active workspaces by plan</h3>
         <PieChart data={PLANS} label="Active workspaces by plan" />

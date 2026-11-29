@@ -67,7 +67,7 @@ export function DealStageStepper({ stages, stage, onStageChange, status = "open"
                 <span
                   className={cn(
                     "flex h-14 flex-col justify-center gap-0.5 px-3 transition-[background-color,color,filter] duration-200 @xl/deal:pr-5",
-                    i === 0 ? cn(FIRST, "@xl/deal:pl-3.5") : cn(CHEVRON, "@xl/deal:pl-6"),
+                    i === 0 ? cn(FIRST, "@xl/deal:pl-3.5") : cn(CHEVRON, "@xl/deal:pl-5"),
                     state === "done" && (status === "won" ? "bg-success/15 text-success" : status === "lost" ? "bg-muted text-muted-foreground" : "bg-primary/12 text-primary"),
                     state === "current" && "bg-primary text-primary-foreground shadow-inner",
                     state === "todo" && "bg-muted text-muted-foreground group-data-[hovered]/stage:bg-accent group-data-[hovered]/stage:text-foreground",
@@ -93,7 +93,7 @@ export function DealStageStepper({ stages, stage, onStageChange, status = "open"
           role="status"
           aria-label={status === "open" ? `${closedLabel}: open` : status === "won" ? "Deal won" : "Deal lost"}
           className={cn(
-            "flex h-14 min-w-0 flex-[0.9] flex-col justify-center gap-0.5 px-3 transition-colors duration-300 @xl/deal:pl-6 @xl/deal:pr-4",
+            "flex h-14 min-w-0 flex-[0.8] flex-col justify-center gap-0.5 px-3 transition-colors duration-300 @xl/deal:pl-6 @xl/deal:pr-4",
             LAST,
             status === "won" && "bg-success text-success-foreground",
             status === "lost" && "bg-destructive text-destructive-foreground",

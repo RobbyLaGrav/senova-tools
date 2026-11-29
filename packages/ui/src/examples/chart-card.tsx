@@ -43,7 +43,7 @@ export default function Example() {
   const [period, setPeriod] = React.useState<keyof typeof BY_PERIOD>("30d")
   const cur = BY_PERIOD[period]
   return (
-    <div className="grid w-full max-w-4xl gap-4 md:grid-cols-[1.5fr_1fr]">
+    <div className="grid w-full max-w-4xl gap-4 @2xl:grid-cols-[1.5fr_1fr]">
       <ChartCard
         title="Gross volume"
         value={cur.value}

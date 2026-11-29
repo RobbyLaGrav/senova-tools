@@ -24,7 +24,7 @@ export default function Example() {
   const has = (n: string) => files.includes(n)
   const remove = (n: string) => () => setFiles((f) => f.filter((x) => x !== n))
   return (
-    <div className="grid w-[820px] max-w-full grid-cols-2 gap-3">
+    <div className="grid w-[820px] max-w-full grid-cols-1 gap-3 @2xl:grid-cols-2">
       {has("brand-guidelines.pdf") ? (
         <FileItem name="brand-guidelines.pdf" size={4_218_000} meta="Maya Chen" onRemove={remove("brand-guidelines.pdf")} actions={<Button variant="ghost" size="icon-xs" aria-label="Download"><Download /></Button>} />
       ) : null}

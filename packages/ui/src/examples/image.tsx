@@ -29,7 +29,7 @@ export default function Example() {
     return () => window.clearTimeout(id)
   }, [key])
   return (
-    <div className="grid w-full max-w-3xl gap-5 sm:grid-cols-[1.6fr_1fr]">
+    <div className="grid w-full max-w-3xl gap-5 @xl:grid-cols-[1.6fr_1fr]">
       <figure className="flex flex-col gap-2">
         <Image key={key} src={src} alt="Mountains reflected in a calm alpine lake at dawn" ratio={16 / 10} rounded="xl" loading="eager" />
         <figcaption className="flex items-center justify-between text-xs text-muted-foreground">

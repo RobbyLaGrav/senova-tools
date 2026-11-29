@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import * as React from "react"
+import { useLocale } from "react-aria"
+import { getLocalTimeZone, startOfWeek, today } from "@internationalized/date"
 import { WeekView, type CalendarEvent } from "@/components/ui/week-view"
 import type { Meta } from "@/lib/meta"
 
@@ -33,9 +35,12 @@ const SEEDS: Seed[] = [
 ]
 
 export default function Example() {
+  const { locale } = useLocale()
   const [events] = React.useState<CalendarEvent[]>(() => {
-    const now = new Date()
-    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7))
+    // Seed the Monday of the week the view opens on (which follows the locale's week start), so events always show.
+    const ws = startOfWeek(today(getLocalTimeZone()), locale)
+    const first = new Date(ws.year, ws.month - 1, ws.day)
+    const monday = new Date(first.getFullYear(), first.getMonth(), first.getDate() + ((8 - first.getDay()) % 7))
     const at = (day: number, h: number) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + day, Math.floor(h), Math.round((h % 1) * 60))
     return [
       ...SEEDS.map(([d, h, dur, title, tone, location], i) => ({ id: i, title, tone, location, start: at(d, h), end: at(d, h + dur) })),

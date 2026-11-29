@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl items-start gap-6 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-full max-w-4xl items-start gap-6 @2xl:grid-cols-[1.4fr_1fr]">
       <BrowserFrame url="app.orbit.dev/deploys" tabs={["Deploys · Orbit", "Pull request #482", "Docs"]}>
         <div className="flex h-60 flex-col gap-3 p-5">
           <div className="flex items-center justify-between">

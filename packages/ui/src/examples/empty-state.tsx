@@ -16,7 +16,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-[860px] max-w-full grid-cols-2 gap-5">
+    <div className="grid w-[860px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-2">
       <EmptyState
         variant="dashed"
         icon={<Users />}

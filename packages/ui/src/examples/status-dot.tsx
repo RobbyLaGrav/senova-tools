@@ -21,7 +21,7 @@ const SERVICES = [
 
 export default function Example() {
   return (
-    <div className="grid w-[720px] max-w-full grid-cols-1 gap-6 sm:grid-cols-[1.3fr_1fr]">
+    <div className="grid w-[720px] max-w-full grid-cols-1 gap-6 @xl:grid-cols-[1.3fr_1fr]">
       <div className="rounded-xl border bg-card shadow-xs">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <span className="text-sm font-semibold tracking-tight">System status</span>

@@ -36,7 +36,7 @@ const REFERRERS: BarListItem[] = [
 export default function Example() {
   const [picked, setPicked] = React.useState<string | null>(null)
   return (
-    <div className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
+    <div className="grid w-full max-w-4xl gap-6 @2xl:grid-cols-2">
       <div className="rounded-xl border bg-card p-5 shadow-xs">
         <h3 className="mb-4 text-sm font-medium">Top pages</h3>
         <BarList data={PAGES} nameLabel="Page" valueLabel="Visitors" aria-label="Top pages by visitors" />

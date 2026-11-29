@@ -20,7 +20,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 export default function Example() {
   const [open, setOpen] = React.useState(true)
   return (
-    <div className="grid w-full max-w-[860px] items-start gap-4 md:grid-cols-2">
+    <div className="grid w-full max-w-[860px] items-start gap-4 @2xl:grid-cols-2">
       {open ? (
         <NpsSurvey
           product="Brightside Cleaning"

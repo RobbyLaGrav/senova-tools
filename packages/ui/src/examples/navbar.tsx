@@ -42,7 +42,7 @@ export default function Example() {
           actions={
             <>
               <LinkButton href="#signin" variant="ghost" size="sm">Sign in</LinkButton>
-              <Button size="sm" onPress={() => toast.success("Your 14-day trial has started", { description: "No card needed. We sent a sign-in link to your inbox." })}>Start free trial</Button>
+              <Button size="sm" onPress={() => toast.success("Your 14-day trial has started", { description: "No card needed. We sent a sign-in link to your inbox." })}>Start trial</Button>
             </>
           }
         />

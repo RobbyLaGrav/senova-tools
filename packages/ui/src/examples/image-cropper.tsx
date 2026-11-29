@@ -43,7 +43,7 @@ export default function Example() {
   }
 
   return (
-    <div className="grid w-full max-w-4xl gap-5 rounded-2xl border bg-card p-4 shadow-xs sm:p-5 md:grid-cols-[minmax(0,1fr)_16rem]">
+    <div className="grid w-full max-w-4xl gap-5 rounded-2xl border bg-card p-4 shadow-xs @xl:p-5 @2xl:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="min-w-0">
         <div className="mb-3">
           <h3 className="text-sm font-semibold tracking-tight">Oakridge Apartments · listing photo</h3>
@@ -52,7 +52,7 @@ export default function Example() {
         <ImageCropper src={src} alt="Oakridge Apartments, front of the building" defaultAspect={4 / 3} round={round} onRoundChange={setRound} onCropChange={setCrop} />
       </div>
 
-      <aside className="flex min-w-0 flex-col gap-4 border-t pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+      <aside className="flex min-w-0 flex-col gap-4 border-t pt-4 @2xl:border-l @2xl:border-t-0 @2xl:pl-5 @2xl:pt-0">
         <div>
           <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Live preview</p>
           <div className="flex items-end gap-3">

@@ -21,7 +21,7 @@ export default function Example() {
   const [scale, setScale] = React.useState(false)
   const x = scale ? 5 : 1
   return (
-    <div className="grid w-[760px] max-w-full grid-cols-1 items-start gap-5 sm:grid-cols-[1.25fr_1fr]">
+    <div className="grid w-[760px] max-w-full grid-cols-1 items-start gap-5 @xl:grid-cols-[1.25fr_1fr]">
       <UsageMeter
         title={scale ? "Scale plan" : "Growth plan"}
         period="Billing period Nov 1 – Nov 30 · resets in 2 days"

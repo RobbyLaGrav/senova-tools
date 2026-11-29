@@ -12,7 +12,9 @@ export interface FormProps extends AriaFormProps {}
  * Pass server errors with `validationErrors={{ email: "Already registered" }}` keyed by field name.
  */
 export function Form({ className, ...props }: FormProps) {
-  return <AriaForm {...props} className={cn("flex flex-col gap-8", className)} />
+  // A size container: sections and grids follow the form's own width, so a form in a narrow panel or card stacks
+  // even on a wide screen.
+  return <AriaForm {...props} className={cn("@container/form flex flex-col gap-8", className)} />
 }
 
 export interface FormSectionProps extends Omit<React.ComponentProps<"section">, "title"> {
@@ -27,7 +29,7 @@ export function FormSection({ title, description, className, children, ...props 
     <section
       aria-labelledby={id}
       {...props}
-      className={cn("grid gap-x-10 gap-y-5 border-t pt-8 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]", className)}
+      className={cn("grid gap-x-10 gap-y-5 border-t pt-8 first:border-t-0 first:pt-0 @2xl/form:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]", className)}
     >
       <div className="flex flex-col gap-1">
         <h3 id={id} className="text-sm font-semibold tracking-tight">{title}</h3>
@@ -43,7 +45,7 @@ export interface FormGridProps extends React.ComponentProps<"div"> {
   columns?: 2 | 3 | 4
 }
 
-const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }
+const cols = { 2: "@sm/form:grid-cols-2", 3: "@md/form:grid-cols-3", 4: "@sm/form:grid-cols-2 @2xl/form:grid-cols-4" }
 
 /** Lays fields out in responsive columns. Use `className="sm:col-span-2"` on a child to span. */
 export function FormGrid({ columns = 2, className, ...props }: FormGridProps) {

@@ -207,10 +207,12 @@ function JumpTo({ items }: { items: { name: string; count: number }[] }) {
 const match = (e: Entry, q: string) => !q || (e.meta.title + " " + e.meta.description + " " + (e.meta.tags ?? []).join(" ") + " " + e.slug).toLowerCase().includes(q.toLowerCase())
 
 function ComponentCard({ e }: { e: Entry }) {
+  // Tall examples stop shrinking at 55% and show their top part with a soft fade, instead of turning into a sliver.
+  const [cropped, setCropped] = React.useState(false)
   return (
     <A href={`/components/${e.slug}`} className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg">
-      <div className="pointer-events-none relative h-52 overflow-hidden bg-dots p-5" inert>
-        <Fit className="size-full"><div className="@container flex w-full justify-center p-1"><Render entry={e} /></div></Fit>
+      <div className={cn("pointer-events-none relative h-52 overflow-hidden bg-dots p-5", cropped && "pb-0 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]")} inert>
+        <Fit className="size-full" minScale={0.55} onCropChange={setCropped}><div className="@container flex w-full justify-center p-1"><Render entry={e} /></div></Fit>
       </div>
       <div className="border-t px-4 py-3">
         <div className="flex items-center gap-2 text-sm font-medium">{e.meta.title}{e.meta.isNew ? <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">NEW</span> : null}</div>
