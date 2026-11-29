@@ -83,7 +83,21 @@ function HeroStage({ onPhase }: { onPhase?: (waiting: boolean) => void }) {
       <div className="fl-stage mx-auto mt-14 w-full max-w-[1100px] px-4 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-8" role="img"
         aria-label="Demo: the agent capsule rests as a small pill reading All quiet, expands into a card proposing to move Oakridge Apartments to Won, and after Accept the deal flies into the Won column.">
         <div aria-hidden="true">
-          <div className="flex min-h-[262px] items-start justify-center"><HeroCapsule phase={phase} /></div>
+          <div className="relative flex min-h-[262px] flex-col items-center justify-start">
+            <HeroCapsule phase={phase} />
+            {/* While the capsule rests, the surface shows the day in one calm line, so the stage is never empty. */}
+            <AnimatePresence>
+              {phase !== "pending" && phase !== "press" ? (
+                <motion.div key="calm" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}
+                  className="absolute inset-x-0 top-[78px] text-center">
+                  <div className="fl-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight tracking-[-0.03em]">Good morning, Dana.</div>
+                  <div className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-[#111318]/60">
+                    {won ? <>Oakridge is in. <b className="text-[#111318]">{money(84300)}</b> won this month, nothing waiting.</> : <>Six deals moving, <b className="text-[#111318]">{money(148650)}</b> open. Nothing needs you yet.</>}
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </div>
           <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-4">
             {STAGES.map((s) => (
               <div key={s} className="fl-mini-col p-2.5 sm:p-3">
