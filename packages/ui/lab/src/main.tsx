@@ -10,6 +10,9 @@ import Index from "./index-page"
 
 const PAGES: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
   "v1": React.lazy(() => import("./directions/v1")),
+  "daylight": React.lazy(() => import("./directions/daylight")),
+  "daylight-app": React.lazy(() => import("./directions/daylight-app")),
+  "daylight-credits": React.lazy(() => import("./directions/daylight-credits")),
   "field-notes": React.lazy(() => import("./directions/field-notes")),
   "instrument": React.lazy(() => import("./directions/instrument")),
   "fluid": React.lazy(() => import("./directions/fluid")),

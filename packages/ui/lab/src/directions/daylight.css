@@ -1,0 +1,63 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Senova Systems LLC and contributors */
+/* Daylight: real light, real places, a real product. Warm daylight neutrals, one ink, one signal. */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+
+.dl {
+  --canvas: #f7f5f0;
+  --surface: #ffffff;
+  --sunken: #f1eee7;
+  --hover: #f4f1ea;
+  --ink: #16140f;
+  --ink-2: #55514a;
+  --ink-3: #8b867c;
+  --line: #e7e2d8;
+  --line-2: #d8d2c6;
+  --signal: #c2410c;   /* needs you */
+  --won: #2f6b4f;      /* done */
+  --assist: #2b4fd6;   /* the assistant */
+  --assist-soft: #eef1fd;
+  --serif: "Fraunces Variable", Georgia, serif;
+  --sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+.dl .serif { font-family: var(--serif); font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0; letter-spacing: -0.02em; }
+.dl .num { font-variant-numeric: tabular-nums; }
+.dl .mono { font-family: var(--mono); }
+.dl ::selection { background: #16140f; color: #fff; }
+
+/* Photography: warm, slightly lifted blacks, so every image belongs to the same day. */
+.dl .photo { background: var(--sunken); object-fit: cover; filter: saturate(0.92) contrast(1.02); }
+
+/* App surfaces */
+.dl .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.dl .hairline { border-color: var(--line); }
+.dl .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; font-weight: 550; font-size: 13px; transition: background 120ms, box-shadow 120ms, transform 80ms; outline: none; white-space: nowrap; }
+.dl .btn:active { transform: translateY(0.5px); }
+.dl .btn:focus-visible, .dl .focusable:focus-visible { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink); }
+.dl .btn-primary { background: var(--ink); color: #fff; }
+.dl .btn-primary:hover { background: #2a2720; }
+.dl .btn-quiet { color: var(--ink-2); }
+.dl .btn-quiet:hover { background: var(--hover); color: var(--ink); }
+.dl .btn-line { border: 1px solid var(--line-2); background: var(--surface); }
+.dl .btn-line:hover { background: var(--hover); }
+.dl kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radius: 5px; border: 1px solid var(--line-2); color: var(--ink-3); background: var(--surface); }
+.dl .nav-item { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; color: var(--ink-2); font-weight: 500; outline: none; }
+.dl .nav-item:hover { background: var(--hover); color: var(--ink); }
+.dl .nav-item[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(22 20 15 / 0.05); }
+.dl .deal { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: border-color 140ms, box-shadow 140ms; outline: none; text-align: left; width: 100%; }
+.dl .deal:hover { border-color: var(--line-2); box-shadow: 0 1px 2px rgb(22 20 15 / 0.05), 0 6px 16px -8px rgb(22 20 15 / 0.12); }
+.dl .deal[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.dl .deal:focus-visible { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink); }
+.dl .lift { box-shadow: 0 1px 1px rgb(22 20 15 / 0.04), 0 12px 32px -12px rgb(22 20 15 / 0.18); }
+.dl .shot { box-shadow: 0 2px 4px rgb(22 20 15 / 0.06), 0 30px 80px -20px rgb(22 20 15 / 0.45), 0 0 0 1px rgb(22 20 15 / 0.08); }
+
+@media (prefers-reduced-motion: reduce) { .dl *, .dl *::before, .dl *::after { transition: none !important; animation: none !important; } }
