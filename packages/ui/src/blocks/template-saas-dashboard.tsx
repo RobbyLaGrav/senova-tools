@@ -19,6 +19,7 @@ import { Sparkline } from "@/components/ui/sparkline"
 import { DataGrid, type DataGridColumn } from "@/components/ui/data-grid"
 import { UsageMeter } from "@/components/ui/usage-meter"
 import { Avatar } from "@/components/ui/avatar"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -327,7 +328,10 @@ export default function TemplateSaasDashboard() {
   const [cmd, setCmd] = React.useState(false)
   const mainRef = React.useRef<HTMLElement>(null)
   useCommandShortcut(() => setCmd((o) => !o))
-  const go = (s: Screen) => { setScreen(s); mainRef.current?.scrollTo({ top: 0 }) }
+  const [visit, setVisit] = React.useState(0)
+  const [property, setProperty] = React.useState("northwind.io")
+  const go = (s: Screen) => { setScreen(s); setVisit((v) => v + 1); mainRef.current?.scrollTo({ top: 0 }) }
+  const share = () => { void navigator.clipboard?.writeText(`https://pulse.so/share/${property}/${screen}?range=${range}`).catch(() => {}); toast.success("Share link copied", { description: `Read-only view of ${property} · last ${RANGE_DAYS[range] ?? 30} days.` }) }
   const current = NAV.find((n) => n.id === screen)!
 
   return (
@@ -353,7 +357,7 @@ export default function TemplateSaasDashboard() {
             <SidebarGroupLabel>Properties</SidebarGroupLabel>
             <SidebarMenu>
               {[["northwind.io", "bg-success"], ["app.northwind.io", "bg-success"], ["docs.northwind.io", "bg-warning"]].map(([p, c]) => (
-                <SidebarMenuItem key={p}><SidebarMenuButton tooltip={p} onPress={() => go("overview")}><Globe2 /><span className="flex-1 truncate">{p}</span><span className={cn("size-1.5 rounded-full", c)} /></SidebarMenuButton></SidebarMenuItem>
+                <SidebarMenuItem key={p}><SidebarMenuButton tooltip={p} isActive={screen === "overview" && property === p} onPress={() => { setProperty(p!); go("overview") }}><Globe2 /><span className="flex-1 truncate">{p}</span><span className={cn("size-1.5 rounded-full", c)} /></SidebarMenuButton></SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroup>
@@ -370,10 +374,19 @@ export default function TemplateSaasDashboard() {
           </div>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" tooltip="Maya Chen">
-                <Avatar name="Maya Chen" size="sm" />
-                <span className="grid min-w-0 flex-1 leading-tight"><span className="truncate text-sm font-medium text-sidebar-foreground">Maya Chen</span><span className="truncate text-xs text-sidebar-foreground/60">maya@northwind.io</span></span>
-              </SidebarMenuButton>
+              <MenuTrigger>
+                <SidebarMenuButton size="lg" tooltip="Maya Chen">
+                  <Avatar name="Maya Chen" size="sm" />
+                  <span className="grid min-w-0 flex-1 leading-tight"><span className="truncate text-sm font-medium text-sidebar-foreground">Maya Chen</span><span className="truncate text-xs text-sidebar-foreground/60">maya@northwind.io</span></span>
+                </SidebarMenuButton>
+                <MenuPopover placement="top start" className="w-56">
+                  <Menu aria-label="Account" onAction={(k) => (k === "settings" ? go("settings") : k === "billing" ? go("billing") : toast("Signed out", { description: "Demo: you stay signed in here." }))}>
+                    <MenuItem id="settings">Settings</MenuItem>
+                    <MenuItem id="billing">Billing</MenuItem>
+                    <MenuItem id="out">Sign out</MenuItem>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
@@ -385,13 +398,13 @@ export default function TemplateSaasDashboard() {
           <h1 className="text-sm font-semibold">{current.label}</h1>
           <div className="flex-1" />
           <Button variant="ghost" size="icon-sm" aria-label="Search" onPress={() => setCmd(true)}><Search /></Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell /></Button>
-          <Button size="sm" className="hidden sm:inline-flex"><ArrowUpRight />Share</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast("Weekly digest is ready", { description: "Signups up 12% on northwind.io this week." })}><Bell /></Button>
+          <Button size="sm" className="hidden sm:inline-flex" onPress={share}><ArrowUpRight />Share</Button>
         </header>
         <div className="flex flex-1 flex-col gap-5 p-4 sm:p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">{screen === "overview" ? "northwind.io" : current.label}</h2>
+              <h2 className="text-2xl font-semibold tracking-tight">{screen === "overview" ? property : current.label}</h2>
               <p className="text-sm text-muted-foreground">{({ overview: "Product analytics across web and app", reports: "Saved funnels, retention and trends", customers: "Paying accounts and product health", billing: "Plan, usage and invoices", settings: "Workspace configuration" } as const)[screen]}</p>
             </div>
             {screen === "overview" ? (
@@ -402,7 +415,7 @@ export default function TemplateSaasDashboard() {
               </SegmentedControl>
             ) : null}
           </div>
-          <div key={screen} className="animate-fade-in">
+          <div key={`${screen}-${visit}`} className="animate-fade-in">
             {screen === "overview" && <Overview range={range} />}
             {screen === "reports" && <Reports />}
             {screen === "customers" && <CustomersScreen />}
@@ -411,7 +424,7 @@ export default function TemplateSaasDashboard() {
           </div>
         </div>
       </SidebarInset>
-      <CommandDialog isOpen={cmd} onOpenChange={setCmd} onAction={(k) => { const s = String(k); if (s.startsWith("go:")) go(s.slice(3) as Screen); if (s.startsWith("range:")) { go("overview"); setRange(s.slice(6)) } }}>
+      <CommandDialog isOpen={cmd} onOpenChange={setCmd} onAction={(k) => { const s = String(k); if (s.startsWith("go:")) go(s.slice(3) as Screen); if (s.startsWith("range:")) { go("overview"); setRange(s.slice(6)) } if (s === "copy") share() }}>
         <CommandGroup title="Navigate">{NAV.map((n) => <CommandItem key={n.id} id={`go:${n.id}`} icon={n.icon}>{n.label}</CommandItem>)}</CommandGroup>
         <CommandGroup title="Time range">
           {Object.keys(RANGE_DAYS).map((r) => <CommandItem key={r} id={`range:${r}`} icon={<Timer />}>{`Show last ${RANGE_DAYS[r]} days`}</CommandItem>)}
