@@ -36,7 +36,7 @@ export default function Example() {
         <ButtonGroup aria-label="File actions">
           <Button variant="outline" onPress={() => toast.success("Duplicated", { description: "“Q4 report (copy)” was added to Drafts." })}><Copy /> Duplicate</Button>
           <Button variant="outline" onPress={() => { void navigator.clipboard?.writeText("https://lumen.app/s/q4-report").catch(() => {}); toast.success("Share link copied", { description: "lumen.app/s/q4-report" }) }}><Share2 /> Share</Button>
-          <ConfirmPopover title="Delete “Q4 report”?" description="It moves to Trash for 30 days." confirmLabel="Delete" onConfirm={() => toast.success("Moved to Trash", { description: "“Q4 report” can be restored for 30 days." })}>
+          <ConfirmPopover title="Delete “Q4 report”?" description="It moves to Trash for 30 days." confirmLabel="Delete" onConfirm={() => { toast.success("Moved to Trash", { description: "“Q4 report” can be restored for 30 days." }) }}>
             <Button variant="outline" aria-label="Delete" size="icon"><Trash2 /></Button>
           </ConfirmPopover>
         </ButtonGroup>
@@ -64,7 +64,7 @@ export default function Example() {
         <ButtonGroup orientation="vertical" aria-label="Reorder">
           <Button variant="outline" className="justify-start" onPress={() => toast("Moved up", { description: "“Kickoff call” is now step 1." })}><ArrowUp /> Move up</Button>
           <Button variant="outline" className="justify-start" onPress={() => toast("Moved down", { description: "“Kickoff call” is now step 3." })}><ArrowDown /> Move down</Button>
-          <ConfirmPopover title="Remove “Kickoff call”?" description="The step is removed from this template." confirmLabel="Remove" onConfirm={() => toast.success("Step removed", { description: "“Kickoff call” was removed." })}>
+          <ConfirmPopover title="Remove “Kickoff call”?" description="The step is removed from this template." confirmLabel="Remove" onConfirm={() => { toast.success("Step removed", { description: "“Kickoff call” was removed." }) }}>
             <Button variant="outline" className="justify-start text-destructive"><Trash2 /> Remove</Button>
           </ConfirmPopover>
         </ButtonGroup>

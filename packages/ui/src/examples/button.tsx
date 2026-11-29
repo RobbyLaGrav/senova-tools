@@ -43,7 +43,7 @@ export default function Example() {
             title="Delete this project?"
             description="“Website relaunch” and its 12 tasks will be removed for everyone. This can't be undone."
             confirmLabel="Delete project"
-            onConfirm={() => toast.success("Project deleted", { description: "“Website relaunch” was removed." })}
+            onConfirm={() => { toast.success("Project deleted", { description: "“Website relaunch” was removed." }) }}
           />
         </AlertDialogTrigger>
         <Button isPending>Saving</Button>

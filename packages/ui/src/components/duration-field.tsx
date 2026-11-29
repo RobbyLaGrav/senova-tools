@@ -17,7 +17,7 @@ export function parseDuration(text: string, bareUnit: "minutes" | "hours" = "min
   const clock = /^(\d+):([0-5]?\d)$/.exec(t)
   if (clock) return Number(clock[1]) * 60 + Number(clock[2])
   if (/^\d+(\.\d+)?$/.test(t)) return Math.round(Number(t) * (bareUnit === "hours" ? 60 : 1))
-  const re = /(\d+(?:\.\d+)?)\s*(d|days?|h|hrs?|hours?|m|mins?|minutes?)?/g
+  const re = /(\d+(?:\.\d+)?)\s*(days?|d|hours?|hrs?|h|minutes?|mins?|m)?/g
   let total = 0
   let matched = ""
   let m: RegExpExecArray | null
