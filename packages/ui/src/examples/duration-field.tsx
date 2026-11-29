@@ -61,7 +61,7 @@ export default function Example() {
           Log time
         </Button>
       </div>
-      <div className="flex flex-col gap-2 rounded-xl bg-muted/40 p-3">
+      <div className="flex flex-col gap-2 self-start rounded-xl bg-muted/40 p-3">
         <div className="flex items-baseline justify-between text-xs">
           <span className="font-medium">Today</span>
           <span className="tabular-nums text-muted-foreground">{formatDuration(total, "medium")}</span>
