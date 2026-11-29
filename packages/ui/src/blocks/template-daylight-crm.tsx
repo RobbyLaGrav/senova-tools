@@ -3,6 +3,7 @@
 "use client"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { UNSAFE_PortalProvider } from "react-aria"
 import {
   BarChart3, Building2, CalendarDays, CheckCircle2, ChevronDown, CornerDownLeft, FileText, Home, Inbox, Kanban as KanbanIcon,
   LayoutGrid, LayoutList, ListTodo, Mail, MapPin, MessageSquare, Paperclip, Phone, Plus, Search, Settings, SlidersHorizontal, Users, X,
@@ -127,6 +128,7 @@ export function DaylightCrm({ embedded = false, className }: { embedded?: boolea
   const [active, setActive] = React.useState("Today")
   const [workspace, setWorkspace] = React.useState("Northwind")
   const scrollRef = React.useRef<HTMLDivElement>(null)
+  const portal = React.useRef<HTMLDivElement>(null)
   const before = React.useRef(DEALS)
   useCommandShortcut(() => setCmd((o) => !o))
 
@@ -148,6 +150,8 @@ export function DaylightCrm({ embedded = false, className }: { embedded?: boolea
   })
 
   return (
+    // Menus, the ⌘K dialog and toasts render into a node inside the themed root, so they keep the Daylight look.
+    <UNSAFE_PortalProvider getContainer={() => portal.current}>
     <div data-theme="daylight" className={cn("relative flex overflow-hidden bg-background text-foreground", embedded ? "h-[860px] rounded-[18px]" : "h-svh", className)}>
       {/* Sidebar */}
       <aside className="hidden w-[232px] shrink-0 flex-col border-r px-3 py-3 md:flex">
@@ -353,7 +357,9 @@ export function DaylightCrm({ embedded = false, className }: { embedded?: boolea
         <CommandGroup title="Actions"><CommandItem id="new" icon={<Plus />}>New deal</CommandItem></CommandGroup>
       </CommandDialog>
       <Toaster />
+      <div ref={portal} />
     </div>
+    </UNSAFE_PortalProvider>
   )
 }
 
