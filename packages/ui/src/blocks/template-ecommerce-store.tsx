@@ -6,6 +6,7 @@ import { Button as AriaButton, Dialog as AriaDialog, Form, Heading, Link as Aria
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Lock, Menu as MenuIcon, Minus, Package, Plus, RotateCcw, Search, ShoppingBag, Star, Truck, X } from "@/components/ui/icons"
 import { Accordion, AccordionItem } from "@/components/ui/accordion"
 import { Avatar } from "@/components/ui/avatar"
+import { Menu, MenuItem, MenuPopover, MenuSection, MenuTrigger } from "@/components/ui/menu"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -71,7 +72,7 @@ function Stars({ value, className }: { value: number; className?: string }) {
   return <span className={cn("flex items-center gap-0.5", className)} aria-label={`${value} out of 5 stars`}>{[1, 2, 3, 4, 5].map((i) => <Star key={i} className={cn("size-3.5", i <= Math.round(value) ? "fill-foreground text-foreground" : "text-muted-foreground/40")} />)}</span>
 }
 
-type Page = { name: "home" } | { name: "category"; cat: Cat | "All" } | { name: "product"; id: string } | { name: "checkout" } | { name: "confirmed" }
+type Page = { name: "home" } | { name: "category"; cat: Cat | "All"; q?: string } | { name: "product"; id: string } | { name: "checkout" } | { name: "confirmed" }
 interface Line { id: string; color: string; qty: number }
 
 function ProductCard({ p, onOpen }: { p: Product; onOpen: () => void }) {
@@ -136,18 +137,18 @@ function Home({ go }: { go: (p: Page) => void }) {
   )
 }
 
-function Category({ cat, go }: { cat: Cat | "All"; go: (p: Page) => void }) {
+function Category({ cat, go, q = "" }: { cat: Cat | "All"; go: (p: Page) => void; q?: string }) {
   const [cats, setCats] = React.useState<Set<Cat>>(new Set(cat === "All" ? [] : [cat]))
   const [max, setMax] = React.useState(700)
   const [sort, setSort] = React.useState("featured")
   React.useEffect(() => setCats(new Set(cat === "All" ? [] : [cat])), [cat])
-  let list = PRODUCTS.filter((p) => (cats.size === 0 || cats.has(p.cat)) && p.price <= max)
+  let list = PRODUCTS.filter((p) => (cats.size === 0 || cats.has(p.cat)) && p.price <= max && p.name.toLowerCase().includes(q.toLowerCase()))
   if (sort === "low") list = [...list].sort((a, b) => a.price - b.price)
   if (sort === "high") list = [...list].sort((a, b) => b.price - a.price)
   if (sort === "rating") list = [...list].sort((a, b) => b.rating - a.rating)
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-muted-foreground"><AriaButton onPress={() => go({ name: "home" })} className="outline-none data-[hovered]:text-foreground">Home</AriaButton><ChevronRight className="size-3.5" /><span className="text-foreground">{cats.size === 1 ? [...cats][0] : "All products"}</span></nav>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-muted-foreground"><AriaButton onPress={() => go({ name: "home" })} className="outline-none data-[hovered]:text-foreground">Home</AriaButton><ChevronRight className="size-3.5" /><span className="text-foreground">{q ? `Results for “${q}”` : cats.size === 1 ? [...cats][0] : "All products"}</span></nav>
       <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div><h1 className="font-display text-4xl sm:text-5xl">{cats.size === 1 ? [...cats][0] : "All products"}</h1><p className="mt-1 text-sm text-muted-foreground">{list.length} products</p></div>
         <Select aria-label="Sort by" selectedKey={sort} onSelectionChange={(k) => setSort(String(k))} className="sm:w-48">
@@ -332,7 +333,10 @@ export default function TemplateEcommerceStore() {
   const [lines, setLines] = React.useState<Line[]>([{ id: "p2", color: "Ocean", qty: 2 }])
   const [cartOpen, setCartOpen] = React.useState(false)
   const [menu, setMenu] = React.useState(false)
-  const go = (p: Page) => { setPage(p); setMenu(false); window.scrollTo({ top: 0 }) }
+  const [visit, setVisit] = React.useState(0)
+  const [searching, setSearching] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const go = (p: Page) => { setPage(p); setVisit((v) => v + 1); setMenu(false); window.scrollTo({ top: 0 }) }
   const add = (l: Line) => {
     setLines((ls) => { const i = ls.findIndex((x) => x.id === l.id && x.color === l.color); if (i < 0) return [...ls, l]; const n = [...ls]; n[i] = { ...n[i], qty: n[i].qty + l.qty }; return n })
     setCartOpen(true)
@@ -344,7 +348,7 @@ export default function TemplateEcommerceStore() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <div className="bg-foreground px-4 py-2 text-center text-xs text-background">Free carbon-neutral shipping on orders over $100 · <AriaLink href="#" className="underline underline-offset-2">Gift cards</AriaLink></div>
+      <div className="bg-foreground px-4 py-2 text-center text-xs text-background">Free carbon-neutral shipping on orders over $100 · <AriaLink href="#" onPress={() => toast("Gift cards", { description: "Digital cards from $25, delivered by email in minutes." })} className="underline underline-offset-2">Gift cards</AriaLink></div>
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
         <nav aria-label="Store" className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
           <Button variant="ghost" size="icon-sm" className="-ml-2 md:hidden" aria-label="Menu" aria-expanded={menu} onPress={() => setMenu((m) => !m)}>{menu ? <X /> : <MenuIcon />}</Button>
@@ -354,16 +358,30 @@ export default function TemplateEcommerceStore() {
             {CATS.map((c) => navLink(c, { name: "category", cat: c }, page.name === "category" && page.cat === c))}
           </div>
           <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="icon-sm" aria-label="Search"><Search /></Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Wishlist" className="hidden sm:inline-flex"><Heart /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Search" aria-expanded={searching} onPress={() => setSearching((v) => !v)}><Search /></Button>
+            <MenuTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="Wishlist" className="hidden sm:inline-flex"><Heart /></Button>
+              <MenuPopover placement="bottom end" className="w-64">
+                <Menu aria-label="Wishlist" onAction={(k) => go({ name: "product", id: String(k) })}>
+                  <MenuSection title="Your wishlist">
+                    {PRODUCTS.filter((p) => p.id === "p3" || p.id === "p4").map((p) => <MenuItem key={p.id} id={p.id} description={formatCurrency(p.price)}>{p.name}</MenuItem>)}
+                  </MenuSection>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
             <Button variant="ghost" size="icon-sm" aria-label={`Bag, ${count} items`} onPress={() => setCartOpen(true)} className="relative"><ShoppingBag />{count ? <span className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">{count}</span> : null}</Button>
           </div>
         </nav>
+        {searching ? (
+          <form role="search" onSubmit={(e) => { e.preventDefault(); go({ name: "category", cat: "All", q: query.trim() }); setSearching(false) }} className="animate-fade-in border-t px-4 py-3 sm:px-6">
+            <div className="mx-auto flex max-w-7xl items-center gap-2"><Search className="size-4 text-muted-foreground" /><input autoFocus aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search vases, lamps, chairs…" className="h-9 flex-1 bg-transparent text-sm outline-none" /><Button type="submit" size="sm">Search</Button></div>
+          </form>
+        ) : null}
         {menu ? <div className="animate-fade-in border-t px-4 py-2 md:hidden">{[["Shop all", "All"], ...CATS.map((c) => [c, c])].map(([l, c]) => <AriaButton key={l} onPress={() => go({ name: "category", cat: c as Cat | "All" })} className="flex w-full items-center justify-between py-2.5 text-left outline-none">{l}<ChevronRight className="size-4 text-muted-foreground" /></AriaButton>)}</div> : null}
       </header>
-      <main key={JSON.stringify(page)} className="animate-fade-in">
+      <main key={`${JSON.stringify(page)}-${visit}`} className="animate-fade-in">
         {page.name === "home" && <Home go={go} />}
-        {page.name === "category" && <Category cat={page.cat} go={go} />}
+        {page.name === "category" && <Category cat={page.cat} q={page.q} go={go} />}
         {page.name === "product" && <ProductPage id={page.id} go={go} add={add} />}
         {page.name === "checkout" && <Checkout lines={lines} go={go} done={() => { setLines([]); go({ name: "confirmed" }) }} />}
         {page.name === "confirmed" && (

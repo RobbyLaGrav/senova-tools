@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { Button as AriaButton } from "react-aria-components"
+import { Button as AriaButton, Form } from "react-aria-components"
 import { CalendarDate, getDayOfWeek } from "@internationalized/date"
 import { ArrowLeft, ArrowRight, Bath, Bed as BedDouble, CalendarCheck as CalendarCheck2, CalendarDays, Check, CheckCircle2, Clock, Home, LayoutList, Leaf, MapPin, Minus, PawPrint, Plus, Fridge as Refrigerator, Shirt, Sparkles, Star, Users, Wind } from "@/components/ui/icons"
 import { Calendar } from "@/components/ui/calendar"
@@ -10,6 +10,8 @@ import { Stepper } from "@/components/ui/stepper"
 import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
 import { WeekView, type CalendarEvent } from "@/components/ui/week-view"
 import { TextField } from "@/components/ui/text-field"
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -292,6 +294,7 @@ function Admin({ bookings, setBookings }: { bookings: Booking[]; setBookings: Re
 export default function TemplateBookingApp() {
   const [view, setView] = React.useState("customer")
   const [bookings, setBookings] = React.useState(BOOKINGS)
+  const [user, setUser] = React.useState<string | null>(null)
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
@@ -301,7 +304,33 @@ export default function TemplateBookingApp() {
             <SegmentedControlItem value="customer">Book a clean</SegmentedControlItem>
             <SegmentedControlItem value="admin">Admin</SegmentedControlItem>
           </SegmentedControl>
-          {view === "admin" ? <Avatar name="Dana Whitfield" size="sm" /> : <Button variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</Button>}
+          {view === "admin" ? <Avatar name="Dana Whitfield" size="sm" /> : user ? (
+            <MenuTrigger>
+              <AriaButton aria-label={`Account: ${user}`} className="hidden rounded-full outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring sm:inline-flex"><Avatar name={user} size="sm" /></AriaButton>
+              <MenuPopover placement="bottom end">
+                <Menu aria-label="Account" onAction={(k) => { if (k === "out") { setUser(null); toast("Signed out") } else toast("You have 1 upcoming clean", { description: "Thursday, 9:00 AM · Standard clean" }) }}>
+                  <MenuItem id="bookings">My bookings</MenuItem>
+                  <MenuItem id="out">Sign out</MenuItem>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
+          ) : (
+            <Dialog>
+              <Button variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</Button>
+              <DialogContent size="sm" aria-label="Sign in">
+                {({ close }) => (
+                  <Form onSubmit={(e) => { e.preventDefault(); const email = String(new FormData(e.currentTarget).get("email") || ""); setUser(email.split("@")[0]!.replace(/[._]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) || "Alex Morgan"); close(); toast.success("Signed in", { description: "Your saved address and past bookings are ready." }) }}>
+                    <DialogHeader><DialogTitle>Sign in to Sparkle &amp; Co</DialogTitle></DialogHeader>
+                    <DialogBody className="grid gap-4">
+                      <TextField label="Email" name="email" type="email" defaultValue="alex.morgan@example.com" isRequired autoFocus />
+                      <TextField label="Password" name="password" type="password" isRequired />
+                    </DialogBody>
+                    <DialogFooter><Button variant="outline" onPress={close}>Cancel</Button><Button type="submit">Sign in</Button></DialogFooter>
+                  </Form>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
       </header>
       <main key={view} className="animate-fade-in">

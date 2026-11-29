@@ -22,7 +22,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { TextField } from "@/components/ui/text-field"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectItem } from "@/components/ui/select"
-import { Menu, MenuItem, MenuPopover, MenuSeparator, MenuTrigger } from "@/components/ui/menu"
+import { Menu, MenuItem, MenuPopover, MenuSection, MenuSeparator, MenuTrigger } from "@/components/ui/menu"
 import { cn, formatCurrency } from "@/lib/utils"
 import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
@@ -341,8 +341,8 @@ function fmtHour(h: number) {
   return `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")}${hh < 12 ? "a" : "p"}`
 }
 
-function ScheduleScreen({ onOpenJob }: { onOpenJob: (j: Job) => void }) {
-  const [crew, setCrew] = React.useState<"all" | CrewId>("all")
+function ScheduleScreen({ onOpenJob, initialCrew = "all" }: { onOpenJob: (j: Job) => void; initialCrew?: "all" | CrewId }) {
+  const [crew, setCrew] = React.useState<"all" | CrewId>(initialCrew)
   const events: CalendarEvent[] = JOBS.filter((j) => crew === "all" || j.crew === crew).map((j) => {
     const start = new Date(WEEK_START); start.setDate(start.getDate() + j.day); start.setHours(Math.floor(j.start), (j.start % 1) * 60)
     const end = new Date(start.getTime() + j.dur * 3600_000)
@@ -539,10 +539,13 @@ function JobDetail({ j }: { j: Job }) {
 export default function TemplateCrmApp() {
   const [screen, setScreen] = React.useState<Screen>("dashboard")
   const [cmd, setCmd] = React.useState(false)
+  const [branch, setBranch] = React.useState("Portland")
   const [record, setRecord] = React.useState<{ kind: "client"; c: Client } | { kind: "job"; j: Job } | { kind: "deal"; d: Deal } | null>(null)
   useCommandShortcut(() => setCmd((o) => !o))
   const mainRef = React.useRef<HTMLDivElement>(null)
-  const go = (s: Screen) => { setScreen(s); mainRef.current?.scrollTo({ top: 0 }) }
+  const [visit, setVisit] = React.useState(0)
+  const [crewFilter, setCrewFilter] = React.useState<"all" | CrewId>("all")
+  const go = (s: Screen, crew: "all" | CrewId = "all") => { setScreen(s); setCrewFilter(crew); setVisit((v) => v + 1); mainRef.current?.scrollTo({ top: 0 }) }
 
   const title = screen === "settings" ? "Settings" : NAV.find((n) => n.id === screen)?.label
 
@@ -552,11 +555,21 @@ export default function TemplateCrmApp() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" tooltip="ThoroClean">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-from to-brand-to text-white"><Sparkles className="size-4" /></span>
-                <span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold text-sidebar-foreground">ThoroClean</span><span className="truncate text-xs text-sidebar-foreground/60">Portland · Pro</span></span>
-                <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
-              </SidebarMenuButton>
+              <MenuTrigger>
+                <SidebarMenuButton size="lg" tooltip="ThoroClean">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-from to-brand-to text-white"><Sparkles className="size-4" /></span>
+                  <span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold text-sidebar-foreground">ThoroClean</span><span className="truncate text-xs text-sidebar-foreground/60">{branch} · Pro</span></span>
+                  <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
+                </SidebarMenuButton>
+                <MenuPopover placement="bottom start" className="w-56">
+                  <Menu aria-label="Location" selectionMode="single" selectedKeys={[branch]} onSelectionChange={(k) => { const v = [...k][0]; if (v) { setBranch(String(v)); toast(`Switched to ThoroClean ${String(v)}`) } }}>
+                    <MenuSection title="Locations">
+                      <MenuItem id="Portland">Portland</MenuItem>
+                      <MenuItem id="Seattle">Seattle</MenuItem>
+                    </MenuSection>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
@@ -570,7 +583,7 @@ export default function TemplateCrmApp() {
             <SidebarMenu>
               {(Object.keys(CREWS) as CrewId[]).map((c, i) => (
                 <SidebarMenuItem key={c}>
-                  <SidebarMenuButton tooltip={`Crew ${c}`} onPress={() => go("schedule")}>
+                  <SidebarMenuButton tooltip={`Crew ${c}`} isActive={screen === "schedule" && crewFilter === c} onPress={() => go("schedule", c)}>
                     <span className={cn("ml-1 size-2 shrink-0 rounded-full", ["bg-primary", "bg-info", "bg-chart-5"][i])} />
                     <span className="flex-1 truncate">Crew {c}</span>
                     <span className="text-xs text-sidebar-foreground/50">{[5, 4, 4][i]} jobs</span>
@@ -591,7 +604,7 @@ export default function TemplateCrmApp() {
                   <ChevronsUpDown className="ml-auto size-4 text-sidebar-foreground/50" />
                 </SidebarMenuButton>
                 <MenuPopover placement="top start" className="w-56">
-                  <Menu aria-label="Account" onAction={(k) => k === "settings" && go("settings")}>
+                  <Menu aria-label="Account" onAction={(k) => (k === "settings" ? go("settings") : toast("Logged out", { description: "Demo: you stay signed in here." }))}>
                     <MenuItem id="settings" icon={<Settings />}>Settings</MenuItem>
                     <MenuSeparator />
                     <MenuItem id="logout" icon={<LogOut />}>Log out</MenuItem>
@@ -614,13 +627,13 @@ export default function TemplateCrmApp() {
           <AriaButton onPress={() => setCmd(true)} className="flex h-8 min-w-0 items-center gap-2 rounded-lg border border-input bg-muted/40 px-2.5 text-sm text-muted-foreground outline-none transition-colors data-[hovered]:bg-muted/70 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring sm:w-64">
             <Search className="size-4 shrink-0" /><span className="hidden flex-1 truncate text-left sm:block">Search or jump to…</span><kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] sm:inline">⌘K</kbd>
           </AriaButton>
-          <Button variant="ghost" size="icon-sm" aria-label="Notifications" className="relative"><Bell /><span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Notifications" className="relative" onPress={() => toast("2 new notifications", { description: "Crew B finished Brightline Dental · Invoice #1043 was paid." })}><Bell /><span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" /></Button>
         </header>
-        <div key={screen} className="flex flex-1 animate-fade-in flex-col p-4 sm:p-6">
+        <div key={`${screen}-${visit}`} className="flex flex-1 animate-fade-in flex-col p-4 sm:p-6">
           {screen === "dashboard" && <DashboardScreen go={go} onOpenJob={(j) => setRecord({ kind: "job", j })} />}
           {screen === "contacts" && <ContactsScreen onOpen={(c) => setRecord({ kind: "client", c })} />}
           {screen === "pipeline" && <PipelineScreen onOpen={(d) => setRecord({ kind: "deal", d })} />}
-          {screen === "schedule" && <ScheduleScreen onOpenJob={(j) => setRecord({ kind: "job", j })} />}
+          {screen === "schedule" && <ScheduleScreen initialCrew={crewFilter} onOpenJob={(j) => setRecord({ kind: "job", j })} />}
           {screen === "invoices" && <InvoicesScreen />}
           {screen === "settings" && <SettingsScreen />}
         </div>
@@ -636,7 +649,7 @@ export default function TemplateCrmApp() {
             <p className="text-sm text-muted-foreground">{record.d.client} · {record.d.sqft}</p>
             <p className="mt-6 text-3xl font-semibold tabular-nums tracking-tight">{formatCurrency(record.d.value)}<span className="text-base font-normal text-muted-foreground"> / month</span></p>
             <div className="mt-6 flex items-center gap-3 rounded-xl border p-4 text-sm"><Avatar name={record.d.owner} size="sm" /><div><p className="font-medium">{record.d.owner}</p><p className="text-xs text-muted-foreground">Quote owner</p></div></div>
-            <div className="mt-6 flex gap-2"><Button size="sm" className="flex-1">Send quote</Button><Button size="sm" variant="outline" className="flex-1">Book walkthrough</Button></div>
+            <div className="mt-6 flex gap-2"><Button size="sm" className="flex-1" onPress={() => toast.success("Quote sent", { description: `Emailed to ${record.d.client}.` })}>Send quote</Button><Button size="sm" variant="outline" className="flex-1" onPress={() => toast.success("Walkthrough booked", { description: "Tuesday at 10:00 AM with " + record.d.owner })}>Book walkthrough</Button></div>
           </div>
         ) : null}
       </Sheet>

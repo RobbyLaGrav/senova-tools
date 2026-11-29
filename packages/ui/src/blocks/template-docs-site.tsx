@@ -124,7 +124,7 @@ export default function TemplateDocsSite() {
           <Search className="size-4" /><span className="hidden flex-1 text-left sm:block">Search documentation…</span><kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] sm:inline">⌘K</kbd>
         </AriaButton>
         <nav aria-label="Site" className="hidden items-center gap-4 text-sm text-muted-foreground lg:flex"><span>Guides</span><span>API</span><span>Changelog</span></nav>
-        <Button variant="ghost" size="icon-sm" aria-label="GitHub"><GitHubIcon /></Button>
+        <Button variant="ghost" size="icon-sm" aria-label="GitHub" onPress={() => toast("Opening prism-ui/prism on GitHub", { description: "12.4k stars · MIT licence" })}><GitHubIcon /></Button>
       </header>
       <div className="flex min-h-0 flex-1">
         <Sidebar collapsible="offcanvas" aria-label="Documentation" className="border-r-0">

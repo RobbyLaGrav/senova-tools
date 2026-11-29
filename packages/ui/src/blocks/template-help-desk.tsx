@@ -14,6 +14,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectItem } from "@/components/ui/select"
 import { TextField as UiTextField } from "@/components/ui/text-field"
@@ -30,7 +31,7 @@ export const meta = {
   height: 860,
 } satisfies Meta
 
-type Screen = "tickets" | "macros" | "reports"
+type Screen = "tickets" | "macros" | "reports" | "settings"
 type Status = "Open" | "Pending" | "Solved"
 type Prio = "Urgent" | "High" | "Normal" | "Low"
 interface Msg { from: "customer" | "agent" | "note"; who: string; text: string; time: string }
@@ -270,17 +271,53 @@ function ReportsScreen() {
 
 const VIEWS = ["Your open tickets", "All open", "Unassigned", "Solved"]
 
+function SettingsScreen() {
+  return (
+    <div className="mx-auto w-full max-w-2xl p-4 sm:p-6">
+      <h2 className="text-lg font-semibold tracking-tight">Workspace settings</h2>
+      <p className="text-sm text-muted-foreground">How Harbor routes and answers tickets for Northwind Support.</p>
+      <form className="mt-6 grid gap-4 rounded-xl border bg-card p-5" onSubmit={(e) => { e.preventDefault(); toast.success("Settings saved") }}>
+        <UiTextField label="Support email" defaultValue="support@northwind.io" />
+        <UiTextField label="Business hours" defaultValue="Mon–Fri, 8:00–18:00 CET" />
+        <UiTextField label="First-response target" defaultValue="1 hour" />
+        <div className="flex justify-end"><Button type="submit" size="sm">Save changes</Button></div>
+      </form>
+    </div>
+  )
+}
+
 export default function TemplateHelpDesk() {
-  const [screen, setScreen] = React.useState<Screen>("tickets")
+  const [screen, setScreenRaw] = React.useState<Screen>("tickets")
+  const [visit, setVisit] = React.useState(0)
+  const setScreen = (s: Screen) => { setScreenRaw(s); setVisit((v) => v + 1) }
+  const [team, setTeam] = React.useState("Northwind Support")
+  const [presence, setPresence] = React.useState<"Online" | "Away">("Online")
+  const [draft, setDraft] = React.useState({ subject: "", email: "", text: "" })
   const [view, setView] = React.useState(VIEWS[0])
   const [tickets, setTickets] = React.useState(TICKETS)
+  const createTicket = () => {
+    const id = Math.max(...tickets.map((t) => t.id)) + 1
+    const email = draft.email.trim() || "customer@example.com"
+    const who = email.split("@")[0]!.replace(/[._]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+    setTickets((ts) => [{ id, subject: draft.subject.trim() || "New request", customer: who, email, company: email.split("@")[1]?.split(".")[0] ?? "—", plan: "Free", channel: "Web", status: "Open", prio: "Normal", sla: "4h", assignee: "You", tags: [], updated: "now", unread: true, messages: [{ from: "customer", who, text: draft.text.trim() || "(no message)", time: "now" }] }, ...ts])
+    setDraft({ subject: "", email: "", text: "" })
+    setView(VIEWS[0]); setScreen("tickets")
+    toast.success(`Ticket #${id} created`, { description: "Assigned to you." })
+  }
   const count = (v: string) => tickets.filter((t) => (v === "Your open tickets" ? t.assignee === "You" && t.status !== "Solved" : v === "Unassigned" ? !t.assignee : v === "Solved" ? t.status === "Solved" : t.status !== "Solved")).length
 
   return (
     <SidebarProvider className="h-svh min-h-[600px]">
       <Sidebar collapsible="icon" aria-label="Harbor navigation">
         <SidebarHeader>
-          <SidebarMenu><SidebarMenuItem><SidebarMenuButton size="lg" tooltip="Harbor"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-info text-white"><Users className="size-4" /></span><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Harbor</span><span className="truncate text-xs text-sidebar-foreground/60">Northwind Support</span></span></SidebarMenuButton></SidebarMenuItem></SidebarMenu>
+          <SidebarMenu><SidebarMenuItem><MenuTrigger><SidebarMenuButton size="lg" tooltip="Harbor"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-info text-white"><Users className="size-4" /></span><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Harbor</span><span className="truncate text-xs text-sidebar-foreground/60">{team}</span></span><ChevronDown className="ml-auto size-4 text-sidebar-foreground/50" /></SidebarMenuButton>
+            <MenuPopover placement="bottom start" className="w-56">
+              <Menu aria-label="Team" selectionMode="single" selectedKeys={[team]} onSelectionChange={(k) => { const v = [...k][0]; if (v) { setTeam(String(v)); toast(`Switched to ${String(v)}`) } }}>
+                <MenuItem id="Northwind Support">Northwind Support</MenuItem>
+                <MenuItem id="Northwind Billing">Northwind Billing</MenuItem>
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger></SidebarMenuItem></SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -299,8 +336,15 @@ export default function TemplateHelpDesk() {
         </SidebarContent>
         <SidebarFooter>
           <SidebarMenu>
-            <SidebarMenuItem><SidebarMenuButton icon={<Settings />}>Settings</SidebarMenuButton></SidebarMenuItem>
-            <SidebarMenuItem><SidebarMenuButton size="lg" tooltip="Sam Rivera"><Avatar name="Sam Rivera" size="sm" status="online" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate text-sm font-medium">Sam Rivera</span><span className="truncate text-xs text-sidebar-foreground/60">Online · 3 open</span></span></SidebarMenuButton></SidebarMenuItem>
+            <SidebarMenuItem><SidebarMenuButton icon={<Settings />} isActive={screen === "settings"} onPress={() => setScreen("settings")}>Settings</SidebarMenuButton></SidebarMenuItem>
+            <SidebarMenuItem><MenuTrigger><SidebarMenuButton size="lg" tooltip="Sam Rivera"><Avatar name="Sam Rivera" size="sm" status={presence === "Online" ? "online" : "away"} /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate text-sm font-medium">Sam Rivera</span><span className="truncate text-xs text-sidebar-foreground/60">{presence} · {count("Your open tickets")} open</span></span></SidebarMenuButton>
+              <MenuPopover placement="top start" className="w-56">
+                <Menu aria-label="Status" selectionMode="single" selectedKeys={[presence]} onSelectionChange={(k) => { const v = [...k][0]; if (v) { setPresence(v as "Online" | "Away"); toast(v === "Away" ? "You're away. New tickets go to the team." : "You're online") } }}>
+                  <MenuItem id="Online" description="Receive new tickets">Online</MenuItem>
+                  <MenuItem id="Away" description="Pause assignment">Away</MenuItem>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger></SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
         <SidebarRail />
@@ -308,16 +352,32 @@ export default function TemplateHelpDesk() {
       <SidebarInset className="overflow-hidden">
         <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
           <SidebarTrigger className="-ml-1" />
-          <h1 className="truncate text-sm font-semibold">{screen === "tickets" ? view : screen === "macros" ? "Macros" : "Reports"}</h1>
+          <h1 className="truncate text-sm font-semibold">{screen === "tickets" ? view : screen === "macros" ? "Macros" : screen === "settings" ? "Settings" : "Reports"}</h1>
           {screen === "tickets" ? <Badge variant="secondary" size="sm">{count(view)}</Badge> : null}
           <div className="flex-1" />
           {screen === "tickets" ? <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex"><AlertCircle className="size-3.5 text-destructive" />1 SLA breached</span> : null}
-          <Button size="xs"><Plus />New ticket</Button>
+          <Dialog>
+            <Button size="xs"><Plus />New ticket</Button>
+            <DialogContent aria-label="New ticket">
+              {({ close }) => (
+                <form onSubmit={(e) => { e.preventDefault(); createTicket(); close() }}>
+                  <DialogHeader><DialogTitle>New ticket</DialogTitle></DialogHeader>
+                  <DialogBody className="grid gap-4">
+                    <UiTextField label="Customer email" type="email" value={draft.email} onChange={(email) => setDraft((d) => ({ ...d, email }))} placeholder="jordan@acme.com" isRequired autoFocus />
+                    <UiTextField label="Subject" value={draft.subject} onChange={(subject) => setDraft((d) => ({ ...d, subject }))} isRequired />
+                    <UiTextField label="Message" multiline rows={4} value={draft.text} onChange={(text) => setDraft((d) => ({ ...d, text }))} />
+                  </DialogBody>
+                  <DialogFooter><Button variant="outline" onPress={close}>Cancel</Button><Button type="submit">Create ticket</Button></DialogFooter>
+                </form>
+              )}
+            </DialogContent>
+          </Dialog>
         </header>
-        <div key={screen} className="flex min-h-0 flex-1 animate-fade-in flex-col overflow-y-auto">
+        <div key={`${screen}-${visit}`} className="flex min-h-0 flex-1 animate-fade-in flex-col overflow-y-auto">
           {screen === "tickets" && <TicketsScreen tickets={tickets} setTickets={setTickets} view={view} />}
           {screen === "macros" && <MacrosScreen />}
           {screen === "reports" && <ReportsScreen />}
+          {screen === "settings" && <SettingsScreen />}
         </div>
       </SidebarInset>
       <Toaster />

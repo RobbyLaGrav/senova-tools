@@ -43,13 +43,22 @@ export default function ProdCalendarWeek() {
   const [week, setWeek] = React.useState(at(23, 0))
   const [picked, setPicked] = React.useState<Ev | null>(EVENTS[4]!)
   const [weekends, setWeekends] = React.useState(false)
-  const upcoming = EVENTS.filter((e) => !e.allDay).slice(0, 4)
+  const [events, setEvents] = React.useState(EVENTS)
+  const create = () => {
+    const monday = new Date(week); monday.setDate(week.getDate() - ((week.getDay() + 6) % 7))
+    const start = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 4, 13)
+    const ev: Ev = { id: Date.now(), title: "New event", start, end: new Date(start.getTime() + 60 * 60 * 1000), tone: "primary" }
+    setEvents((all) => [...all, ev])
+    setPicked(ev)
+    toast.success("Event created", { description: `${start.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })} at 1:00 PM` })
+  }
+  const upcoming = events.filter((e) => !e.allDay).slice(0, 4)
 
   return (
     <div className="flex min-h-[840px] flex-col bg-background lg:flex-row">
       <aside className="hidden flex-col gap-6 border-r p-5 lg:flex lg:w-80 lg:shrink-0">
         <div className="flex items-center gap-2 font-semibold tracking-tight"><span className="grid size-7 grid-cols-2 gap-0.5 rounded-lg bg-foreground p-1.5">{[0, 1, 2, 3].map((i) => <span key={i} className="rounded-[2px] bg-background" />)}</span>Halcyon Time</div>
-        <Button className="w-full"><Plus /> Create</Button>
+        <Button className="w-full" onPress={create}><Plus /> Create</Button>
         <Calendar aria-label="Jump to date" value={new CalendarDate(week.getFullYear(), week.getMonth() + 1, week.getDate())} onChange={(v) => setWeek(new Date(v.year, v.month - 1, v.day))} />
         <Switch isSelected={weekends} onChange={setWeekends} labelPosition="start" size="sm">Show weekends</Switch>
         <div>
@@ -64,7 +73,7 @@ export default function ProdCalendarWeek() {
 
       <main className="relative min-w-0 flex-1 p-3 sm:p-6">
         <WeekView
-          events={EVENTS}
+          events={events}
           week={week}
           onWeekChange={setWeek}
           onEventPress={(e) => setPicked(e as Ev)}
@@ -90,7 +99,7 @@ export default function ProdCalendarWeek() {
               {picked.location ? <p className="flex items-center gap-2 text-muted-foreground">{/Zoom|Meet/.test(picked.location) ? <Video className="size-4" /> : <MapPin className="size-4" />}{picked.location}</p> : null}
               {picked.people ? <div className="flex items-center gap-2 text-muted-foreground"><Users className="size-4" /><AvatarGroup people={picked.people.map((name) => ({ name }))} size="xs" />{picked.people.length} guests</div> : null}
             </div>
-            {picked.location && /Zoom|Meet/.test(picked.location) ? <Button size="sm" className="mt-4 w-full"><Video /> Join meeting</Button> : null}
+            {picked.location && /Zoom|Meet/.test(picked.location) ? <Button size="sm" className="mt-4 w-full" onPress={() => toast(`Joining ${picked.title}`, { description: `Opening ${picked.location}…` })}><Video /> Join meeting</Button> : null}
           </div>
         ) : null}
       </main>

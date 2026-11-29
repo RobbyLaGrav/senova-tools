@@ -88,6 +88,8 @@ export default function TemplateEmailClient() {
   const [sel, setSel] = React.useState<string | null>("m1")
   const [q, setQ] = React.useState("")
   const [tab, setTab] = React.useState<"all" | "unread">("all")
+  const [account, setAccount] = React.useState("work")
+  const [refresh, setRefresh] = React.useState(0)
   const [compose, setCompose] = React.useState<{ to: string; subject: string } | null>(null)
   const [summary, setSummary] = React.useState(false)
 
@@ -104,7 +106,14 @@ export default function TemplateEmailClient() {
     <SidebarProvider className="h-svh min-h-[600px]">
       <Sidebar collapsible="icon" aria-label="Mailboxes">
         <SidebarHeader>
-          <SidebarMenu><SidebarMenuItem><SidebarMenuButton size="lg" tooltip="Postbox"><Avatar name="Sam Rivera" size="sm" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Sam Rivera</span><span className="truncate text-xs text-sidebar-foreground/60">sam@postbox.app</span></span></SidebarMenuButton></SidebarMenuItem></SidebarMenu>
+          <SidebarMenu><SidebarMenuItem><MenuTrigger><SidebarMenuButton size="lg" tooltip="Postbox"><Avatar name={account === "work" ? "Sam Rivera" : "Sam R"} size="sm" /><span className="grid min-w-0 flex-1 leading-tight"><span className="truncate font-semibold">Sam Rivera</span><span className="truncate text-xs text-sidebar-foreground/60">{account === "work" ? "sam@postbox.app" : "sam.rivera@mailbox.org"}</span></span></SidebarMenuButton>
+            <MenuPopover placement="bottom start" className="w-60">
+              <Menu aria-label="Accounts" selectionMode="single" selectedKeys={[account]} onSelectionChange={(k) => { const v = [...k][0]; if (v) { setAccount(String(v)); toast(`Switched to ${v === "work" ? "sam@postbox.app" : "sam.rivera@mailbox.org"}`) } }}>
+                <MenuItem id="work" description="Work">sam@postbox.app</MenuItem>
+                <MenuItem id="personal" description="Personal">sam.rivera@mailbox.org</MenuItem>
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger></SidebarMenuItem></SidebarMenu>
           <Button className="w-full group-data-[collapsible=icon]/sidebar:size-8 group-data-[collapsible=icon]/sidebar:p-0" onPress={() => setCompose({ to: "", subject: "" })} aria-label="Compose"><PenSquare /><span className="group-data-[collapsible=icon]/sidebar:hidden">Compose</span></Button>
         </SidebarHeader>
         <SidebarContent>
@@ -128,11 +137,11 @@ export default function TemplateEmailClient() {
               <SidebarTrigger className="-ml-0.5" />
               <h1 className="text-lg font-semibold tracking-tight">{folderName}</h1>
               <div className="ml-auto flex rounded-lg bg-muted p-0.5 text-xs">
-                {(["all", "unread"] as const).map((t) => <AriaButton key={t} onPress={() => setTab(t)} className={cn("rounded-md px-2.5 py-1 font-medium capitalize outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", tab === t ? "bg-background shadow-sm" : "text-muted-foreground")}>{t}</AriaButton>)}
+                {(["all", "unread"] as const).map((t) => <AriaButton key={t} onPress={() => { setTab(t); setRefresh((n) => n + 1) }} className={cn("rounded-md px-2.5 py-1 font-medium capitalize outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", tab === t ? "bg-background shadow-sm" : "text-muted-foreground")}>{t}</AriaButton>)}
               </div>
             </div>
             <div className="p-3"><label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm focus-within:border-ring/60"><Search className="size-4 text-muted-foreground" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search mail" aria-label="Search mail" className="w-full bg-transparent outline-none placeholder:text-muted-foreground" /></label></div>
-            <ul className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+            <ul key={refresh} className={cn("min-h-0 flex-1 overflow-y-auto px-2 pb-2", refresh > 0 && "animate-fade-in")}>
               {list.map((m) => (
                 <li key={m.id}>
                   <AriaButton onPress={() => open(m.id)} className={cn("group relative mb-1 flex w-full flex-col gap-1 rounded-xl px-3 py-2.5 text-left outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", sel === m.id ? "bg-accent" : "data-[hovered]:bg-muted/60")}>

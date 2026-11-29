@@ -70,6 +70,12 @@ export default function ProdTaskList() {
     : (Object.keys(PRIORITY) as Priority[]).map((p) => ({ key: p, label: PRIORITY[p].label, icon: PRIORITY[p].icon, cls: PRIORITY[p].cls, items: issues.filter((i) => i.priority === p) }))
   const flat = groups.flatMap((g) => (collapsed.has(g.key) ? [] : g.items))
   const cycle = (id: string) => setIssues((all) => all.map((i) => (i.id === id ? { ...i, status: ORDER[(ORDER.indexOf(i.status) + 1) % 4]! } : i)))
+  const newIssue = () => {
+    const n = 483 + issues.length - ISSUES.length
+    setIssues((all) => [{ id: `LUM-${n}`, title: "Untitled issue", status: "todo", priority: "none", labels: [], project: "Dashboards" }, ...all])
+    setCollapsed((c) => { const next = new Set(c); next.delete("todo"); next.delete("none"); return next })
+    toast.success(`LUM-${n} created`, { description: "Added to Todo in Dashboards." })
+  }
   const toggleSel = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -78,6 +84,7 @@ export default function ProdTaskList() {
     else if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); setFocus((f) => Math.max(0, f - 1)) }
     else if (e.key === "x" && cur) toggleSel(cur.id)
     else if (e.key === "s" && cur) cycle(cur.id)
+    else if (e.key === "c") { e.preventDefault(); newIssue() }
   }
 
   return (
@@ -107,7 +114,7 @@ export default function ProdTaskList() {
                 </Menu>
               </MenuPopover>
             </MenuTrigger>
-            <Button size="sm"><Plus /> <span className="hidden sm:inline">New issue</span><Kbd size="sm" variant="inverted" className="ml-1 hidden sm:inline-flex">C</Kbd></Button>
+            <Button size="sm" onPress={newIssue}><Plus /> <span className="hidden sm:inline">New issue</span><Kbd size="sm" variant="inverted" className="ml-1 hidden sm:inline-flex">C</Kbd></Button>
           </div>
         </header>
         {selected.size ? (
