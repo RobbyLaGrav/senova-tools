@@ -86,8 +86,8 @@ export function MiddleTruncate({ text, tail = 6, className, ...props }: MiddleTr
   const end = text.slice(cut)
   return (
     <span title={text} className={cn("flex min-w-0 whitespace-pre", className)} {...props}>
-      <span className="truncate">{head}</span>
-      <span className="shrink-0">{end}</span>
+      <span className="overflow-hidden text-ellipsis whitespace-pre">{head}</span>
+      <span className="shrink-0 whitespace-pre">{end}</span>
     </span>
   )
 }
@@ -269,7 +269,7 @@ export function FilePreview({ file, onDownload, hideOpen, variant, className, ..
                       </DialogTitle>
                       <DialogDescription>{kindLabel[kind]} · {meta}</DialogDescription>
                     </DialogHeader>
-                    <FilePreviewThumb file={file} large className={cn("rounded-xl border", kind === "image" ? "aspect-[3/2]" : kind === "audio" ? "h-48" : "h-[min(52vh,420px)]")} />
+                    <FilePreviewThumb file={file} large className={cn("rounded-xl border", kind === "image" ? "aspect-[3/2]" : kind === "audio" ? "h-48" : kind === "pdf" ? "h-[min(52vh,420px)]" : kind === "unknown" ? "h-56" : "max-h-[52vh] overflow-y-auto")} />
                     <DialogFooter>
                       <Button variant="outline" onPress={close}>Close</Button>
                       <Button onPress={() => { download(); close() }}><Download /> Download</Button>
