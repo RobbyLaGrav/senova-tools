@@ -90,7 +90,7 @@ export default function ProdHabitTracker() {
               <span className="flex flex-col items-center"><span className="text-3xl font-semibold tabular-nums">{done.size}/{habits.length}</span><span className="text-xs text-muted-foreground">today</span></span>
             </ProgressCircle>
             <p className="mt-4 font-medium">{pct === 100 ? "Perfect day! 🎉" : pct >= 50 ? "Over halfway there" : "Let's get started"}</p>
-            <p className="mt-1 text-sm text-muted-foreground">Finish all 6 to extend your streak to 24 days.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Finish all {habits.length} to extend your streak to 24 days.</p>
           </section>
 
           <section aria-label="Habits" className="rounded-2xl border bg-card">

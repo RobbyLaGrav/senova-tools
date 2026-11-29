@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
 import { Quote } from "@/components/ui/icons"
+import * as React from "react"
 import { Carousel } from "@/components/ui/carousel"
 import type { Meta } from "@/lib/meta"
 
@@ -29,9 +30,10 @@ const COLLECTIONS = [
 ]
 
 export default function Example() {
+  const [story, setStory] = React.useState(1)
   return (
     <div className="grid w-full max-w-3xl gap-10">
-      <Carousel aria-label="Customer stories" autoplay={6000}>
+      <Carousel aria-label="Customer stories" autoplay={6000} index={story} onIndexChange={setStory}>
         {STORIES.map((s) => (
           <div key={s.company} className={`relative flex h-56 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br ${s.from} ${s.to} px-16 py-7 text-white`}>
             <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/10 blur-2xl" />

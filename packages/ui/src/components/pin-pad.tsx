@@ -205,7 +205,7 @@ export function PinPad({
               className={cn(
                 "relative flex aspect-[1.35] cursor-default select-none flex-col items-center justify-center overflow-hidden rounded-2xl outline-none",
                 "transition-[background-color,transform,box-shadow] duration-150 ease-out",
-                /\d/.test(k) ? "bg-muted/70 text-foreground shadow-[inset_0_-1px_0_var(--color-border)]" : "text-muted-foreground",
+                /\d/.test(k) ? "bg-muted/70 text-foreground shadow-[inset_0_-1px_0_var(--color-border)]" : k === "." ? "text-foreground" : "text-muted-foreground",
                 "data-[hovered]:bg-accent data-[pressed]:scale-[0.94] data-[pressed]:bg-accent",
                 "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[disabled]:opacity-40",
                 flash === k && "scale-[0.94] bg-accent",

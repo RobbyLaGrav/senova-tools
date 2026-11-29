@@ -43,11 +43,19 @@ const STATUS_BADGE: Record<Status, "success" | "warning" | "info" | "secondary">
 export default function ProdRoadmap() {
   const [zoom, setZoom] = React.useState("year")
   const [open, setOpen] = React.useState<string | null>("i4")
+  const [items, setItems] = React.useState(INITIATIVES)
+  const addInitiative = () => {
+    const id = `new-${Date.now()}`
+    const start = Math.floor(TODAY) + 1
+    setItems((all) => [...all, { id, title: "Untitled initiative", team: "Product", owner: "You", start, end: Math.min(12, start + 2), status: "Planned", progress: 0 } satisfies Init])
+    setOpen(id)
+    toast.success("Initiative added to Product", { description: "Planned for December. Set an owner and dates when you're ready." })
+  }
   const range = zoom === "year" ? [0, 12] : [6, 12]
   const span = range[1]! - range[0]!
   const pct = (m: number) => ((Math.max(range[0]!, Math.min(range[1]!, m)) - range[0]!) / span) * 100
   const months = MONTHS.slice(range[0], range[1])
-  const picked = INITIATIVES.find((i) => i.id === open)
+  const picked = items.find((i) => i.id === open)
 
   return (
     <div className="min-h-[760px] bg-background px-4 py-6 sm:px-8 sm:py-8">
@@ -55,7 +63,7 @@ export default function ProdRoadmap() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1"><p className="text-sm text-muted-foreground">Meridian · Product</p><h1 className="text-2xl font-semibold tracking-tight">2026 Roadmap</h1></div>
           <SegmentedControl aria-label="Zoom" size="sm" value={zoom} onChange={setZoom}><SegmentedControlItem value="year">Year</SegmentedControlItem><SegmentedControlItem value="h2">H2</SegmentedControlItem></SegmentedControl>
-          <Button size="sm"><Plus /> Initiative</Button>
+          <Button size="sm" onPress={addInitiative}><Plus /> Initiative</Button>
         </div>
         <div className="mt-4 flex flex-wrap gap-4 text-xs text-muted-foreground">{TEAMS.map((t) => <span key={t.name} className="flex items-center gap-1.5"><span className={cn("size-2.5 rounded-sm", t.tone)} />{t.name}</span>)}<span className="flex items-center gap-1.5"><Diamond className="size-3 fill-foreground" />Milestone</span></div>
 
@@ -71,7 +79,7 @@ export default function ProdRoadmap() {
             {TEAMS.map((t) => (
               <div key={t.name}>
                 <div className="grid grid-cols-[220px_1fr] border-b bg-muted/20"><div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><span className={cn("size-2 rounded-full", t.tone)} />{t.name}</div><div /></div>
-                {INITIATIVES.filter((i) => i.team === t.name).map((i) => {
+                {items.filter((i) => i.team === t.name).map((i) => {
                   const left = pct(i.start)
                   const width = pct(i.end) - left
                   return (

@@ -97,7 +97,7 @@ export function RangeHistogram({
             const frac = Math.max(0, Math.min(1, (hi - lo) / binW))
             const left = frac > 0 ? Math.max(0, (current[0] - b0) / binW) : 0
             return (
-              <div key={i} className="relative flex-1 overflow-hidden rounded-t-[3px] bg-muted-foreground/15" style={{ height: n ? `${Math.max(6, (n / peak) * 100)}%` : 2 }}>
+              <div key={i} className="relative flex-1 overflow-hidden rounded-t-[3px] bg-muted-foreground/25" style={{ height: n ? `${Math.max(6, (n / peak) * 100)}%` : 2 }}>
                 {frac > 0 ? (
                   <div className="absolute inset-y-0 bg-primary/70 transition-[left,width] duration-75" style={{ left: `${left * 100}%`, width: `${frac * 100}%` }} />
                 ) : null}

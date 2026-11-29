@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
+import { Button as AriaButton } from "react-aria-components"
 import { Clock, FileText, Folder, Hash, Home, Inbox, Plus, Search, Settings, Star, Trash2, Users } from "@/components/ui/icons"
 import {
   Sidebar,
@@ -22,6 +23,10 @@ import { AppShellHeader } from "@/components/ui/app-shell"
 import { WorkspaceSwitcher, type Workspace } from "@/components/ui/workspace-switcher"
 import { SearchField } from "@/components/ui/search-field"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { Select, SelectItem } from "@/components/ui/select"
+import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import type { Meta } from "@/lib/meta"
@@ -88,15 +93,55 @@ const DATA: Record<string, WorkspaceData> = {
   },
 }
 
+/** A quick-find dialog: type to filter, Enter or click opens a result. */
+function SearchDialog({ trigger, items, placeholder, onPick }: { trigger: React.ReactElement; items: { id: string; label: string; hint?: string }[]; placeholder: string; onPick: (id: string) => void }) {
+  const [q, setQ] = React.useState("")
+  const results = items.filter((i) => `${i.label} ${i.hint ?? ""}`.toLowerCase().includes(q.toLowerCase())).slice(0, 8)
+  return (
+    <Dialog onOpenChange={(o) => o && setQ("")}>
+      {trigger}
+      <DialogContent size="md" aria-label={placeholder} hideClose className="mt-[10vh] self-start">
+        {({ close }) => (
+          <>
+            <SearchField aria-label={placeholder} placeholder={placeholder} value={q} onChange={setQ} autoFocus onSubmit={() => { if (results[0]) { onPick(results[0].id); close() } }} />
+            <ul className="-mx-2 max-h-72 overflow-y-auto">
+              {results.map((r) => (
+                <li key={r.id}>
+                  <AriaButton onPress={() => { onPick(r.id); close() }} className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-sm outline-none data-[hovered]:bg-accent data-[focus-visible]:bg-accent">
+                    <span className="truncate">{r.label}</span>
+                    {r.hint ? <span className="shrink-0 text-xs text-muted-foreground">{r.hint}</span> : null}
+                  </AriaButton>
+                </li>
+              ))}
+              {!results.length ? <li className="px-2 py-6 text-center text-sm text-muted-foreground">No results for “{q}”</li> : null}
+            </ul>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export default function ShellWorkspaceSwitcher() {
   const [ws, setWs] = React.useState("fieldnote")
   const [filter, setFilter] = React.useState("")
-  const data = DATA[ws]
+  const [db, setDb] = React.useState(DATA)
+  const [nav, setNav] = React.useState("Home")
+  const [refresh, setRefresh] = React.useState(0)
+  const [spaceName, setSpaceName] = React.useState("")
+  const [docDraft, setDocDraft] = React.useState({ title: "", space: "" })
+  const [invite, setInvite] = React.useState("")
+  const data = db[ws]
+  // Clicking the item you're on reloads it; a space also filters the recent docs to that space.
+  const go = (id: string) => (id === nav ? setRefresh((n) => n + 1) : setNav(id))
+  const isSpace = data.spaces.some((s) => s.name === nav)
+  const docs = isSpace ? data.docs.filter((d) => d.space === nav) : data.docs
+  const update = (fn: (d: WorkspaceData) => WorkspaceData) => setDb((all) => ({ ...all, [ws]: fn(all[ws]) }))
   const workspace = WORKSPACES.find((w) => w.id === ws)!
   const q = filter.toLowerCase()
   const match = (s: string) => s.toLowerCase().includes(q)
   const main = [
-    { label: "Home", icon: <Home />, active: true },
+    { label: "Home", icon: <Home /> },
     { label: "Inbox", icon: <Inbox />, badge: ws === "fieldnote" ? 5 : undefined },
     { label: "Recent", icon: <Clock /> },
     { label: "Members", icon: <Users /> },
@@ -107,7 +152,7 @@ export default function ShellWorkspaceSwitcher() {
     <SidebarProvider>
       <Sidebar collapsible="offcanvas" aria-label="Workspace navigation">
         <SidebarHeader className="gap-3">
-          <WorkspaceSwitcher workspaces={WORKSPACES} value={ws} onChange={(id) => { setWs(id); setFilter("") }} shortcuts />
+          <WorkspaceSwitcher workspaces={WORKSPACES} value={ws} onChange={(id) => { setWs(id); setFilter(""); setNav("Home") }} shortcuts />
           <SearchField aria-label="Filter navigation" placeholder="Search" size="sm" value={filter} onChange={setFilter} shortcut="/" />
         </SidebarHeader>
         <SidebarContent>
@@ -116,7 +161,7 @@ export default function ShellWorkspaceSwitcher() {
               <SidebarMenu>
                 {main.map((m) => (
                   <SidebarMenuItem key={m.label}>
-                    <SidebarMenuButton icon={m.icon} isActive={m.active} badge={m.badge}>{m.label}</SidebarMenuButton>
+                    <SidebarMenuButton icon={m.icon} isActive={nav === m.label} badge={m.badge} onPress={() => go(m.label)}>{m.label}</SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
@@ -124,11 +169,39 @@ export default function ShellWorkspaceSwitcher() {
           ) : null}
           <SidebarGroup>
             <SidebarGroupLabel>Spaces</SidebarGroupLabel>
-            <SidebarGroupAction aria-label="New space"><Plus /></SidebarGroupAction>
+            <Dialog onOpenChange={(o) => o && setSpaceName("")}>
+              <SidebarGroupAction aria-label="New space"><Plus /></SidebarGroupAction>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const name = spaceName.trim()
+                      const colors = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5"]
+                      update((d) => ({ ...d, spaces: [...d.spaces, { name, color: colors[d.spaces.length % colors.length], count: 0 }] }))
+                      setNav(name)
+                      close()
+                      toast.success(`Space “${name}” created`)
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>New space</DialogTitle>
+                      <DialogDescription>Spaces group docs for a team or topic in {workspace.name}.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="Name" value={spaceName} onChange={setSpaceName} placeholder="Design" isRequired autoFocus />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!spaceName.trim() || data.spaces.some((s) => s.name === spaceName.trim())}>Create space</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </Dialog>
             <SidebarMenu>
               {spaces.map((s) => (
                 <SidebarMenuItem key={s.name}>
-                  <SidebarMenuButton icon={<span className={`flex size-4 items-center justify-center rounded text-[9px] font-bold text-white ${s.color}`}>{s.name[0]}</span>} badge={s.count}>
+                  <SidebarMenuButton icon={<span className={`flex size-4 items-center justify-center rounded text-[9px] font-bold text-white ${s.color}`}>{s.name[0]}</span>} badge={s.count} isActive={nav === s.name} onPress={() => go(s.name)}>
                     {s.name}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -140,23 +213,75 @@ export default function ShellWorkspaceSwitcher() {
         <SidebarSeparator />
         <SidebarFooter className="mt-0">
           <SidebarMenu>
-            <SidebarMenuItem><SidebarMenuButton icon={<Trash2 />}>Trash</SidebarMenuButton></SidebarMenuItem>
-            <SidebarMenuItem><SidebarMenuButton icon={<Settings />}>Workspace settings</SidebarMenuButton></SidebarMenuItem>
+            <SidebarMenuItem><SidebarMenuButton icon={<Trash2 />} isActive={nav === "Trash"} onPress={() => go("Trash")}>Trash</SidebarMenuButton></SidebarMenuItem>
+            <SidebarMenuItem><SidebarMenuButton icon={<Settings />} isActive={nav === "Workspace settings"} onPress={() => go("Workspace settings")}>Workspace settings</SidebarMenuButton></SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
         <AppShellHeader
-          breadcrumbs={<span className="text-sm font-medium">{workspace.name}</span>}
+          breadcrumbs={<span className="text-sm font-medium">{workspace.name}{nav !== "Home" ? <span className="text-muted-foreground"> / {nav}</span> : null}</span>}
           actions={
             <>
               <AvatarGroup people={data.people.map((name) => ({ name }))} max={4} size="xs" className="mr-2 hidden sm:flex" />
-              <Button variant="outline" size="sm">Share</Button>
-              <Button size="sm"><Plus /> New doc</Button>
+              <Dialog onOpenChange={(o) => o && setInvite("")}>
+                <Button variant="outline" size="sm">Share</Button>
+                <DialogContent size="sm">
+                  {({ close }) => (
+                    <form
+                      className="flex flex-col gap-4"
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        update((d) => ({ ...d, people: [...d.people, invite.trim().split("@")[0]] }))
+                        close()
+                        toast.success(`Invite sent to ${invite.trim()}`, { description: `They can edit everything in ${workspace.name}.` })
+                      }}
+                    >
+                      <DialogHeader>
+                        <DialogTitle>Share {workspace.name}</DialogTitle>
+                        <DialogDescription>{data.people.length} people have access.</DialogDescription>
+                      </DialogHeader>
+                      <TextField label="Invite by email" type="email" value={invite} onChange={setInvite} placeholder="name@company.com" isRequired autoFocus />
+                      <DialogFooter className="sm:justify-between">
+                        <Button variant="ghost" onPress={() => { void navigator.clipboard?.writeText(`https://fieldnote.app/join/${ws}`).catch(() => {}); toast.success("Invite link copied") }}>Copy link</Button>
+                        <Button type="submit" isDisabled={!invite.includes("@")}>Send invite</Button>
+                      </DialogFooter>
+                    </form>
+                  )}
+                </DialogContent>
+              </Dialog>
+              <Dialog onOpenChange={(o) => o && setDocDraft({ title: "", space: isSpace ? nav : data.spaces[0]?.name ?? "" })}>
+                <Button size="sm"><Plus /> New doc</Button>
+                <DialogContent size="sm">
+                  {({ close }) => (
+                    <form
+                      className="flex flex-col gap-4"
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        update((d) => ({ ...d, docs: [{ title: docDraft.title.trim(), space: docDraft.space, editedBy: "Maya Chen", when: "Just now" }, ...d.docs], spaces: d.spaces.map((s) => (s.name === docDraft.space ? { ...s, count: s.count + 1 } : s)) }))
+                        close()
+                        toast.success(`“${docDraft.title.trim()}” created`, { description: `In ${docDraft.space}` })
+                      }}
+                    >
+                      <DialogHeader>
+                        <DialogTitle>New doc</DialogTitle>
+                      </DialogHeader>
+                      <TextField label="Title" value={docDraft.title} onChange={(title) => setDocDraft((d) => ({ ...d, title }))} placeholder="Untitled" isRequired autoFocus />
+                      <Select label="Space" selectedKey={docDraft.space} onSelectionChange={(k) => setDocDraft((d) => ({ ...d, space: String(k) }))}>
+                        {data.spaces.map((s) => <SelectItem key={s.name} id={s.name}>{s.name}</SelectItem>)}
+                      </Select>
+                      <DialogFooter>
+                        <Button variant="outline" onPress={close}>Cancel</Button>
+                        <Button type="submit" isDisabled={!docDraft.title.trim() || !docDraft.space}>Create doc</Button>
+                      </DialogFooter>
+                    </form>
+                  )}
+                </DialogContent>
+              </Dialog>
             </>
           }
         />
-        <div key={ws} className="mx-auto w-full max-w-4xl animate-fade-in px-4 py-8 sm:px-8 sm:py-10">
+        <div key={`${ws}-${nav}-${refresh}`} className="mx-auto w-full max-w-4xl animate-fade-in px-4 py-8 sm:px-8 sm:py-10">
           <p className="text-sm text-muted-foreground">Good afternoon, Maya</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">{workspace.name}</h1>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -169,11 +294,16 @@ export default function ShellWorkspaceSwitcher() {
             ))}
           </div>
           <div className="mt-10 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Recently edited</h2>
-            <Button variant="ghost" size="xs"><Search /> Search all</Button>
+            <h2 className="text-sm font-semibold">{isSpace ? `Recently edited in ${nav}` : "Recently edited"}</h2>
+            <SearchDialog
+              placeholder={`Search ${workspace.name}`}
+              items={data.docs.map((d) => ({ id: d.title, label: d.title, hint: d.space }))}
+              onPick={(title) => toast.info(`Opening “${title}”`, { description: `Last edited by ${data.docs.find((d) => d.title === title)?.editedBy}` })}
+              trigger={<Button variant="ghost" size="xs"><Search /> Search all</Button>}
+            />
           </div>
           <ul className="mt-3 divide-y rounded-xl border bg-card shadow-xs">
-            {data.docs.map((d) => (
+            {docs.map((d) => (
               <li key={d.title} className="flex items-center gap-3 px-4 py-3">
                 <FileText className="size-4 shrink-0 text-muted-foreground" />
                 <div className="min-w-0 flex-1">
@@ -190,6 +320,7 @@ export default function ShellWorkspaceSwitcher() {
           </ul>
         </div>
       </SidebarInset>
+      <Toaster />
     </SidebarProvider>
   )
 }

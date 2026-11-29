@@ -39,8 +39,10 @@ export function AvatarUpload({ name, defaultSrc, onChange, maxSize = 5 * 1024 * 
   const objectUrl = React.useRef<string | null>(null)
   // While the system file dialog is open, highlight the avatar and say so, so the press visibly did something.
   const [picking, setPicking] = React.useState(false)
+  const [pickCount, setPickCount] = React.useState(0)
   const startPicking = () => {
     setPicking(true)
+    setPickCount((n) => n + 1)
     window.addEventListener("focus", () => window.setTimeout(() => setPicking(false), 300), { once: true })
   }
 
@@ -113,7 +115,7 @@ export function AvatarUpload({ name, defaultSrc, onChange, maxSize = 5 * 1024 * 
               </AriaButton>
             ) : null}
           </div>
-          {error ? <p role="alert" className="text-xs font-medium text-destructive">{error}</p> : picking ? <p className="text-xs text-primary" aria-live="polite">Choose an image in the dialog…</p> : description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+          {error ? <p role="alert" className="text-xs font-medium text-destructive">{error}</p> : picking ? <p key={pickCount} className="animate-fade-in text-xs text-primary" aria-live="polite">Choose an image in the dialog…</p> : description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
         </div>
       ) : null}
     </div>
