@@ -25,7 +25,12 @@ export interface GridListProps<T extends object> extends AriaGridListProps<T> {
   variant?: Variant
 }
 
-const cols = { 2: "grid-cols-2", 3: "grid-cols-2 sm:grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" }
+// At most N columns, fewer when the list itself is narrow (tiles keep a minimum width), whatever the viewport.
+const cols = {
+  2: "grid-cols-[repeat(auto-fill,minmax(max(8rem,calc((100%_-_0.75rem)/2)),1fr))]",
+  3: "grid-cols-[repeat(auto-fill,minmax(max(7.5rem,calc((100%_-_1.5rem)/3)),1fr))]",
+  4: "grid-cols-[repeat(auto-fill,minmax(max(8rem,calc((100%_-_2.25rem)/4)),1fr))]",
+}
 
 /**
  * An interactive list or grid of rich items (React Aria GridList): arrow-key navigation, selection with checkboxes,
@@ -105,5 +110,5 @@ export function GridListItem({ className, children, textValue, ...props }: GridL
 
 /** Secondary line inside a GridListItem, announced as its description. */
 export function GridListDescription({ className, ...props }: React.ComponentProps<typeof Text>) {
-  return <Text slot="description" {...props} className={cn("truncate text-sm text-muted-foreground", className)} />
+  return <Text slot="description" {...props} className={cn("break-words text-sm text-muted-foreground", className)} />
 }

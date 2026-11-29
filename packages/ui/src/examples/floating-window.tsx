@@ -73,11 +73,12 @@ function Revenue() {
 
 export default function Example() {
   return (
-    <div className="relative h-[420px] w-full max-w-[860px] overflow-hidden rounded-2xl border bg-[radial-gradient(circle_at_1px_1px,var(--border)_1px,transparent_0)] bg-[length:20px_20px]">
-      <p className="absolute inset-x-0 bottom-5 text-center font-hand text-xl text-muted-foreground">drag them around, or focus a title bar and use the arrow keys</p>
-      <FloatingWindow title="ship-checklist" rotate={-3} className="absolute left-[6%] top-10"><Checklist /></FloatingWindow>
-      <FloatingWindow title="agent session" rotate={2} parallax={22} className="absolute left-[37%] top-24"><Chat /></FloatingWindow>
-      <FloatingWindow title="revenue" rotate={4} parallax={10} className="absolute right-[5%] top-8"><Revenue /></FloatingWindow>
+    // Scattered side by side from @2xl; in a narrower preview the windows stack down a taller desk instead of piling up.
+    <div className="relative h-[50rem] w-full min-w-0 max-w-[860px] overflow-hidden @2xl:h-[420px] rounded-2xl border bg-[radial-gradient(circle_at_1px_1px,var(--border)_1px,transparent_0)] bg-[length:20px_20px]">
+      <p className="absolute inset-x-0 bottom-5 px-4 text-center font-hand text-xl text-muted-foreground">drag them around, or focus a title bar and use the arrow keys</p>
+      <FloatingWindow title="ship-checklist" rotate={-3} className="absolute left-[4%] top-6 @2xl:left-[6%] @2xl:top-10"><Checklist /></FloatingWindow>
+      <FloatingWindow title="agent session" rotate={2} parallax={22} className="absolute right-[4%] top-[18.5rem] @2xl:right-auto @2xl:left-[37%] @2xl:top-24"><Chat /></FloatingWindow>
+      <FloatingWindow title="revenue" rotate={4} parallax={10} className="absolute left-[6%] top-[33.5rem] @2xl:left-auto @2xl:right-[5%] @2xl:top-8"><Revenue /></FloatingWindow>
     </div>
   )
 }

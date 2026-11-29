@@ -194,7 +194,7 @@ function TicketsScreen({ tickets, setTickets, view }: { tickets: Ticket[]; setTi
   const t = tickets.find((x) => x.id === sel)
   return (
     <div className="flex min-h-0 flex-1">
-      <div className={cn("flex w-full flex-col border-r md:w-80 md:shrink-0", t && "hidden md:flex")}>
+      <div className={cn("flex w-full flex-col border-r md:w-80 md:shrink-0", t && "hidden xl:flex")}>
         <div className="flex items-center gap-2 border-b px-3 py-2.5">
           <div className="flex h-8 flex-1 items-center gap-2 rounded-lg bg-muted/60 px-2.5 text-sm"><Search className="size-4 text-muted-foreground" /><input aria-label="Search tickets" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tickets" className="w-full bg-transparent outline-none placeholder:text-muted-foreground" /></div>
         </div>

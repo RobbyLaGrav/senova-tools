@@ -97,16 +97,16 @@ export function FilterBar({ fields, value, onChange, search, actions, summary, c
           const labels = selected.map((id) => f.options.find((o) => o.id === id)?.label ?? id)
           const summaryText = labels.length > 2 ? `${labels.length} selected` : labels.join(", ")
           return (
-            <div key={f.id} className="flex h-8 items-center overflow-hidden rounded-lg border bg-background text-sm shadow-xs animate-zoom-in">
+            <div key={f.id} className="flex h-8 min-w-0 max-w-full items-center overflow-hidden rounded-lg border bg-background text-sm shadow-xs animate-zoom-in">
               <MenuTrigger>
                 <AriaButton
                   aria-label={`${f.label} is ${labels.join(", ")}. Edit filter`}
-                  className="flex h-full items-center gap-1.5 pl-2.5 pr-2 outline-none transition-colors data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-inset data-[focus-visible]:ring-ring [&_svg]:size-3.5 [&_svg]:text-muted-foreground"
+                  className="flex h-full min-w-0 items-center gap-1.5 whitespace-nowrap pl-2.5 pr-2 outline-none transition-colors data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-inset data-[focus-visible]:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground"
                 >
                   {f.icon}
-                  <span className="text-muted-foreground">{f.label}</span>
-                  <span className="text-muted-foreground/70">{selected.length > 1 ? "is any of" : "is"}</span>
-                  <span className="max-w-40 truncate font-medium">{summaryText}</span>
+                  <span className="shrink-0 text-muted-foreground">{f.label}</span>
+                  <span className="shrink-0 text-muted-foreground/70">{selected.length > 1 ? "is any of" : "is"}</span>
+                  <span className="min-w-0 max-w-40 truncate font-medium" title={summaryText}>{summaryText}</span>
                 </AriaButton>
                 <PopoverSurface placement="bottom start" className="min-w-52">
                   <Menu aria-label={f.label} selectionMode="multiple" selectedKeys={selected} onSelectionChange={(k) => setField(f.id, k)} className="max-h-72 overflow-auto p-1 outline-none">

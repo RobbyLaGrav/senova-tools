@@ -99,7 +99,7 @@ function IssueRow({ issue, onOpen }: { issue: Issue; onOpen: (i: Issue) => void 
       <span className="[&_svg]:text-muted-foreground" title={PRIORITY[issue.priority].label}>{PRIORITY[issue.priority].icon}</span>
       <span className="hidden w-16 shrink-0 font-mono text-xs text-muted-foreground sm:block">{issue.id}</span>
       {statusOf(issue.columnId).icon}
-      <span className={cn("min-w-0 flex-1 truncate", issue.columnId === "done" && "text-muted-foreground")}>{issue.title}</span>
+      <span className={cn("min-w-0 flex-1 break-words", issue.columnId === "done" && "text-muted-foreground")}>{issue.title}</span>
       <span className="hidden items-center gap-1.5 md:flex">
         {issue.labels.map((l) => <span key={l} className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", labelTone[l])} />{l}</span>)}
       </span>

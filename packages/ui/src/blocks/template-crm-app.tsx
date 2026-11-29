@@ -189,7 +189,7 @@ function DashboardScreen({ onOpenJob, go }: { onOpenJob: (j: Job) => void; go: (
         description="Monday, November 30 · 5 jobs today across 3 crews"
         actions={<><Button variant="outline" size="sm" onPress={() => go("schedule")}><CalendarDays />View schedule</Button><Button size="sm"><Plus />New job</Button></>}
       />
-      <StatGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <StatGroup className="grid grid-cols-1 gap-4 divide-y-0 rounded-none border-0 bg-transparent shadow-none sm:grid-flow-row sm:grid-cols-2 sm:divide-x-0 xl:grid-cols-4">
         <Stat label="Revenue (Nov)" value={formatCurrency(53240)} delta={12.4} deltaLabel="vs Oct" icon={<CircleDollarSign />} />
         <Stat label="Jobs this week" value="68" delta={6} deltaLabel="vs last week" icon={<Truck />} />
         <Stat label="Avg. rating" value="4.92" delta="+0.04" trend="up" deltaLabel="312 reviews" icon={<Star />} />

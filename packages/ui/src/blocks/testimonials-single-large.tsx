@@ -42,9 +42,11 @@ export default function TestimonialsSingleLarge() {
         <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden className="absolute -inset-4 -z-0 rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-from/25 to-brand-to/25" />
           <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-from to-brand-to shadow-xl">
-            <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-64 rounded-full border-[28px] border-white/10" />
-            <div aria-hidden className="absolute -bottom-24 -left-10 -z-10 size-72 rounded-full bg-black/15 blur-2xl" />
-            <div aria-hidden className="absolute inset-0 -z-10 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]" />
+            <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+              <div className="absolute -right-16 -top-16 size-64 rounded-full border-[28px] border-white/10" />
+              <div className="absolute -bottom-24 -left-10 size-72 rounded-full bg-black/15 blur-2xl" />
+              <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]" />
+            </div>
             <span aria-hidden className="absolute left-7 top-5 font-display text-[9rem] leading-none text-white/95">{QUOTE.initials}</span>
             <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-white/15 p-4 text-white">
               <p className="text-3xl font-semibold tracking-tight">{QUOTE.stat}</p>

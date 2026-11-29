@@ -54,9 +54,10 @@ export default function TestimonialsMasonryWall() {
         </div>
 
         <div className="relative mt-14">
-          <div className={cn("columns-1 gap-4 overflow-hidden sm:columns-2 lg:columns-3", !open && "max-h-[640px]")}>
-            {WALL.map((t) => (
-              <figure key={t.handle} className="mb-4 break-inside-avoid rounded-2xl border bg-card p-5 shadow-xs transition-shadow hover:shadow-md">
+          {/* Collapsed: show whole cards (3 on phones, 6 on tablets, 9 on desktop) instead of cutting text off mid-card. */}
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {(open ? WALL : WALL.slice(0, 9)).map((t, i) => (
+              <figure key={t.handle} className={cn("mb-4 break-inside-avoid rounded-2xl", !open && i >= 3 && (i >= 6 ? "hidden lg:block" : "hidden sm:block"), "border bg-card p-5 shadow-xs transition-shadow hover:shadow-md")}>
                 <figcaption className="flex items-center gap-3">
                   <Avatar name={t.name} size="sm" />
                   <div className="min-w-0">
@@ -68,12 +69,13 @@ export default function TestimonialsMasonryWall() {
               </figure>
             ))}
           </div>
-          {!open ? (
-            <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-gradient-to-t from-muted via-muted/80 to-transparent pb-2">
-              <Button variant="outline" onPress={() => setOpen(true)} className="rounded-full">Show more love <ChevronDown /></Button>
-            </div>
-          ) : null}
+          {!open ? <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-muted via-muted/60 to-transparent" /> : null}
         </div>
+        {!open ? (
+          <div className="relative -mt-4 flex justify-center">
+            <Button variant="outline" onPress={() => setOpen(true)} className="rounded-full">Show more love <ChevronDown /></Button>
+          </div>
+        ) : null}
       </div>
     </section>
   )

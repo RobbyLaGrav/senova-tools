@@ -152,7 +152,7 @@ export default function TemplateEmailClient() {
                       <span className="shrink-0 text-xs text-muted-foreground">{m.time}</span>
                     </span>
                     <span className={cn("truncate text-sm", m.unread ? "text-foreground" : "text-foreground/80")}>{m.subject}</span>
-                    <span className="line-clamp-1 text-xs text-muted-foreground">{m.preview}</span>
+                    <span className="break-words text-xs text-muted-foreground">{m.preview}</span>
                     {m.label || m.attachments ? (
                       <span className="mt-0.5 flex items-center gap-2">
                         {m.label ? <span className="flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", LABELS.find((l) => l.id === m.label)?.tone)} />{LABELS.find((l) => l.id === m.label)?.name}</span> : null}

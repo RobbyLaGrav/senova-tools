@@ -83,7 +83,7 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: () => void }) {
         {p.badge ? <span className="absolute left-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-medium backdrop-blur">{p.badge}</span> : null}
       </div>
       <div className="mt-3 flex items-start justify-between gap-2">
-        <div className="min-w-0"><p className="truncate font-medium">{p.name}</p><p className="text-sm text-muted-foreground">{p.colors.length} colour{p.colors.length > 1 ? "s" : ""}</p></div>
+        <div className="min-w-0"><p className="break-words font-medium">{p.name}</p><p className="text-sm text-muted-foreground">{p.colors.length} colour{p.colors.length > 1 ? "s" : ""}</p></div>
         <p className="font-medium tabular-nums">{formatCurrency(p.price)}</p>
       </div>
     </AriaButton>

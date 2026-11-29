@@ -85,12 +85,12 @@ export default function Example() {
   }
 
   return (
-    <div className="flex h-[560px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border bg-background shadow-sm">
+    <div className="flex h-[560px] w-full min-w-0 max-w-3xl flex-col overflow-hidden rounded-2xl border bg-background shadow-sm">
       <div className="flex h-12 shrink-0 items-center gap-2 border-b px-4 text-sm">
         <span className="font-medium">Q4 planning</span>
         <span className="text-muted-foreground">· Atlas 2 Pro</span>
       </div>
-      <ChatThread className="flex-1" contentClassName="px-5">
+      <ChatThread className="flex-1" contentClassName="px-3 @md:px-5">
         {HISTORY.map((t) =>
           t.kind === "day" ? <ChatDaySeparator key={t.id} date={t.label} /> : t.kind === "user" ? <UserMessage key={t.id} content={t.text} timestamp={t.at} attachments={t.attachments} /> : null,
         ).slice(0, 2)}

@@ -37,7 +37,7 @@ export default function Example() {
   const [value, setValue] = React.useState<FilterValue>({ status: ["progress", "review"] })
   const rows = ISSUES.filter((i) => Object.entries(value).every(([k, v]) => !v.length || v.includes(String(i[k as keyof typeof i]))))
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-4 rounded-xl border bg-card p-4 shadow-xs">
+    <div className="flex w-full min-w-0 max-w-3xl flex-col gap-4 rounded-xl border bg-card p-4 shadow-xs">
       <FilterBar
         fields={FIELDS}
         value={value}
@@ -55,7 +55,7 @@ export default function Example() {
         {rows.map((i) => (
           <div key={i.id} className="flex items-center gap-3 px-3 py-2.5 text-sm">
             <span className="w-16 shrink-0 font-mono text-xs text-muted-foreground">{i.id}</span>
-            <span className="flex-1 truncate">{i.title}</span>
+            <span className="min-w-0 flex-1 break-words">{i.title}</span>
             <Badge size="sm" variant={i.priority === "urgent" ? "destructive" : i.priority === "high" ? "warning" : "secondary"} className="capitalize">{i.priority}</Badge>
             <Avatar name={i.assignee} size="xs" />
           </div>

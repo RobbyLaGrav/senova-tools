@@ -52,7 +52,7 @@ export default function TestimonialsCarousel() {
           onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1) }}
           className="mt-10 overflow-hidden rounded-3xl border bg-card outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
         >
-          <div className="flex transition-transform duration-500 ease-out-expo" style={{ transform: `translateX(-${index * 100}%)` }}>
+          <div className="grid">
             {SLIDES.map((sl, i) => (
               <figure
                 key={sl.name}
@@ -60,7 +60,7 @@ export default function TestimonialsCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${SLIDES.length}`}
                 aria-hidden={i !== index}
-                className={cn("relative grid w-full shrink-0 gap-8 bg-gradient-to-br to-transparent p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-end", sl.hue)}
+                className={cn("relative grid w-full gap-8 bg-gradient-to-br to-transparent p-8 transition-[opacity,scale,visibility] duration-500 ease-out-expo [grid-area:1/1] sm:p-12 md:grid-cols-[1fr_auto] md:items-end", i === index ? "visible opacity-100" : "invisible scale-[0.98] opacity-0", sl.hue)}
               >
                 <span aria-hidden className="pointer-events-none absolute left-5 top-0 font-display text-[9rem] leading-none text-primary/15 sm:left-8">“</span>
                 <blockquote key={i === index ? pulse : undefined} className={cn("relative pt-6 text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl", pulse > 0 && i === index && "animate-rise")}>{sl.quote}</blockquote>
