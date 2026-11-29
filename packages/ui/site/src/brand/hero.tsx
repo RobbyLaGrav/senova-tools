@@ -18,9 +18,18 @@ import {
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { icons } from "@/components/ui/icons"
+import { components, blocks } from "@site/registry"
 import { A } from "@site/router"
 import { ChatCard, TasksCard } from "@site/brand/hero-cards"
 import { HeroBackdrop } from "@site/brand/hero-backdrop"
+
+// Live counts, so the hero never drifts from the catalogue.
+const COUNTS = {
+  components: components.filter((c) => c.meta.category !== "Hooks").length,
+  blocks: blocks.length,
+  icons: Object.keys(icons).length,
+}
 
 // The /studio page's one big moment (it presents Senova UI, the open-source
 // component library): the brand-ribbon backdrop, a plain-English headline
@@ -356,7 +365,7 @@ export function Hero() {
               {...rise(260)}
               className="hero-card-in hero-lead mt-[min(1.75rem,3svh)] max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg md:text-xl"
             >
-              212 open-source React components, 257 blocks and 936 animated icons, built on react-aria and
+              {COUNTS.components} open-source React components, {COUNTS.blocks} blocks and {COUNTS.icons} animated icons, built on react-aria and
               Tailwind CSS v4. Install with the shadcn CLI, keep the source, and let your coding agent find the
               right part.
             </p>

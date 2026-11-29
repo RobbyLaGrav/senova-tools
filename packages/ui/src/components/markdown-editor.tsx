@@ -206,11 +206,11 @@ export function MarkdownEditor({ value, defaultValue = "", onChange, placeholder
     <div data-slot="markdown-editor" className={cn("flex w-full flex-col overflow-hidden rounded-xl border border-input bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30", className)}>
       <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(k as "write" | "preview")} className="gap-0">
         <div className="flex items-center justify-between gap-2 border-b bg-muted/30 pl-1 pr-1.5">
-          <TabList aria-label="Editor mode" className="shadow-none">
+          <TabList aria-label="Editor mode" className="shrink-0 shadow-none">
             <Tab id="write">Write</Tab>
             <Tab id="preview">Preview</Tab>
           </TabList>
-          <Toolbar aria-label="Formatting" variant="ghost" className={cn("flex-wrap justify-end gap-0.5 p-0 transition-opacity", tab === "preview" && "pointer-events-none opacity-40")}>
+          <Toolbar aria-label="Formatting" variant="ghost" className={cn("min-w-0 flex-wrap justify-end gap-0.5 p-0 transition-opacity", tab === "preview" && "pointer-events-none opacity-40")}>
             {tools.map((group, gi) => (
               <React.Fragment key={gi}>
                 {gi > 0 ? <ToolbarSeparator /> : null}
