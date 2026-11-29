@@ -102,6 +102,12 @@ const columns: DataGridColumn<Customer>[] = [
 export default function Example() {
   const [rows, setRows] = React.useState(CUSTOMERS)
   const [loading, setLoading] = React.useState(false)
+  const added = React.useRef(0)
+  // Adds a new customer at the top so the button shows what it does.
+  const addCustomer = () => {
+    const n = ++added.current
+    setRows((r) => [{ ...r[0]!, id: `new-${n}`, name: n === 1 ? "Ines Moreau" : `New customer ${n}`, email: n === 1 ? "ines@harborclean.co" : `customer${n}@example.com`, company: "Harbor Clean Co.", mrr: 0, status: "Trial" as (typeof r)[number]["status"] }, ...r])
+  }
   const refresh = () => {
     setLoading(true)
     window.setTimeout(() => setLoading(false), 1200)
@@ -122,7 +128,7 @@ export default function Example() {
             <Button variant="outline" size="icon-sm" aria-label="Refresh" onPress={refresh}>
               <RefreshCw />
             </Button>
-            <Button size="sm">
+            <Button size="sm" onPress={addCustomer}>
               <Plus /> Add customer
             </Button>
           </>

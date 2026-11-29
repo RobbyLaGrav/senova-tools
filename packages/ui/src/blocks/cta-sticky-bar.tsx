@@ -29,6 +29,7 @@ function useCountdown(hours: number) {
 
 export default function CtaStickyBar() {
   const [open, setOpen] = React.useState(true)
+  const [claimed, setClaimed] = React.useState(false)
   const [h, m, s] = useCountdown(OFFER.endsInHours)
 
   return (
@@ -64,7 +65,7 @@ export default function CtaStickyBar() {
                   </React.Fragment>
                 ))}
               </div>
-              <Button className="ml-auto sm:ml-0">Claim offer</Button>
+              <Button className="ml-auto sm:ml-0" variant={claimed ? "soft" : "default"} onPress={() => { navigator.clipboard?.writeText(OFFER.code).catch(() => {}); setClaimed(true) }}>{claimed ? `Code ${OFFER.code} copied` : "Claim offer"}</Button>
             </div>
             <Button variant="ghost" size="icon-sm" aria-label="Dismiss offer" className="absolute right-3 top-3 sm:static" onPress={() => setOpen(false)}><X /></Button>
           </div>

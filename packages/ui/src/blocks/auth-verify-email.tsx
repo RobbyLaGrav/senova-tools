@@ -24,6 +24,9 @@ export default function AuthVerifyEmail() {
   const [verified, setVerified] = React.useState(false)
   const [checking, setChecking] = React.useState(false)
   const [cool, setCool] = React.useState(20)
+  const [email, setEmail] = React.useState(USER.email)
+  const [editing, setEditing] = React.useState(false)
+  const [draft, setDraft] = React.useState(USER.email)
   useInterval(() => setCool((c) => c - 1), cool > 0 ? 1000 : null)
 
   const check = () => {
@@ -53,7 +56,7 @@ export default function AuthVerifyEmail() {
               </span>
               <h1 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">Confirm your email</h1>
               <p className="mt-3 max-w-md text-muted-foreground">
-                We sent a confirmation link to <span className="font-medium text-foreground">{USER.email}</span>. This page updates automatically once you click it.
+                We sent a confirmation link to <span className="font-medium text-foreground">{email}</span>. This page updates automatically once you click it.
               </p>
               <div className="mt-8 flex flex-wrap gap-2.5">
                 <Button size="lg" onPress={check} isPending={checking}>I've confirmed it</Button>
@@ -61,7 +64,17 @@ export default function AuthVerifyEmail() {
                   <RefreshCw /> {cool > 0 ? <span className="tabular-nums">Resend in {cool}s</span> : "Resend email"}
                 </Button>
               </div>
-              <Button variant="link" className="h-auto px-0 mt-5 text-sm text-muted-foreground"><Pencil className="size-3.5" /> Wrong address? Change email</Button>
+              {editing ? (
+                <form className="mt-5 flex max-w-md flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test(draft)) return; setEmail(draft.trim()); setEditing(false); setCool(60) }}>
+                  <label className="grid min-w-0 flex-1 gap-1 text-sm"><span className="text-muted-foreground">New email address</span>
+                    <input autoFocus type="email" required value={draft} onChange={(e) => setDraft(e.target.value)} className="h-9 rounded-lg border bg-background px-3 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
+                  </label>
+                  <Button type="submit" size="sm">Send new link</Button>
+                  <Button size="sm" variant="ghost" onPress={() => { setDraft(email); setEditing(false) }}>Cancel</Button>
+                </form>
+              ) : (
+                <Button variant="link" className="h-auto px-0 mt-5 text-sm text-muted-foreground" onPress={() => setEditing(true)}><Pencil className="size-3.5" /> Wrong address? Change email</Button>
+              )}
             </div>
           )}
         </div>

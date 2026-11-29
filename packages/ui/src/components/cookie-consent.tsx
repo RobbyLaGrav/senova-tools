@@ -31,6 +31,8 @@ export interface CookieConsentProps {
   onConsentChange?: (consent: CookieConsentValue) => void
   /** Link to the full cookie policy. */
   policyHref?: string
+  /** Called when the "Cookie policy" link is pressed (e.g. open the policy in a dialog). */
+  onPolicyPress?: () => void
   /** "fixed" pins to the viewport bottom (default); "absolute" sits inside the nearest positioned parent. */
   strategy?: "fixed" | "absolute"
   /** Show a small button to reopen the preferences after a choice (consent must be as easy to withdraw as to give). Default true. */
@@ -59,6 +61,7 @@ export function CookieConsent({
   defaultValue = null,
   onConsentChange,
   policyHref = "#",
+  onPolicyPress,
   strategy = "fixed",
   showSettingsButton = true,
   className,
@@ -93,7 +96,7 @@ export function CookieConsent({
                 <p className="text-sm font-semibold tracking-tight">We use cookies, with your permission</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   Necessary cookies keep the site working. With your OK we'd also use analytics and marketing cookies. Nothing optional runs until you choose.{" "}
-                  <AriaLink href={policyHref} className="font-medium text-foreground underline underline-offset-2 outline-none data-[hovered]:text-primary data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">Cookie policy</AriaLink>
+                  <AriaLink href={onPolicyPress ? undefined : policyHref} onPress={onPolicyPress} className="font-medium text-foreground underline underline-offset-2 outline-none data-[hovered]:text-primary data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">Cookie policy</AriaLink>
                 </p>
               </div>
             </div>

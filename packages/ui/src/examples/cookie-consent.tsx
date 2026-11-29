@@ -5,6 +5,7 @@ import * as React from "react"
 import { CookieConsent, DEFAULT_COOKIE_CATEGORIES, type CookieConsentValue } from "@/components/ui/cookie-consent"
 import { Button } from "@/components/ui/button"
 import { RotateCcw, SparkleClean } from "@/components/ui/icons"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -38,7 +39,8 @@ export default function Example() {
           </div>
         </div>
       </div>
-      <CookieConsent strategy="absolute" value={consent} onConsentChange={setConsent} />
+      <CookieConsent strategy="absolute" value={consent} onConsentChange={setConsent} onPolicyPress={() => toast("Cookie policy", { description: "Would open /legal/cookies in a new tab." })} />
+      <Toaster />
     </div>
   )
 }
