@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { CommandDialog, CommandGroup, CommandItem, useCommandShortcut } from "@/components/ui/command"
 import { Toaster, toast } from "@/components/ui/toast"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { cn, formatCurrency } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -124,6 +125,8 @@ export function DaylightCrm({ embedded = false, className }: { embedded?: boolea
   const [cmd, setCmd] = React.useState(false)
   const [events, setEvents] = React.useState(TIMELINE)
   const [active, setActive] = React.useState("Today")
+  const [workspace, setWorkspace] = React.useState("Northwind")
+  const scrollRef = React.useRef<HTMLDivElement>(null)
   const before = React.useRef(DEALS)
   useCommandShortcut(() => setCmd((o) => !o))
 
@@ -148,16 +151,25 @@ export function DaylightCrm({ embedded = false, className }: { embedded?: boolea
     <div data-theme="daylight" className={cn("relative flex overflow-hidden bg-background text-foreground", embedded ? "h-[860px] rounded-[18px]" : "h-svh", className)}>
       {/* Sidebar */}
       <aside className="hidden w-[232px] shrink-0 flex-col border-r px-3 py-3 md:flex">
-        <Button variant="ghost" className="-mx-1 h-10 justify-start gap-2 px-2">
-          <span className="grid size-7 place-items-center rounded-lg bg-primary text-[13px] font-semibold text-primary-foreground">N</span>
-          <span className="font-semibold">Northwind</span><ChevronDown className="ml-auto size-3.5 text-muted-foreground" />
-        </Button>
+        <MenuTrigger>
+          <Button variant="ghost" className="-mx-1 h-10 justify-start gap-2 px-2">
+            <span className="grid size-7 place-items-center rounded-lg bg-primary text-[13px] font-semibold text-primary-foreground">{workspace[0]}</span>
+            <span className="font-semibold">{workspace}</span><ChevronDown className="ml-auto size-3.5 text-muted-foreground" />
+          </Button>
+          <MenuPopover placement="bottom start">
+            <Menu aria-label="Workspaces" onAction={(k) => { const w = String(k); if (w === "new") toast("New workspace", { description: "Name it and invite your team." }); else { setWorkspace(w); toast(`Switched to ${w}`) } }}>
+              <MenuItem id="Northwind" description="Austin · 12 people">Northwind</MenuItem>
+              <MenuItem id="Northwind Houston" description="Houston · 5 people">Northwind Houston</MenuItem>
+              <MenuItem id="new" icon={<Plus />}>New workspace</MenuItem>
+            </Menu>
+          </MenuPopover>
+        </MenuTrigger>
         <button type="button" onClick={() => setCmd(true)} className="mt-3 flex h-9 items-center gap-2 rounded-lg border bg-card px-2.5 text-[13px] text-muted-foreground outline-none transition hover:border-input focus-visible:ring-[3px] focus-visible:ring-ring">
           <Search className="size-3.5" /> Search or ask <kbd className="ml-auto rounded border bg-background px-1.5 font-mono text-[10.5px]">⌘K</kbd>
         </button>
         <nav aria-label="Main" className="mt-4 space-y-0.5 text-[13.5px]">
           {NAV.map(([I, t, n]) => (
-            <button key={t} type="button" onClick={() => setActive(t)} aria-current={active === t ? "page" : undefined}
+            <button key={t} type="button" onClick={() => { if (active === t) { scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" }); toast(`${t} is up to date`) } else setActive(t) }} aria-current={active === t ? "page" : undefined}
               className={cn("flex h-8 w-full items-center gap-2.5 rounded-lg px-2.5 font-medium outline-none transition focus-visible:ring-[3px] focus-visible:ring-ring",
                 active === t ? "bg-card text-foreground shadow-xs ring-1 ring-border" : "text-muted-foreground hover:bg-accent hover:text-foreground")}>
               <I className="size-4" />{t}{n ? <span className="ml-auto text-xs tabular-nums text-muted-foreground">{n}</span> : null}
@@ -188,7 +200,7 @@ export function DaylightCrm({ embedded = false, className }: { embedded?: boolea
           </div>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-[1040px] px-4 pb-16 pt-8 sm:px-6">
             <h2 className="font-display text-[34px] leading-[1.1]">Good morning, Dana.</h2>
             <p className="mt-2 max-w-[640px] text-[15.5px] leading-relaxed text-foreground/70">
