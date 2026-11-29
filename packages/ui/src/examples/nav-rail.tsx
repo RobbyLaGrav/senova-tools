@@ -49,7 +49,7 @@ export default function Example() {
           <Avatar name="Maya Okafor" size="sm" status="online" className="mt-1" />
         </NavRailFooter>
       </NavRail>
-      <div className="flex w-56 shrink-0 flex-col gap-1 border-r bg-sidebar/50 p-3 text-sm">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 border-r bg-sidebar/50 p-3 text-sm @lg:w-48 @lg:flex-none @2xl:w-56">
         <div className="px-2 pb-2 font-semibold tracking-tight">{spaces.find((s) => s.id === space)!.name}</div>
         {[
           { id: "inbox", label: "Inbox", icon: <Inbox className="size-4" />, n: 12 },
@@ -67,7 +67,7 @@ export default function Example() {
           <div key={c} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-muted-foreground"><Hash className="size-4" />{c}</div>
         ))}
       </div>
-      <div className="flex flex-1 items-center justify-center bg-background p-6 text-center text-sm text-muted-foreground">
+      <div className="hidden min-w-0 flex-1 items-center justify-center bg-background p-6 text-center text-sm text-muted-foreground @lg:flex">
         {helpOpen ? "Help: hover the rail for names, use Tab and Enter to switch spaces, and + to create one." : "Hover the rail for tooltips. Tab into it and use Enter to switch spaces."}
       </div>
     </div>

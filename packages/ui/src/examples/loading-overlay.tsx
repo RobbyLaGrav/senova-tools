@@ -24,7 +24,7 @@ export default function Example() {
     return () => window.clearInterval(t)
   }, [])
   return (
-    <div className="grid w-[820px] max-w-full grid-cols-1 gap-5 sm:grid-cols-[1.4fr_1fr]">
+    <div className="grid w-[820px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-[1.4fr_1fr]">
       <LoadingOverlay isLoading={loading} label="Refreshing forecast…" className="rounded-xl">
         <div className="rounded-xl border bg-card p-5 shadow-xs">
           <div className="flex items-center justify-between">

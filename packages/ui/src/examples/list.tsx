@@ -35,7 +35,7 @@ export default function Example() {
     toast.success(`${name} is now ${role === "Admin" ? "an admin" : "a member"}`)
   }
   return (
-    <div className="grid w-[820px] max-w-full grid-cols-2 items-start gap-6">
+    <div className="grid w-[820px] max-w-full grid-cols-1 items-start gap-6 @2xl:grid-cols-2">
       <List heading={`Team · ${team.length} ${team.length === 1 ? "member" : "members"}`}>
         {team.map((p) => (
           <ListItem
