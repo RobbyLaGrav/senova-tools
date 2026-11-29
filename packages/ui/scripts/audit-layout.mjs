@@ -12,7 +12,10 @@ const { chromium } = createRequire(import.meta.url)("playwright")
 const root = new URL("..", import.meta.url).pathname
 const BASE = process.env.BASE ?? "http://127.0.0.1:5173"
 const WIDTHS = (process.env.WIDTHS ?? "360,640,900").split(",").map(Number)
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(join(root, "src", "examples")).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
+// KIND=blocks audits blocks (rendered full width at device sizes) instead of examples.
+const KIND = process.env.KIND === "blocks" ? "blocks" : "components"
+const DIR = KIND === "blocks" ? "blocks" : "examples"
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(join(root, "src", DIR)).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
 const jobs = slugs.flatMap((s) => WIDTHS.map((w) => [s, w]))
 const browser = await chromium.launch()
 const out = {}
@@ -60,16 +63,16 @@ async function worker() {
     const [slug, w] = jobs[i++]
     await page.setViewportSize({ width: w, height: 900 })
     try {
-      await page.goto(`${BASE}/view/components/${slug}`, { waitUntil: "load", timeout: 30000 })
+      await page.goto(`${BASE}/view/${KIND}/${slug}`, { waitUntil: "load", timeout: 30000 })
       await page.waitForSelector("#view-root", { timeout: 15000 }); await page.waitForTimeout(700)
       const p = await page.evaluate(inspect)
-      if (p.length) (out[`examples/${slug}.tsx`] ??= {})[`${w}px`] = p
-    } catch (e) { (out[`examples/${slug}.tsx`] ??= {})[`${w}px`] = ["error: " + String(e.message).split("\n")[0]] }
+      if (p.length) (out[`${DIR}/${slug}.tsx`] ??= {})[`${w}px`] = p
+    } catch (e) { (out[`${DIR}/${slug}.tsx`] ??= {})[`${w}px`] = ["error: " + String(e.message).split("\n")[0]] }
     process.stderr.write(".")
   }
   await page.close()
 }
 await Promise.all(Array.from({ length: Number(process.env.CONC ?? 5) }, worker))
 await browser.close()
-process.stderr.write(`\n${Object.keys(out).length} examples with layout problems\n`)
+process.stderr.write(`\n${Object.keys(out).length} ${DIR} with layout problems\n`)
 console.log(JSON.stringify(out, null, 1))
