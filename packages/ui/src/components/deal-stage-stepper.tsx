@@ -57,7 +57,6 @@ export function DealStageStepper({ stages, stage, onStageChange, status = "open"
           return (
             <RadioField key={s.id} value={s.id} className="min-w-0 flex-1">
               <RadioButton
-                aria-label={`${s.label}${s.duration ? `, ${s.duration}` : ""}`}
                 className={cn(
                   "group/stage block h-full cursor-default rounded-md outline-none",
                   "data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ring",

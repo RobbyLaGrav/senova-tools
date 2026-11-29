@@ -8,6 +8,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { useInterval } from "@/hooks/use-interval"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -79,11 +80,12 @@ export default function AuthForgotPassword() {
           )}
 
           <div className="mt-8 flex items-center justify-between border-t pt-5 text-sm">
-            <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Back to sign in</LinkButton>
-            <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground">Contact support</LinkButton>
+            <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground" onPress={() => toast("Back to sign in")}><ArrowLeft className="size-4" /> Back to sign in</LinkButton>
+            <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground" onPress={() => toast("Support chat opened", { description: "A Keystone teammate usually replies within 5 minutes." })}>Contact support</LinkButton>
           </div>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/text-field"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -117,6 +118,7 @@ export default function CommsAnnouncements() {
           })}
         </ol>
       </div>
+      <Toaster />
     </div>
   )
 }

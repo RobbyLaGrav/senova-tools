@@ -26,7 +26,7 @@ export default function Example() {
       <ApprovalCard
         icon={<Mail />}
         title="Send an email to dana@northwind.io"
-        place="Gmail · work account"
+        place="Mail · work account"
         risk="medium"
         reason="You asked me to follow up on the overdue invoice. This sends it from your address."
         params={[
@@ -53,7 +53,7 @@ export default function Example() {
         <ApprovalCard
           icon={<CalendarDays />}
           title="Read your calendar for next week"
-          place="Google Calendar"
+          place="Calendar · work"
           risk="low"
           decision={calendar}
           onDecision={(d) => { setCalendar(d); report("Calendar")(d) }}

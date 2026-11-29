@@ -5,6 +5,7 @@ import * as React from "react"
 import { ArrowRight, Clock, Gift, Leaf, Sparkles, Truck } from "@/components/ui/icons"
 import { Link } from "react-aria-components"
 import { Button, LinkButton } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -54,7 +55,7 @@ export default function CommercePromoBannerGrid() {
               <h2 className="mt-4 max-w-md font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">Up to 40% off ceramics</h2>
               <p className="mt-3 max-w-sm text-white/75">Seconds, samples and last-of-the-kiln pieces. When they’re gone, they’re gone.</p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <LinkButton href="#" size="lg" className="bg-white text-neutral-900 data-[hovered]:bg-white/90">Shop the sale <ArrowRight /></LinkButton>
+                <LinkButton href="#" onPress={() => toast("Winter Warehouse Sale", { description: "Opens 212 ceramics at up to 40% off." })} size="lg" className="bg-white text-neutral-900 data-[hovered]:bg-white/90">Shop the sale <ArrowRight /></LinkButton>
                 <div className="flex items-center gap-2" aria-label="Sale ends in">
                   <Clock className="size-4 text-white/70" />
                   {[{ v: d, l: "d" }, { v: h, l: "h" }, { v: m, l: "m" }, { v: s, l: "s" }].map((t) => (
@@ -66,7 +67,7 @@ export default function CommercePromoBannerGrid() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-            <Link href="#" className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl bg-[oklch(0.92_0.05_150)] p-6 text-neutral-900 outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
+            <Link href="#" onPress={() => toast("The Greenhouse", { description: "Opens the new celadon planters & vessels collection." })} className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl bg-[oklch(0.92_0.05_150)] p-6 text-neutral-900 outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
               <div aria-hidden className="absolute -bottom-10 -right-6 flex items-end gap-2 transition-transform duration-500 ease-out-expo group-data-[hovered]:-translate-y-2">
                 <span className="h-32 w-16 rounded-t-full bg-[oklch(0.55_0.09_150)]" /><span className="h-24 w-14 rounded-t-full bg-[oklch(0.7_0.08_150)]" /><span className="h-40 w-12 rounded-t-full bg-[oklch(0.45_0.08_150)]" />
               </div>
@@ -77,7 +78,7 @@ export default function CommercePromoBannerGrid() {
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium group-data-[hovered]:underline">Explore <ArrowRight className="size-4" /></span>
               </div>
             </Link>
-            <Link href="#" className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-from to-brand-to p-6 text-white outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
+            <Link href="#" onPress={() => toast("Gift cards", { description: "Pick an amount from $25 and we email it in seconds." })} className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-from to-brand-to p-6 text-white outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
               <Gift aria-hidden className="absolute -bottom-6 -right-6 size-44 rotate-12 text-white/15 transition-transform duration-500 group-data-[hovered]:rotate-0" />
               <span className="text-xs font-semibold uppercase tracking-wider text-white/80">Gift cards</span>
               <div className="relative">
@@ -105,7 +106,7 @@ export default function CommercePromoBannerGrid() {
 
         <div className="grid gap-5 md:grid-cols-3">
           {EDITS.map((e) => (
-            <Link key={e.title} href="#" className="group flex flex-col overflow-hidden rounded-3xl border bg-card outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
+            <Link key={e.title} href="#" onPress={() => toast(`${e.kicker}: ${e.title}`, { description: e.copy })} className="group flex flex-col overflow-hidden rounded-3xl border bg-card outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring">
               <div className="relative aspect-[16/10] overflow-hidden" style={{ background: `linear-gradient(160deg, oklch(0.93 0.04 ${e.hue}), oklch(0.75 0.09 ${e.hue}))` }}>
                 <span aria-hidden className="absolute bottom-6 left-1/2 h-28 w-20 -translate-x-[90%] rounded-t-[40px] rounded-b-xl transition-transform duration-500 group-data-[hovered]:-translate-y-2" style={{ background: `oklch(0.5 0.1 ${e.hue})` }} />
                 <span aria-hidden className="absolute bottom-6 left-1/2 size-20 translate-x-[10%] rounded-full transition-transform delay-75 duration-500 group-data-[hovered]:-translate-y-3" style={{ background: `oklch(0.65 0.09 ${e.hue})` }} />
@@ -119,8 +120,9 @@ export default function CommercePromoBannerGrid() {
             </Link>
           ))}
         </div>
-        <div className="flex justify-center"><Button variant="outline">Browse all collections</Button></div>
+        <div className="flex justify-center"><Button variant="outline" onPress={() => toast("All collections", { description: "Opens the full collections index." })}>Browse all collections</Button></div>
       </div>
+      <Toaster />
     </section>
   )
 }

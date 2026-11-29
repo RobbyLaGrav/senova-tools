@@ -13,6 +13,7 @@ import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
 import { Select, SelectItem } from "@/components/ui/select"
 import { TextField } from "@/components/ui/text-field"
 import { cn, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -376,6 +377,7 @@ export default function TemplateEcommerceStore() {
       </main>
       <footer className="border-t px-4 py-10 text-sm text-muted-foreground sm:px-6"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 sm:flex-row"><span className="font-display text-xl text-foreground">Fern &amp; Field</span><span>© 2026 Fern &amp; Field Goods Co. · Made with care in Lisbon</span></div></footer>
       <CartSheet isOpen={cartOpen} onOpenChange={setCartOpen} lines={lines} setQty={(i, q) => setLines((ls) => (q <= 0 ? ls.filter((_, k) => k !== i) : ls.map((l, k) => (k === i ? { ...l, qty: q } : l))))} checkout={() => go({ name: "checkout" })} />
+      <Toaster />
     </div>
   )
 }

@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -116,6 +117,7 @@ export default function ProdRoadmap() {
           </div>
         ) : null}
       </div>
+      <Toaster />
     </div>
   )
 }

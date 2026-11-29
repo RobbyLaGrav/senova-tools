@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -154,6 +155,7 @@ export default function ProdFileManager() {
           ) : null}
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

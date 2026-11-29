@@ -7,6 +7,7 @@ import { ArrowUpRight, MapPin, Plus } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -130,6 +131,7 @@ export default function ContentTeamGrid() {
           </li>
         </ul>
       </div>
+      <Toaster />
     </section>
   )
 }

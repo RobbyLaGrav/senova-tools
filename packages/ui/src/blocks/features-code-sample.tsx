@@ -7,6 +7,7 @@ import { ArrowRight, Check, Copy, Gauge, KeyRound, RefreshCcw } from "@/componen
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Features: copy with tabbed code window",
@@ -91,7 +92,7 @@ export default function FeaturesCodeSample() {
               <li key={p.title} className="flex gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-muted/50"><p.icon className="size-4" /></span><div><p className="font-medium">{p.title}</p><p className="text-sm text-muted-foreground">{p.body}</p></div></li>
             ))}
           </ul>
-          <LinkButton href="#" variant="outline" size="lg" className="mt-8">Read the API reference<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => toast("Would open /docs/api", { description: "Every endpoint, with request and response examples." })} variant="outline" size="lg" className="mt-8">Read the API reference<ArrowRight /></LinkButton>
         </div>
 
         <div className="dark min-w-0">
@@ -116,6 +117,7 @@ export default function FeaturesCodeSample() {
           </Tabs>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

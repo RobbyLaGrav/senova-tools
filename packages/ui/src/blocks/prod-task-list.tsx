@@ -9,6 +9,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Menu, MenuItem, MenuPopover, MenuTrigger, MenuSection } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -147,6 +148,7 @@ export default function ProdTaskList() {
           ))}
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

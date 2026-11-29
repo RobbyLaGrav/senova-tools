@@ -12,6 +12,7 @@ import { SplitView, SplitViewList, SplitViewDetail, SplitViewBackButton, SplitVi
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import { FileIcon } from "@/components/ui/file-item"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -181,6 +182,7 @@ export default function CommsMailClient() {
           )}
         </SplitViewDetail>
       </SplitView>
+      <Toaster />
     </div>
   )
 }

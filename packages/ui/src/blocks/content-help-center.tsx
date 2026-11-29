@@ -6,6 +6,7 @@ import { Button as AriaButton, Input, Link as AriaLink, SearchField } from "reac
 import { ArrowRight, CreditCard, FileText, Plug, Rocket, Search, ShieldCheck, Users, X, Zap } from "@/components/ui/icons"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -136,6 +137,7 @@ export default function ContentHelpCenter() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

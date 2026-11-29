@@ -54,7 +54,7 @@ export default function Example() {
         defaultExpanded
       />
       <ToolCallCard
-        name="gmail.send"
+        name="mail.send"
         title="Send summary"
         summary="to finance@halcyon.co"
         icon={<Mail />}

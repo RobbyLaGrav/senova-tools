@@ -9,6 +9,7 @@ import { Callout } from "@/components/ui/callout"
 import { CodeBlock, CodeTabs } from "@/components/ui/code-block"
 import { TableOfContents } from "@/components/ui/table-of-contents"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -187,6 +188,7 @@ export default function ContentDocsArticle() {
           <TableOfContents items={TOC} className="sticky top-22 py-8" offset={90} />
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

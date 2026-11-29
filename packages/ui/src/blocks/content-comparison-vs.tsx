@@ -6,6 +6,7 @@ import { ArrowRight, Check, Minus, ThumbsUp, X } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -121,6 +122,7 @@ export default function ContentComparisonVs() {
           <LinkButton href="#" size="lg">Try {US.name} free<ArrowRight /></LinkButton>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

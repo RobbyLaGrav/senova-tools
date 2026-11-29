@@ -7,6 +7,7 @@ import { Heatmap } from "@/components/ui/heatmap"
 import { Button } from "@/components/ui/button"
 import { ProgressCircle } from "@/components/ui/progress-circle"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -97,6 +98,7 @@ export default function ProdHabitTracker() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

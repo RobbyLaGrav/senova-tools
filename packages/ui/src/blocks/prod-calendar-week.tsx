@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Switch } from "@/components/ui/switch"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -93,6 +94,7 @@ export default function ProdCalendarWeek() {
           </div>
         ) : null}
       </main>
+      <Toaster />
     </div>
   )
 }

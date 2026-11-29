@@ -8,6 +8,9 @@ import { BarChart } from "@/components/ui/bar-chart"
 import { Table, TableContainer, TableHeader, TableBody, Column, Row, Cell } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import type { Meta } from "@/lib/meta"
 
@@ -51,6 +54,8 @@ const SERIES = {
 export default function DashboardBillingUsage() {
   const [metric, setMetric] = React.useState<keyof typeof SERIES>("requests")
   const s = SERIES[metric]
+  const [cap, setCap] = React.useState("")
+  const [capDraft, setCapDraft] = React.useState("2500")
 
   return (
     <div className="min-h-svh bg-muted/30">
@@ -65,7 +70,7 @@ export default function DashboardBillingUsage() {
             <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary/10 to-transparent" />
             <div className="relative flex items-center justify-between">
               <Badge variant="soft">Scale plan</Badge>
-              <Button variant="link" size="sm">Compare plans <ArrowUpRight /></Button>
+              <Button variant="link" size="sm" onPress={() => toast.info("Plan comparison", { description: "Scale $499/mo · Enterprise from $1,999/mo with 5× included usage." })}>Compare plans <ArrowUpRight /></Button>
             </div>
             <p className="relative mt-5 text-sm text-muted-foreground">Projected bill</p>
             <p className="relative text-4xl font-semibold tracking-tight tabular-nums">$2,016<span className="text-xl text-muted-foreground">.40</span></p>
@@ -79,8 +84,33 @@ export default function DashboardBillingUsage() {
               <span>Compute is at 94% of the included hours. Overage is billed at $0.08/h.</span>
             </div>
             <div className="relative mt-4 flex gap-2">
-              <Button size="sm" className="flex-1">Upgrade to Enterprise</Button>
-              <Button variant="outline" size="sm">Set spend cap</Button>
+              <Button size="sm" className="flex-1" onPress={() => toast.success("Upgrade requested", { description: "Sales will confirm your Enterprise quote within one business day." })}>Upgrade to Enterprise</Button>
+              <Dialog>
+                <Button variant="outline" size="sm">{cap ? `Cap $${Number(cap).toLocaleString("en")}` : "Set spend cap"}</Button>
+                <DialogContent size="sm">
+                  {({ close }) => (
+                    <form
+                      className="flex flex-col gap-4"
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        setCap(capDraft)
+                        close()
+                        toast.success(`Spend cap set to $${Number(capDraft).toLocaleString("en")}`, { description: "Usage pauses once the monthly bill reaches the cap." })
+                      }}
+                    >
+                      <DialogHeader>
+                        <DialogTitle>Set a spend cap</DialogTitle>
+                        <DialogDescription>{cap ? `Current cap: $${Number(cap).toLocaleString("en")} per month.` : "No cap is set. Overage is billed as you go."}</DialogDescription>
+                      </DialogHeader>
+                      <TextField label="Monthly cap (USD)" inputMode="numeric" value={capDraft} onChange={(v) => setCapDraft(v.replace(/[^0-9]/g, ""))} autoFocus />
+                      <DialogFooter>
+                        <Button variant="outline" onPress={close}>Cancel</Button>
+                        <Button type="submit" isDisabled={!capDraft}>Save cap</Button>
+                      </DialogFooter>
+                    </form>
+                  )}
+                </DialogContent>
+              </Dialog>
             </div>
           </section>
           <UsageMeter className="min-w-0" title="Included usage" period="Nov 1 – Nov 30" items={USAGE} warnAt={80} criticalAt={92} />
@@ -104,7 +134,7 @@ export default function DashboardBillingUsage() {
         <section className="min-w-0">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-base font-semibold tracking-tight">Invoices</h2>
-            <Button variant="ghost" size="sm"><FileText /> Billing details</Button>
+            <Button variant="ghost" size="sm" onPress={() => toast.info("Billing details", { description: "Northwind Inc. · Visa ending 4242 · billing@northwind.com" })}><FileText /> Billing details</Button>
           </div>
           <TableContainer>
             <Table aria-label="Invoices" className="min-w-[560px]">
@@ -122,7 +152,7 @@ export default function DashboardBillingUsage() {
                     <Cell>{inv.period}</Cell>
                     <Cell><Badge variant={inv.status === "Paid" ? "success" : "secondary"} size="sm">{inv.status}</Badge></Cell>
                     <Cell align="end"><span className="tabular-nums">${inv.amount.toLocaleString("en", { minimumFractionDigits: 2 })}</span></Cell>
-                    <Cell align="end"><Button variant="ghost" size="icon-xs" aria-label={`Download ${inv.id}`}><Download /></Button></Cell>
+                    <Cell align="end"><Button variant="ghost" size="icon-xs" aria-label={`Download ${inv.id}`} onPress={() => toast.success(`Downloading ${inv.id}.pdf`, { description: `${inv.period} · $${inv.amount.toLocaleString("en", { minimumFractionDigits: 2 })}` })}><Download /></Button></Cell>
                   </Row>
                 )}
               </TableBody>
@@ -130,6 +160,7 @@ export default function DashboardBillingUsage() {
           </TableContainer>
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

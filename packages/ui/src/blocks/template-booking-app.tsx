@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Tabs, TabList, Tab, TabPanel } from "@/components/ui/tabs"
 import { cn, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -306,6 +307,7 @@ export default function TemplateBookingApp() {
       <main key={view} className="animate-fade-in">
         {view === "customer" ? <CustomerFlow onBooked={(b) => setBookings((bs) => [...bs, b])} /> : <Admin bookings={bookings} setBookings={setBookings} />}
       </main>
+      <Toaster />
     </div>
   )
 }

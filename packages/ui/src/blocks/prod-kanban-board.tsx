@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { SearchField } from "@/components/ui/search-field"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -123,6 +124,7 @@ export default function ProdKanbanBoard() {
           </div>
         )}
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Senova Systems LLC and contributors
 "use client"
 import * as React from "react"
-import { FileTrigger } from "react-aria-components"
+import { AlertDialog } from "@/components/ui/alert-dialog"
 import { ArrowUp, Check, ChevronDown, Copy, FileText, Globe, MoreHorizontal, Paperclip, Edit3 as PenSquare, RefreshCw, Search, Share, Sparkles, Square, ThumbsDown, ThumbsUp, X, Zap, Brain, Code2, Lightbulb, LineChart as ChartLine } from "@/components/ui/icons"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu,
@@ -17,6 +17,7 @@ import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import { Avatar } from "@/components/ui/avatar"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -158,6 +159,20 @@ export default function AiChatInterface() {
   const [web, setWeb] = React.useState(false)
   const [streaming, setStreaming] = React.useState(false)
   const [active, setActive] = React.useState("Debounce hook in React")
+  const [history, setHistory] = React.useState(HISTORY)
+  const [searching, setSearching] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const [confirmDelete, setConfirmDelete] = React.useState(false)
+  const fileInput = React.useRef<HTMLInputElement>(null)
+  const share = () => {
+    void navigator.clipboard?.writeText(`https://halo.chat/share/${(active || "new-chat").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`).catch(() => {})
+    toast.success("Share link copied", { description: "Anyone with the link can view this chat." })
+  }
+  const deleteChat = () => {
+    setHistory((h) => h.map((g) => ({ ...g, items: g.items.filter((t) => t !== active) })))
+    toast(`Deleted “${active || "New chat"}”`)
+    newChat()
+  }
   const timer = React.useRef<ReturnType<typeof setInterval> | null>(null)
   const scroller = React.useRef<HTMLDivElement>(null)
   const replyIndex = React.useRef(0)
@@ -203,11 +218,12 @@ export default function AiChatInterface() {
           </div>
           <SidebarMenu>
             <SidebarMenuItem><SidebarMenuButton icon={<PenSquare />} onPress={newChat}>New chat</SidebarMenuButton></SidebarMenuItem>
-            <SidebarMenuItem><SidebarMenuButton icon={<Search />}>Search chats</SidebarMenuButton></SidebarMenuItem>
+            <SidebarMenuItem><SidebarMenuButton icon={<Search />} isActive={searching} onPress={() => { setSearching((s) => !s); setQuery("") }}>Search chats</SidebarMenuButton></SidebarMenuItem>
           </SidebarMenu>
+          {searching ? <input autoFocus aria-label="Search chats" placeholder="Search chats…" value={query} onChange={(e) => setQuery(e.target.value)} className="mx-2 h-8 rounded-md border bg-background px-2.5 text-sm outline-none focus:ring-2 focus:ring-ring/40" /> : null}
         </SidebarHeader>
         <SidebarContent>
-          {HISTORY.map((g) => (
+          {history.map((g) => ({ ...g, items: g.items.filter((t) => t.toLowerCase().includes(query.toLowerCase())) })).filter((g) => g.items.length).map((g) => (
             <SidebarGroup key={g.group}>
               <SidebarGroupLabel>{g.group}</SidebarGroupLabel>
               <SidebarMenu>
@@ -243,8 +259,18 @@ export default function AiChatInterface() {
             </MenuPopover>
           </MenuTrigger>
           <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="sm" className="hidden sm:inline-flex"><Share /> Share</Button>
-            <Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button>
+            <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onPress={share}><Share /> Share</Button>
+            <MenuTrigger>
+              <Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button>
+              <MenuPopover placement="bottom end">
+                <Menu aria-label="Chat actions" onAction={(k) => { if (k === "share") share(); else if (k === "regen") { const last = [...messages].reverse().find((m) => m.role === "assistant"); if (last && !streaming) { setMessages((all) => all.filter((x) => x.id !== last.id)); reply(REPLIES[replyIndex.current++ % REPLIES.length]!) } } else if (k === "delete") setConfirmDelete(true) }}>
+                  <MenuItem id="share">Copy share link</MenuItem>
+                  <MenuItem id="regen">Regenerate last reply</MenuItem>
+                  <MenuItem id="delete" variant="destructive">Delete chat…</MenuItem>
+                </Menu>
+              </MenuPopover>
+            </MenuTrigger>
+            <AlertDialog isOpen={confirmDelete} onOpenChange={setConfirmDelete} title="Delete this chat?" description={`“${active || "New chat"}” and all its messages will be deleted. This can't be undone.`} confirmLabel="Delete chat" onConfirm={deleteChat} />
           </div>
         </header>
 
@@ -305,9 +331,18 @@ export default function AiChatInterface() {
               textAreaClassName="border-0 bg-transparent px-2.5 text-[15px] shadow-none data-[focused]:ring-0"
             />
             <div className="flex items-center gap-1 pt-1">
-              <FileTrigger allowsMultiple onSelect={(list) => { if (list) setFiles((f) => [...f, ...Array.from(list).map((x) => x.name)]) }}>
+              <MenuTrigger>
                 <Button variant="ghost" size="icon-sm" aria-label="Attach files" className="rounded-full"><Paperclip /></Button>
-              </FileTrigger>
+                <MenuPopover placement="top start">
+                  <Menu aria-label="Attach" onAction={(k) => { if (k === "upload") fileInput.current?.click(); else setFiles((f) => (f.includes(String(k)) ? f : [...f, String(k)])) }}>
+                    <MenuItem id="upload" icon={<Paperclip className="size-4" />}>Upload from computer</MenuItem>
+                    <MenuSection title="Recent files">
+                      {["q3-roadmap.pdf", "use-debounce.ts", "search-latency.csv"].map((f) => <MenuItem key={f} id={f} icon={<FileText className="size-4" />}>{f}</MenuItem>)}
+                    </MenuSection>
+                  </Menu>
+                </MenuPopover>
+              </MenuTrigger>
+              <input ref={fileInput} type="file" multiple hidden onChange={(e) => { const list = e.target.files; if (list?.length) setFiles((f) => [...f, ...Array.from(list).map((x) => x.name)]); e.target.value = "" }} />
               <Button variant="ghost" size="sm" className={cn("rounded-full", web && "bg-primary/10 text-primary data-[hovered]:bg-primary/15")} onPress={() => setWeb(!web)} aria-pressed={web}><Globe /> Search</Button>
               <span className="ml-auto hidden text-xs text-muted-foreground sm:block">Shift + Enter for new line</span>
               {streaming ? (
@@ -320,6 +355,7 @@ export default function AiChatInterface() {
           <p className="mt-2 text-center text-[11px] text-muted-foreground">Halo can make mistakes. Check important info.</p>
         </div>
       </SidebarInset>
+      <Toaster />
     </SidebarProvider>
   )
 }

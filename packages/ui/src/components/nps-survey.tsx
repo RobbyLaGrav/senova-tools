@@ -118,7 +118,6 @@ export function NpsSurvey({
               {Array.from({ length: 11 }, (_, n) => (
                 <RadioField key={n} value={String(n)}>
                   <RadioButton
-                    aria-label={`${n}${n === 0 ? `, ${lowLabel}` : n === 10 ? `, ${highLabel}` : ""}`}
                     className={cn(
                       "flex h-10 cursor-default select-none items-center justify-center rounded-lg border bg-background text-sm font-semibold tabular-nums outline-none",
                       "transition-[background-color,border-color,color,transform] duration-150 data-[hovered]:border-foreground/30 data-[hovered]:bg-accent data-[pressed]:scale-95",
@@ -128,6 +127,7 @@ export function NpsSurvey({
                     )}
                   >
                     {n}
+                    {n === 0 || n === 10 ? <span className="sr-only">, {n === 0 ? lowLabel : highLabel}</span> : null}
                   </RadioButton>
                 </RadioField>
               ))}

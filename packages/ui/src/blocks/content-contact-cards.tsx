@@ -6,6 +6,7 @@ import { Link as AriaLink } from "react-aria-components"
 import { ArrowUpRight, BookOpen, Building2, LifeBuoy, Mail, MessageCircle, MessagesSquare, Users } from "@/components/ui/icons"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -97,6 +98,7 @@ export default function ContentContactCards() {
           </AriaLink>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

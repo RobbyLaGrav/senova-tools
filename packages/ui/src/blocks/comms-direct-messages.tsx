@@ -8,6 +8,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"
 import { Input } from "@/components/ui/text-field"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -139,6 +140,7 @@ export default function CommsDirectMessages() {
           <div className="hidden flex-1 flex-col items-center justify-center gap-2 text-sm text-muted-foreground md:flex"><Check className="size-5" />Select a conversation</div>
         )}
       </div>
+      <Toaster />
     </div>
   )
 }

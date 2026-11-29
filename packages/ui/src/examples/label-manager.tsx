@@ -63,7 +63,7 @@ export default function Example() {
       <div className="rounded-2xl border bg-card p-3 shadow-xs">
         <div className="mb-2 flex items-baseline justify-between px-1">
           <span className="text-sm font-semibold tracking-tight">Labels</span>
-          <span className="text-xs text-muted-foreground">{labels.length} · issues</span>
+          <span className="text-xs text-muted-foreground">{labels.length} labels · uses</span>
         </div>
         <LabelManager labels={labels} onLabelsChange={updateLabels} usage={usage} />
       </div>

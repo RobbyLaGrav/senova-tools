@@ -6,7 +6,11 @@ import { ArrowDownLeft, ArrowUpRight, Building2, Cloud, Eye, EyeOff, Plane, Plus
 import { BarChart } from "@/components/ui/bar-chart"
 import { DonutChart } from "@/components/ui/donut-chart"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
@@ -54,10 +58,48 @@ const TRANSACTIONS: { name: string; detail: string; amount: number; kind: Kind; 
 
 const fmt = (n: number) => n.toLocaleString("en", { style: "currency", currency: "USD" })
 
+/** A small dialog form with a name and an amount, used by Pay, Request and Issue card. */
+function AmountDialog({ trigger, title, description, nameLabel, amountLabel, submitLabel, defaultAmount = "", onSubmit }: { trigger: React.ReactElement; title: string; description: string; nameLabel: string; amountLabel: string; submitLabel: string; defaultAmount?: string; onSubmit: (name: string, amount: number) => void }) {
+  const [name, setName] = React.useState("")
+  const [amount, setAmount] = React.useState(defaultAmount)
+  return (
+    <Dialog>
+      {trigger}
+      <DialogContent size="sm">
+        {({ close }) => (
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={(e) => {
+              e.preventDefault()
+              onSubmit(name.trim(), Number(amount))
+              setName("")
+              setAmount(defaultAmount)
+              close()
+            }}
+          >
+            <DialogHeader>
+              <DialogTitle>{title}</DialogTitle>
+              <DialogDescription>{description}</DialogDescription>
+            </DialogHeader>
+            <TextField label={nameLabel} value={name} onChange={setName} isRequired autoFocus />
+            <TextField label={amountLabel} inputMode="decimal" value={amount} onChange={(v) => setAmount(v.replace(/[^0-9.]/g, ""))} isRequired />
+            <DialogFooter>
+              <Button variant="outline" onPress={close}>Cancel</Button>
+              <Button type="submit" isDisabled={!name.trim() || !Number(amount)}>{submitLabel}</Button>
+            </DialogFooter>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export default function DashboardFinance() {
   const [hidden, setHidden] = React.useState(false)
   const [kind, setKind] = React.useState("all")
-  const rows = TRANSACTIONS.filter((t) => kind === "all" || t.kind === kind)
+  const [txns, setTxns] = React.useState(TRANSACTIONS)
+  const [cards, setCards] = React.useState(CARDS)
+  const rows = txns.filter((t) => kind === "all" || t.kind === kind)
   const mask = (s: string) => (hidden ? "••••••" : s)
 
   return (
@@ -78,9 +120,40 @@ export default function DashboardFinance() {
                 <p className="mt-2 flex items-center gap-1.5 text-sm"><Badge variant="success" size="sm"><ArrowUpRight />+$90.2k</Badge><span className="text-muted-foreground">net this month</span></p>
               </div>
               <div className="flex gap-2">
-                <Button size="sm"><Send /> Pay</Button>
-                <Button variant="outline" size="sm"><ArrowDownLeft /> Request</Button>
-                <Button variant="outline" size="icon-sm" aria-label="More"><Plus /></Button>
+                <AmountDialog
+                  trigger={<Button size="sm"><Send /> Pay</Button>}
+                  title="Send a payment"
+                  description="Pays from the Operating account by ACH, arriving in 1 business day."
+                  nameLabel="Pay to"
+                  amountLabel="Amount (USD)"
+                  submitLabel="Send payment"
+                  onSubmit={(name, amount) => {
+                    setTxns((t) => [{ name, detail: "ACH payment", amount, kind: "out", date: "Today", icon: <Send />, status: "Pending" }, ...t])
+                    toast.success(`${fmt(amount)} sent to ${name}`, { description: "Arrives in 1 business day." })
+                  }}
+                />
+                <AmountDialog
+                  trigger={<Button variant="outline" size="sm"><ArrowDownLeft /> Request</Button>}
+                  title="Request money"
+                  description="Sends a payment link the payer can settle by card or bank transfer."
+                  nameLabel="Request from"
+                  amountLabel="Amount (USD)"
+                  submitLabel="Send request"
+                  onSubmit={(name, amount) => {
+                    setTxns((t) => [{ name, detail: "Payment request", amount, kind: "in", date: "Today", icon: <ArrowDownLeft />, status: "Requested" }, ...t])
+                    toast.success(`Requested ${fmt(amount)} from ${name}`, { description: "We'll let you know when it's paid." })
+                  }}
+                />
+                <MenuTrigger>
+                  <Button variant="outline" size="icon-sm" aria-label="More"><Plus /></Button>
+                  <MenuPopover placement="bottom end">
+                    <Menu aria-label="More actions" onAction={(k) => toast.success({ transfer: "Transfer started", deposit: "Check deposit ready", statement: "Statement exported" }[String(k)] ?? "Done", { description: { transfer: "Operating → Reserve, arrives instantly.", deposit: "Snap the front and back of the check on your phone.", statement: "November statement downloaded as PDF." }[String(k)] })}>
+                      <MenuItem id="transfer" icon={<Repeat />}>Move between accounts</MenuItem>
+                      <MenuItem id="deposit" icon={<Building2 />}>Deposit a check</MenuItem>
+                      <MenuItem id="statement" icon={<ArrowDownLeft />}>Export statement</MenuItem>
+                    </Menu>
+                  </MenuPopover>
+                </MenuTrigger>
               </div>
             </div>
             <div className="relative mt-6 grid grid-cols-3 gap-3 border-t pt-4 text-sm">
@@ -141,10 +214,23 @@ export default function DashboardFinance() {
           <section className="rounded-2xl border bg-card p-5 shadow-xs">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Company cards</h2>
-              <Button variant="ghost" size="xs"><Plus /> Issue</Button>
+              <AmountDialog
+                trigger={<Button variant="ghost" size="xs"><Plus /> Issue</Button>}
+                title="Issue a company card"
+                description="A virtual card is ready to use right away; a physical one ships in 5 days."
+                nameLabel="Cardholder or team"
+                amountLabel="Monthly limit (USD)"
+                submitLabel="Issue card"
+                defaultAmount="5000"
+                onSubmit={(name, amount) => {
+                  const last4 = String(1000 + Math.floor(Math.random() * 9000))
+                  setCards((c) => [...c, { holder: name, last4, spent: 0, limit: amount, tone: "from-foreground to-foreground/80 text-background" }])
+                  toast.success(`Card •••• ${last4} issued`, { description: `${name} · ${fmt(amount)} monthly limit` })
+                }}
+              />
             </div>
             <div className="mt-4 space-y-4">
-              {CARDS.map((c) => (
+              {cards.map((c) => (
                 <div key={c.last4}>
                   <div className={cn("relative aspect-[1.7] overflow-hidden rounded-xl bg-gradient-to-br p-4 shadow-md", c.tone)}>
                     <div className="absolute -bottom-10 -right-10 size-32 rounded-full bg-white/10" />
@@ -172,6 +258,7 @@ export default function DashboardFinance() {
           </section>
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

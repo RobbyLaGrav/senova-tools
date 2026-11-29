@@ -12,6 +12,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/ui/menu"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -201,6 +202,7 @@ export default function TemplateEmailClient() {
         </div>
       </SidebarInset>
       <Compose isOpen={compose !== null} onOpenChange={(o) => !o && setCompose(null)} initial={compose ?? undefined} onSend={(to, subject, body) => setMails((ms) => [{ id: `s${Date.now()}`, folder: "sent", from: "Me", email: to, subject, preview: body.slice(0, 80) || "(no content)", body: [body || "(no content)"], time: "now" }, ...ms])} />
+      <Toaster />
     </SidebarProvider>
   )
 }

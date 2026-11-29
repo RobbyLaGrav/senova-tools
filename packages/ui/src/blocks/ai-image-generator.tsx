@@ -11,6 +11,7 @@ import { Slider } from "@/components/ui/slider"
 import { Badge } from "@/components/ui/badge"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -150,8 +151,8 @@ export default function AiImageGenerator() {
                           <Art colors={PALETTES[b.style]![k % 4]!} seed={(b.id % 97) + k * 7} />
                           <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-gradient-to-t from-black/50 to-transparent p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
                             <Button size="icon-xs" variant="glass" aria-label="Like" className="text-white" onPress={() => setLiked((s) => { const n = new Set(s); if (n.has(key)) n.delete(key); else n.add(key); return n })}><Heart className={cn(liked.has(key) && "fill-current")} /></Button>
-                            <Button size="icon-xs" variant="glass" aria-label="Variations" className="text-white"><RefreshCw /></Button>
-                            <Button size="icon-xs" variant="glass" aria-label="Download" className="text-white"><Download /></Button>
+                            <Button size="icon-xs" variant="glass" aria-label="Variations" className="text-white" isDisabled={busy} onPress={() => { const id = Date.now(); setBatches((all) => [{ id, prompt: `Variations of: ${b.prompt}`, style: b.style, ratio: b.ratio, count: 4, loading: true }, ...all]); setTimeout(() => setBatches((all) => all.map((x) => (x.id === id ? { ...x, loading: false } : x))), 2400) }}><RefreshCw /></Button>
+                            <Button size="icon-xs" variant="glass" aria-label="Download" className="text-white" onPress={(e) => { const svg = (e.target as HTMLElement).closest(".group")?.querySelector("svg"); if (svg) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" })); a.download = `prism-${key}.svg`; a.click(); URL.revokeObjectURL(a.href) } toast.success("Image downloaded", { description: `prism-${key}.svg · AI-generated` }) }}><Download /></Button>
                           </div>
                         </div>
                       )}
@@ -163,6 +164,7 @@ export default function AiImageGenerator() {
           ))}
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

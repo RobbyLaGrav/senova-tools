@@ -137,8 +137,9 @@ export function SlotPicker({ days, durationMinutes = 30, timeZone, value, defaul
               <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
                 {slots.map((s) => (
                   <RadioField key={s.time} value={s.time} isDisabled={s.available === false}>
-                    <RadioButton aria-label={`${formatSlotTime(s.time, hour12)}${s.available === false ? ", unavailable" : ""}`} className={cn(chip, "h-9 w-full px-2 data-[disabled]:line-through")}>
+                    <RadioButton className={cn(chip, "h-9 w-full px-2 data-[disabled]:line-through")}>
                       {formatSlotTime(s.time, hour12)}
+                      {s.available === false ? <span className="sr-only">, unavailable</span> : null}
                     </RadioButton>
                   </RadioField>
                 ))}

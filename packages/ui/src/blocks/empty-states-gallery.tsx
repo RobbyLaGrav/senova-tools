@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -167,6 +168,7 @@ export default function EmptyStatesGallery() {
           </Panel>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

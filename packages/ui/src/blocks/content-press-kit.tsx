@@ -7,6 +7,7 @@ import { Check, Copy, Download, FileArchive, FileImage, FileText, Mail } from "@
 import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -152,6 +153,7 @@ export default function ContentPressKit() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

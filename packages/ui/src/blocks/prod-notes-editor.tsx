@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -154,6 +155,7 @@ export default function ProdNotesEditor() {
           </div>
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

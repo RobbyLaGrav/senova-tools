@@ -9,6 +9,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Tabs, TabList, Tab } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
@@ -78,7 +79,7 @@ export default function DashboardSales() {
               <SelectItem id="enterprise">Enterprise</SelectItem>
               <SelectItem id="midmarket">Mid-market</SelectItem>
             </Select>
-            <Button variant="outline">Forecast</Button>
+            <Button variant="outline" onPress={() => toast.info(`Forecast: ${money(closed + weighted)} by quarter end`, { description: `${Math.round(((closed + weighted) / quota) * 100)}% of quota · ${money(closed)} closed plus ${money(weighted)} weighted pipeline` })}>Forecast</Button>
           </div>
         </header>
 
@@ -181,6 +182,7 @@ export default function DashboardSales() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -34,7 +34,7 @@ export type ApprovalDecision =
 export interface ApprovalCardProps extends Omit<React.ComponentProps<"div">, "title"> {
   /** Headline naming the action and the exact thing acted on, e.g. "Send an email to dana@northwind.io". */
   title: React.ReactNode
-  /** Where it happens, e.g. "Gmail · work account". */
+  /** Where it happens, e.g. "Mail · work account". */
   place?: React.ReactNode
   /** Icon for the tool or app. */
   icon?: React.ReactNode

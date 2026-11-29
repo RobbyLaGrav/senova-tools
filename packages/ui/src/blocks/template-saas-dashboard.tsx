@@ -28,6 +28,7 @@ import { TextField } from "@/components/ui/text-field"
 import { Switch } from "@/components/ui/switch"
 import { CopyButton } from "@/components/ui/copy-button"
 import { cn, formatCompact, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -417,6 +418,7 @@ export default function TemplateSaasDashboard() {
         </CommandGroup>
         <CommandGroup title="Actions"><CommandItem id="copy" icon={<Copy />}>Copy share link</CommandItem></CommandGroup>
       </CommandDialog>
+      <Toaster />
     </SidebarProvider>
   )
 }

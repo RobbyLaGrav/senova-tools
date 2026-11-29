@@ -6,6 +6,9 @@ import { CalendarDays, Flag, MessageSquare, Paperclip, Plus } from "@/components
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ProgressCircle } from "@/components/ui/progress-circle"
 import { BarChart } from "@/components/ui/bar-chart"
@@ -60,6 +63,8 @@ const MILESTONES = [
 export default function DashboardProject() {
   const [done, setDone] = React.useState<Set<string>>(() => new Set(["t3"]))
   const [range, setRange] = React.useState("today")
+  const [projects, setProjects] = React.useState(PROJECTS)
+  const [draft, setDraft] = React.useState({ name: "", client: "", due: "" })
   const tasks = TASKS.filter((t) => range === "week" || t.due === "Today")
   const toggle = (id: string, v: boolean) => setDone((d) => { const n = new Set(d); if (v) n.add(id); else n.delete(id); return n })
 
@@ -73,12 +78,41 @@ export default function DashboardProject() {
           </div>
           <div className="flex items-center gap-3">
             <AvatarGroup people={[{ name: "Ava Lin" }, { name: "Theo Park" }, { name: "Jonah Ward" }, { name: "Ruth Okafor" }, { name: "Lena Fox" }, { name: "Sam Ito" }]} max={5} />
-            <Button size="sm"><Plus /> New project</Button>
+            <Dialog>
+              <Button size="sm"><Plus /> New project</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const colors = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5"]
+                      setProjects((ps) => [...ps, { name: draft.name.trim(), client: draft.client.trim() || "Internal", progress: 0, health: "On track", due: draft.due.trim() || "TBD", team: ["Ava Lin"], color: colors[ps.length % colors.length] }])
+                      toast.success(`${draft.name.trim()} created`, { description: "You're the owner. Invite teammates from the project page." })
+                      setDraft({ name: "", client: "", due: "" })
+                      close()
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>New project</DialogTitle>
+                      <DialogDescription>Projects group tasks, milestones and the people working on them.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="Project name" value={draft.name} onChange={(name) => setDraft((d) => ({ ...d, name }))} placeholder="Website relaunch" isRequired autoFocus />
+                    <TextField label="Client" value={draft.client} onChange={(client) => setDraft((d) => ({ ...d, client }))} placeholder="Internal" />
+                    <TextField label="Due date" value={draft.due} onChange={(due) => setDraft((d) => ({ ...d, due }))} placeholder="Jan 30" />
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!draft.name.trim()}>Create project</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </Dialog>
           </div>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {PROJECTS.map((p) => (
+          {projects.map((p) => (
             <article key={p.name} className="relative flex flex-col overflow-hidden rounded-xl border bg-card p-5 shadow-xs">
               <span className={cn("absolute inset-x-0 top-0 h-1", p.color)} />
               <div className="flex items-start justify-between gap-3">
@@ -167,6 +201,7 @@ export default function DashboardProject() {
           </div>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

@@ -8,6 +8,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { PasswordField } from "@/components/ui/password-field"
 import { Checkbox } from "@/components/ui/checkbox"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Separator } from "@/components/ui/separator"
 import type { Meta } from "@/lib/meta"
 
@@ -60,23 +61,24 @@ export default function AuthLoginCentered() {
               <TextField label="Email" type="email" name="email" placeholder="you@company.com" autoComplete="email" isRequired />
               <div className="relative">
                 <PasswordField name="password" isRequired placeholder="••••••••" />
-                <LinkButton variant="link" href="#" className="h-auto px-0 absolute right-0 top-0 text-xs font-medium">Forgot password?</LinkButton>
+                <LinkButton variant="link" href="#" className="h-auto px-0 absolute right-0 top-0 text-xs font-medium" onPress={() => toast("Reset link sent", { description: "Check your inbox for a link to choose a new password." })}>Forgot password?</LinkButton>
               </div>
               <Checkbox name="remember" defaultSelected>Keep me signed in for 30 days</Checkbox>
               <Button type="submit" size="lg" className="w-full" isPending={pending}>Sign in <ArrowRight /></Button>
             </Form>
           )}
           <Separator label="or" className="my-6" />
-          <Button variant="outline" className="w-full"><KeyRound /> Sign in with SSO</Button>
+          <Button variant="outline" className="w-full" onPress={() => toast.info("Redirecting to your identity provider", { description: "Enter your work email to find your company's SSO." })}><KeyRound /> Sign in with SSO</Button>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          New to {BRAND.name}? <LinkButton variant="link" href="#" className="h-auto px-0 text-sm">Start a free trial</LinkButton>
+          New to {BRAND.name}? <LinkButton variant="link" href="#" className="h-auto px-0 text-sm" onPress={() => toast.success("Your 14-day trial is ready", { description: "No credit card needed." })}>Start a free trial</LinkButton>
         </p>
         <p className="mt-10 text-center text-xs text-muted-foreground/80">
-          Protected by enterprise-grade encryption · <a href="#" className="underline-offset-4 hover:underline">Privacy</a> · <a href="#" className="underline-offset-4 hover:underline">Terms</a>
+          Protected by enterprise-grade encryption · <a href="#" onClick={(e) => { e.preventDefault(); toast("Privacy Policy", { description: "Opens in a new tab in your app." }) }} className="underline-offset-4 hover:underline">Privacy</a> · <a href="#" onClick={(e) => { e.preventDefault(); toast("Terms of Service", { description: "Opens in a new tab in your app." }) }} className="underline-offset-4 hover:underline">Terms</a>
         </p>
       </div>
+      <Toaster />
     </div>
   )
 }

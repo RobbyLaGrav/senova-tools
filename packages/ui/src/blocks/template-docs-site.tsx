@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectItem } from "@/components/ui/select"
 import { GitHubIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -84,6 +85,7 @@ function NavLink({ page, active, onSelect }: { page: Page; active: boolean; onSe
         <span className="flex-1 truncate">{page.title}</span>
         {page.badge ? <span className="rounded border px-1 font-mono text-[9px] text-sidebar-foreground/60">{page.badge}</span> : null}
       </SidebarMenuButton>
+      <Toaster />
     </SidebarMenuItem>
   )
 }

@@ -4,6 +4,7 @@ import { ArrowRight, Check, MapPin, Package, Route, Truck } from "@/components/u
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Features: alternating media rows",
@@ -95,13 +96,14 @@ export default function FeaturesAlternating() {
                   <ul className="mt-6 grid gap-2.5">
                     {r.points.map((p) => <li key={p} className="flex items-center gap-2.5 text-sm"><Check className="size-4 text-primary" />{p}</li>)}
                   </ul>
-                  <LinkButton href="#" variant="link" className="mt-6 text-foreground">Learn about {r.eyebrow.toLowerCase()}<ArrowRight /></LinkButton>
+                  <LinkButton href="#" onPress={() => toast(`Would open /features/${r.eyebrow.toLowerCase()}`)} variant="link" className="mt-6 text-foreground">Learn about {r.eyebrow.toLowerCase()}<ArrowRight /></LinkButton>
                 </div>
               </div>
             )
           })}
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

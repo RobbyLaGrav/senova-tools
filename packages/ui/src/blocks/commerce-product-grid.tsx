@@ -12,6 +12,7 @@ import { RangeSlider } from "@/components/ui/range-slider"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toaster, toast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
@@ -148,7 +149,7 @@ export default function CommerceProductGrid() {
           <nav className="hidden gap-5 text-sm text-muted-foreground md:flex">
             <span className="font-medium text-foreground">Shop</span><span>Journal</span><span>Studio</span><span>Gifts</span>
           </nav>
-          <Button variant="ghost" size="sm" className="ml-auto"><ShoppingBag /> Bag <Badge size="sm" variant="default" className="tabular-nums">{cart}</Badge></Button>
+          <Button variant="ghost" size="sm" className="ml-auto" onPress={() => toast(`${cart} item${cart === 1 ? "" : "s"} in your bag`, { description: "Free shipping on orders over $75.", action: { label: "Checkout", onAction: () => toast.success("Opening checkout") } })}><ShoppingBag /> Bag <Badge size="sm" variant="default" className="tabular-nums">{cart}</Badge></Button>
         </div>
       </header>
 
@@ -241,6 +242,7 @@ export default function CommerceProductGrid() {
           </div>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

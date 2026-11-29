@@ -6,6 +6,7 @@ import { Download, Printer, Sparkles } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { TableOfContents } from "@/components/ui/table-of-contents"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -92,6 +93,7 @@ export default function ContentLegalTerms() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

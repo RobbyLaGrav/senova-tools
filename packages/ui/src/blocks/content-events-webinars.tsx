@@ -8,6 +8,7 @@ import { AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Countdown } from "@/components/ui/countdown"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -125,6 +126,7 @@ export default function ContentEventsWebinars() {
           ))}
         </ul>
       </div>
+      <Toaster />
     </section>
   )
 }

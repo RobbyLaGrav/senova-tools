@@ -9,6 +9,7 @@ import { TextField } from "@/components/ui/text-field"
 import { Select, SelectItem } from "@/components/ui/select"
 import { RadioGroup, Radio } from "@/components/ui/radio-group"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Badge } from "@/components/ui/badge"
 import { CopyButton } from "@/components/ui/copy-button"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -77,7 +78,7 @@ export default function SettingsApiKeys() {
             <p className="mt-1 text-sm text-muted-foreground">Authenticate requests to the Ledgerly API. Treat keys like passwords.</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm"><BookOpen /> API docs</Button>
+            <Button variant="outline" size="sm" onPress={() => toast.info("Opening the API reference", { description: "docs.northwind.dev/api opens in a new tab." })}><BookOpen /> API docs</Button>
             <Dialog isOpen={open} onOpenChange={(o) => { setOpen(o); if (!o) setSecret(null) }}>
               <Button size="sm"><Plus /> Create key</Button>
               <DialogContent isDismissable={!secret}>
@@ -185,6 +186,7 @@ export default function SettingsApiKeys() {
           </>
         )}
       </DialogContent>
+      <Toaster />
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { Link as AriaLink } from "react-aria-components"
 import { ArrowRight, ArrowUpRight, Clock } from "@/components/ui/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -126,6 +127,7 @@ export default function ContentBlogFeatured() {
           </ol>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

@@ -6,6 +6,7 @@ import { Bell, Mail, MessageSquare, Moon, Smartphone } from "@/components/ui/ico
 import { Switch } from "@/components/ui/switch"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectItem } from "@/components/ui/select"
 import type { Meta } from "@/lib/meta"
@@ -93,7 +94,7 @@ export default function SettingsNotifications() {
             <h1 className="text-2xl font-semibold tracking-tight">Notifications</h1>
             <p className="mt-1 text-sm text-muted-foreground">Choose what reaches you, and where. Security and billing emails can't be turned off.</p>
           </div>
-          <Button variant="outline" size="sm" onPress={() => setPrefs(DEFAULTS)}>Reset to defaults</Button>
+          <Button variant="outline" size="sm" onPress={() => { setPrefs(DEFAULTS); setDigest("daily"); setQuiet(true); toast.success("Notifications reset to defaults") }}>Reset to defaults</Button>
         </header>
 
         <section className="relative overflow-x-auto rounded-2xl border bg-card shadow-xs">
@@ -176,6 +177,7 @@ export default function SettingsNotifications() {
           </section>
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

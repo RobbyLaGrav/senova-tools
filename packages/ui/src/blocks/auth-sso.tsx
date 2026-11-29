@@ -8,6 +8,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { TextField } from "@/components/ui/text-field"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -100,13 +101,14 @@ export default function AuthSso() {
                 </div>
               </div>
               <div className="mt-10 border-t pt-5 text-sm text-muted-foreground">
-                <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground"><ArrowLeft className="size-4" /> Other sign-in options</LinkButton>
+                <LinkButton variant="link" href="#" className="h-auto px-0 text-sm text-muted-foreground" onPress={() => toast("Other sign-in options", { description: "Sign in with email and password, or a magic link." })}><ArrowLeft className="size-4" /> Other sign-in options</LinkButton>
               </div>
             </>
           )}
           {phase === "looking" ? <span className="sr-only"><Spinner /> Looking up domain</span> : null}
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

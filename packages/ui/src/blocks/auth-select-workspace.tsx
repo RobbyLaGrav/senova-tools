@@ -9,7 +9,9 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { SearchField } from "@/components/ui/search-field"
 import { Spinner } from "@/components/ui/spinner"
+import { AlertDialog, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -37,18 +39,27 @@ export default function AuthSelectWorkspace() {
   const [q, setQ] = React.useState("")
   const [opening, setOpening] = React.useState<string | null>(null)
   const [invites, setInvites] = React.useState(INVITES)
-  const list = WORKSPACES.filter((w) => w.name.toLowerCase().includes(q.toLowerCase()))
+  const [workspaces, setWorkspaces] = React.useState(WORKSPACES)
+  const [signedOut, setSignedOut] = React.useState(false)
+  const list = workspaces.filter((w) => w.name.toLowerCase().includes(q.toLowerCase()))
 
   return (
     <div className="flex min-h-[780px] justify-center bg-background px-4 py-12 sm:py-16">
       <div className="w-full max-w-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-semibold tracking-tight"><span className="flex size-6 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground">R</span>Relay</div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground"><Avatar name="Ines Duarte" size="xs" /><span className="hidden sm:inline">ines@duarte.co</span><Button variant="ghost" size="icon-sm" aria-label="Sign out"><LogOut /></Button></div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground"><Avatar name="Ines Duarte" size="xs" /><span className="hidden sm:inline">ines@duarte.co</span><AlertDialogTrigger><Button variant="ghost" size="icon-sm" aria-label="Sign out"><LogOut /></Button><AlertDialog variant="default" title="Sign out of Relay?" description="You'll need to sign in again to open your workspaces." confirmLabel="Sign out" onConfirm={() => { setSignedOut(true); toast("Signed out of ines@duarte.co") }} /></AlertDialogTrigger></div>
         </div>
 
+        {signedOut ? (
+          <div className="mt-12 animate-fade-in rounded-2xl border bg-card p-8 text-center shadow-sm">
+            <p className="font-medium">You're signed out</p>
+            <p className="mt-1 text-sm text-muted-foreground">Sign in again to choose a workspace.</p>
+            <Button className="mt-5" onPress={() => setSignedOut(false)}>Sign in again</Button>
+          </div>
+        ) : <>
         <h1 className="mt-12 text-3xl font-semibold tracking-tight">Choose a workspace</h1>
-        <p className="mt-2 text-sm text-muted-foreground">You're a member of {WORKSPACES.length} workspaces. Pick one to continue.</p>
+        <p className="mt-2 text-sm text-muted-foreground">You're a member of {workspaces.length} workspaces. Pick one to continue.</p>
 
         {WORKSPACES.length > 3 ? <SearchField aria-label="Search workspaces" placeholder="Search workspaces" value={q} onChange={setQ} className="mt-6" /> : null}
 
@@ -95,8 +106,10 @@ export default function AuthSelectWorkspace() {
           </div>
         ) : null}
 
-        <Button variant="outline" className="mt-8 w-full" size="lg"><Plus /> Create a new workspace</Button>
+        <Button variant="outline" className="mt-8 w-full" size="lg" onPress={() => { const n = workspaces.length - WORKSPACES.length + 1; setWorkspaces((ws) => [...ws, { id: `new-${n}`, name: n > 1 ? `Untitled workspace ${n}` : "Untitled workspace", domain: `relay.app/untitled-${n}`, plan: "Free", role: "Owner", members: ["Ines Duarte"], memberCount: 1, lastActive: "Just created", hue: "from-chart-1 to-chart-3" }]); toast.success("Workspace created", { description: "Rename it and invite your team from settings." }) }}><Plus /> Create a new workspace</Button>
+        </>}
       </div>
+      <Toaster />
     </div>
   )
 }

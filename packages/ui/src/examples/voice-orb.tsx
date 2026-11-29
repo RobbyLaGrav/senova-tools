@@ -11,7 +11,7 @@ export const meta = {
   title: "Voice Orb",
   description: "An animated voice-assistant orb that breathes when idle, swells with the mic while listening, swirls while thinking and pulses with the voice while speaking.",
   category: "AI",
-  tags: ["voice", "speech", "assistant", "audio", "visualizer", "siri", "talk"],
+  tags: ["voice", "speech", "assistant", "audio", "visualizer", "talk"],
   agent: "Use as the centrepiece of a voice mode. Drive `state` (idle|listening|thinking|speaking) from your session and feed `level` (0-1) from an AnalyserNode RMS at animation rate; smoothing is built in. `onPress` makes it a button (tap to talk or interrupt). Pure CSS, no canvas or audio access of its own.",
 } satisfies Meta
 

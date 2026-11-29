@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
 import { AvatarGroup } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -134,6 +135,7 @@ export default function ContentNewsletterSignup() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

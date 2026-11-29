@@ -3,10 +3,13 @@
 "use client"
 import * as React from "react"
 import { Checkbox } from "react-aria-components"
-import { ArrowRight, Check, Sparkles } from "@/components/ui/icons"
-import { LinkButton } from "@/components/ui/button"
+import { ArrowRight, Check, Sparkles, CircleCheck } from "@/components/ui/icons"
+import { LinkButton, Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
+import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Form } from "@/components/ui/form"
+import { TextField } from "@/components/ui/text-field"
 
 export const meta = {
   title: "Features: checklist split",
@@ -32,6 +35,7 @@ const BENEFITS = [
 ]
 
 export default function FeaturesChecklistSplit() {
+  const [cta, setCta] = React.useState<Cta | null>(null)
   const [done, setDone] = React.useState<Record<string, boolean>>(Object.fromEntries(TASKS.map((t) => [t.id, t.done])))
   const count = Object.values(done).filter(Boolean).length
   const pct = Math.round((count / TASKS.length) * 100)
@@ -79,9 +83,40 @@ export default function FeaturesChecklistSplit() {
               </div>
             ))}
           </dl>
-          <LinkButton href="#" size="lg" className="mt-10">Start selling<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => setCta({ title: "Start selling", text: "Open your store in minutes. We'll send a link to finish setup.", submit: "Create store", done: "Your store is ready" })} size="lg" className="mt-10">Start selling<ArrowRight /></LinkButton>
         </div>
       </div>
+      <CtaDialog cta={cta} onClose={() => setCta(null)} />
     </section>
+  )
+}
+
+type Cta = { title: string; text: string; submit: string; done: string }
+
+/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */
+function CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {
+  const [sent, setSent] = React.useState(false)
+  const last = React.useRef(cta)
+  if (cta) last.current = cta
+  const c = last.current
+  return (
+    <DialogContent size="sm" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>
+      {!c ? null : sent ? (
+        <div className="flex flex-col items-center gap-2 py-4 text-center">
+          <CircleCheck className="mb-1 size-10 text-success" />
+          <DialogTitle>{c.done}</DialogTitle>
+          <DialogDescription>We sent the next step to your inbox.</DialogDescription>
+        </div>
+      ) : (
+        <Form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <DialogHeader>
+            <DialogTitle>{c.title}</DialogTitle>
+            <DialogDescription>{c.text}</DialogDescription>
+          </DialogHeader>
+          <TextField name="email" type="email" label="Work email" placeholder="you@company.com" isRequired autoFocus />
+          <Button type="submit" className="w-full">{c.submit}</Button>
+        </Form>
+      )}
+    </DialogContent>
   )
 }

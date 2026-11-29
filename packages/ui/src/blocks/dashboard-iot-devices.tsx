@@ -7,7 +7,11 @@ import { Sparkline } from "@/components/ui/sparkline"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Toaster, toast } from "@/components/ui/toast"
 import { SearchField } from "@/components/ui/search-field"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { TextField } from "@/components/ui/text-field"
+import { Select, SelectItem } from "@/components/ui/select"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
@@ -70,8 +74,10 @@ function Bars({ level }: { level: number }) {
 export default function DashboardIotDevices() {
   const [status, setStatus] = React.useState("all")
   const [query, setQuery] = React.useState("")
-  const rows = DEVICES.filter((d) => (status === "all" || d.status === status) && (d.name + d.id + d.location).toLowerCase().includes(query.toLowerCase()))
-  const count = (s: Status) => DEVICES.filter((d) => d.status === s).length
+  const [devices, setDevices] = React.useState(DEVICES)
+  const [draft, setDraft] = React.useState({ name: "", location: "", kind: "temperature" as Device["kind"] })
+  const rows = devices.filter((d) => (status === "all" || d.status === status) && (d.name + d.id + d.location).toLowerCase().includes(query.toLowerCase()))
+  const count = (s: Status) => devices.filter((d) => d.status === s).length
 
   return (
     <div className="min-h-svh bg-muted/30">
@@ -89,13 +95,49 @@ export default function DashboardIotDevices() {
                 <span className="capitalize text-muted-foreground">{s}</span>
               </span>
             ))}
-            <Button size="sm"><Plus /> Add device</Button>
+            <Dialog>
+              <Button size="sm"><Plus /> Add device</Button>
+              <DialogContent size="sm">
+                {({ close }) => (
+                  <form
+                    className="flex flex-col gap-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const unit = { temperature: "°C", humidity: "%", air: "ppm", pressure: "bar" }[draft.kind]
+                      const base = { temperature: 4, humidity: 50, air: 600, pressure: 1.5 }[draft.kind]
+                      const id = `${draft.kind.slice(0, 3).toUpperCase()}-0${200 + devices.length}`
+                      setDevices((d) => [...d, { id, name: draft.name.trim(), location: draft.location.trim() || "Unassigned", kind: draft.kind, reading: base, unit, status: "online", battery: 100, signal: 4, history: wave(base, base * 0.05, devices.length) }])
+                      setDraft({ name: "", location: "", kind: "temperature" })
+                      close()
+                      toast.success(`${draft.name.trim()} added`, { description: `${id} is online and reporting.` })
+                    }}
+                  >
+                    <DialogHeader>
+                      <DialogTitle>Add a device</DialogTitle>
+                      <DialogDescription>Register a sensor so it appears in the fleet.</DialogDescription>
+                    </DialogHeader>
+                    <TextField label="Name" value={draft.name} onChange={(name) => setDraft((d) => ({ ...d, name }))} placeholder="Cold room C" isRequired autoFocus />
+                    <TextField label="Location" value={draft.location} onChange={(location) => setDraft((d) => ({ ...d, location }))} placeholder="Warehouse · Bay 5" />
+                    <Select label="Sensor type" selectedKey={draft.kind} onSelectionChange={(k) => setDraft((d) => ({ ...d, kind: k as Device["kind"] }))}>
+                      <SelectItem id="temperature">Temperature</SelectItem>
+                      <SelectItem id="humidity">Humidity</SelectItem>
+                      <SelectItem id="air">Air quality</SelectItem>
+                      <SelectItem id="pressure">Pressure</SelectItem>
+                    </Select>
+                    <DialogFooter>
+                      <Button variant="outline" onPress={close}>Cancel</Button>
+                      <Button type="submit" isDisabled={!draft.name.trim()}>Add device</Button>
+                    </DialogFooter>
+                  </form>
+                )}
+              </DialogContent>
+            </Dialog>
           </div>
         </header>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <SegmentedControl aria-label="Status filter" value={status} onChange={setStatus} size="sm">
-            <SegmentedControlItem value="all">All {DEVICES.length}</SegmentedControlItem>
+            <SegmentedControlItem value="all">All {devices.length}</SegmentedControlItem>
             <SegmentedControlItem value="online">Online</SegmentedControlItem>
             <SegmentedControlItem value="warning">Warning</SegmentedControlItem>
             <SegmentedControlItem value="offline">Offline</SegmentedControlItem>
@@ -149,6 +191,7 @@ export default function DashboardIotDevices() {
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground"><Wifi className="size-3.5" /> Gateway GW-02 online</span>
         </section>
       </div>
+      <Toaster />
     </div>
   )
 }

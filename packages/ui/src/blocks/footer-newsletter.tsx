@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { FieldError, Label } from "@/components/ui/field"
 import { Input } from "@/components/ui/text-field"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Footer: with newsletter",
@@ -31,7 +32,7 @@ export default function FooterNewsletter() {
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
           <div className="max-w-md">
-            <a href="#" className="text-xl font-semibold tracking-tight">Lumen Roasters</a>
+            <a href="#" onClick={go("/")} className="text-xl font-semibold tracking-tight">Lumen Roasters</a>
             <h2 className="mt-6 text-2xl font-semibold tracking-tight">Fresh drops, first.</h2>
             <p className="mt-2 text-sm text-muted-foreground">New single origins every other Friday, brew tips, and 10% off your first bag.</p>
             {subscribed ? (
@@ -55,7 +56,7 @@ export default function FooterNewsletter() {
               <nav key={c.title} aria-label={c.title}>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.title}</h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  {c.links.map((l) => <li key={l}><a href="#" className="transition-colors hover:text-primary">{l}</a></li>)}
+                  {c.links.map((l) => <li key={l}><a href="#" onClick={go(path(l))} className="transition-colors hover:text-primary">{l}</a></li>)}
                 </ul>
               </nav>
             ))}
@@ -63,9 +64,19 @@ export default function FooterNewsletter() {
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <p>© 2026 Lumen Roasters · Roasted in Portland, Oregon</p>
-          <p className="flex gap-4"><a href="#" className="hover:text-foreground">Privacy</a><a href="#" className="hover:text-foreground">Terms</a><a href="#" className="hover:text-foreground">Accessibility</a></p>
+          <p className="flex gap-4"><a href="#" onClick={go("/privacy")} className="hover:text-foreground">Privacy</a><a href="#" onClick={go("/terms")} className="hover:text-foreground">Terms</a><a href="#" onClick={go("/accessibility")} className="hover:text-foreground">Accessibility</a></p>
         </div>
       </div>
+      <Toaster />
     </footer>
   )
 }
+
+/** Demo: links say where they would go. Swap href="#" for your real routes. */
+function go(to: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`Would open ${to}`)
+  }
+}
+const path = (label: string) => "/" + label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

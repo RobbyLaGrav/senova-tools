@@ -11,6 +11,7 @@ import { Popover } from "@/components/ui/popover"
 import { EmojiPicker } from "@/components/ui/emoji-picker"
 import { TextareaAutosize } from "@/components/ui/textarea-autosize"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -169,6 +170,7 @@ export default function CommsTeamChat() {
           </form>
         </aside>
       ) : null}
+      <Toaster />
     </div>
   )
 }

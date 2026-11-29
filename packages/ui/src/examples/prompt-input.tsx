@@ -29,7 +29,7 @@ const MENTIONS: PromptMention[] = [
   { id: "f2", label: "Churn by plan.csv", description: "Shared by Omar", group: "Files", icon: <FileSpreadsheet /> },
   { id: "p1", label: "Dana Whitfield", description: "Finance lead", group: "People" },
   { id: "p2", label: "Omar Haddad", description: "Data analyst", group: "People" },
-  { id: "a1", label: "Support triage", description: "Agent · reads Zendesk", group: "Agents", icon: <Sparkles /> },
+  { id: "a1", label: "Support triage", description: "Agent · reads the support inbox", group: "Agents", icon: <Sparkles /> },
 ]
 
 const MODELS: ModelOption[] = [

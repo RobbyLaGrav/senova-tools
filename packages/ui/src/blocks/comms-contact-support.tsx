@@ -11,6 +11,7 @@ import { RadioCards, RadioCard } from "@/components/ui/radio-cards"
 import { FileUpload } from "@/components/ui/file-upload"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { StatusDot } from "@/components/ui/status-dot"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -115,6 +116,7 @@ export default function CommsContactSupport() {
           </div>
         </aside>
       </div>
+      <Toaster />
     </div>
   )
 }

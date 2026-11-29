@@ -8,6 +8,7 @@ import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -154,6 +155,7 @@ export default function ContentCareers() {
           <Button variant="outline">Send an open application</Button>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -109,14 +110,14 @@ export default function AiModelPlayground() {
         <Slider label="Max tokens" minValue={64} maxValue={4096} step={64} value={maxTokens} onChange={(v) => setMaxTokens(v as number)} />
         <Slider label="Top P" minValue={0} maxValue={1} step={0.05} value={topP} onChange={(v) => setTopP(v as number)} formatOptions={{ maximumFractionDigits: 2 }} />
         <Switch isSelected={json} onChange={setJson} labelPosition="start" description="Force the response to be valid JSON.">JSON mode</Switch>
-        <Button variant="outline" size="sm" className="mt-auto" onPress={() => { setTemp(0.7); setMaxTokens(512); setTopP(1) }}><RotateCcw /> Reset parameters</Button>
+        <Button variant="outline" size="sm" className="mt-auto" onPress={() => { setTemp(0.7); setMaxTokens(512); setTopP(1); setJson(false); toast("Parameters reset", { description: "temp 0.7 · max 512 · top_p 1.00" }) }}><RotateCcw /> Reset parameters</Button>
       </aside>
 
       <main className="flex min-w-0 flex-col gap-5 p-4 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-lg font-semibold tracking-tight">Compare</h1>
           <Badge variant="outline" className="font-mono">temp {temp.toFixed(1)} · max {maxTokens} · top_p {topP.toFixed(2)}</Badge>
-          <Button variant="ghost" size="sm" className="ml-auto"><Code2 /> View code</Button>
+          <Button variant="ghost" size="sm" className="ml-auto" onPress={() => { const code = `const res = await forge.chat.completions.create({\n  model: "${left}",\n  temperature: ${temp.toFixed(1)},\n  max_tokens: ${maxTokens},\n  top_p: ${topP.toFixed(2)},${json ? `\n  response_format: { type: "json_object" },` : ""}\n  messages: [\n    { role: "system", content: ${JSON.stringify(system)} },\n    { role: "user", content: ${JSON.stringify(prompt)} },\n  ],\n})`; void navigator.clipboard?.writeText(code).catch(() => {}); toast.success("API code copied", { description: `TypeScript call for ${left} with these parameters.` }) }}><Code2 /> View code</Button>
         </div>
         <div className="rounded-2xl border bg-card p-3 shadow-xs">
           <TextField aria-label="User prompt" multiline rows={2} value={prompt} onChange={setPrompt} className="[&_textarea]:min-h-14 [&_textarea]:resize-none [&_textarea]:border-0 [&_textarea]:shadow-none [&_textarea]:data-[focused]:ring-0" />
@@ -130,6 +131,7 @@ export default function AiModelPlayground() {
           {Panel({ slot: "b", model: right, setModel: setRight })}
         </div>
       </main>
+      <Toaster />
     </div>
   )
 }

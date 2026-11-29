@@ -73,7 +73,7 @@ export default function Example() {
           <MousePointer className="size-3.5" />
           {me ? `You: ${Math.round(me.x * 100)}%, ${Math.round(me.y * 100)}% (broadcast this)` : "Move over the board to report your cursor"}
         </span>
-        <div className="flex items-center gap-6">
+        <div className="flex h-10 items-start gap-16 pr-10">
           <Cursor name="Jordan" tone="chart-5" />
           <Cursor name="Rosa" tone="warning" />
           <Cursor name="Lena" tone="info" idle />

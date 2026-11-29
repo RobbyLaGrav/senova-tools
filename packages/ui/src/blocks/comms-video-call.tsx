@@ -8,6 +8,7 @@ import { ToggleButton } from "@/components/ui/toggle-button"
 import { Input } from "@/components/ui/text-field"
 import { initials } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -124,6 +125,7 @@ export default function CommsVideoCall() {
         <Button aria-label="More options" className={cn(tool, "hidden sm:inline-flex")} variant="ghost" size="icon"><MoreVertical /></Button>
         <Button aria-label="Leave call" variant="destructive" className="h-11 rounded-full px-5 [&_svg]:size-5" onPress={() => setLeft(true)}><PhoneOff /><span className="hidden sm:inline">Leave</span></Button>
       </div>
+      <Toaster />
     </div>
   )
 }

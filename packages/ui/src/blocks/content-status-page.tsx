@@ -7,6 +7,7 @@ import { Tracker, type TrackerItem, type TrackerStatus } from "@/components/ui/t
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -149,6 +150,7 @@ export default function ContentStatusPage() {
           <p className="text-center text-sm text-muted-foreground">No other incidents in the last 90 days.</p>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

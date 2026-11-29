@@ -32,23 +32,28 @@ export interface CursorProps extends Omit<React.ComponentProps<"div">, "children
   idle?: boolean
   /** Hide the name label and show only the arrow. */
   hideLabel?: boolean
+  /** Put the label to the left of the pointer (near a region's right edge). */
+  flip?: boolean
 }
 
 /**
  * A presentational multiplayer cursor: a pointer arrow with a coloured name pill (or a chat bubble when `message` is set).
- * No hooks and no positioning: place it yourself with `style` or a wrapper. LiveCursors renders these for you.
+ * The arrow tip is the element's top-left corner. No hooks and no positioning: place it yourself with `style` or a
+ * wrapper. LiveCursors renders these for you and flips labels near the right edge.
  */
-export function Cursor({ name, tone = "primary", message, idle, hideLabel, className, ...props }: CursorProps) {
+export function Cursor({ name, tone = "primary", message, idle, hideLabel, flip, className, ...props }: CursorProps) {
   return (
-    <div aria-hidden className={cn("pointer-events-none flex flex-col items-start transition-opacity duration-500", idle && "opacity-45", className)} {...props}>
+    <div aria-hidden className={cn("pointer-events-none relative size-[18px] transition-opacity duration-500", idle && "opacity-45", className)} {...props}>
       <svg width="18" height="20" viewBox="0 0 18 20" className={cn("-ml-px -mt-px drop-shadow-sm", toneText[tone])}>
         <path d="M1.5 1.5 L16 9.2 L9.4 10.6 L6.2 17.2 Z" fill="currentColor" stroke="var(--color-background)" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
       {hideLabel ? null : (
         <span
           className={cn(
-            "ml-3 -mt-1 max-w-48 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4 shadow-md ring-1 ring-black/5",
-            message && "rounded-xl rounded-tl-sm px-2.5 py-1.5 text-xs font-medium leading-snug animate-zoom-in",
+            "absolute top-4 w-max max-w-48 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4 shadow-md ring-1 ring-black/5 transition-[left,right]",
+            flip ? "right-3" : "left-3",
+            message && "rounded-xl px-2.5 py-1.5 text-xs font-medium leading-snug animate-zoom-in",
+            message && (flip ? "rounded-tr-sm" : "rounded-tl-sm"),
             toneBg[tone],
           )}
         >
@@ -143,7 +148,7 @@ export function LiveCursors({ cursors, onCursorMove, smoothing = 0.18, className
           }}
           className="pointer-events-none absolute left-0 top-0 z-20 will-change-transform"
         >
-          <Cursor name={c.name} tone={c.tone ?? toneFor(c.id)} message={c.message} idle={c.idle} />
+          <Cursor name={c.name} tone={c.tone ?? toneFor(c.id)} message={c.message} idle={c.idle} flip={c.x > 0.72} />
         </div>
       ))}
       <span className="sr-only" role="status" aria-live="polite">

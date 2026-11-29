@@ -109,7 +109,6 @@ export function FeedbackWidget({ onSubmit, placement = "bottom-right", strategy 
                   {SENTIMENTS.map((s) => (
                     <RadioField key={s.value} value={String(s.value)} className="flex-1">
                       <RadioButton
-                        aria-label={s.label}
                         className={cn(
                           "group/s flex h-11 w-full cursor-default flex-col items-center justify-center rounded-xl border border-transparent outline-none transition-[background-color,border-color,transform,filter] duration-150",
                           "grayscale-[0.7] data-[hovered]:bg-accent data-[hovered]:grayscale-0 data-[pressed]:scale-90",
@@ -117,7 +116,8 @@ export function FeedbackWidget({ onSubmit, placement = "bottom-right", strategy 
                           "data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring",
                         )}
                       >
-                        <span className="text-2xl leading-none transition-transform duration-200 ease-spring group-data-[selected]/s:scale-125">{s.emoji}</span>
+                        <span className="text-2xl leading-none transition-transform duration-200 ease-spring group-data-[selected]/s:scale-125" aria-hidden>{s.emoji}</span>
+                        <span className="sr-only">{s.label}</span>
                       </RadioButton>
                     </RadioField>
                   ))}

@@ -6,6 +6,7 @@ import { Link as AriaLink } from "react-aria-components"
 import { ArrowUpRight, Check, LoaderCircle as Loader2, Wrench } from "@/components/ui/icons"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -89,6 +90,7 @@ export default function ContentMaintenance() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

@@ -3,6 +3,7 @@
 import { ArrowRight, Eye, FileLock as FileLock2, KeyRound, Lock, Scroll as ScrollText, ServerCog } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 import type { Meta } from "@/lib/meta"
+import { Toaster, toast } from "@/components/ui/toast"
 
 export const meta = {
   title: "Features: security and compliance",
@@ -42,7 +43,7 @@ export default function FeaturesSecurity() {
               </div>
             ))}
           </div>
-          <LinkButton href="#" variant="link" className="mt-6 text-success">Visit the trust center<ArrowRight /></LinkButton>
+          <LinkButton href="#" onPress={() => toast("Would open /trust", { description: "Reports, policies and subprocessors." })} variant="link" className="mt-6 text-success">Visit the trust center<ArrowRight /></LinkButton>
         </div>
 
         <div>
@@ -73,6 +74,7 @@ export default function FeaturesSecurity() {
           </div>
         </div>
       </div>
+      <Toaster />
     </section>
   )
 }

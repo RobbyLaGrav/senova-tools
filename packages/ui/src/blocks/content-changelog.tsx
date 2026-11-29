@@ -8,6 +8,7 @@ import { Avatar, AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/text-field"
 import { cn } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -144,6 +145,7 @@ export default function ContentChangelog() {
           ))}
         </ol>
       </div>
+      <Toaster />
     </section>
   )
 }

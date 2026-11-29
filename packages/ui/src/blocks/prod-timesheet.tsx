@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectItem } from "@/components/ui/select"
 import { ProgressCircle } from "@/components/ui/progress-circle"
 import { cn, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -126,6 +127,7 @@ export default function ProdTimesheet() {
         </div>
         <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><Plus className="size-3" />Type 1.5 or 1:30 in any cell. Days over 8h are highlighted.</p>
       </div>
+      <Toaster />
     </div>
   )
 }

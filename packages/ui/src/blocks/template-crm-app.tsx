@@ -24,6 +24,7 @@ import { Switch } from "@/components/ui/switch"
 import { Select, SelectItem } from "@/components/ui/select"
 import { Menu, MenuItem, MenuPopover, MenuSeparator, MenuTrigger } from "@/components/ui/menu"
 import { cn, formatCurrency } from "@/lib/utils"
+import { Toaster, toast } from "@/components/ui/toast"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -653,6 +654,7 @@ export default function TemplateCrmApp() {
           {CLIENTS.slice(0, 8).map((c) => <CommandItem key={c.id} id={`client:${c.id}`} icon={<Avatar name={c.name} size="xs" />} description={`${c.address}, ${c.city}`}>{c.name}</CommandItem>)}
         </CommandGroup>
       </CommandDialog>
+      <Toaster />
     </SidebarProvider>
   )
 }
