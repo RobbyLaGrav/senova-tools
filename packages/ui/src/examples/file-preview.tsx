@@ -61,7 +61,7 @@ export default function Example() {
         <h3 className="text-sm font-semibold tracking-tight">Oakridge Residences · Files</h3>
         <span className="text-xs tabular-nums text-muted-foreground">{FILES.length} files</span>
       </div>
-      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3">
         {FILES.map((f) => (
           <FilePreview
             key={f.name}

@@ -25,6 +25,12 @@ export default function Example() {
   }, [])
   return (
     <div className="grid w-[820px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-[1.4fr_1fr]">
+      <div className="flex items-center justify-between gap-3 @xl:col-span-2">
+        <p className="text-xs text-muted-foreground">Spinner with blur · progress · plain, no blur</p>
+        <Button size="sm" variant="secondary" onPress={() => setLoading((l) => !l)}>
+          {loading ? "Finish loading" : "Show loading"}
+        </Button>
+      </div>
       <LoadingOverlay isLoading={loading} label="Refreshing forecast…" className="rounded-xl">
         <div className="rounded-xl border bg-card p-5 shadow-xs">
           <div className="flex items-center justify-between">
@@ -44,9 +50,6 @@ export default function Example() {
         </div>
       </LoadingOverlay>
       <div className="flex flex-col gap-3">
-        <Button size="sm" variant="secondary" className="self-start" onPress={() => setLoading((l) => !l)}>
-          Toggle loading
-        </Button>
         <LoadingOverlay isLoading={loading} progress={progress} label="Exporting" className="rounded-xl">
           <ul className="divide-y rounded-xl border bg-card text-sm shadow-xs">
             {["Northwind · $48,000", "Kestrel Bank · $64,000", "Tidal Health · $27,500", "Vantage AI · $15,600"].map((r) => (

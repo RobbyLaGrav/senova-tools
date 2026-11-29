@@ -21,7 +21,6 @@ const LEADS = [
   { id: "2", name: "Lucas Ferreira", company: "Orbit Logistics", stage: "New" },
   { id: "3", name: "Hana Sato", company: "Fieldnote", stage: "Contacted" },
   { id: "4", name: "Jonah Weiss", company: "Northwind Traders", stage: "Qualified" },
-  { id: "5", name: "Sofia Marin", company: "Acme Robotics", stage: "New" },
 ]
 
 export default function Example() {
@@ -33,7 +32,7 @@ export default function Example() {
     setSelected(new Set())
   }
   return (
-    <div className="relative h-[380px] w-full max-w-2xl overflow-hidden rounded-xl border bg-card shadow-xs">
+    <div className="relative h-[310px] w-full max-w-2xl overflow-hidden rounded-xl border bg-card shadow-xs">
       <div className="flex items-center justify-between border-b px-4 py-3">
         <span className="text-sm font-medium">Leads</span>
         <span className="text-xs text-muted-foreground">{items.length} total</span>
@@ -45,8 +44,8 @@ export default function Example() {
               {({ isSelected }) => (isSelected ? <Check className="size-3 text-primary-foreground" strokeWidth={3} /> : null)}
             </Checkbox>
             <Avatar name={l.name} size="xs" />
-            <span className="flex-1 font-medium">{l.name}</span>
-            <span className="hidden text-muted-foreground sm:inline">{l.company}</span>
+            <span className="min-w-0 flex-1 truncate font-medium">{l.name}</span>
+            <span className="hidden text-muted-foreground @md:inline">{l.company}</span>
             <Badge size="sm" variant={l.stage === "Qualified" ? "success" : l.stage === "New" ? "info" : "secondary"}>{l.stage}</Badge>
           </GridListItem>
         )}

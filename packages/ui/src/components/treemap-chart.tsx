@@ -245,7 +245,7 @@ export function TreemapChart({ data, height = 340, colorBy = "category", valueFo
               const hh = Math.max(0, l.h - inset * 2)
               const nameFits = w > textWidth(l.item.name, 12) + 14 && hh > 22
               const short = !nameFits && w > 34 && hh > 20 ? fit(l.item.name, w - 12, 12) : null
-              const valueFits = (nameFits || short) && hh > 40
+              const valueFits = (nameFits || short) && hh > 40 && w > textWidth(formatValue(l.item.value, valueFormat), 11) + 14
               const dim = active != null && active !== i
               return (
                 <g key={i} className="transition-opacity duration-200" opacity={dim ? 0.55 : 1}>

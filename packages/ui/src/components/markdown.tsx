@@ -89,7 +89,7 @@ function blocks(lines: string[], key = "b"): React.ReactNode[] {
       while (i < lines.length && !lines[i]!.trimStart().startsWith(marker)) body.push(lines[i++]!)
       i++
       out.push(
-        <pre key={k} data-language={lang} className="relative">
+        <pre key={k} data-language={lang} className={lang ? "relative pt-8!" : "relative"}>
           {lang ? <span aria-hidden className="pointer-events-none absolute right-3 top-2 select-none font-sans text-[10.5px] font-medium uppercase tracking-wider text-muted-foreground/70">{lang}</span> : null}
           <code className={lang ? `language-${lang}` : undefined}>{body.join("\n")}</code>
         </pre>,
