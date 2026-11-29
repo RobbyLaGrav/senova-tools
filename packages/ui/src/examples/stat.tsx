@@ -15,7 +15,7 @@ export const meta = {
 export default function Example() {
   return (
     <div className="grid w-[880px] max-w-full gap-4">
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @3xl:grid-cols-3">
         <Stat
           label="Monthly recurring revenue"
           value="$184,320"
@@ -42,7 +42,7 @@ export default function Example() {
           footnote="182 created this week · 23 upgraded to Scale"
         />
       </div>
-      <div className="grid grid-cols-[2fr_1fr] gap-4">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[2fr_1fr]">
         <StatGroup>
           <Stat variant="plain" label="Net revenue retention" value="118%" delta={2.3} />
           <Stat variant="plain" label="Logo churn" value="1.9%" delta={0.4} invertTrend />

@@ -137,10 +137,10 @@ export function SourcesList({ sources, variant = "cards", title = "Sources", cla
                 rel="noopener noreferrer"
                 className="flex h-full cursor-pointer flex-col gap-2 rounded-xl border bg-card p-3 outline-none transition-[background-color,border-color,transform] data-[hovered]:-translate-y-px data-[hovered]:border-foreground/20 data-[hovered]:bg-muted/40 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"
               >
-                <span className="line-clamp-2 text-[13px] font-medium leading-snug">{s.title}</span>
+                <span className="break-words text-[13px] font-medium leading-snug">{s.title}</span>
                 <span className="mt-auto flex items-center gap-1.5 text-xs text-muted-foreground">
                   <SourceMark source={s} />
-                  <span className="truncate">{hostOf(s)}</span>
+                  <span className="truncate" title={hostOf(s)}>{hostOf(s)}</span>
                   <span className="ml-auto font-mono text-[10px] tabular-nums">{i + 1}</span>
                 </span>
               </AriaLink>
@@ -159,7 +159,7 @@ export function SourcesList({ sources, variant = "cards", title = "Sources", cla
               >
                 <span className="mt-0.5 w-4 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">{i + 1}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{s.title}</span>
+                  <span className="block break-words text-sm font-medium">{s.title}</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                     <SourceMark source={s} /> {hostOf(s)}{s.date ? ` · ${s.date}` : ""}
                   </span>

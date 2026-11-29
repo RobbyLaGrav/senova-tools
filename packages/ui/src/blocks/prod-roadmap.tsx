@@ -116,7 +116,7 @@ export default function ProdRoadmap() {
 
         {picked ? (
           <div className="mt-4 flex animate-fade-in flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border bg-card p-4 shadow-xs">
-            <div className="min-w-0 flex-1"><p className="text-xs text-muted-foreground">{picked.team}</p><p className="font-semibold">{picked.title}</p></div>
+            <div className="min-w-48 flex-1"><p className="text-xs text-muted-foreground">{picked.team}</p><p className="font-semibold">{picked.title}</p></div>
             <Badge variant={STATUS_BADGE[picked.status]} dot>{picked.status}</Badge>
             <span className="flex items-center gap-2 text-sm"><Avatar name={picked.owner} size="xs" />{picked.owner}</span>
             <span className="text-sm text-muted-foreground">{MONTHS[picked.start]} – {MONTHS[Math.min(11, picked.end - 1)]}</span>

@@ -154,7 +154,7 @@ export default function ShellDocs() {
             items={NAV.flatMap((g) => g.items.map((i) => ({ id: i, label: i, hint: g.group })))}
             onPick={setActive}
             trigger={
-              <AriaButton className="flex h-8 w-9 items-center justify-center gap-2 rounded-lg border bg-muted/40 text-sm text-muted-foreground outline-none data-[hovered]:bg-muted sm:w-64 sm:justify-start sm:px-2.5" aria-label="Search docs">
+              <AriaButton className="flex h-8 w-9 items-center justify-center gap-2 rounded-lg border bg-muted/40 text-sm text-muted-foreground outline-none data-[hovered]:bg-muted sm:w-48 sm:justify-start sm:px-2.5 lg:w-64" aria-label="Search docs">
                 <Search className="size-4 shrink-0" />
                 <span className="hidden flex-1 text-left sm:inline">Search documentation…</span>
                 <Kbd size="sm" className="hidden sm:inline-flex">⌘K</Kbd>

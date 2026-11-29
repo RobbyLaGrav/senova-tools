@@ -24,7 +24,7 @@ const PLANS = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-[820px] grid-cols-3 items-center gap-4">
+    <div className="grid w-full min-w-0 max-w-[820px] grid-cols-1 items-center justify-items-center gap-4 *:w-full *:max-w-sm @2xl:grid-cols-3 @2xl:*:max-w-none">
       {PLANS.map((p) => {
         const body = (
           <div className="flex flex-col p-6">

@@ -24,7 +24,9 @@ const ROW_B: Chip[] = [
 
 function Row({ items, reverse, duration }: { items: Chip[]; reverse?: boolean; duration: string }) {
   return (
-    <div className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+    <>
+    <ul className="sr-only">{items.map((c) => <li key={c.name}>{c.name}</li>)}</ul>
+    <div aria-hidden className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <ul className={cn("flex w-max animate-marquee gap-4 py-1 [--marquee-gap:1rem] group-hover:[animation-play-state:paused]", reverse && "[animation-direction:reverse]")} style={{ ["--marquee-duration" as string]: duration }}>
         {[...items, ...items, ...items, ...items].map((c, i) => (
           <li key={i} aria-hidden={i >= items.length || undefined} className="flex shrink-0 items-center gap-3 rounded-full border bg-card py-2 pl-2 pr-5 shadow-xs">
@@ -34,6 +36,7 @@ function Row({ items, reverse, duration }: { items: Chip[]; reverse?: boolean; d
         ))}
       </ul>
     </div>
+    </>
   )
 }
 

@@ -121,7 +121,8 @@ export function InvoiceLineItems({ value, defaultValue = [], onChange, currency 
 
   return (
     <div className={cn("w-full overflow-hidden rounded-xl border bg-card", className)} {...props}>
-      <div className="overflow-x-auto">
+      {/* relative: the sr-only header labels are absolutely positioned and must stay inside the scroller, not widen the page. */}
+      <div className="relative overflow-x-auto">
         <table ref={tableRef} className="w-full min-w-[40rem] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-muted/40 text-left text-xs font-medium text-muted-foreground">

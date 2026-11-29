@@ -31,14 +31,24 @@ const COLLECTIONS = [
 
 export default function Example() {
   const [story, setStory] = React.useState(1)
+  // Fewer collection tiles per view when the preview is narrow (measured from the box, not the viewport).
+  const box = React.useRef<HTMLDivElement>(null)
+  const [perView, setPerView] = React.useState(3)
+  React.useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setPerView(el.clientWidth < 480 ? 2 : 3))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div className="grid w-full max-w-3xl gap-10">
+    <div ref={box} className="grid w-full min-w-0 max-w-3xl gap-10">
       <Carousel aria-label="Customer stories" autoplay={6000} index={story} onIndexChange={setStory}>
         {STORIES.map((s) => (
-          <div key={s.company} className={`relative flex h-56 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br ${s.from} ${s.to} px-16 py-7 text-white`}>
+          <div key={s.company} className={`relative flex h-full min-h-56 flex-col justify-between gap-4 overflow-hidden rounded-xl bg-gradient-to-br ${s.from} ${s.to} px-12 py-7 text-white @md:px-16`}>
             <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/10 blur-2xl" />
             <Quote aria-hidden className="size-6 opacity-70" />
-            <p className="relative max-w-xl text-lg font-medium leading-snug tracking-tight sm:text-xl">“{s.quote}”</p>
+            <p className="relative max-w-xl text-lg font-medium leading-snug tracking-tight @md:text-xl">“{s.quote}”</p>
             <p className="relative text-sm text-white/85">
               <span className="font-semibold text-white">{s.name}</span> · {s.role}, {s.company}
             </p>
@@ -47,7 +57,7 @@ export default function Example() {
       </Carousel>
       <div>
         <h3 className="mb-3 text-sm font-medium">Collections</h3>
-        <Carousel aria-label="Collections" slidesPerView={3} gap={12} showDots>
+        <Carousel aria-label="Collections" slidesPerView={perView} gap={12} showDots>
           {COLLECTIONS.map((c) => (
             <div key={c.title} className={`flex aspect-[4/3] flex-col justify-end rounded-xl bg-gradient-to-br ${c.from} ${c.to} p-4`}>
               <p className="font-semibold tracking-tight text-white">{c.title}</p>

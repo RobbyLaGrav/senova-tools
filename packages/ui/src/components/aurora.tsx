@@ -44,7 +44,7 @@ export function Aurora({ palette = "aurora", intensity = 0.9, speed = 22, fade =
   return (
     <div data-slot="aurora" className={cn("relative isolate overflow-hidden bg-background", className)} {...props}>
       <style href="senova-aurora" precedence="senova">{KEYFRAMES}</style>
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ opacity: intensity, maskImage: mask, WebkitMaskImage: mask }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" style={{ opacity: intensity, maskImage: mask, WebkitMaskImage: mask }}>
         {BLOBS.map((b, i) => (
           <div
             key={i}

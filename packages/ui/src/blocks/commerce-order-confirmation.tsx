@@ -90,7 +90,7 @@ export default function CommerceOrderConfirmation() {
                 <span className="size-16 shrink-0 rounded-xl" style={{ background: `linear-gradient(135deg, oklch(0.94 0.04 ${i.hue}), oklch(0.8 0.08 ${i.hue}))` }} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-medium">{i.name}</div>
-                  <div className="truncate text-sm text-muted-foreground">{i.variant}</div>
+                  <div className="break-words text-sm text-muted-foreground">{i.variant}</div>
                   <div className="text-sm text-muted-foreground">Qty {i.qty}</div>
                 </div>
                 <span className="font-medium tabular-nums">{fmt(i.qty * i.price)}</span>

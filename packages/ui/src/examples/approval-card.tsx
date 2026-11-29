@@ -22,7 +22,7 @@ export default function Example() {
   const report = (what: string) => (d: ApprovalDecision) => (d.type === "deny" ? toast(what, { description: describe(d) }) : toast.success(what, { description: describe(d) }))
 
   return (
-    <div className="grid w-full max-w-4xl items-start gap-4 md:grid-cols-2">
+    <div className="grid w-full min-w-0 max-w-4xl items-start gap-4 *:min-w-0 @2xl:grid-cols-2">
       <ApprovalCard
         icon={<Mail />}
         title="Send an email to dana@northwind.io"

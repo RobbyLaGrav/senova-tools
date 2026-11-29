@@ -34,14 +34,14 @@ export default function Example() {
   const add = (key: "files" | "history", n: number) => setT((x) => ({ ...x, [key]: Math.min(x[key] + n, LIMIT - (x.system + x.history + x.files + x.tools - x[key])) }))
 
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-4">
-      <div className="grid gap-4 md:grid-cols-[1.15fr_1fr]">
+    <div className="flex w-full min-w-0 max-w-3xl flex-col gap-4">
+      <div className="grid gap-4 *:min-w-0 @2xl:grid-cols-[1.15fr_1fr]">
         <div className="rounded-2xl border bg-card p-5 shadow-xs">
           <ContextMeter segments={segments} limit={LIMIT} onCompact={compact} />
         </div>
         <div className="flex flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs">
           <ContextMeter variant="bar" segments={segments} limit={LIMIT} label="Atlas 2 Pro · 200K" />
-          <div className="mt-auto flex items-center justify-between rounded-xl border bg-background px-3 py-1.5">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 rounded-xl border bg-background px-3 py-1.5">
             <span className="text-sm text-muted-foreground">Composer toolbar</span>
             <ContextMeter variant="compact" segments={segments} limit={LIMIT} onCompact={compact} />
           </div>

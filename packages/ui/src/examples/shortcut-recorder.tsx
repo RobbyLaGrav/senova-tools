@@ -34,8 +34,8 @@ export default function Example() {
   const changed = ACTIONS.some((a) => shortcutToString(map[a.id]) !== shortcutToString(DEFAULTS[a.id]))
   return (
     <div className="w-full max-w-xl rounded-2xl border bg-card shadow-xs">
-      <div className="flex items-center justify-between gap-4 border-b px-5 py-4">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4">
+        <div className="min-w-0 flex-1 basis-56">
           <h3 className="text-sm font-semibold tracking-tight">Keyboard shortcuts</h3>
           <p className="text-xs text-muted-foreground">Click a shortcut, then press the new keys. Esc cancels.</p>
         </div>
@@ -47,8 +47,8 @@ export default function Example() {
       </div>
       <ul className="divide-y">
         {ACTIONS.map((a) => (
-          <li key={a.id} className="flex items-center justify-between gap-4 px-5 pb-1.5 pt-3.5">
-            <div className="min-w-0 pb-2">
+          <li key={a.id} className="flex flex-wrap items-center justify-between gap-x-4 px-5 pb-1.5 pt-3.5">
+            <div className="min-w-0 flex-1 basis-40 pb-2">
               <div className="text-sm font-medium">{a.label}</div>
               <div className="truncate text-xs text-muted-foreground">{a.description}</div>
             </div>
@@ -58,7 +58,7 @@ export default function Example() {
               value={map[a.id] ?? null}
               onChange={(s) => setMap((m) => ({ ...m, [a.id]: s }))}
               getConflict={(s) => ACTIONS.find((o) => o.id !== a.id && shortcutToString(map[o.id]) === shortcutToString(s))?.label}
-              className="w-52"
+              className="w-52 max-w-full"
             />
           </li>
         ))}

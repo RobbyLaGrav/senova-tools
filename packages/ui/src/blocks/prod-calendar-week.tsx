@@ -56,7 +56,7 @@ export default function ProdCalendarWeek() {
 
   return (
     <div className="flex min-h-[840px] flex-col bg-background lg:flex-row">
-      <aside className="hidden flex-col gap-6 border-r p-5 lg:flex lg:w-80 lg:shrink-0">
+      <aside className="hidden flex-col gap-6 border-r p-5 [&_h2]:text-nowrap lg:flex lg:w-80 lg:shrink-0">
         <div className="flex items-center gap-2 font-semibold tracking-tight"><span className="grid size-7 grid-cols-2 gap-0.5 rounded-lg bg-foreground p-1.5">{[0, 1, 2, 3].map((i) => <span key={i} className="rounded-[2px] bg-background" />)}</span>Halcyon Time</div>
         <Button className="w-full" onPress={create}><Plus /> Create</Button>
         <Calendar aria-label="Jump to date" value={new CalendarDate(week.getFullYear(), week.getMonth() + 1, week.getDate())} onChange={(v) => setWeek(new Date(v.year, v.month - 1, v.day))} />

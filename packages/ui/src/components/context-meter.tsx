@@ -141,7 +141,7 @@ export function ContextMeter({ segments, limit, variant = "ring", warnAt = 0.8, 
 
   return (
     <div data-slot="context-meter" className={cn("flex w-full flex-col gap-4", className)} {...props}>
-      <Meter value={used} maxValue={limit} aria-label={label} valueLabel={valueText} className={cn(variant === "ring" ? "flex items-center gap-5" : "flex flex-col gap-2")}>
+      <Meter value={used} maxValue={limit} aria-label={label} valueLabel={valueText} className={cn(variant === "ring" ? "flex flex-wrap items-center justify-center gap-5" : "flex flex-col gap-2")}>
         {variant === "ring" ? (
           <>
             <div className="relative shrink-0">
@@ -151,8 +151,9 @@ export function ContextMeter({ segments, limit, variant = "ring", warnAt = 0.8, 
                 <span className="text-[11px] text-muted-foreground">of {fmt(limit)}</span>
               </div>
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="mb-2.5 flex items-baseline justify-between text-sm">
+            {/* The legend keeps a readable width; in a narrow card it drops below the ring instead of truncating. */}
+            <div className="min-w-[13rem] flex-1">
+              <p className="mb-2.5 flex items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium">{label}</span>
                 <span className="text-xs tabular-nums text-muted-foreground">{fmt(limit - used > 0 ? limit - used : 0)} left</span>
               </p>

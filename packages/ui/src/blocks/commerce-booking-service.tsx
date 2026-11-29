@@ -143,7 +143,7 @@ export default function CommerceBookingService() {
           <section className="flex flex-col gap-3">
             <h2 className="flex items-center gap-2 font-semibold"><span className="flex size-6 items-center justify-center rounded-full bg-foreground text-xs text-background">5</span>Pick a date & arrival window</h2>
             <div className="flex flex-col gap-5 rounded-2xl border bg-card p-5 sm:flex-row">
-              <div className="flex justify-center"><Calendar aria-label="Cleaning date" value={date} onChange={setDate} minValue={new CalendarDate(2026, 11, 30)} isDateUnavailable={(d) => isWeekend(d, "en-US") && d.day % 2 === 0} /></div>
+              <div className="flex justify-center [&_h2]:text-nowrap"><Calendar aria-label="Cleaning date" value={date} onChange={setDate} minValue={new CalendarDate(2026, 11, 30)} isDateUnavailable={(d) => isWeekend(d, "en-US") && d.day % 2 === 0} /></div>
               <div className="flex-1">
                 <div className="text-sm font-medium">{dateLabel}</div>
                 <div className="mt-3 grid grid-cols-2 gap-2">

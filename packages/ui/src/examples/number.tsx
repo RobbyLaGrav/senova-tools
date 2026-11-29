@@ -21,16 +21,16 @@ const stats = [
 export default function Example() {
   return (
     <div className="flex w-full max-w-3xl flex-col gap-6">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border bg-border @xs:grid-cols-2 @2xl:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="bg-card p-5">
+          <div key={s.label} className="min-w-0 bg-card p-5">
             <p className="text-sm text-muted-foreground">{s.label}</p>
             <FormattedNumber className="mt-1 block text-2xl font-semibold tracking-tight" value={s.value} format={s.format} {...s.opts} />
             <FormattedNumber className="mt-1 text-sm" value={s.delta} format="percent" delta invert={s.invert} maximumFractionDigits={1} />
           </div>
         ))}
       </div>
-      <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm md:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-x-8 gap-y-3 text-sm @md:grid-cols-2 @2xl:grid-cols-3">
         {[
           ["Euro, German locale", <FormattedNumber key="a" value={2499.9} format="currency" currency="EUR" locale="de-DE" />],
           ["Yen", <FormattedNumber key="b" value={128000} format="currency" currency="JPY" locale="ja-JP" />],

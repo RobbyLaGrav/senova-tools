@@ -29,9 +29,9 @@ export default function Example() {
   const summary = summarizeAvailability(value, { startHour: START })
 
   return (
-    <div className="w-full max-w-3xl rounded-2xl border bg-card p-5 shadow-xs">
+    <div className="w-full min-w-0 max-w-3xl rounded-2xl border bg-card p-4 shadow-xs @md:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <Avatar name="Theo Park" size="sm" />
           <div className="leading-tight">
             <p className="text-sm font-semibold tracking-tight">Theo Park · weekly availability</p>
@@ -48,7 +48,7 @@ export default function Example() {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <p className="flex min-w-0 items-center gap-2 text-sm">
           <CalendarClock className="size-4 shrink-0 text-primary" />
-          <span className="truncate">{summary || <span className="text-muted-foreground">No availability painted yet</span>}</span>
+          <span className="min-w-0 break-words">{summary || <span className="text-muted-foreground">No availability painted yet</span>}</span>
           <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground">{value.length} h / week</span>
         </p>
         <Button size="sm" onPress={() => toast.success("Availability saved", { description: summary || "Marked unavailable all week." })}>Save availability</Button>

@@ -18,9 +18,19 @@ const WORDS = ["Senova", "Lumen", "Orbit"]
 
 export default function Example() {
   const [word, setWord] = React.useState("Senova")
+  // The note sits to the right of the control when the box has room for it, above it otherwise.
+  const boxRef = React.useRef<HTMLDivElement>(null)
+  const [wide, setWide] = React.useState(true)
+  React.useLayoutEffect(() => {
+    const el = boxRef.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setWide(e!.contentRect.width >= 680))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div className="flex w-full max-w-[860px] flex-col items-center gap-6 py-6">
-      <Annotation label={"pick a word, then bring\nyour cursor closer"} placement="right" tilt={-3} offset={6}>
+    <div ref={boxRef} className={`flex w-full max-w-[860px] flex-col items-center gap-6 ${wide ? "py-6" : "pb-6 pt-28"}`}>
+      <Annotation label={"pick a word, then bring\nyour cursor closer"} placement={wide ? "right" : "top"} tilt={-3} offset={6}>
         <SegmentedControl aria-label="Wordmark" value={word} onChange={setWord}>
           {WORDS.map((w) => <SegmentedControlItem key={w} value={w}>{w}</SegmentedControlItem>)}
         </SegmentedControl>

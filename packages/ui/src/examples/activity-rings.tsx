@@ -29,7 +29,7 @@ const day = (move: number, exercise: number, stand: number): ActivityRing[] => [
 export default function Example() {
   const [today, setToday] = React.useState({ move: 486, exercise: 22, stand: 9 })
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-2xl border bg-card p-6 shadow-xs">
+    <div className="flex w-full min-w-0 max-w-2xl flex-col gap-6 rounded-2xl border bg-card p-5 shadow-xs @md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-6">
         <ActivityRings rings={day(today.move, today.exercise, today.stand)} size={176}>
           <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Today</span>
@@ -45,7 +45,7 @@ export default function Example() {
       </div>
       <div className="border-t pt-5">
         <div className="mb-3 text-xs font-medium text-muted-foreground">This week</div>
-        <div className="flex justify-between gap-2">
+        <div className="flex flex-wrap justify-center gap-x-3 gap-y-3 @md:justify-between @md:gap-x-2">
           {[...WEEK, ["Sun", today.move, today.exercise, today.stand] as [string, number, number, number]].map(([d, m, e, s], i) => (
             <div key={d} className="flex flex-col items-center gap-1.5">
               <ActivityRings rings={day(m, e, s)} size={52} thickness={6} gap={1.5} legend={false} delay={i * 70} />

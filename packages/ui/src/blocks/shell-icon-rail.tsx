@@ -334,7 +334,7 @@ export default function ShellIconRail() {
                     <span className="shrink-0">{PRIORITY_ICON[i.priority]}</span>
                     <span className="hidden w-16 shrink-0 font-mono text-xs text-muted-foreground sm:block">{i.id}</span>
                     <span className="shrink-0">{STATUS_ICON[i.status]}</span>
-                    <span className="min-w-0 flex-1 truncate">{i.title}</span>
+                    <span className="min-w-0 flex-1 break-words">{i.title}</span>
                     <span className="hidden shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs text-muted-foreground md:inline-flex">
                       <span className={cn("size-1.5 rounded-full", i.label.color)} />
                       {i.label.name}

@@ -266,8 +266,9 @@
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
   /* Better default wrapping: balanced headings, no lone last words in paragraphs, long words break before overflowing. */
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p, li, dd, blockquote { text-wrap: pretty; }
+  /* Longhand on purpose: text-wrap-style only changes where lines break, so utilities like sr-only (white-space: nowrap) still win. */
+  h1, h2, h3, h4 { text-wrap-style: balance; }
+  p, li, dd, blockquote { text-wrap-style: pretty; }
   body { overflow-wrap: break-word; }
   ::selection { background: color-mix(in oklch, var(--color-primary) 22%, transparent); }
 }

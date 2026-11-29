@@ -150,7 +150,7 @@ export default function CommerceProductEditor() {
             <div className="rounded-lg border bg-background p-4">
               <div className="text-xs text-muted-foreground">halcyonoutdoors.com › products › {slug}</div>
               <div className="mt-1 truncate text-lg text-info">{title} | Halcyon Outdoors</div>
-              <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{desc}</p>
+              <p className="mt-1 break-words text-sm text-muted-foreground">{desc.length > 155 ? `${desc.slice(0, 155).trimEnd()}…` : desc}</p>
             </div>
             <TextField label="URL handle" value={slug} isReadOnly description="Generated from the title" />
           </section>

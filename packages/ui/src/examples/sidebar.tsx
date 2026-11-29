@@ -202,15 +202,15 @@ export default function Example() {
           </Sidebar>
           <SidebarInset>
             <TopBar />
-            <div className="flex flex-col gap-6 p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
+            <div className="@container flex flex-col gap-6 p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0">
                   <h2 className="text-xl font-semibold tracking-tight">{active}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Website relaunch · updated 12 minutes ago</p>
                 </div>
                 <Badge variant="success" dot>On track</Badge>
               </div>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 @md:grid-cols-3">
                 {[
                   ["Open tasks", "38", "−6 this week"],
                   ["In review", "11", "+3 today"],
@@ -232,9 +232,9 @@ export default function Example() {
                 ].map(([t, who, due]) => (
                   <div key={t} className="flex items-center gap-3 border-b px-4 py-3 text-sm last:border-0">
                     <span className="size-4 shrink-0 rounded-full border-2 border-muted-foreground/40" aria-hidden />
-                    <span className="flex-1 truncate">{t}</span>
-                    <Avatar name={who} size="xs" />
-                    <span className="w-16 text-right text-xs text-muted-foreground">{due}</span>
+                    <span className="min-w-0 flex-1">{t}</span>
+                    <Avatar name={who} size="xs" className="shrink-0" />
+                    <span className="w-16 shrink-0 text-right text-xs text-muted-foreground">{due}</span>
                   </div>
                 ))}
               </div>

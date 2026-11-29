@@ -64,12 +64,17 @@ const DEFAULT_REMEMBER: RememberOption[] = [
   { id: "always", label: "everywhere" },
 ]
 
+const PREVIEW_CHARS = 90
+
 function ParamValue({ p }: { p: ApprovalParam }) {
   const [open, setOpen] = React.useState(false)
   if (!p.long) return <span className={cn("break-words", p.mono && "font-mono text-[12.5px]")}>{p.value}</span>
+  // The collapsed preview is cut in text (not clamped with CSS), so hidden lines never sit under "Show all" in narrow cards.
+  const flat = p.value.replace(/\s+/g, " ").trim()
+  const preview = flat.length > PREVIEW_CHARS ? `${flat.slice(0, flat.lastIndexOf(" ", PREVIEW_CHARS) > 40 ? flat.lastIndexOf(" ", PREVIEW_CHARS) : PREVIEW_CHARS).trimEnd()}…` : flat
   return (
-    <span className="flex flex-col items-start gap-1">
-      <span className={cn("break-words", open ? "whitespace-pre-wrap" : "line-clamp-2", p.mono && "font-mono text-[12.5px]")}>{open ? p.value : p.value.replace(/\s+/g, " ")}</span>
+    <span className="flex min-w-0 flex-col items-start gap-1">
+      <span className={cn("min-w-0 break-words", open && "whitespace-pre-wrap", p.mono && "font-mono text-[12.5px]")}>{open ? p.value : preview}</span>
       <AriaButton onPress={() => setOpen((o) => !o)} className="cursor-default rounded text-xs font-medium text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
         {open ? "Show less" : "Show all"}
       </AriaButton>

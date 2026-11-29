@@ -77,9 +77,9 @@ export default function AiAgentRun() {
       <header className="border-b bg-background px-4 py-4 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3">
           <span className="flex size-9 items-center justify-center rounded-xl bg-foreground text-background"><Wrench className="size-4" /></span>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">Runway · Research agent <span aria-hidden>·</span> run #2841</div>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">{TASK}</h1>
+          <div className="min-w-[min(16rem,100%)] flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">Runway · Research agent <span aria-hidden>·</span> run #2841</div>
+            <h1 className="text-pretty break-words text-base font-semibold tracking-tight sm:text-lg">{TASK}</h1>
           </div>
           <div className="flex items-center gap-2">
             {finished ? <Badge variant="success" dot>Completed</Badge> : paused ? <Badge variant="warning" dot>Paused</Badge> : <Badge variant="info"><Spinner className="size-3" /> Running</Badge>}

@@ -29,10 +29,10 @@ export default function Example() {
   const [status, setStatus] = React.useState<DealStatus>("open")
   const label = STAGES.find((s) => s.id === stage)?.label
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-4">
+    <div className="flex w-full min-w-0 max-w-3xl flex-col gap-4">
       <div className="rounded-2xl border bg-card p-5 shadow-xs">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <Avatar name="Lakeside Offices" shape="square" size="sm" />
             <div className="leading-tight">
               <p className="text-sm font-semibold tracking-tight">Lakeside Offices · nightly janitorial</p>
@@ -58,7 +58,7 @@ export default function Example() {
           closedDetail={status === "won" ? "20 days" : status === "lost" ? "Lost to price" : undefined}
         />
       </div>
-      <div className="grid gap-3 rounded-2xl border bg-card p-5 shadow-xs">
+      <div className="grid gap-3 rounded-2xl border bg-card p-5 shadow-xs *:min-w-0">
         <p className="text-xs font-medium text-muted-foreground">Closed deals</p>
         <DealStageStepper stages={STAGES} stage="negotiation" status="won" closedDetail="34 days · $2,150/mo" />
         <DealStageStepper stages={STAGES} stage="walkthrough" status="lost" closedDetail="Went with in-house" />

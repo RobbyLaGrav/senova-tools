@@ -133,7 +133,7 @@ export default function ProdNotesEditor() {
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-2 px-4 py-2.5 text-sm">
           {!sidebar ? <Button variant="ghost" size="icon-xs" aria-label="Open sidebar" className="hidden md:inline-flex" onPress={() => setSidebar(true)}><ChevronsLeft className="rotate-180" /></Button> : null}
-          <span className="truncate text-muted-foreground">Roadmap / Q1 2027 /</span><span className="truncate font-medium">{title || "Untitled"}</span>
+          <span className="hidden shrink-0 text-muted-foreground xl:inline">Roadmap / Q1 2027 /</span><span className="min-w-0 break-words font-medium">{title || "Untitled"}</span>
           <div className="ml-auto flex items-center gap-1">
             <span className="hidden text-xs text-muted-foreground lg:inline">Edited 3m ago</span>
             <AvatarGroup people={[{ name: "Maya Chen" }, { name: "Jonas Weber" }]} size="xs" className="mx-2 hidden sm:flex" />

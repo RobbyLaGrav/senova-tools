@@ -209,7 +209,7 @@ export default function AiChatInterface() {
   const empty = messages.length === 0
 
   return (
-    <SidebarProvider className="h-[820px] bg-background" keyboardShortcut={false}>
+    <SidebarProvider className="h-auto min-h-[820px] overflow-visible bg-background [&>.peer]:h-auto xl:h-[820px] xl:overflow-hidden" keyboardShortcut={false}>
       <Sidebar aria-label="Chat history" collapsible="offcanvas">
         <SidebarHeader>
           <div className="flex items-center justify-between px-2 pt-1">
@@ -245,7 +245,7 @@ export default function AiChatInterface() {
         </SidebarFooter>
       </Sidebar>
 
-      <SidebarInset className="overflow-hidden">
+      <SidebarInset className="xl:overflow-hidden">
         <header className="flex h-14 shrink-0 items-center gap-1 px-3">
           <SidebarTrigger />
           <MenuTrigger>

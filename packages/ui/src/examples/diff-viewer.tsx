@@ -41,11 +41,13 @@ const NEW = `{
 }`
 
 export default function Example() {
-  // Side by side where there is room, unified on phones.
-  const [wide] = React.useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches)
+  // Side by side where the preview has room (measured from the box, not the viewport), unified when it is narrow.
+  const box = React.useRef<HTMLDivElement>(null)
+  const [wide, setWide] = React.useState<boolean | null>(null)
+  React.useLayoutEffect(() => setWide((box.current?.clientWidth ?? 0) >= 680), [])
   return (
-    <div className="w-[860px] max-w-full">
-      <DiffViewer filename="workflows/lead-routing.json" language="json" oldValue={OLD} newValue={NEW} context={2} defaultMode={wide ? "split" : "unified"} />
+    <div ref={box} className="w-[860px] min-w-0 max-w-full">
+      {wide === null ? null : <DiffViewer filename="workflows/lead-routing.json" language="json" oldValue={OLD} newValue={NEW} context={2} defaultMode={wide ? "split" : "unified"} />}
     </div>
   )
 }

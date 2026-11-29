@@ -33,7 +33,17 @@ function inspect() {
     const el = n.parentElement, cs = getComputedStyle(el)
     if (cs.visibility === "hidden" || +cs.opacity < 0.2 || el.closest("[aria-hidden=true],svg,[data-sr-only],.sr-only")) continue
     const r = document.createRange(); r.selectNodeContents(n)
-    const rects = [...r.getClientRects()].filter((x) => x.width > 1 && x.height > 1)
+    // Crop each line box to the scroll/clip boxes around it, so text scrolled or clamped out of view isn't "overlapping".
+    let clipBox = null
+    for (let p = el; p && p !== rootEl; p = p.parentElement) {
+      const ps = getComputedStyle(p)
+      if (/(hidden|clip|auto|scroll)/.test(ps.overflowX + ps.overflowY)) {
+        const q = p.getBoundingClientRect()
+        clipBox = clipBox ? new DOMRect(Math.max(q.left, clipBox.left), Math.max(q.top, clipBox.top), Math.min(q.right, clipBox.right) - Math.max(q.left, clipBox.left), Math.min(q.bottom, clipBox.bottom) - Math.max(q.top, clipBox.top)) : q
+      }
+    }
+    const crop = (x) => (clipBox ? new DOMRect(Math.max(x.left, clipBox.left), Math.max(x.top, clipBox.top), Math.min(x.right, clipBox.right) - Math.max(x.left, clipBox.left), Math.min(x.bottom, clipBox.bottom) - Math.max(x.top, clipBox.top)) : x)
+    const rects = [...r.getClientRects()].filter((x) => x.width > 1 && x.height > 1).map(crop).filter((x) => x.width > 1 && x.height > 1)
     if (!rects.length) continue
     texts.push({ t, el, rects })
     const words = t.split(/\s+/).length

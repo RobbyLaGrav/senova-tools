@@ -21,7 +21,7 @@ export default function Example() {
   const [following, setFollowing] = React.useState(false)
   const view = (name: string) => toast.info(`Opening ${name}'s profile`)
   return (
-    <div className="grid w-[860px] max-w-full grid-cols-[1fr_1fr_1.15fr] items-start gap-5">
+    <div className="grid w-[860px] max-w-full grid-cols-1 items-start gap-5 @xl:grid-cols-2 @4xl:grid-cols-[1fr_1fr_1.15fr]">
       <UserCard
         variant="cover"
         name="Maya Chen"

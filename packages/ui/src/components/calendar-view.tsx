@@ -82,7 +82,9 @@ export function CalendarView({ events, month: monthProp, defaultMonth, onMonthCh
     return map
   }, [events])
 
-  const chip = (e: CalendarEvent) => {
+  const chip = (e: CalendarEvent, full = false) => {
+    // `full` chips (the "+ more" popover, outside the grid's container) always show time and title.
+    const wide = full ? "inline" : "hidden @lg/cal:inline"
     const t = eventToneClasses[e.tone ?? "primary"]
     return (
       <AriaButton
@@ -90,13 +92,15 @@ export function CalendarView({ events, month: monthProp, defaultMonth, onMonthCh
         onPress={() => onEventPress?.(e)}
         aria-label={`${e.title}, ${e.allDay ? "all day" : time.format(e.start)}`}
         className={cn(
-          "flex w-full min-w-0 items-center gap-1.5 rounded-md px-1.5 py-0.5 text-left text-xs outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring",
+          "flex w-full min-w-0 flex-wrap items-center gap-x-1.5 rounded-md px-1.5 py-0.5 text-left text-xs outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring",
           e.allDay ? cn(t.soft, "font-medium data-[hovered]:brightness-95") : "text-foreground data-[hovered]:bg-muted",
         )}
       >
         {!e.allDay ? <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", t.dot)} /> : null}
-        {!e.allDay ? <span className="shrink-0 tabular-nums text-muted-foreground">{time.format(e.start).replace(/:00(?=\s|$)/, "")}</span> : null}
-        <span className="truncate">{e.title}</span>
+        {!e.allDay ? <span className={cn("shrink-0 tabular-nums text-muted-foreground", wide)}>{time.format(e.start).replace(/:00(?=\s|$)/, "")}</span> : null}
+        {/* Narrow grids show a dot (timed) or a colour bar (all day); the title and time are in the aria-label and the "+ more" popover. */}
+        {e.allDay && !full ? <span aria-hidden className="h-2.5 @lg/cal:hidden" /> : null}
+        <span className={cn("min-w-0 break-words", wide)}>{e.title}</span>
       </AriaButton>
     )
   }
@@ -104,10 +108,10 @@ export function CalendarView({ events, month: monthProp, defaultMonth, onMonthCh
   const navBtn = "flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring"
 
   return (
-    <div data-slot="calendar-view" className={cn("flex flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs", className)} {...props}>
-      <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+    <div data-slot="calendar-view" className={cn("@container/cal flex flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs", className)} {...props}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <h2 className="text-base font-semibold tracking-tight" aria-live="polite">{title}</h2>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {actions}
           <div className="flex items-center rounded-lg border p-0.5 shadow-xs">
             <AriaButton aria-label="Previous month" className={navBtn} onPress={() => go(month.subtract({ months: 1 }))}><ChevronLeft className="size-4" /></AriaButton>
@@ -138,7 +142,7 @@ export function CalendarView({ events, month: monthProp, defaultMonth, onMonthCh
                 return (
                   <td
                     key={d.toString()}
-                    className={cn("h-28 border-b border-r p-1 align-top last:border-r-0", !inMonth && "bg-muted/35", w === weeks - 1 && "border-b-0", i === 6 && "border-r-0")}
+                    className={cn("h-20 border-b border-r p-1 align-top last:border-r-0 @lg/cal:h-28", !inMonth && "bg-muted/35", w === weeks - 1 && "border-b-0", i === 6 && "border-r-0")}
                   >
                     <div className="flex h-full flex-col gap-0.5">
                       <div className="flex justify-end px-0.5">
@@ -153,15 +157,15 @@ export function CalendarView({ events, month: monthProp, defaultMonth, onMonthCh
                           {d.day}
                         </AriaButton>
                       </div>
-                      {shown.map(chip)}
+                      {shown.map((e) => chip(e))}
                       {rest > 0 ? (
                         <DialogTrigger>
                           <AriaButton className="w-full rounded-md px-1.5 py-0.5 text-left text-xs font-medium text-muted-foreground outline-none data-[hovered]:bg-muted data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring">
-                            +{rest} more
+                            +{rest}<span className="hidden @lg/cal:inline"> more</span>
                           </AriaButton>
                           <Popover aria-label={full.format(fromCalendarDate(d))} placement="bottom" className="w-60 p-2">
                             <p className="px-1.5 pb-1.5 pt-0.5 text-xs font-medium text-muted-foreground">{full.format(fromCalendarDate(d))}</p>
-                            <div className="flex flex-col gap-0.5">{list.map(chip)}</div>
+                            <div className="flex flex-col gap-0.5">{list.map((e) => chip(e, true))}</div>
                           </Popover>
                         </DialogTrigger>
                       ) : null}

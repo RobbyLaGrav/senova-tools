@@ -110,8 +110,8 @@ export default function SettingsTeamMembers() {
             {rows.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-5">
                 <Avatar name={m.name} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 truncate text-sm font-medium">{m.name}{m.you ? <Badge size="sm" variant="outline">You</Badge> : null}</p>
+                <div className="min-w-48 flex-1 sm:min-w-0">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">{m.name}{m.you ? <Badge size="sm" variant="outline">You</Badge> : null}</p>
                   <p className="truncate text-xs text-muted-foreground">{m.email}</p>
                 </div>
                 <span className="hidden w-20 text-xs text-muted-foreground md:block">{m.joined}</span>

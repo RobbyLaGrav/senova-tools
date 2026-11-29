@@ -29,7 +29,7 @@ export default function Example() {
   const [sent, setSent] = React.useState(false)
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
   return (
-    <div className="flex w-full max-w-[860px] flex-col gap-3">
+    <div className="flex w-full min-w-0 max-w-[860px] flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-3 px-1">
         <div className="leading-tight">
           <div className="flex items-center gap-2">

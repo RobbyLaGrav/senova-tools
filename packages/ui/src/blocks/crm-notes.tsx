@@ -105,7 +105,7 @@ export default function CrmNotes() {
                   <span className="truncate text-sm font-medium">{n.title}</span>
                   <span className="ml-auto shrink-0 text-[11px] text-muted-foreground">{n.updated}</span>
                 </div>
-                <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{n.body || "Empty note"}</p>
+                <p className="mt-0.5 break-words text-xs text-muted-foreground">{n.body ? (n.body.length > 90 ? `${n.body.slice(0, 90).trimEnd()}…` : n.body) : "Empty note"}</p>
                 <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground"><Hash className="size-3" />{n.record}</div>
               </AriaListBoxItem>
             )}

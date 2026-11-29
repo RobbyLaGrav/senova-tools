@@ -74,7 +74,7 @@ export default function ProdSchedulingPage() {
 
             {step === "pick" ? (
               <>
-                <div className="flex justify-center border-b p-4 sm:p-6 lg:border-b-0 lg:border-r">
+                <div className="flex justify-center border-b [&_h2]:text-nowrap p-4 sm:p-6 lg:border-b-0 lg:border-r">
                   <Calendar
                     aria-label="Pick a date"
                     value={date}

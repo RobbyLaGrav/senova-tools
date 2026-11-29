@@ -59,7 +59,7 @@ export default function FeaturesSecurity() {
             <div className="relative grid size-24 place-items-center rounded-3xl border border-success/40 bg-card shadow-[0_0_60px_-10px] shadow-success/60">
               <Lock className="size-9 text-success" />
             </div>
-            <div className="absolute inset-x-0 bottom-[8%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
+            <div aria-hidden className="absolute inset-x-0 bottom-[8%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
               <p className="flex w-max animate-marquee gap-4 whitespace-nowrap font-mono text-[11px] text-success/60 [--marquee-duration:18s] [--marquee-gap:1rem]"><span>{CIPHER}</span><span aria-hidden>{CIPHER}</span></p>
             </div>
           </div>

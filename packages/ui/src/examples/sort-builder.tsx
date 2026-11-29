@@ -39,8 +39,8 @@ export default function Example() {
   ])
   const rows = applySort(JOBS, rules)
   return (
-    <div className="grid w-full max-w-[860px] gap-4 md:grid-cols-[minmax(0,29rem)_minmax(0,1fr)]">
-      <div className="rounded-2xl border bg-card p-4 shadow-xs">
+    <div className="grid w-full max-w-[860px] gap-4 @2xl:grid-cols-[minmax(0,29rem)_minmax(0,1fr)]">
+      <div className="min-w-0 rounded-2xl border bg-card p-4 shadow-xs">
         <p className="mb-3 text-sm font-semibold tracking-tight">Sort jobs</p>
         <SortBuilder fields={FIELDS} value={rules} onChange={setRules} />
       </div>
@@ -48,9 +48,9 @@ export default function Example() {
         {rows.map((j) => (
           <li key={j.client} className="flex items-center gap-3 px-4 py-2.5 text-sm">
             <span className="w-[4.5rem] shrink-0 text-xs tabular-nums text-muted-foreground">{fmt(j.date)}</span>
-            <span className="min-w-0 flex-1 truncate font-medium">{j.client}</span>
+            <span className="min-w-0 flex-1 font-medium">{j.client}</span>
             <Badge size="sm" variant={j.priority === 1 ? "destructive" : j.priority === 2 ? "warning" : "secondary"}>P{j.priority}</Badge>
-            <span className="w-16 text-right text-xs text-muted-foreground">{j.crew}</span>
+            <span className="w-16 shrink-0 text-right text-xs text-muted-foreground">{j.crew}</span>
           </li>
         ))}
       </ol>

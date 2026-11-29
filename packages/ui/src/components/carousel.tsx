@@ -154,7 +154,8 @@ export function Carousel({
       <div className="relative">
         <div
           ref={viewport}
-          className={cn("overflow-hidden rounded-xl", dragging ? "cursor-grabbing" : count > spv && "cursor-grab", viewportClassName)}
+          // Paint containment clips the off-screen slides like overflow: hidden, without making the viewport a scroll box.
+          className={cn("rounded-xl [contain:paint]", dragging ? "cursor-grabbing" : count > spv && "cursor-grab", viewportClassName)}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}

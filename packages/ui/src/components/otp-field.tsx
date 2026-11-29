@@ -54,14 +54,14 @@ export function OtpField({ label, description, errorMessage, length = 6, groupSi
       className={composeRenderProps(className, (c) => cn("group flex flex-col gap-2", c))}
     >
       {label ? <Label>{label}</Label> : null}
-      <div className="relative w-fit">
+      <div className="relative w-fit max-w-full">
         <div className="flex items-center gap-2" aria-hidden>
           {Array.from({ length }, (_, i) => {
             const ch = current[i]
             const isActive = i === active
             return (
               <React.Fragment key={i}>
-                {groupSize > 0 && i > 0 && i % groupSize === 0 ? <span className="h-0.5 w-2.5 rounded-full bg-border" /> : null}
+                {groupSize > 0 && i > 0 && i % groupSize === 0 ? <span className="h-0.5 w-2.5 shrink-0 rounded-full bg-border" /> : null}
                 <span
                   data-active={isActive || undefined}
                   data-filled={ch ? true : undefined}

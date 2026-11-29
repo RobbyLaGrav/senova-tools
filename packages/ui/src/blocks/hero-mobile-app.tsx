@@ -69,7 +69,7 @@ export default function HeroMobileApp() {
 
         <div className="relative flex justify-center">
           <Phone className="absolute left-1/2 top-10 hidden -translate-x-[95%] -rotate-6 opacity-60 md:block">
-            <div className="h-[520px] bg-gradient-to-b from-chart-2/20 to-background p-6 pt-12"><p className="text-sm font-semibold">Sleep</p><p className="mt-1 text-3xl font-semibold">7h 42m</p><div className="mt-6 flex h-40 items-end gap-1.5">{[50, 70, 40, 80, 65, 90, 75].map((h, i) => <span key={i} className="flex-1 rounded-t-md bg-chart-2/60" style={{ height: `${h}%` }} />)}</div></div>
+            <div className="h-[520px] bg-gradient-to-b from-chart-2/20 to-background p-6 pt-12"><p className="text-sm font-semibold">Sleep</p><p className="mt-3 text-3xl font-semibold">7h 42m</p><div className="mt-6 flex h-40 items-end gap-1.5">{[50, 70, 40, 80, 65, 90, 75].map((h, i) => <span key={i} className="flex-1 rounded-t-md bg-chart-2/60" style={{ height: `${h}%` }} />)}</div></div>
           </Phone>
           <Phone className="relative md:translate-x-16">
             <div className="h-[560px] px-5 pb-6 pt-12">

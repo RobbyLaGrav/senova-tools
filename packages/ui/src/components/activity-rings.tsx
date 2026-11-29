@@ -55,7 +55,7 @@ export function ActivityRings({ rings, size = 180, thickness, gap, legend = "rig
   const c = size / 2
 
   return (
-    <div {...props} data-slot="activity-rings" className={cn("inline-flex items-center gap-6", legend === "bottom" && "flex-col gap-4", className)}>
+    <div {...props} data-slot="activity-rings" className={cn("inline-flex flex-wrap items-center gap-6", legend === "bottom" && "flex-col gap-4", className)}>
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={summary} className="block -rotate-90">
           {rings.map((ring, i) => {
@@ -106,7 +106,7 @@ export function ActivityRings({ rings, size = 180, thickness, gap, legend = "rig
                   <div className="text-xs font-medium text-muted-foreground">{ring.label}</div>
                   <div className="flex items-baseline gap-1 tabular-nums">
                     <span className="text-lg font-semibold leading-tight tracking-tight" style={{ color }}>{fmt(ring.value)}</span>
-                    <span className="text-sm text-muted-foreground">/ {fmt(ring.goal)}{ring.unit ? ` ${ring.unit}` : ""}</span>
+                    <span className="whitespace-nowrap text-sm text-muted-foreground">/ {fmt(ring.goal)}{ring.unit ? ` ${ring.unit}` : ""}</span>
                   </div>
                   <div className={cn("text-[11px] tabular-nums", pct >= 100 ? "font-medium text-success" : "text-muted-foreground")}>{pct >= 100 ? `Goal met · ${pct}%` : `${pct}%`}</div>
                 </div>

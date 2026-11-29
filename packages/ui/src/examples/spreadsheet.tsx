@@ -33,8 +33,8 @@ export default function Example() {
   const [cells, setCells] = React.useState<CellMap>(QUOTE)
   return (
     <div className="flex w-full max-w-[44rem] flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-56">
           <h3 className="text-sm font-semibold tracking-tight">Q1 hardware quote</h3>
           <p className="text-xs text-muted-foreground">Edit a quantity or price: totals recalculate. Try =MAX(C2:C6) in an empty cell.</p>
         </div>
@@ -53,7 +53,7 @@ export default function Example() {
         columnWidths={{ A: 190, B: 80, C: 136, D: 152, E: 100 }}
         columnFormats={{ C: "currency", D: "currency" }}
         emphasisRows={[1, 7, 9]}
-        height={320}
+        height={424}
       />
     </div>
   )

@@ -191,7 +191,7 @@ export default function ShellCommandFirst() {
             {p.items.map((i, n) => (
               <li key={i.title} className="flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-muted/50">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-xs font-medium tabular-nums text-muted-foreground">{n + 1}</span>
-                <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium"><FileText className="size-4 shrink-0 text-muted-foreground" /><span className="truncate">{i.title}</span></span>
+                <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium"><FileText className="size-4 shrink-0 text-muted-foreground" /><span className="min-w-0 break-words">{i.title}</span></span>
                 <span className="shrink-0 text-xs text-muted-foreground">{i.meta}</span>
               </li>
             ))}

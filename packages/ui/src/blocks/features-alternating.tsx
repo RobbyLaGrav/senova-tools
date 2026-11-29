@@ -58,7 +58,7 @@ function TrackVisual() {
 
 function ProofVisual() {
   return (
-    <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl border bg-muted/40">
+    <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-3xl border bg-muted/40 sm:aspect-[4/3]">
       <div className="absolute left-[12%] top-[14%] w-40 -rotate-6 rounded-xl border bg-card p-2 shadow-md sm:w-48">
         <div className="aspect-square rounded-lg bg-gradient-to-br from-chart-4/50 to-chart-1/40" />
         <p className="mt-2 flex items-center gap-1 text-[10px] text-muted-foreground"><MapPin className="size-3" />51.5072, −0.1276 · 14:58</p>

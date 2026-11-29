@@ -16,11 +16,21 @@ export const meta = {
 export default function Example() {
   // Targets relative to first render so the demo always counts down.
   const [now] = React.useState(() => Date.now())
+  // Large tiles need about 420px; a narrower preview gets the medium size (measured from the box, not the viewport).
+  const box = React.useRef<HTMLDivElement>(null)
+  const [big, setBig] = React.useState(true)
+  React.useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setBig(el.clientWidth >= 420))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div className="flex w-[720px] max-w-full flex-col items-center gap-8">
-      <div className="flex flex-col items-center gap-4 rounded-2xl border bg-gradient-to-b from-primary/[0.06] to-transparent px-3 py-8 sm:px-10">
+    <div ref={box} className="flex w-[720px] min-w-0 max-w-full flex-col items-center gap-8">
+      <div className="flex max-w-full flex-col items-center gap-4 rounded-2xl border bg-gradient-to-b from-primary/[0.06] to-transparent px-3 py-8 @md:px-10">
         <p className="text-sm font-medium text-primary">Lumen Summit 2027 · Lisbon</p>
-        <Countdown target={now + ((12 * 24 + 7) * 3600 + 42 * 60 + 18) * 1000} size="lg" />
+        <Countdown target={now + ((12 * 24 + 7) * 3600 + 42 * 60 + 18) * 1000} size={big ? "lg" : "md"} />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
         <Countdown variant="minimal" size="sm" hideDays target={now + (5 * 3600 + 13 * 60 + 9) * 1000} />

@@ -148,7 +148,7 @@ export default function CommsMailClient() {
                     <span className="shrink-0 text-xs text-muted-foreground">{m.time}</span>
                   </span>
                   <span className={cn("truncate text-sm", m.unread ? "text-foreground" : "text-foreground/80")}>{m.subject}</span>
-                  <span className="line-clamp-1 text-xs text-muted-foreground">{m.preview}</span>
+                  <span className="break-words text-xs text-muted-foreground">{m.preview}</span>
                   {m.label || m.files ? (
                     <span className="mt-1 flex items-center gap-2">
                       {m.label ? <Badge size="sm" variant="outline"><span className={cn("size-1.5 rounded-full", m.label.tone)} />{m.label.name}</Badge> : null}

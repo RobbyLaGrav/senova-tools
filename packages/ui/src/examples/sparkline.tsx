@@ -27,7 +27,7 @@ const STOCKS = [
 export default function Example() {
   return (
     <div className="grid w-full max-w-3xl gap-6">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 @xl:grid-cols-3">
         {KPIS.map((k) => (
           <div key={k.label} className="rounded-xl border bg-card p-4 shadow-xs">
             <p className="text-xs text-muted-foreground">{k.label}</p>
@@ -41,7 +41,7 @@ export default function Example() {
           </div>
         ))}
       </div>
-      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
+      <div className="overflow-x-auto rounded-xl border bg-card shadow-xs">
         <table className="w-full text-sm">
           <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>

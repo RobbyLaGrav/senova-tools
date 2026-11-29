@@ -161,20 +161,20 @@ const removeBtn = cn(
 function ValueInput({ field, value, onChange, label }: { field: QueryField; value: QueryValue | undefined; onChange: (v: QueryValue) => void; label: string }) {
   if (field.type === "select") {
     return (
-      <Select aria-label={label} placeholder="Choose…" selectedKey={(value as string) ?? null} onSelectionChange={(k) => onChange(k as string)} className="min-w-36 flex-1">
+      <Select aria-label={label} placeholder="Choose…" selectedKey={(value as string) ?? null} onSelectionChange={(k) => onChange(k as string)} className="min-w-[min(9rem,100%)] flex-1">
         {field.options?.map((o) => <SelectItem key={o.id} id={o.id}>{o.label}</SelectItem>)}
       </Select>
     )
   }
   if (field.type === "number") {
-    return <NumberField aria-label={label} variant="stacked" value={typeof value === "number" ? value : NaN} onChange={(n) => onChange(n)} formatOptions={field.format} placeholder="0" className="w-32" />
+    return <NumberField aria-label={label} variant="stacked" value={typeof value === "number" ? value : NaN} onChange={(n) => onChange(n)} formatOptions={field.format} placeholder="0" className="w-32 max-w-full" />
   }
   if (field.type === "date") {
     let parsed = null
     try { parsed = value ? parseDate(String(value)) : null } catch { parsed = null }
-    return <DateField aria-label={label} value={parsed} onChange={(d) => onChange(d ? d.toString() : null)} className="w-36" />
+    return <DateField aria-label={label} value={parsed} onChange={(d) => onChange(d ? d.toString() : null)} className="w-36 max-w-full" />
   }
-  return <TextField aria-label={label} value={(value as string) ?? ""} onChange={(t) => onChange(t)} placeholder="Value" className="min-w-36 flex-1" />
+  return <TextField aria-label={label} value={(value as string) ?? ""} onChange={(t) => onChange(t)} placeholder="Value" className="min-w-[min(9rem,100%)] flex-1" />
 }
 
 function RuleRow({ rule, fields, onChange, onRemove }: { rule: QueryRule; fields: QueryField[]; onChange: (r: QueryRule) => void; onRemove: () => void }) {
@@ -186,11 +186,11 @@ function RuleRow({ rule, fields, onChange, onRemove }: { rule: QueryRule; fields
         aria-label="Field"
         selectedKey={field.id}
         onSelectionChange={(k) => { const f = fields.find((x) => x.id === k); if (f && f.id !== field.id) onChange({ ...createRule(f), id: rule.id }) }}
-        className="w-40 [&_button]:font-medium"
+        className="w-40 max-w-full [&_button]:font-medium"
       >
         {fields.map((f) => <SelectItem key={f.id} id={f.id}>{f.label}</SelectItem>)}
       </Select>
-      <Select aria-label="Operator" selectedKey={op.id} onSelectionChange={(k) => onChange({ ...rule, operator: String(k), ...(opOf(field, String(k))?.arity === 0 ? { value: null, value2: null } : {}) })} className="w-36">
+      <Select aria-label="Operator" selectedKey={op.id} onSelectionChange={(k) => onChange({ ...rule, operator: String(k), ...(opOf(field, String(k))?.arity === 0 ? { value: null, value2: null } : {}) })} className="w-36 max-w-full">
         {QUERY_OPERATORS[field.type].map((o) => <SelectItem key={o.id} id={o.id}>{o.label}</SelectItem>)}
       </Select>
       {op.arity >= 1 ? <ValueInput field={field} label={`${field.label} value`} value={rule.value} onChange={(value) => onChange({ ...rule, value })} /> : null}
@@ -222,7 +222,7 @@ function GroupEditor({ group, fields, onChange, depth, onRemove }: { group: Quer
   const set = (i: number, r: QueryRule | QueryGroup) => onChange({ ...group, rules: group.rules.map((x, j) => (j === i ? r : x)) })
   const remove = (i: number) => onChange({ ...group, rules: group.rules.filter((_, j) => j !== i) })
   return (
-    <div className={cn("flex flex-col gap-2", depth > 0 && "flex-1 rounded-xl border border-dashed bg-muted/30 p-2.5")}>
+    <div className={cn("flex flex-col gap-2", depth > 0 && "min-w-0 flex-1 rounded-xl border border-dashed bg-muted/30 p-2.5")}>
       {depth > 0 ? (
         <div className="flex items-center justify-between pl-1">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Brackets className="size-3.5" /> Group · {group.combinator === "and" ? "all of" : "any of"}</span>

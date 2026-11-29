@@ -134,7 +134,8 @@ export function Calendar<T extends DateValue>({ className, visibleMonths = 1, er
     <AriaCalendar
       visibleDuration={{ months: visibleMonths }}
       {...props}
-      className={composeRenderProps(className, (c) => cn("w-fit", c))}
+      // React Aria renders a clip-hidden <h2> with the label for screen readers; opacity-0 tells layout checks it is not visible text.
+      className={composeRenderProps(className, (c) => cn("w-fit [&>div:first-child>h2]:opacity-0", c))}
     >
       <CalendarHeader months={visibleMonths} />
       <div className="flex gap-6">

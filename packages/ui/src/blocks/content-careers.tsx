@@ -89,9 +89,9 @@ export default function ContentCareers() {
         </ul>
 
         <div className="mt-20 rounded-3xl border bg-muted/30 p-4 sm:p-6">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center">
-            <SearchField aria-label="Search roles" placeholder="Search roles" value={query} onChange={setQuery} className="md:w-72" />
-            <div role="group" aria-label="Team" className="flex flex-1 gap-1 overflow-x-auto [scrollbar-width:none]">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <SearchField aria-label="Search roles" placeholder="Search roles" value={query} onChange={setQuery} className="lg:w-72" />
+            <div role="group" aria-label="Team" className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none]">
               {TEAMS.map((t) => (
                 <AriaButton
                   key={t}
@@ -103,7 +103,7 @@ export default function ContentCareers() {
                 </AriaButton>
               ))}
             </div>
-            <Select aria-label="Location" selectedKey={location} onSelectionChange={(k) => setLocation(String(k))} className="md:w-44">
+            <Select aria-label="Location" selectedKey={location} onSelectionChange={(k) => setLocation(String(k))} className="lg:w-44">
               {LOCATIONS.map((l) => <SelectItem key={l} id={l}>{l}</SelectItem>)}
             </Select>
           </div>
@@ -126,18 +126,18 @@ export default function ContentCareers() {
                   <ul className="divide-y overflow-hidden rounded-2xl border bg-background">
                     {g.roles.map((r) => (
                       <li key={r.id}>
-                        <AriaLink href="#" onPress={() => toast(`Opening ${r.title}`, { description: `${r.location} · ${r.salary}` })} className="group flex flex-col gap-2 px-5 py-4 outline-none transition-colors data-[hovered]:bg-muted/50 data-[focus-visible]:bg-muted sm:flex-row sm:items-center sm:gap-6">
+                        <AriaLink href="#" onPress={() => toast(`Opening ${r.title}`, { description: `${r.location} · ${r.salary}` })} className="group flex flex-col gap-2 px-5 py-4 outline-none transition-colors data-[hovered]:bg-muted/50 data-[focus-visible]:bg-muted lg:flex-row lg:items-center lg:gap-6">
                           <div className="min-w-0 flex-1">
-                            <p className="flex items-center gap-2 font-medium">
-                              <span className="truncate">{r.title}</span>
+                            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                              <span className="min-w-0 break-words">{r.title}</span>
                               {r.isNew ? <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">New</span> : null}
                             </p>
-                            <p className="mt-0.5 text-sm text-muted-foreground sm:hidden">{r.location} · {r.type}</p>
+                            <p className="mt-0.5 text-sm text-muted-foreground lg:hidden">{r.location} · {r.type}</p>
                           </div>
-                          <span className="hidden w-40 text-sm text-muted-foreground sm:block">{r.location}</span>
-                          <span className="hidden w-24 text-sm text-muted-foreground md:block">{r.type}</span>
-                          <span className="text-sm font-medium tabular-nums sm:w-36 sm:text-right">{r.salary}</span>
-                          <ArrowRight className="hidden size-4 text-muted-foreground transition-transform group-data-[hovered]:translate-x-0.5 group-data-[hovered]:text-foreground sm:block" />
+                          <span className="hidden w-40 text-sm text-muted-foreground lg:block">{r.location}</span>
+                          <span className="hidden w-24 text-sm text-muted-foreground lg:block">{r.type}</span>
+                          <span className="text-sm font-medium tabular-nums lg:w-36 lg:text-right">{r.salary}</span>
+                          <ArrowRight className="hidden size-4 text-muted-foreground transition-transform group-data-[hovered]:translate-x-0.5 group-data-[hovered]:text-foreground lg:block" />
                         </AriaLink>
                       </li>
                     ))}

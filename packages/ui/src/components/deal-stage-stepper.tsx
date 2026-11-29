@@ -29,9 +29,10 @@ export interface DealStageStepperProps extends Omit<React.ComponentProps<"div">,
   isReadOnly?: boolean
 }
 
-const CHEVRON = "[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%,14px_50%)]"
-const FIRST = "[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]"
-const LAST = "[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,14px_50%)]"
+// Chevrons from @2xl (42rem) of the stepper's own width; narrower, the stages are rounded tiles in a grid so labels stay readable.
+const CHEVRON = "rounded-lg @2xl/deal:rounded-none @2xl/deal:[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%,14px_50%)]"
+const FIRST = "rounded-lg @2xl/deal:rounded-r-none @2xl/deal:[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]"
+const LAST = "rounded-lg @2xl/deal:rounded-l-none @2xl/deal:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,14px_50%)]"
 
 /**
  * A chevron pipeline for a sales deal: completed stages are tinted with a check, the current stage is solid, and the
@@ -42,14 +43,14 @@ export function DealStageStepper({ stages, stage, onStageChange, status = "open"
   const idx = Math.max(0, stages.findIndex((s) => s.id === stage))
   const closed = status !== "open"
   return (
-    <div className={cn("w-full", className)} {...props}>
+    <div className={cn("@container/deal w-full", className)} {...props}>
       <RadioGroup
         aria-label="Deal stage"
         orientation="horizontal"
         value={stage}
         onChange={(v) => onStageChange?.(v)}
         isReadOnly={isReadOnly || closed}
-        className="flex w-full items-stretch gap-1"
+        className="grid w-full grid-cols-2 gap-1 @md/deal:grid-cols-3 @2xl/deal:flex @2xl/deal:items-stretch"
       >
         {stages.map((s, i) => {
           const state = closed ? (status === "won" || i <= idx ? "done" : "skipped") : i < idx ? "done" : i === idx ? "current" : "todo"
@@ -65,8 +66,8 @@ export function DealStageStepper({ stages, stage, onStageChange, status = "open"
               >
                 <span
                   className={cn(
-                    "flex h-14 flex-col justify-center gap-0.5 pl-6 pr-5 transition-[background-color,color,filter] duration-200",
-                    i === 0 ? cn(FIRST, "rounded-l-lg pl-3.5") : CHEVRON,
+                    "flex h-14 flex-col justify-center gap-0.5 px-3 transition-[background-color,color,filter] duration-200 @2xl/deal:pr-5",
+                    i === 0 ? cn(FIRST, "@2xl/deal:pl-3.5") : cn(CHEVRON, "@2xl/deal:pl-6"),
                     state === "done" && (status === "won" ? "bg-success/15 text-success" : status === "lost" ? "bg-muted text-muted-foreground" : "bg-primary/12 text-primary"),
                     state === "current" && "bg-primary text-primary-foreground shadow-inner",
                     state === "todo" && "bg-muted text-muted-foreground group-data-[hovered]/stage:bg-accent group-data-[hovered]/stage:text-foreground",
@@ -92,7 +93,7 @@ export function DealStageStepper({ stages, stage, onStageChange, status = "open"
           role="status"
           aria-label={status === "open" ? `${closedLabel}: open` : status === "won" ? "Deal won" : "Deal lost"}
           className={cn(
-            "flex h-14 min-w-0 flex-[0.9] flex-col justify-center gap-0.5 rounded-r-lg pl-6 pr-4 transition-colors duration-300",
+            "flex h-14 min-w-0 flex-[0.9] flex-col justify-center gap-0.5 px-3 transition-colors duration-300 @2xl/deal:pl-6 @2xl/deal:pr-4",
             LAST,
             status === "won" && "bg-success text-success-foreground",
             status === "lost" && "bg-destructive text-destructive-foreground",

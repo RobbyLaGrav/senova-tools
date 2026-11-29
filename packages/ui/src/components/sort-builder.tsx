@@ -82,16 +82,17 @@ export function SortBuilder({ fields, value, defaultValue = [], onChange, maxRul
             const f = fields.find((x) => x.id === r.field)
             const words = WORDS[f?.type ?? "text"]
             return (
-              <>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="w-14 shrink-0 text-xs font-medium text-muted-foreground">{i === 0 ? "Sort by" : "then by"}</span>
                 <Select
                   aria-label={`Sort level ${i + 1} field`}
                   selectedKey={r.field}
                   onSelectionChange={(k) => k && patch(r.id, { field: String(k) })}
-                  className="w-36"
+                  className="w-36 max-w-full"
                 >
                   {fields.filter((x) => x.id === r.field || !used.has(x.id)).map((x) => <SelectItem key={x.id} id={x.id}>{x.label}</SelectItem>)}
                 </Select>
+                <span className="flex flex-1 items-center gap-3">
                 <AriaButton
                   aria-label={`${label(r.field)}: ${r.direction === "asc" ? "ascending" : "descending"}. Press to reverse`}
                   onPress={() => patch(r.id, { direction: r.direction === "asc" ? "desc" : "asc" })}
@@ -112,7 +113,8 @@ export function SortBuilder({ fields, value, defaultValue = [], onChange, maxRul
                 >
                   <X className="size-4" />
                 </AriaButton>
-              </>
+                </span>
+              </div>
             )
           }}
         />

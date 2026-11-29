@@ -100,8 +100,8 @@ export default function CommsVideoCall() {
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 gap-3 px-3 pb-3">
-        <div className={cn("relative grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3", layout === "spotlight" && "!grid-cols-1")}>
+      <div className="flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 md:flex-row">
+        <div className={cn("relative grid min-h-0 min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3", layout === "spotlight" && "!grid-cols-1")}>
           {people.map((p, i) => layout === "spotlight" && speaker !== i ? null : (
             <div key={p.name} className={cn("relative flex min-h-0 items-center justify-center overflow-hidden rounded-2xl bg-zinc-900 ring-2 transition-[box-shadow] duration-300", speaker === i && !p.muted ? "ring-emerald-400" : "ring-transparent")}>
               {i === 0 && !cam ? (
@@ -125,7 +125,7 @@ export default function CommsVideoCall() {
         </div>
 
         {chat ? (
-          <aside aria-label="Meeting chat" className="absolute inset-x-3 bottom-24 top-14 z-10 flex flex-col overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl md:static md:w-80 md:shrink-0 md:shadow-none">
+          <aside aria-label="Meeting chat" className="flex h-64 shrink-0 flex-col overflow-hidden rounded-2xl bg-zinc-900 md:h-auto md:w-80">
             <header className="flex items-center justify-between border-b border-white/10 px-4 py-3"><h2 className="text-sm font-semibold">In-call messages</h2><Button size="icon-xs" variant="ghost" aria-label="Close chat" className="text-white/70 data-[hovered]:bg-white/10 data-[hovered]:text-white" onPress={() => setChat(false)}><X /></Button></header>
             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
               {msgs.map((m, i) => <div key={i}><p className="text-xs"><span className="font-semibold">{m.from}</span> <span className="text-white/40">{m.time}</span></p><p className="mt-0.5 text-sm text-white/85">{m.text}</p></div>)}

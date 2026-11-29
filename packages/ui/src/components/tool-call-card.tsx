@@ -144,9 +144,9 @@ export function ToolCallCard({
             {running ? <span className="absolute inset-0 rounded-lg ring-1 ring-info/40 animate-pulse-soft" /> : null}
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="flex min-w-0 items-baseline gap-2">
-              <span className="shrink-0 text-sm font-medium tracking-tight">{title ?? name}</span>
-              {line ? <span className="truncate text-sm text-muted-foreground">{line}</span> : null}
+            <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+              <span className="text-sm font-medium tracking-tight">{title ?? name}</span>
+              {line ? <span className="min-w-0 break-words text-sm text-muted-foreground">{line}</span> : null}
             </span>
             <span className="font-mono text-[11px] text-muted-foreground/80">{name}</span>
           </span>

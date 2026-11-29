@@ -89,7 +89,7 @@ export default function DashboardKpiWall() {
         </header>
 
         <div className="grid flex-1 grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
-          <section className="col-span-2 row-span-2 flex flex-col justify-between rounded-2xl border bg-card p-5">
+          <section className="col-span-2 row-span-2 flex flex-col justify-between gap-4 rounded-2xl border bg-card p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Revenue today</h2>
               <Delta v={18.4} />

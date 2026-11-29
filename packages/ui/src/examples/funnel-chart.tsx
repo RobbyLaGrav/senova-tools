@@ -21,7 +21,7 @@ const STAGES = [
 
 export default function Example() {
   return (
-    <div className="w-full max-w-3xl">
+    <div className="w-full min-w-0 max-w-3xl">
       <div className="mb-4 flex items-end justify-between">
         <div>
           <h3 className="text-sm font-medium">Trial to paid · October</h3>

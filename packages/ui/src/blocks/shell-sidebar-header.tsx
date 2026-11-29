@@ -408,7 +408,7 @@ export default function ShellSidebarHeader() {
                   <StatusDot tone={STATUS[p.status].tone} pulse={p.status === "building"} label={STATUS[p.status].label} />
                   <span className="flex min-w-0 items-center gap-1.5">
                     <GitBranch className="size-3 shrink-0" />
-                    <span className="truncate font-mono">{p.branch}</span>
+                    <span className="min-w-0 break-all font-mono">{p.branch}</span>
                   </span>
                   <span className="shrink-0">{p.updated}</span>
                 </div>
