@@ -125,7 +125,7 @@ export default function Example() {
         actions={
           <>
             <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast.info("2 new notifications", { description: "Northwind replied to your proposal · Fieldnote signed." })}><Bell /></Button>
-            <Button size="sm" aria-label="New deal" onPress={addDeal}><Plus /> <span className="hidden @md/app-header:inline">New deal</span></Button>
+            <Button size="sm" aria-label="New deal" onPress={addDeal}><Plus /> <span className="hidden @sm/app-header:inline">New deal</span></Button>
           </>
         }
       >

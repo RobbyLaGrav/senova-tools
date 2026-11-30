@@ -111,7 +111,7 @@ export function AppShellSearch({ placeholder = "Search…", shortcut = "⌘K", c
       {...props}
       className={composeRenderProps(className, (c) =>
         cn(
-          "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-muted/40 px-2.5 text-sm text-muted-foreground shadow-xs outline-none transition-colors @md:w-64",
+          "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-muted/40 px-2.5 text-sm text-muted-foreground shadow-xs outline-none transition-colors @sm:w-64",
           "data-[hovered]:border-foreground/20 data-[hovered]:bg-muted/70 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
           c,
         ),
@@ -119,7 +119,7 @@ export function AppShellSearch({ placeholder = "Search…", shortcut = "⌘K", c
     >
       <Search aria-hidden className="size-4 shrink-0" />
       <span className="flex-1 truncate text-left">{placeholder}</span>
-      {shortcut ? <kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] font-medium @md:inline">{shortcut}</kbd> : null}
+      {shortcut ? <kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] font-medium @sm:inline">{shortcut}</kbd> : null}
     </AriaButton>
   )
 }
