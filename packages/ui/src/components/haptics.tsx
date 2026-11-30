@@ -106,7 +106,8 @@ export function pulseElement(target: Element | null | undefined, pattern: Haptic
         { transform: `translateX(-${d / 2}px)`, offset: 0.7 },
         { transform: "translateX(0)", boxShadow: ring(8, 0) },
       ],
-      { duration: pattern === "error" ? 420 : 340, easing: "ease-out" },
+      // "add" layers the shake on top of the element's own transform (centring, drag offsets) instead of replacing it.
+      { duration: pattern === "error" ? 420 : 340, easing: "ease-out", composite: "add" },
     )
     return
   }
@@ -116,7 +117,7 @@ export function pulseElement(target: Element | null | undefined, pattern: Haptic
       { transform: `scale(${1 - 0.05 * s})`, boxShadow: ring(2 + 3 * s, 40), offset: 0.3 },
       { transform: "scale(1)", boxShadow: ring(6 + 8 * s, 0) },
     ],
-    { duration: 260 + 220 * s, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    { duration: 260 + 220 * s, easing: "cubic-bezier(0.16, 1, 0.3, 1)", composite: "add" },
   )
 }
 
