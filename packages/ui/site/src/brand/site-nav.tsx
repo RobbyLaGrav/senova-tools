@@ -54,7 +54,7 @@ export function SiteNav({ pathname, items, cta, dark, onToggleDark, onSearch, th
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-6xl items-center gap-2 rounded-full border border-hairline bg-site/85 py-2 pr-2 pl-3 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] backdrop-blur-md"
+        className="mx-auto flex h-16 max-w-[1280px] items-center gap-2 rounded-full border border-hairline bg-site/85 py-2 pr-2 pl-3 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] backdrop-blur-md"
       >
         <A href="/" aria-label="Senova UI home" className="flex items-center gap-2.5 rounded-full pr-2">
           <SenovaLogo className="h-10" />
@@ -75,8 +75,18 @@ export function SiteNav({ pathname, items, cta, dark, onToggleDark, onSearch, th
         </ul>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-2">
-          <button type="button" aria-label="Search (⌘K)" title="Search  ⌘K" onClick={onSearch} className={iconButton}>
+          <button type="button" aria-label="Search (⌘K)" title="Search  ⌘K" onClick={onSearch} className={cn(iconButton, "xl:hidden")}>
             <Search strokeWidth={2} />
+          </button>
+          <button
+            type="button"
+            aria-label="Search (⌘K)"
+            onClick={onSearch}
+            className="mr-1 hidden h-9 w-44 items-center gap-2 rounded-full border border-hairline bg-ink/[0.03] pr-1.5 pl-3 text-sm text-ink-muted outline-none transition-colors hover:border-ink/20 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand-blue xl:flex"
+          >
+            <Search className="size-3.5" strokeWidth={2} />
+            <span className="flex-1 text-left">Search</span>
+            <kbd className="rounded-md border border-hairline bg-site px-1.5 py-0.5 font-sans text-[11px] text-ink-muted">⌘K</kbd>
           </button>
           <label className={cn(iconButton, "relative")} title="Theme">
             <Palette strokeWidth={2} />

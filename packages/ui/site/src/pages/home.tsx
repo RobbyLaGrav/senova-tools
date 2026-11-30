@@ -11,6 +11,8 @@ import { withBase } from "@site/router"
 import { LinkButton } from "@/components/ui/button"
 import { icons } from "@/components/ui/icons"
 import { Theater, Ic } from "@site/parts/theater"
+import { COMPONENT_SECTIONS } from "@site/taxonomy"
+import { SECTION_ICON } from "@site/pages/catalog"
 import { cn } from "@/lib/utils"
 
 const pick = (list: Entry[], slugs: string[]) => slugs.map((s) => list.find((e) => e.slug === s)).filter(Boolean) as Entry[]
@@ -31,18 +33,6 @@ function useInView<T extends Element>(opts?: IntersectionObserverInit) {
   return [ref, seen] as const
 }
 
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const [ref, seen] = useInView<HTMLSpanElement>()
-  const [v, setV] = React.useState(0)
-  React.useEffect(() => {
-    if (!seen) return
-    let raf = 0; const t0 = performance.now()
-    const tick = (t: number) => { const p = Math.min(1, (t - t0) / 1400); setV(Math.round(to * (1 - Math.pow(1 - p, 4)))); if (p < 1) raf = requestAnimationFrame(tick) }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [seen, to])
-  return <span ref={ref} className="tabular-nums">{v}{suffix}</span>
-}
 
 function Install() {
   const cmd = `npx shadcn@latest add ${REGISTRY_URL}/theme.json`
@@ -114,6 +104,62 @@ function Bento() {
   )
 }
 
+
+/** Every section of the library as a tile: icon, count and the first few parts, one click from the right group. */
+function SectionsGrid() {
+  const bySlug = new Map(components.map((c) => [c.slug, c]))
+  const tiles = COMPONENT_SECTIONS.filter((s) => s.name !== "Utilities" && s.name !== "Hooks").map((s) => {
+    const items = s.groups.flatMap((g) => g.items).map((slug) => bySlug.get(slug)).filter(Boolean) as Entry[]
+    return { s, items }
+  })
+  const id = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+  return (
+    <section className="mx-auto mt-28 max-w-[1300px] px-4 sm:px-6">
+      <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="max-w-2xl">
+          <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">02 · Find the part</div>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{tiles.length} sections, <span className="font-display font-normal italic">one shelf each.</span></h2>
+          <p className="mt-4 text-lg text-muted-foreground">Grouped by what you're building, not by what the component is called. Start from the job and pick the part.</p>
+        </div>
+      </div>
+      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {tiles.map(({ s, items }) => {
+          const Icon = SECTION_ICON[s.name] ?? Sparkles
+          return (
+            <A key={s.name} href={`/components#${id(s.name)}`} className="reveal group flex flex-col rounded-2xl border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-lg">
+              <div className="flex items-center gap-3">
+                <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand-from/12 to-brand-to/12 text-primary transition group-hover:from-brand-from group-hover:to-brand-to group-hover:text-white"><Icon className="size-5" /></span>
+                <span className="font-medium">{s.name}</span>
+                <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground">{items.length}</span>
+              </div>
+              <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{s.blurb}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {items.slice(0, 4).map((e) => <span key={e.slug} className="rounded-md border bg-background px-2 py-0.5 text-xs text-foreground/80">{e.meta.title}</span>)}
+                {items.length > 4 ? <span className="px-1 py-0.5 text-xs text-muted-foreground">+{items.length - 4}</span> : null}
+              </div>
+            </A>
+          )
+        })}
+        {[
+          { href: "/blocks", icon: LayoutTemplate, t: "Blocks", n: blocks.filter((b) => b.meta.category !== "Templates").length, d: "Whole sections and screens: heroes, dashboards, CRM, settings, auth, AI and phone apps." },
+          { href: "/templates", icon: Globe2, t: "Templates", n: blocks.filter((b) => b.meta.category === "Templates").length, d: "Complete, working apps to start from. Swap the data and the copy." },
+          { href: "/icons", icon: Sparkles, t: "Icons", n: Object.keys(icons).length, d: "Drawn on one grid, outline and duotone, each with its own motion." },
+        ].map((x) => (
+          <A key={x.t} href={x.href} className="reveal group flex flex-col rounded-2xl border border-dashed bg-background/60 p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-card hover:shadow-lg">
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 place-items-center rounded-xl bg-foreground text-background"><x.icon className="size-5" /></span>
+              <span className="font-medium">{x.t}</span>
+              <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground">{x.n}</span>
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">{x.d}</p>
+            <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">Open {x.t.toLowerCase()} <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" /></span>
+          </A>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 const FEATURED_ICONS = ["bell", "heart", "settings", "sparkles", "arrow-right", "rocket", "trash-2", "check-circle-2", "search", "mail", "zap", "calendar-days"]
 
 function IconsShowcase() {
@@ -126,7 +172,7 @@ function IconsShowcase() {
         <div aria-hidden className="absolute -right-32 -top-32 size-[520px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--color-brand-to)_45%,transparent),transparent)]" />
         <div className="relative grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
           <div className="reveal">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[oklch(0.78_0.14_35)]">03 · Senova Icons</div>
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[oklch(0.78_0.14_35)]">05 · Senova Icons</div>
             <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{names.length}+ icons that <span className="font-display font-normal italic">move.</span></h2>
             <p className="mt-4 max-w-md text-lg text-white/65">Drawn from scratch on one grid. Outline and duotone. Every icon knows its own motion: bells ring, hearts beat, gears turn, arrows lean in, the rest draw themselves. Hover them.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -152,26 +198,6 @@ function IconsShowcase() {
   )
 }
 
-function Stats() {
-  const stats = [
-    { n: components.length - hookCount, s: "", label: "Components" },
-    { n: blockCount, s: "", label: "Blocks and templates" },
-    { n: hookCount, s: "", label: "Hooks" },
-    { n: THEMES.length, s: "", label: "Themes, light and dark" },
-  ]
-  return (
-    <section className="relative z-10 mx-auto mt-16 max-w-6xl px-4 sm:px-6">
-      <div className="grid grid-cols-2 divide-border shadow-lg overflow-hidden rounded-3xl border bg-card md:grid-cols-4 md:divide-x">
-        {stats.map((s, i) => (
-          <div key={s.label} className={cn("p-8 text-center", i < 2 && "border-b md:border-b-0", i % 2 === 0 && "border-r")}>
-            <div className="text-5xl font-semibold tracking-tighter"><Counter to={s.n} suffix={s.s} /></div>
-            <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
 
 const AGENT_SCRIPT: { who: "user" | "tool" | "agent" | "out"; text: string }[] = [
   { who: "user", text: "Build me a CRM for a cleaning company: contacts, a deal pipeline and a dashboard." },
@@ -223,7 +249,7 @@ function Agents() {
     <section className="reveal mx-auto mt-32 max-w-[1400px] px-4 sm:px-6">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">02 · Agent native</div>
+          <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">04 · Agent native</div>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">The library your coding agent <span className="font-display font-normal italic">already knows.</span></h2>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">Klyroe, Claude Code, Cursor, any MCP client. Point it at Senova UI and it composes production screens from tested, accessible parts, not a pile of one-off divs.</p>
           <div className="mt-8 grid gap-3">
@@ -262,7 +288,7 @@ function Showcase() {
   return (
     <section className="mx-auto mt-32 max-w-[1400px] px-4 sm:px-6">
       <div className="mx-auto max-w-3xl text-center">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">04 · Blocks and templates</div>
+        <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">03 · Blocks and templates</div>
         <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Whole screens, ready to <span className="font-display font-normal italic">ship.</span></h2>
         <p className="mt-4 text-lg text-muted-foreground">{blockCount} blocks: landing sections, app shells, dashboards, CRM, settings, commerce, auth and AI, plus complete app templates. Responsive from 390px up.</p>
       </div>
@@ -345,27 +371,6 @@ function ThemeStrip() {
   )
 }
 
-function Included() {
-  const groups = [
-    { icon: Sparkles, t: "Primitives", d: "Buttons, fields, pickers, calendars, colour tools, OTP, tags, sliders, rating, signature pad." },
-    { icon: LayoutTemplate, t: "Layouts", d: "Sidebar system, app shell, resizable panes, split view, bento, masonry, dock, command bar." },
-    { icon: Globe2, t: "Data", d: "Data grid, table, kanban, calendar and week views, timeline, gantt, org chart, JSON and diff viewers." },
-    { icon: Zap, t: "Charts and motion", d: "Line, area, bar, donut, radar, heatmap, funnel, gauge. Marquee, tickers, spotlight, confetti." },
-  ]
-  return (
-    <section className="mx-auto mt-32 max-w-6xl px-4 sm:px-6">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {groups.map((g) => (
-          <div key={g.t} className="rounded-2xl border bg-card p-6">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-muted"><g.icon className="size-4" /></span>
-            <div className="mt-4 font-medium">{g.t}</div>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{g.d}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
 
 function FinalCta() {
   return (
@@ -388,15 +393,14 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <TheaterSection />
-      <Stats />
       <Bento />
+      <SectionsGrid />
+      <TheaterSection />
+      <Showcase />
       <Agents />
       <IconsShowcase />
-      <Showcase />
-      <Included />
-      <A11y />
       <ThemeStrip />
+      <A11y />
       <FinalCta />
     </main>
   )
