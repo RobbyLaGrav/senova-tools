@@ -211,7 +211,7 @@ function ComponentCard({ e }: { e: Entry }) {
   const [cropped, setCropped] = React.useState(false)
   return (
     <A href={`/components/${e.slug}`} className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg">
-      <div className={cn("pointer-events-none relative h-52 overflow-hidden bg-dots p-5", cropped && "pb-0 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]")} inert>
+      <div className={cn("pointer-events-none relative h-52 overflow-hidden bg-dots p-5", cropped && "[mask-image:linear-gradient(to_bottom,#000_72%,transparent)]")} inert>
         <Fit className="size-full" minScale={0.55} onCropChange={setCropped}><div className="@container flex w-full justify-center p-1"><Render entry={e} /></div></Fit>
       </div>
       <div className="border-t px-4 py-3">

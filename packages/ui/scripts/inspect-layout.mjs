@@ -8,6 +8,8 @@ export function inspect(selector = "#view-root") {
   const problems = []
   const over = document.documentElement.scrollWidth - innerWidth
   if (over > 2) problems.push(`wider than the screen by ${over}px`)
+  const boxOver = rootEl.scrollWidth - rootEl.clientWidth
+  if (boxOver > 2) problems.push(`wider than its box by ${boxOver}px`)
   const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT)
   const texts = []
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
