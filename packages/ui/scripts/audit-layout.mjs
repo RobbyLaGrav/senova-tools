@@ -12,12 +12,15 @@ import { inspect } from "./inspect-layout.mjs"
 const { chromium } = createRequire(import.meta.url)("playwright")
 const root = new URL("..", import.meta.url).pathname
 const BASE = process.env.BASE ?? "http://127.0.0.1:5173"
-const WIDTHS = (process.env.WIDTHS ?? "360,640,900").split(",").map(Number)
+const WIDTHS = (process.env.WIDTHS ?? "360,640,900").split(",").filter(Boolean).map(Number)
+// BOX=360 also renders each item in a 360px-wide box on a 1440px screen: the case screen-width breakpoints (sm:, md:)
+// get wrong, as in index cards, side panels and sidebars. Use container queries (@md:, @xl:) to pass it.
+const BOX = Number(process.env.BOX ?? 0)
 // KIND=blocks audits blocks (rendered full width at device sizes) instead of examples.
 const KIND = process.env.KIND === "blocks" ? "blocks" : "components"
 const DIR = KIND === "blocks" ? "blocks" : "examples"
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(join(root, "src", DIR)).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
-const jobs = slugs.flatMap((s) => WIDTHS.map((w) => [s, w]))
+const jobs = slugs.flatMap((s) => [...WIDTHS.map((w) => [s, w]), ...(BOX ? [[s, -BOX]] : [])])
 const browser = await chromium.launch()
 const out = {}
 let i = 0
@@ -25,13 +28,16 @@ async function worker() {
   const page = await browser.newPage()
   while (i < jobs.length) {
     const [slug, w] = jobs[i++]
-    await page.setViewportSize({ width: w, height: 900 })
+    const boxed = w < 0, width = boxed ? 1440 : w, label = boxed ? `box ${-w}px on 1440` : `${w}px`
+    await page.setViewportSize({ width, height: 900 })
     try {
       await page.goto(`${BASE}/view/${KIND}/${slug}`, { waitUntil: "load", timeout: 30000 })
-      await page.waitForSelector("#view-root", { timeout: 15000 }); await page.waitForTimeout(700)
+      await page.waitForSelector("#view-root", { timeout: 15000 })
+      if (boxed) await page.addStyleTag({ content: `#view-root{width:${-w}px!important;max-width:${-w}px!important;margin:0!important;overflow:hidden}` })
+      await page.waitForTimeout(700)
       const p = await page.evaluate(inspect)
-      if (p.length) (out[`${DIR}/${slug}.tsx`] ??= {})[`${w}px`] = p
-    } catch (e) { (out[`${DIR}/${slug}.tsx`] ??= {})[`${w}px`] = ["error: " + String(e.message).split("\n")[0]] }
+      if (p.length) (out[`${DIR}/${slug}.tsx`] ??= {})[label] = p
+    } catch (e) { (out[`${DIR}/${slug}.tsx`] ??= {})[label] = ["error: " + String(e.message).split("\n")[0]] }
     process.stderr.write(".")
   }
   await page.close()

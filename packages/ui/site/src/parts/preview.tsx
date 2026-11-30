@@ -113,6 +113,7 @@ export function Fit({ children, mode = "contain", className, minHeight = 0, minL
   const inner = React.useRef<HTMLDivElement>(null)
   const [box, setBox] = React.useState({ s: 1, x: 0, y: 0, h: 0, w: 0 })
   const onCrop = React.useRef(onCropChange)
+  const lastCrop = React.useRef<boolean | null>(null)
   onCrop.current = onCropChange
   React.useLayoutEffect(() => {
     const o = outer.current, i = inner.current
@@ -133,7 +134,7 @@ export function Fit({ children, mode = "contain", className, minHeight = 0, minL
           const fitBoth = Math.min(1, cw / sw, ch / sh)
           const s = Math.min(Math.min(1, cw / sw), Math.max(fitBoth, minScale))
           const cropped = sh * s > ch + 1
-          onCrop.current?.(cropped)
+          if (lastCrop.current !== cropped) { lastCrop.current = cropped; onCrop.current?.(cropped) }
           setBox({ s, x: (cw - sw * s) / 2, y: cropped ? 0 : (ch - sh * s) / 2, h: 0, w })
         }
       })
