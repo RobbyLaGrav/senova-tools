@@ -15,6 +15,7 @@ import {
   RadioGroup,
   SearchField,
   ToggleButton,
+  Toolbar,
   type Key,
 } from "react-aria-components"
 import { useId } from "react-aria"
@@ -395,7 +396,7 @@ export function MobileSearch<T extends MobileSearchItem>({
             accessoryClassName,
           )}
         >
-          <div role="toolbar" aria-label="Quick filters" className="flex gap-1.5 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Toolbar aria-label="Quick filters" className="flex gap-1.5 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {filters.map((f) => (
               <ToggleButton
                 key={f.id}
@@ -419,7 +420,7 @@ export function MobileSearch<T extends MobileSearchItem>({
                 {f.label}
               </ToggleButton>
             ))}
-          </div>
+          </Toolbar>
         </div>
       ) : null}
     </div>

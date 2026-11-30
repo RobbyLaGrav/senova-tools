@@ -172,12 +172,15 @@ export const COMPONENT_SECTIONS: Section[] = [
   },
   {
     name: "Mobile",
-    blurb: "Phone app patterns: large-title bars, sheets with detents, swipe rows, pull to refresh, settings lists and wheel pickers.",
+    blurb: "Phone app patterns: screens, sheets, alerts and status, notifications, prompts, widgets, gestures and controls.",
     groups: [
-      { name: "Screens and navigation", items: ["app-bar", "grouped-list"] },
-      { name: "Sheets", items: ["bottom-sheet"] },
-      { name: "Gestures", items: ["swipe-row", "pull-to-refresh"] },
-      { name: "Pickers", items: ["wheel-picker"] },
+      { name: "Screens and navigation", items: ["app-bar", "grouped-list", "mobile-search", "app-onboarding"] },
+      { name: "Sheets", items: ["bottom-sheet", "share-sheet"] },
+      { name: "Feedback", items: ["system-alert", "hud", "notification-banner", "haptics"] },
+      { name: "Permissions and prompts", items: ["permission-prompt", "rating-prompt"] },
+      { name: "Home and widgets", items: ["home-widget", "live-activity"] },
+      { name: "Gestures", items: ["swipe-row", "context-preview", "pull-to-refresh"] },
+      { name: "Controls", items: ["wheel-picker", "app-stepper"] },
     ],
   },
   {
