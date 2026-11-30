@@ -198,14 +198,16 @@ export function TimeRangeField({
         ) : null}
         <span className="min-w-0 flex-1" />
         {showDuration ? (
-          <span
-            className={cn(
-              "mr-1 shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums",
-              minutes != null ? "bg-muted text-foreground" : "text-muted-foreground",
-            )}
-            aria-live="polite"
-          >
-            {minutes != null ? formatMinutes(minutes) : "–"}
+          // In a very narrow field the times need the room: the duration is still announced, just not drawn.
+          <span className="sr-only @[17rem]:not-sr-only @[17rem]:shrink-0" aria-live="polite">
+            <span
+              className={cn(
+                "mr-1 inline-block whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums",
+                minutes != null ? "bg-muted text-foreground" : "text-muted-foreground",
+              )}
+            >
+              {minutes != null ? formatMinutes(minutes) : "–"}
+            </span>
           </span>
         ) : null}
         {presetList.length && presetDisplay === "menu" ? (

@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-4xl gap-10 md:grid-cols-[1fr_220px]">
+    <div className="grid w-full max-w-4xl gap-10 @2xl:grid-cols-[1fr_220px]">
       <article>
         <Eyebrow>Engineering · 6 min read</Eyebrow>
         <H1 className="mt-3">Shipping a calmer on-call</H1>
@@ -31,7 +31,7 @@ export default function Example() {
         <H3 className="mt-8">What we measured</H3>
         <P>Pages per week, time to acknowledge, and how often the runbook actually helped.</P>
       </article>
-      <aside className="flex flex-col gap-5 border-t pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-1">
+      <aside className="flex flex-col gap-5 border-t pt-6 @2xl:border-l @2xl:border-t-0 @2xl:pl-6 @2xl:pt-1">
         <div>
           <Muted>Pages per week</Muted>
           <Large className="mt-1 text-3xl">41 → 15</Large>

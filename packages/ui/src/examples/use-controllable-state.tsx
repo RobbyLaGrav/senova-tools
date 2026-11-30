@@ -35,7 +35,7 @@ export default function Example() {
   const [controlled, setControlled] = React.useState(3)
   const [log, setLog] = React.useState<string[]>([])
   return (
-    <div className="grid w-full max-w-2xl gap-4 md:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-4 @lg:grid-cols-2">
       <div className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs">
         <p className="text-sm font-semibold">Uncontrolled</p>
         <p className="font-mono text-xs text-muted-foreground">{"<Rating defaultValue={2} />"}</p>

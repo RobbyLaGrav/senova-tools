@@ -170,9 +170,9 @@ export function SignaturePad({ onChange, label = "Signature", height = 180, penW
 
   return (
     <div className={cn("flex w-full flex-col gap-2", className)}>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <span id={labelId} className="text-sm font-medium">{label}</span>
-        <div className="flex items-center gap-0.5">
+        <div className="ml-auto flex items-center gap-0.5">
           {allowTyped ? (
             <AriaButton className={small} onPress={() => { setMode((m) => (m === "draw" ? "type" : "draw")); strokes.current = []; setCount(0); setTyped(""); onChange?.(null) }}>
               {mode === "draw" ? <><Keyboard aria-hidden /> Type instead</> : <><PenLine aria-hidden /> Draw instead</>}
@@ -200,7 +200,7 @@ export function SignaturePad({ onChange, label = "Signature", height = 180, penW
           <span className="text-lg leading-none text-muted-foreground/60">×</span>
         </div>
         {empty && mode === "draw" ? (
-          <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground/70">Sign here with your mouse, finger or stylus</span>
+          <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-muted-foreground/70">Sign here with your mouse, finger or stylus</span>
         ) : null}
         {mode === "type" ? (
           <div className="absolute inset-x-3 top-3">

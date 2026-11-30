@@ -43,7 +43,8 @@ export default function Example() {
         />
         <Stat variant="accent" label="Credits used" value="8.2M" delta="+1.1M" trend="up" deltaLabel="today" icon={<Zap />} footnote="Resets Dec 1 · 61% of the monthly pool" />
       </div>
-      <StatGroup>
+      {/* StatGroup goes from a stack to a row at the sm screen width; here it follows the frame's width instead. */}
+      <StatGroup className="sm:grid-flow-row sm:divide-x-0 sm:divide-y @xl:grid-flow-col @xl:divide-x @xl:divide-y-0">
         <Stat variant="plain" label="Net revenue retention" value="118%" delta={2.3} />
         <Stat variant="plain" label="Logo churn" value="1.9%" delta={0.4} invertTrend />
         <Stat variant="plain" label="Avg. deal size" value="$14.2k" delta={0} footnote="Flat month over month" />

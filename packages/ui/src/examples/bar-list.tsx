@@ -37,11 +37,11 @@ export default function Example() {
   const [picked, setPicked] = React.useState<string | null>(null)
   return (
     <div className="grid w-full max-w-4xl gap-6 @2xl:grid-cols-2">
-      <div className="rounded-xl border bg-card p-5 shadow-xs">
+      <div className="min-w-0 rounded-xl border bg-card p-5 shadow-xs">
         <h3 className="mb-4 text-sm font-medium">Top pages</h3>
         <BarList data={PAGES} nameLabel="Page" valueLabel="Visitors" aria-label="Top pages by visitors" />
       </div>
-      <div className="rounded-xl border bg-card p-5 shadow-xs">
+      <div className="min-w-0 rounded-xl border bg-card p-5 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-medium">Referrers</h3>
           <span className="text-xs text-muted-foreground">{picked ? `Filtered: ${picked}` : "Click a row to filter"}</span>

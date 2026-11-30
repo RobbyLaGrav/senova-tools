@@ -78,7 +78,6 @@ export function Rating({ value, defaultValue, onChange, max = 5, size = "md", la
             return (
               <RadioField key={n} value={String(n)}>
                 <RadioButton
-                  aria-label={labels?.[i] ? `${n} star${n > 1 ? "s" : ""}, ${labels[i]}` : `${n} star${n > 1 ? "s" : ""}`}
                   onHoverStart={() => setHover(n)}
                   className="group/star flex cursor-default rounded-md p-0.5 outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring data-[disabled]:opacity-50"
                 >
@@ -92,6 +91,8 @@ export function Rating({ value, defaultValue, onChange, max = 5, size = "md", la
                       hover != null && n <= hover && "scale-110",
                     )}
                   />
+                  {/* The accessible name: aria-label on RadioButton doesn't reach the radio input in RAC 1.22, text does. */}
+                  <span className="sr-only">{labels?.[i] ? `${n} star${n > 1 ? "s" : ""}, ${labels[i]}` : `${n} star${n > 1 ? "s" : ""}`}</span>
                 </RadioButton>
               </RadioField>
             )

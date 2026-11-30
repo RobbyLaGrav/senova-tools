@@ -26,7 +26,7 @@ export default function Example() {
         <ProgressCircle aria-label="Error budget burned" value={38} size="md" tone="destructive" label="Error budget" />
         <ProgressCircle aria-label="Loading" isIndeterminate size="md" tone="info" label="Loading" />
       </div>
-      <div className="flex flex-col gap-3 rounded-xl border bg-card px-5 py-3 shadow-xs sm:flex-row sm:items-center sm:gap-6">
+      <div className="flex flex-col gap-3 rounded-xl border bg-card px-5 py-3 shadow-xs @2xl:flex-row @2xl:items-center @2xl:gap-6">
         <div className="flex items-center gap-2 text-sm">
           <ProgressCircle aria-label="Upload progress" value={64} size="xs" /> Uploading Q4-board-deck.pdf
         </div>

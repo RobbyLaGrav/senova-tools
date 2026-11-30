@@ -54,8 +54,10 @@ export default function Example() {
       <div className="divide-y rounded-lg border">
         {rows.map((i) => (
           <div key={i.id} className="flex items-center gap-3 px-3 py-2.5 text-sm">
-            <span className="w-16 shrink-0 font-mono text-xs text-muted-foreground">{i.id}</span>
-            <span className="min-w-0 flex-1 break-words">{i.title}</span>
+            <div className="flex min-w-0 flex-1 flex-col @md:flex-row @md:items-center @md:gap-3">
+              <span className="font-mono text-xs text-muted-foreground @md:w-16 @md:shrink-0">{i.id}</span>
+              <span className="min-w-0 break-words">{i.title}</span>
+            </div>
             <Badge size="sm" variant={i.priority === "urgent" ? "destructive" : i.priority === "high" ? "warning" : "secondary"} className="capitalize">{i.priority}</Badge>
             <Avatar name={i.assignee} size="xs" />
           </div>

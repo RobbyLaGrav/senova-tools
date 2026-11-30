@@ -50,9 +50,9 @@ export default function Example() {
         </div>
         <div className="flex items-center gap-4 border-t pt-4">
           {(["square", "rounded"] as const).map((s) => (
-            <QrCode key={s} value="WIFI:T:WPA;S:Fieldnote Guest;P:river-lamp-42;;" size={72} moduleStyle={s} margin={2} level="M" label="Wi-Fi: Fieldnote Guest" className="ring-1 ring-border" />
+            <QrCode key={s} value="WIFI:T:WPA;S:Fieldnote Guest;P:river-lamp-42;;" size={72} moduleStyle={s} margin={2} level="M" label="Wi-Fi: Fieldnote Guest" className={s === "square" ? "hidden shrink-0 ring-1 ring-border @md:block" : "shrink-0 ring-1 ring-border"} />
           ))}
-          <div className="text-xs text-muted-foreground">
+          <div className="min-w-0 text-xs text-muted-foreground">
             <div className="font-medium text-foreground">Fieldnote Guest Wi-Fi</div>
             Small codes stay crisp at any size.
           </div>

@@ -47,10 +47,14 @@ export default function Example() {
       <ol className="divide-y overflow-hidden rounded-2xl border bg-card shadow-xs" aria-label="Sorted jobs">
         {rows.map((j) => (
           <li key={j.client} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-            <span className="w-[4.5rem] shrink-0 text-xs tabular-nums text-muted-foreground">{fmt(j.date)}</span>
-            <span className="min-w-0 flex-1 font-medium">{j.client}</span>
+            <span className="hidden w-[4.5rem] shrink-0 text-xs tabular-nums text-muted-foreground @md:block">{fmt(j.date)}</span>
+            <div className="min-w-0 flex-1">
+              <div className="font-medium">{j.client}</div>
+              {/* In a narrow frame the date and crew move under the client instead of squeezing it. */}
+              <div className="text-xs tabular-nums text-muted-foreground @md:hidden">{fmt(j.date)} · {j.crew}</div>
+            </div>
             <Badge size="sm" variant={j.priority === 1 ? "destructive" : j.priority === 2 ? "warning" : "secondary"}>P{j.priority}</Badge>
-            <span className="w-20 shrink-0 text-right text-xs text-muted-foreground">{j.crew}</span>
+            <span className="hidden w-20 shrink-0 text-right text-xs text-muted-foreground @md:block">{j.crew}</span>
           </li>
         ))}
       </ol>

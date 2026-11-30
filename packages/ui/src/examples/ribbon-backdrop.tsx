@@ -20,7 +20,7 @@ export default function Example() {
   return (
     <RibbonBackdrop className="w-full max-w-[880px] rounded-2xl border shadow-sm" contentClassName="flex min-h-[400px] flex-col items-center justify-center px-6 py-14 text-center">
       <span className="rounded-full border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">Fieldnote 3.0 is live</span>
-      <WordRise text="Notes that write" accent="themselves." className="mt-5 max-w-2xl font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl" />
+      <WordRise text="Notes that write" accent="themselves." className="mt-5 max-w-2xl font-display text-4xl leading-[1.02] tracking-tight @sm:text-5xl @xl:text-6xl" />
       <p className="mt-4 max-w-lg text-[15px] text-muted-foreground">Record a meeting, get the decisions, owners and dates. Fieldnote files them where your team already works.</p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <MagneticButton variant="gradient" size="lg" className="rounded-full" onPress={() => toast.success("Workspace created", { description: "Fieldnote is ready at fieldnote.app/acme." })}>
