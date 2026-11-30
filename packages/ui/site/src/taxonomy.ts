@@ -172,7 +172,7 @@ export const COMPONENT_SECTIONS: Section[] = [
   },
   {
     name: "Mobile",
-    blurb: "Phone app patterns: screens, sheets, alerts and status, notifications, prompts, widgets, gestures and controls.",
+    blurb: "Phone app patterns: screens, sheets, alerts and status, notifications, prompts, widgets, gestures, controls and in-car drive mode.",
     groups: [
       { name: "Screens and navigation", items: ["app-bar", "grouped-list", "mobile-search", "app-onboarding"] },
       { name: "Sheets", items: ["bottom-sheet", "share-sheet"] },
@@ -181,6 +181,7 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Home and widgets", items: ["home-widget", "live-status"] },
       { name: "Gestures", items: ["swipe-row", "context-preview", "pull-to-refresh"] },
       { name: "Controls", items: ["wheel-picker", "app-stepper"] },
+      { name: "Drive mode", items: ["car-display", "drive-list", "turn-card", "voice-prompt"] },
     ],
   },
   {
