@@ -203,7 +203,7 @@ function PullToSync({ onResult }: { onResult: (r: HapticResult) => void }) {
       const dy = Math.max(0, ev.clientY - startY)
       if (dy > 4) dragged.current = true
       // Resists more the further you pull, like a spring.
-      current = dy < PULL_AT ? dy : PULL_AT + Math.sqrt(dy - PULL_AT) * 4
+      current = dy < PULL_AT ? dy : Math.min(PULL_AT + 16, PULL_AT + Math.sqrt(dy - PULL_AT) * 3)
       setPull(current)
       const nowArmed = current >= PULL_AT
       if (nowArmed !== wasArmed) {
