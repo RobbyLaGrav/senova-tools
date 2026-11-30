@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 export type HapticPattern = "selection" | "light" | "medium" | "heavy" | "success" | "warning" | "error"
 
-/** Vibration timings in ms (on, off, on, ...) for each named pattern, tuned to feel distinct on Android phones. */
+/** Vibration timings in ms (on, off, on, ...) for each named pattern, tuned to feel distinct on phones with a vibration motor. */
 export const HAPTIC_PATTERNS: Record<HapticPattern, number[]> = {
   selection: [6],
   light: [12],
@@ -44,7 +44,7 @@ export interface HapticResult {
 }
 
 export interface HapticsContextValue {
-  /** The device has a vibration API (Android browsers; not iOS Safari or most desktops). */
+  /** The device has a vibration API (many phone browsers; missing on some phones and most desktops). */
   supported: boolean
   /** The user's setting. Persisted by HapticsProvider. */
   enabled: boolean
@@ -197,8 +197,8 @@ export interface HapticFeedbackProps extends AriaButtonProps {
 }
 
 /**
- * A pressable surface that fires a haptic pattern with an ink ripple from the press point and a pulse, so iOS and
- * desktop users get the same feedback without vibration. Style it like any button; use useHaptics() for other controls.
+ * A pressable surface that fires a haptic pattern with an ink ripple from the press point and a pulse, so people on
+ * devices that can't vibrate (and on desktops) get the same feedback. Style it like any button; use useHaptics() for other controls.
  */
 export function HapticFeedback({ pattern = "light", onHaptic, ripple = true, onPress, onPressStart, className, children, ...props }: HapticFeedbackProps) {
   const { trigger, reducedMotion } = useHaptics()

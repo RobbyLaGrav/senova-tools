@@ -24,7 +24,7 @@ export const meta = {
   description: "A useHaptics() hook with seven named patterns that vibrate where the device can and always pair it with a visual pulse or ripple, so phones without a vibration motor and desktops get feedback too. Off under reduced motion or when the user turns it off, with the setting remembered.",
   category: "Mobile",
   tags: ["mobile", "haptics", "vibration", "vibrate", "feedback", "tactile", "ripple", "pulse", "reduced motion", "settings", "stepper", "pull to refresh"],
-  agent: "Wrap the app in <HapticsProvider> (persists the on/off choice under `storageKey`), then call `const { trigger, supported, enabled, setEnabled } = useHaptics()` and `trigger(\"success\", element)` from handlers: the element gets a visual pulse even when nothing vibrates. Patterns: selection (ticks, toggles), light/medium/heavy (presses, snapping past a threshold), success, warning (a limit), error. Use <HapticFeedback pattern> for a pressable surface with an ink ripple. Never rely on vibration alone: iOS browsers don't vibrate.",
+  agent: "Wrap the app in <HapticsProvider> (persists the on/off choice under `storageKey`), then call `const { trigger, supported, enabled, setEnabled } = useHaptics()` and `trigger(\"success\", element)` from handlers: the element gets a visual pulse even when nothing vibrates. Patterns: selection (ticks, toggles), light/medium/heavy (presses, snapping past a threshold), success, warning (a limit), error. Use <HapticFeedback pattern> for a pressable surface with an ink ripple. Never rely on vibration alone: many phone browsers and all desktops can't vibrate.",
 } satisfies Meta
 
 const PATTERN_COPY: Record<HapticPattern, string> = {
@@ -335,7 +335,7 @@ function Panel({ count }: { count: number }) {
         <p className="text-xs">{count ? `${count} ${count === 1 ? "pattern" : "patterns"} fired` : "Nothing fired yet"}</p>
       </div>
       <ul className="flex flex-col gap-2">
-        <li><span className="font-medium text-foreground">Always visible:</span> every pattern also pulses or ripples the control, because iOS browsers and desktops can't vibrate.</li>
+        <li><span className="font-medium text-foreground">Always visible:</span> every pattern also pulses or ripples the control, because many phone browsers and desktops can't vibrate.</li>
         <li><span className="font-medium text-foreground">Respectful:</span> nothing vibrates under reduced motion or with the switch off, and the choice is remembered.</li>
         <li><span className="font-medium text-foreground">Meaningful:</span> selection for ticks, medium when you cross a threshold, warning at a limit, success when it's done.</li>
       </ul>

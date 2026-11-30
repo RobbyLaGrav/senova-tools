@@ -53,7 +53,8 @@ export default function Example() {
       <div className="w-[300px] max-w-full shrink-0">
         <DeviceFrame width={300}>
           <div className="relative flex size-full flex-col bg-background">
-            <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-5 pb-6 pt-16 text-center">
+            {/* While the prompt is open, the screen behind it is out of reach for focus and screen readers. */}
+            <div inert={open || undefined} aria-hidden={open || undefined} className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-5 pb-6 pt-16 text-center">
               <span aria-hidden className="relative flex size-16 items-center justify-center rounded-full bg-success/12 text-success">
                 <Check animate="draw" trigger="mount" className="size-8" strokeWidth={2.25} />
               </span>

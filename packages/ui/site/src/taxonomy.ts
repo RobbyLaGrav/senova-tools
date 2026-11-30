@@ -178,7 +178,7 @@ export const COMPONENT_SECTIONS: Section[] = [
       { name: "Sheets", items: ["bottom-sheet", "share-sheet"] },
       { name: "Feedback", items: ["system-alert", "hud", "notification-banner", "haptics"] },
       { name: "Permissions and prompts", items: ["permission-prompt", "rating-prompt"] },
-      { name: "Home and widgets", items: ["home-widget", "live-activity"] },
+      { name: "Home and widgets", items: ["home-widget", "live-status"] },
       { name: "Gestures", items: ["swipe-row", "context-preview", "pull-to-refresh"] },
       { name: "Controls", items: ["wheel-picker", "app-stepper"] },
     ],

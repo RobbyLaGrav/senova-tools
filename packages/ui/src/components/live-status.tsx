@@ -7,12 +7,12 @@ import { mergeProps, useFocusRing, useId, useLongPress, usePress } from "react-a
 import { Check, Clock } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
-export interface LiveActivityStep {
+export interface LiveStatusStep {
   id: string
   label: string
 }
 
-export interface LiveActivityAction {
+export interface LiveStatusAction {
   id: string
   label: string
   icon?: React.ReactNode
@@ -21,7 +21,7 @@ export interface LiveActivityAction {
   onAction: () => void
 }
 
-export interface LiveActivityProps extends Omit<React.ComponentProps<"div">, "title" | "children"> {
+export interface LiveStatusProps extends Omit<React.ComponentProps<"div">, "title" | "children"> {
   /** "pill": a compact status at the top of the screen that expands into a card. "card": the large form for a lock screen or the top of a list. */
   variant?: "pill" | "card"
   /** What's happening, e.g. "Your cleaner is on the way". */
@@ -35,7 +35,7 @@ export interface LiveActivityProps extends Omit<React.ComponentProps<"div">, "ti
   /** Leading visual, 40px: an Avatar (size md) or icon tile. The pill scales it down when compact. */
   leading?: React.ReactNode
   /** The ordered steps (Ordered, Preparing, On the way, Delivered). */
-  steps: LiveActivityStep[]
+  steps: LiveStatusStep[]
   /** Index of the step in progress. Past the last index means everything is done. */
   currentStep: number
   /** How far the current step is towards the next one, 0-1. The progress bar fills smoothly between step markers. */
@@ -49,7 +49,7 @@ export interface LiveActivityProps extends Omit<React.ComponentProps<"div">, "ti
   /** Shown instead of the countdown once it reaches zero. Default "Now". */
   doneLabel?: React.ReactNode
   /** Up to three actions shown in the card and the expanded pill. */
-  actions?: LiveActivityAction[]
+  actions?: LiveStatusAction[]
   /** Pill only: controlled expanded state. */
   expanded?: boolean
   defaultExpanded?: boolean
@@ -101,8 +101,8 @@ function usePrefersReducedMotion() {
   return reduced
 }
 
-export interface LiveActivityTimelineProps extends React.ComponentProps<"div"> {
-  steps: LiveActivityStep[]
+export interface LiveStatusTimelineProps extends React.ComponentProps<"div"> {
+  steps: LiveStatusStep[]
   currentStep: number
   stepProgress?: number
   /** Accessible name for the progress bar. */
@@ -111,7 +111,7 @@ export interface LiveActivityTimelineProps extends React.ComponentProps<"div"> {
 }
 
 /** The step markers sitting on a progress bar, with labels under them. Announced as a progress bar plus an ordered list with the current step marked. */
-export function LiveActivityTimeline({ steps, currentStep, stepProgress = 0, label = "Progress", size = "md", className, ...props }: LiveActivityTimelineProps) {
+export function LiveStatusTimeline({ steps, currentStep, stepProgress = 0, label = "Progress", size = "md", className, ...props }: LiveStatusTimelineProps) {
   const n = steps.length
   const last = Math.max(1, n - 1)
   const done = currentStep >= n - 1
@@ -174,7 +174,7 @@ export function LiveActivityTimeline({ steps, currentStep, stepProgress = 0, lab
   )
 }
 
-function Actions({ actions, className }: { actions: LiveActivityAction[]; className?: string }) {
+function Actions({ actions, className }: { actions: LiveStatusAction[]; className?: string }) {
   if (!actions.length) return null
   return (
     <div className={cn("grid gap-2", className)} style={{ gridTemplateColumns: `repeat(${actions.length}, minmax(0, 1fr))` }}>
@@ -222,7 +222,7 @@ function Eta({ seconds, label, doneLabel, size }: { seconds: number | null; labe
  * and morphs into a card on tap or long press (Esc or tapping outside collapses it); `variant="card"` is the lock-screen form.
  * Add `contained` to keep the pill inside a phone frame.
  */
-export function LiveActivity({
+export function LiveStatus({
   variant = "pill",
   title,
   subtitle,
@@ -245,7 +245,7 @@ export function LiveActivity({
   className,
   style,
   ...props
-}: LiveActivityProps) {
+}: LiveStatusProps) {
   const seconds = useRemaining(remaining, endsAt)
   const reduced = usePrefersReducedMotion()
   const titleId = useId()
@@ -338,7 +338,7 @@ export function LiveActivity({
           <Eta seconds={seconds} doneLabel={doneLabel} size="lg" />
           <span className="text-[12px] text-muted-foreground">{seconds != null && seconds <= 0 ? "" : "until arrival"}</span>
         </div>
-        <LiveActivityTimeline steps={steps} currentStep={currentStep} stepProgress={stepProgress} label={typeof title === "string" ? title : "Progress"} />
+        <LiveStatusTimeline steps={steps} currentStep={currentStep} stepProgress={stepProgress} label={typeof title === "string" ? title : "Progress"} />
         <Actions actions={actions} />
         {live}
       </div>
@@ -438,7 +438,7 @@ export function LiveActivity({
                 <Clock aria-hidden className="size-3.5" /> {etaLabel}
               </p>
             ) : null}
-            <LiveActivityTimeline steps={steps} currentStep={currentStep} stepProgress={stepProgress} label={typeof title === "string" ? title : "Progress"} />
+            <LiveStatusTimeline steps={steps} currentStep={currentStep} stepProgress={stepProgress} label={typeof title === "string" ? title : "Progress"} />
             <Actions actions={actions} />
           </div>
         </div>

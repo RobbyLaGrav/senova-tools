@@ -8,23 +8,23 @@ import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { DeviceFrame } from "@/components/ui/device-frame"
 import { Kbd } from "@/components/ui/kbd"
-import { LiveActivity, type LiveActivityAction, type LiveActivityStep } from "@/components/ui/live-activity"
+import { LiveStatus, type LiveStatusAction, type LiveStatusStep } from "@/components/ui/live-status"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Toaster, type ToastContent } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
-  title: "Live Activity",
+  title: "Live Status",
   description: "A live, glanceable status for something in progress: a compact pill at the top of the screen that morphs into a card with steps on a progress bar, a ticking ETA and actions, plus a large card for the lock screen. Step changes are announced once, not every second.",
   category: "Mobile",
-  tags: ["mobile", "live activity", "live status", "tracking", "delivery", "eta", "countdown", "progress", "timeline", "steps", "lock screen", "pill", "order status"],
+  tags: ["mobile", "live status", "status pill", "tracking", "delivery", "eta", "countdown", "progress", "timeline", "steps", "lock screen", "pill", "order status"],
   agent: "Use for something the user is waiting on right now (a delivery, a ride, a cleaner, a build). variant=\"pill\" sits at the top of an app screen and expands on tap or long press (add `contained` inside a DeviceFrame, `insetTop` to clear the status bar); variant=\"card\" for a lock screen or the top of a list. Key props: `steps` + `currentStep` + `stepProgress` (0-1 towards the next step), `endsAt` (self-ticking) or `remaining` (seconds, from your own clock), `etaLabel`, `actions` (tone primary/default/destructive). For finished events use a toast or notification instead.",
 } satisfies Meta
 
 const TOTAL = 12 * 60
 const PREP_UNTIL = 11 * 60
-const STEPS: LiveActivityStep[] = [
+const STEPS: LiveStatusStep[] = [
   { id: "ordered", label: "Ordered" },
   { id: "preparing", label: "Preparing" },
   { id: "on-the-way", label: "On the way" },
@@ -138,7 +138,7 @@ export default function Example() {
     setRunning(true)
   }
 
-  const actionsFor = (queue: ToastQueue<ToastContent>): LiveActivityAction[] => [
+  const actionsFor = (queue: ToastQueue<ToastContent>): LiveStatusAction[] => [
     {
       id: "call",
       label: "Call",
@@ -194,7 +194,7 @@ export default function Example() {
             <div className="relative size-full">
               <AppScreen step={step}>
                 {!ended ? (
-                  <LiveActivity
+                  <LiveStatus
                     {...shared}
                     variant="pill"
                     contained
@@ -217,7 +217,7 @@ export default function Example() {
             <div className="relative size-full">
               <LockScreen>
                 {!ended ? (
-                  <LiveActivity {...shared} variant="card" eyebrow="Fieldnote · Live" actions={actionsFor(lockQueue)} />
+                  <LiveStatus {...shared} variant="card" eyebrow="Fieldnote · Live" actions={actionsFor(lockQueue)} />
                 ) : (
                   <div className="rounded-[22px] bg-background/70 p-3.5 text-[13px] shadow-md backdrop-blur-xl">
                     <p className="font-medium">Fieldnote</p>
