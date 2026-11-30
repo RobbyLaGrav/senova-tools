@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Senova Systems LLC and contributors
+import * as React from "react"
 import { Heatmap } from "@/components/ui/heatmap"
-import { useMediaQuery } from "@/hooks/use-media-query"
 import type { Meta } from "@/lib/meta"
 
 export const meta = {
@@ -44,10 +44,19 @@ const MATRIX = DAYS.map((_, d) =>
 )
 
 export default function Example() {
-  // A full year of day cells needs ~500px; phones show the last six months.
-  const wide = useMediaQuery("(min-width: 640px)")
+  // A full year of day cells needs ~520px; a narrower frame (a phone, a side panel) shows the last six months.
+  // Measure the example's own width rather than the screen's, so it also fits a narrow box on a wide screen.
+  const frame = React.useRef<HTMLDivElement>(null)
+  const [wide, setWide] = React.useState(true)
+  React.useLayoutEffect(() => {
+    const el = frame.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setWide((e?.contentRect.width ?? 0) >= 520))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div className="grid w-full max-w-4xl grid-cols-1 gap-10">
+    <div ref={frame} className="grid w-full max-w-4xl grid-cols-1 gap-10">
       <div>
         <h3 className="mb-3 text-sm font-medium">Deploys · last {wide ? "12" : "6"} months</h3>
         <Heatmap values={VALUES} endDate="2026-11-28" weeks={wide ? 53 : 26} unit="deploys" label="Deploys per day" />

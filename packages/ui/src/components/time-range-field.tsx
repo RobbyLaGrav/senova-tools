@@ -200,7 +200,8 @@ export function TimeRangeField({
         {showDuration ? (
           <span
             className={cn(
-              "mr-1 shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums",
+              // In a very narrow field the times need the room: the duration is still announced, just not drawn.
+              "sr-only mr-1 shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums @[17rem]:not-sr-only",
               minutes != null ? "bg-muted text-foreground" : "text-muted-foreground",
             )}
             aria-live="polite"

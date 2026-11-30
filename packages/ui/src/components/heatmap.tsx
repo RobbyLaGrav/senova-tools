@@ -192,7 +192,7 @@ function CalendarHeatmap({ values, endDate, weeks = 53, unit = "contributions", 
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2" style={{ maxWidth: gridW }}>
         <p className="text-xs text-muted-foreground">
-          <span className="font-medium tabular-nums text-foreground">{formatValue(total, valueFormat)}</span> {unit} in the last year
+          <span className="font-medium tabular-nums text-foreground">{formatValue(total, valueFormat)}</span> {unit} {weeks >= 52 ? "in the last year" : `in the last ${weeks} weeks`}
         </p>
         {showLegend ? <Legend color={color} /> : null}
       </div>

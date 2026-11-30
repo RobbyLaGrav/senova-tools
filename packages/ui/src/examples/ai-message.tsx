@@ -18,9 +18,9 @@ const REPLY = `The **Lisbon offsite** fits the budget if you move it one week la
 2. The Alfama venue has the large room free on **May 21–23**.
 3. Team dinners stay within the per-diem of \`€55\`.
 
-| Item | Week of May 12 | Week of May 19 |
+| Item | May 12 week | May 19 week |
 | --- | ---: | ---: |
-| Flights (14 people) | $8,568 | $6,132 |
+| 14 flights | $8,568 | $6,132 |
 | Venue, 3 days | €4,200 | €3,600 |
 
 Want me to hold the venue and send a calendar poll to the team?`

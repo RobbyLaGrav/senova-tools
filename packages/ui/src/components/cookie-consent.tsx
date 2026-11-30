@@ -87,11 +87,12 @@ export function CookieConsent({
       {consent === null ? (
         <section
           aria-label="Cookie consent"
-          className={cn(pos, "inset-x-3 bottom-3 z-40 mx-auto max-w-3xl rounded-2xl border bg-popover p-4 text-popover-foreground shadow-xl animate-slide-in-bottom sm:p-5", className)}
+          className={cn(pos, "inset-x-3 bottom-3 z-40 mx-auto max-w-3xl rounded-2xl border bg-popover p-4 text-popover-foreground shadow-xl animate-slide-in-bottom @container/cookie sm:p-5", className)}
         >
-          <div className="flex flex-col gap-4 md:flex-row md:items-center">
+          {/* The layout inside follows the banner's own width, so it also fits a narrow frame or side panel. */}
+          <div className="flex flex-col gap-4 @2xl/cookie:flex-row @2xl/cookie:items-center">
             <div className="flex flex-1 gap-3">
-              <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary sm:flex"><Cookie className="size-5" /></span>
+              <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary @xl/cookie:flex"><Cookie className="size-5" /></span>
               <div className="flex flex-col gap-1">
                 <p className="text-sm font-semibold tracking-tight">We use cookies, with your permission</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -100,10 +101,10 @@ export function CookieConsent({
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 md:flex-nowrap">
+            <div className="flex flex-wrap gap-2 @2xl/cookie:flex-nowrap">
               <Button size="sm" variant="ghost" onPress={openPrefs}>Customise</Button>
-              <Button size="sm" variant="outline" className="flex-1 md:flex-none" onPress={() => save(all(categories, false))}>Reject all</Button>
-              <Button size="sm" variant="outline" className="flex-1 md:flex-none" onPress={() => save(all(categories, true))}>Accept all</Button>
+              <Button size="sm" variant="outline" className="flex-1 @2xl/cookie:flex-none" onPress={() => save(all(categories, false))}>Reject all</Button>
+              <Button size="sm" variant="outline" className="flex-1 @2xl/cookie:flex-none" onPress={() => save(all(categories, true))}>Accept all</Button>
             </div>
           </div>
         </section>

@@ -87,7 +87,7 @@ export function Pagination({ page, totalPages, onPageChange, siblings = 1, showE
           </PaginationButton>
         </li>
         {variant === "compact" ? (
-          <li className="px-2 text-sm tabular-nums text-muted-foreground" aria-live="polite">
+          <li className="whitespace-nowrap px-2 text-sm tabular-nums text-muted-foreground" aria-live="polite">
             Page <span className="font-medium text-foreground">{page}</span> of {totalPages}
           </li>
         ) : (
@@ -176,16 +176,18 @@ export interface DataPaginationProps extends Omit<React.ComponentProps<"div">, "
 
 /**
  * A complete table footer: "Showing 1–20 of 248", rows-per-page select and page buttons. Changing page size resets to page 1.
- * Responsive: collapses to compact "Page x of y" on small screens.
+ * Responsive to its own width (it is a `@container/data-pagination`), not the screen's: collapses to compact
+ * "Page x of y" and hides the "Rows per page" text when the footer is narrow, as in a card or side panel.
  */
 export function DataPagination({ page, pageSize, total, onPageChange, onPageSizeChange, pageSizeOptions, noun, className, ...props }: DataPaginationProps) {
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
   return (
-    <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3", className)} {...props}>
+    <div className={cn("@container/data-pagination flex flex-wrap items-center justify-between gap-x-6 gap-y-3", className)} {...props}>
       <PaginationSummary page={page} pageSize={pageSize} total={total} noun={noun} />
       <div className="flex items-center gap-4">
         {onPageSizeChange ? (
           <PageSizeSelect
+            className="[&>span]:hidden @lg/data-pagination:[&>span]:inline"
             value={pageSize}
             options={pageSizeOptions}
             onChange={(s) => {
@@ -194,8 +196,8 @@ export function DataPagination({ page, pageSize, total, onPageChange, onPageSize
             }}
           />
         ) : null}
-        <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} showLabels={false} className="hidden md:flex" />
-        <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} variant="compact" className="md:hidden" />
+        <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} showLabels={false} className="hidden @xl/data-pagination:flex" />
+        <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} variant="compact" className="@xl/data-pagination:hidden" />
       </div>
     </div>
   )

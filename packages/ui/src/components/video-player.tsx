@@ -162,7 +162,7 @@ export function VideoPlayer({ src, poster, title, captions, ratio = 16 / 9, defa
       onPointerMove={poke}
       onFocus={poke}
       className={cn(
-        "group/player relative isolate w-full overflow-hidden rounded-xl bg-black text-white shadow-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
+        "group/player @container/video relative isolate w-full overflow-hidden rounded-xl bg-black text-white shadow-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
         fullscreen && "rounded-none",
         hide && "cursor-none",
         className,
@@ -206,18 +206,18 @@ export function VideoPlayer({ src, poster, title, captions, ratio = 16 / 9, defa
         aria-label={playing ? "Pause" : "Play"}
         onPress={toggle}
         className={cn(
-          "absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white shadow-xl outline-none ring-1 ring-white/25 backdrop-blur-md transition-[opacity,transform,background-color] duration-300",
+          "absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white shadow-xl outline-none ring-1 ring-white/25 backdrop-blur-md transition-[opacity,transform,background-color] duration-300 @sm/video:size-16",
           "data-[hovered]:scale-105 data-[hovered]:bg-white/25 data-[focus-visible]:ring-4 data-[focus-visible]:ring-white/60",
           playing ? "pointer-events-none scale-90 opacity-0" : "opacity-100",
         )}
         excludeFromTabOrder
       >
-        <Play aria-hidden className="ml-1 size-7 fill-current" />
+        <Play aria-hidden className="ml-1 size-6 fill-current @sm/video:size-7" />
       </AriaButton>
 
-      {/* captions */}
-      <div aria-live="polite" className={cn("pointer-events-none absolute inset-x-0 flex justify-center px-6 transition-[bottom] duration-300", hide ? "bottom-6" : "bottom-24")}>
-        {cue ? <span className="max-w-[85%] rounded-md bg-black/75 px-3 py-1 text-center text-sm leading-snug text-white sm:text-base">{cue.text}</span> : null}
+      {/* captions: sized and placed by the player's own width, so they stay clear of the title in a small player */}
+      <div aria-live="polite" className={cn("pointer-events-none absolute inset-x-0 flex justify-center px-3 transition-[bottom] duration-300 @sm/video:px-6", hide ? "bottom-3 @sm/video:bottom-6" : "bottom-16 @sm/video:bottom-24")}>
+        {cue ? <span className="max-w-[85%] rounded-md bg-black/75 px-2 py-0.5 text-center text-xs leading-snug text-white @sm/video:px-3 @sm/video:py-1 @sm/video:text-sm @xl/video:text-base">{cue.text}</span> : null}
       </div>
 
       {/* controls */}

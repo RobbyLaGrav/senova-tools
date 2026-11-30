@@ -116,7 +116,7 @@ export function ToolCallCard({
       isExpanded={isExpanded}
       onExpandedChange={onExpandedChange}
       className={cn(
-        "group/tool relative w-full overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs transition-colors",
+        "group/tool @container/tool-call relative w-full overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs transition-colors",
         status === "error" && "border-destructive/35",
         className,
       )}
@@ -162,13 +162,14 @@ export function ToolCallCard({
             {status === "pending" ? <Clock /> : status === "running" ? (
               <span className="relative flex size-3.5 items-center justify-center"><span className="size-3 animate-spin rounded-full border-[1.5px] border-current border-t-transparent" /></span>
             ) : status === "done" ? <CircleCheck /> : <CircleX />}
-            <span>{statusText[status]}</span>
-            {shownTime !== undefined && status !== "pending" ? <span className="font-normal opacity-75">{formatDuration(shownTime)}</span> : null}
+            {/* In a narrow card (a side panel) the pill keeps just its icon so the title and summary get the room. */}
+            <span className="sr-only @sm/tool-call:not-sr-only">{statusText[status]}</span>
+            {shownTime !== undefined && status !== "pending" ? <span className="hidden font-normal opacity-75 @sm/tool-call:inline">{formatDuration(shownTime)}</span> : null}
           </span>
           <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-out-expo group-data-[expanded]/tool:rotate-180" />
         </AriaButton>
         <DisclosurePanel className="h-(--disclosure-panel-height) overflow-clip transition-[height] duration-300 ease-out-expo">
-          <div className="grid gap-3 border-t px-3 py-3 md:grid-cols-2">
+          <div className="grid gap-3 border-t px-3 py-3 @xl/tool-call:grid-cols-2">
             {args !== undefined ? <Payload label="Arguments" value={args} /> : null}
             {status === "error" ? (
               <div className="min-w-0">

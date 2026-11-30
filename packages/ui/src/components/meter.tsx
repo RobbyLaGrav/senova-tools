@@ -63,7 +63,7 @@ export function Meter({ label, showValue = true, thresholds = defaultMeterThresh
             {label || showValue ? (
               <div className="flex items-baseline justify-between gap-3">
                 {label ? <Label>{label}</Label> : <span />}
-                {showValue ? <span className={cn("text-sm font-medium tabular-nums", text[t])}>{valueText}</span> : null}
+                {showValue ? <span className={cn("shrink-0 whitespace-nowrap text-sm font-medium tabular-nums", text[t])}>{valueText}</span> : null}
               </div>
             ) : null}
             {segments ? (

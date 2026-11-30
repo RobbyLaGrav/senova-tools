@@ -70,11 +70,11 @@ export default function Example() {
                 <SidebarMenuItem>
                   <SidebarMenuButton size="lg" tooltip="Acme Sales" onPress={() => toast("Switch workspace", { description: "You'd choose between Acme Sales and Acme Support here." })}>
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">A</span>
-                    <span className="grid flex-1 leading-tight">
+                    <span className="grid flex-1 leading-tight group-data-[collapsible=icon]/sidebar:hidden">
                       <span className="truncate font-semibold text-sidebar-foreground">Acme Sales</span>
                       <span className="truncate text-xs text-sidebar-foreground/60">Pro plan</span>
                     </span>
-                    <ChevronsUpDown className="size-4 text-sidebar-foreground/50" />
+                    <ChevronsUpDown className="size-4 text-sidebar-foreground/50 group-data-[collapsible=icon]/sidebar:hidden" />
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -110,7 +110,7 @@ export default function Example() {
                 <SidebarMenuItem>
                   <SidebarMenuButton size="lg" tooltip="Jordan Reyes" onPress={() => toast("Account menu", { description: "Profile, preferences and sign out for Jordan Reyes." })}>
                     <Avatar name="Jordan Reyes" size="sm" status="online" />
-                    <span className="grid flex-1 leading-tight">
+                    <span className="grid flex-1 leading-tight group-data-[collapsible=icon]/sidebar:hidden">
                       <span className="truncate font-medium text-sidebar-foreground">Jordan Reyes</span>
                       <span className="truncate text-xs text-sidebar-foreground/60">Account executive</span>
                     </span>
@@ -125,7 +125,7 @@ export default function Example() {
         actions={
           <>
             <Button variant="ghost" size="icon-sm" aria-label="Notifications" onPress={() => toast.info("2 new notifications", { description: "Northwind replied to your proposal · Fieldnote signed." })}><Bell /></Button>
-            <Button size="sm" aria-label="New deal" onPress={addDeal}><Plus /> <span className="hidden sm:inline">New deal</span></Button>
+            <Button size="sm" aria-label="New deal" onPress={addDeal}><Plus /> <span className="hidden @md/app-header:inline">New deal</span></Button>
           </>
         }
       >

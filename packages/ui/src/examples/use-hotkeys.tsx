@@ -32,7 +32,7 @@ export default function Example() {
   useHotkeys("mod+k, shift+?, g, alt+n", hit)
   useHotkeys("mod+enter", hit, { enableOnFormTags: true })
   return (
-    <div className="grid w-full max-w-2xl gap-5 md:grid-cols-[1fr_1fr]">
+    <div className="grid w-full max-w-2xl gap-5 @xl:grid-cols-[1fr_1fr]">
       <ul className="divide-y rounded-xl border bg-card text-sm shadow-xs">
         {BINDINGS.map((b) => (
           <li

@@ -51,7 +51,7 @@ export default function Example() {
 
   return (
     <div className="w-full max-w-2xl rounded-2xl border bg-card shadow-xs">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b px-5 py-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b px-4 py-4 @md:px-5">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold tracking-tight">Working hours · Crew B, Austin</h3>
           <p className="text-xs text-muted-foreground">15-minute steps, from 5 AM. Night shifts may end the next day.</p>
@@ -69,7 +69,7 @@ export default function Example() {
           const row = rows[day]
           const mins = minutesOf(day)
           return (
-            <li key={day} className="grid items-center gap-x-4 gap-y-2 px-5 py-3 @xl:grid-cols-[7rem_minmax(0,1fr)_5.5rem]">
+            <li key={day} className="grid items-center gap-x-4 gap-y-2 px-4 py-3 @md:px-5 @xl:grid-cols-[7rem_minmax(0,1fr)_5.5rem]">
               <div className="flex items-center justify-between gap-3 @xl:justify-start">
                 <span className={cn("text-sm font-medium", row.closed && "text-muted-foreground")}>{day}</span>
                 <Switch size="sm" isSelected={row.closed} onChange={(closed) => update(day, { closed })} className="@xl:hidden" aria-label={`${day} closed`}>
@@ -104,7 +104,7 @@ export default function Example() {
         })}
       </ul>
 
-      <div className="border-t bg-muted/30 px-5 py-4">
+      <div className="border-t bg-muted/30 px-4 py-4 @md:px-5">
         <TimeRangeField
           label="One-off: Sat, Dec 20 deep clean"
           value={deepClean}
@@ -117,7 +117,7 @@ export default function Example() {
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3 @md:px-5">
         <Button
           size="sm"
           variant="ghost"

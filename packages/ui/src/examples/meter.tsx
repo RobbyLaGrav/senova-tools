@@ -13,7 +13,7 @@ export const meta = {
 
 export default function Example() {
   return (
-    <div className="grid w-[680px] max-w-full grid-cols-2 gap-x-10 gap-y-7">
+    <div className="grid w-[680px] max-w-full grid-cols-1 gap-x-10 gap-y-7 @md:grid-cols-2">
       <Meter label="CPU" value={34} showThresholds description="8 vCPU · us-east-1" />
       <Meter label="Memory" value={78} showThresholds description="12.5 of 16 GB" />
       <Meter label="Disk" value={96} showThresholds description="Cleanup recommended" />

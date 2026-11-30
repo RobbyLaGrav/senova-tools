@@ -78,7 +78,7 @@ export default function Example() {
               setSelected(on ? new Set(files.map((f) => f.id)) : new Set())
             }}
           >
-            <span className="whitespace-nowrap text-sm font-medium tabular-nums">{count ? <>{count}<span className={bulkOpen ? "hidden sm:inline" : undefined}> selected</span></> : "Launch assets"}</span>
+            <span className="whitespace-nowrap text-sm font-medium tabular-nums">{count ? <>{count}<span className={bulkOpen ? "hidden @md:inline" : undefined}> selected</span></> : "Launch assets"}</span>
           </Checkbox>
           {count ? (
             <InlineConfirm key={count} size="sm" message={count === 1 ? "Delete 1 file?" : `Delete ${count} files?`} confirmLabel="Delete" onOpenChange={setBulkOpen} onConfirm={() => remove([...selected])}>
@@ -114,7 +114,7 @@ export default function Example() {
         )}
       </section>
 
-      <section className="flex flex-col gap-3 rounded-2xl border bg-card p-4 text-card-foreground shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-2xl border bg-card p-4 text-card-foreground shadow-xs @md:flex-row @md:items-center @md:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <p className="text-sm font-medium">Archive project</p>

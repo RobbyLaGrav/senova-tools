@@ -9,7 +9,7 @@ export const meta = {
   description: "A feature-tile layout of mixed sizes (BentoGrid + BentoCard with colSpan/rowSpan, tones and visuals) that collapses gracefully on phones.",
   category: "Layout",
   tags: ["bento", "bento grid", "features", "tiles", "marketing", "showcase"],
-  agent: "Use in marketing feature sections. <BentoGrid columns rowHeight> > <BentoCard colSpan rowSpan tone title description icon visual href>. Make one or two tiles large with a CSS visual; keep copy short. One column on phones, two from sm, `columns` from md.",
+  agent: "Use in marketing feature sections. <BentoGrid columns rowHeight> > <BentoCard colSpan rowSpan tone title description icon visual href>. Make one or two tiles large with a CSS visual; keep copy short. Columns follow the grid's own width (one in a narrow panel, two from 32rem, `columns` from 42rem), so it also works in side panels.",
 } satisfies Meta
 
 export default function Example() {
