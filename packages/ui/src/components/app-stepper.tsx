@@ -30,7 +30,7 @@ export interface AppStepperProps extends Omit<AriaNumberFieldProps, "label"> {
   /** "side": label left, stepper right on one row (settings and booking forms). "top": label above. Default "side". */
   labelPosition?: "side" | "top"
   size?: "sm" | "md" | "lg"
-  /** A short buzz per step and a double buzz at a limit, where supported (Android browsers). Never with reduced motion. Default true. */
+  /** A short buzz per step and a double buzz at a limit, in browsers that support vibration. Never with reduced motion. Default true. */
   haptics?: boolean
   className?: string
 }

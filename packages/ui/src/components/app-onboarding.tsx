@@ -51,7 +51,7 @@ export interface AppOnboardingProps extends Omit<React.ComponentProps<"section">
   skipLabel?: string
   /** Accessible name of the whole onboarding. Default "Welcome". */
   "aria-label"?: string
-  /** A short buzz on page change where the device supports it (Android browsers), never with reduced motion. Default false. */
+  /** A short buzz on page change in browsers that support vibration, never with reduced motion. Default false. */
   haptics?: boolean
 }
 
