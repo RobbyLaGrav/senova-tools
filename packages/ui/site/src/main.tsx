@@ -26,6 +26,7 @@ const LAB: Record<string, React.LazyExoticComponent<() => React.JSX.Element>> = 
   c: React.lazy(() => import("@site/lab/c-wall")),
   d: React.lazy(() => import("@site/lab/d-atelier")),
   e: React.lazy(() => import("@site/lab/e-obsidian")),
+  f: React.lazy(() => import("@site/lab/f-blueprint")),
 }
 
 const COUNTS = { components: components.filter((c) => c.meta.category !== "Hooks").length, blocks: blocks.length, icons: Object.keys(icons).length }
