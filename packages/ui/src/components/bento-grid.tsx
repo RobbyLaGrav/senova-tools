@@ -65,7 +65,7 @@ export interface BentoCardProps extends Omit<React.ComponentProps<"div">, "title
 export function BentoCard({ title, description, icon, visual, href, colSpan, rowSpan, tone, className, children, ...props }: BentoCardProps) {
   const onDark = tone === "inverted" || tone === "gradient"
   return (
-    <div data-slot="bento-card" className={cn(bentoCardVariants({ colSpan, rowSpan, tone }), href && "has-[a:hover]:-translate-y-0.5 has-[a:hover]:shadow-lg", className)} {...props}>
+    <div data-slot="bento-card" className={cn(bentoCardVariants({ colSpan, rowSpan, tone }), href && "[@media(hover:hover)]:has-[a:hover]:-translate-y-0.5 [@media(hover:hover)]:has-[a:hover]:shadow-lg", className)} {...props}>
       {visual ? <div className="relative min-h-24 flex-1 overflow-hidden">{visual}</div> : null}
       {children}
       {title || description || icon ? (

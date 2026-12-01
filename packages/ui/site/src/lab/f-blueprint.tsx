@@ -11,6 +11,7 @@ import { A } from "@site/router"
 import { CopyButton } from "@site/parts/preview"
 import { cn } from "@/lib/utils"
 import { COUNTS, Live, Mark, Screen } from "./shared"
+import { RulesSheet, RULE_COUNT } from "./f-rules"
 
 /* ---------------------------------------------------------------- tokens */
 
@@ -392,6 +393,15 @@ export default function Blueprint() {
             )
           })}
         </div>
+      </section>
+
+      {/* The other rules: details nobody names, everybody feels */}
+      <section aria-labelledby="bp-rules" className="mx-auto mt-40 max-w-[1180px] px-5">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="bp-rules" className="h max-w-[640px] text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.02]">{RULE_COUNT} details you feel before you notice them.</h2>
+          <p className="max-w-[360px] text-[15px] leading-relaxed text-[var(--ink-2)]">Each card flips between without and with. Press one to hold it. Every part in the library follows all of them, and a test checks every page.</p>
+        </div>
+        <RulesSheet />
       </section>
 
       {/* Live parts, each framed by the rule; hover shows the plan */}
