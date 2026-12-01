@@ -132,7 +132,7 @@ function SectionsGrid() {
                 <span className="font-medium">{s.name}</span>
                 <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground">{items.length}</span>
               </div>
-              <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{s.blurb}</p>
+              <p className="mt-3 line-clamp-2 text-sm text-muted-foreground" title={s.blurb}>{s.blurb}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {items.slice(0, 4).map((e) => <span key={e.slug} className="rounded-md border bg-background px-2 py-0.5 text-xs text-foreground/80">{e.meta.title}</span>)}
                 {items.length > 4 ? <span className="px-1 py-0.5 text-xs text-muted-foreground">+{items.length - 4}</span> : null}

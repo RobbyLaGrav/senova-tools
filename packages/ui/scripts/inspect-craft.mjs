@@ -179,6 +179,9 @@ export function inspectCraft(opts = {}) {
     for (const a of document.getAnimations()) {
       const t = a.effect?.getComputedTiming?.()
       if (!t || a.playState !== "running") continue
+      // fades and colour changes are the calm replacement for movement, so they may stay
+      const props = new Set((a.effect.getKeyframes?.() ?? []).flatMap((k) => Object.keys(k)).filter((k) => !["offset", "easing", "composite", "computedOffset"].includes(k)))
+      if (props.size && [...props].every((k) => /^(opacity|color|backgroundColor|background-color|borderColor|fill|stroke)$/.test(k))) continue
       if ((t.duration ?? 0) > 100 || t.iterations === Infinity && (t.duration ?? 0) > 20) add("motion", a.effect.target, `${a.animationName ?? a.constructor.name} ${Math.round(t.duration)}ms`)
     }
   }

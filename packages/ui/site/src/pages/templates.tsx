@@ -25,7 +25,7 @@ export default function Templates() {
 
       {featured ? (
         <section aria-label="Featured template" className="mt-10 grid gap-8 overflow-hidden rounded-3xl border bg-card p-4 sm:p-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
-          <A href={`/templates/${featured.slug}`} className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border bg-muted/30">
+          <A href={`/templates/${featured.slug}`} aria-label={`Open the ${featured.meta.title} template`} className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border bg-muted/30">
             <iframe title={featured.meta.title} src={withBase(`/view/blocks/${featured.slug}`)} className="pointer-events-none absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0" tabIndex={-1} />
             <span className="absolute inset-0 transition group-hover:bg-foreground/[0.03]" />
           </A>

@@ -216,7 +216,7 @@ export function Theater() {
             <span className="size-2.5 rounded-full bg-[#ff5f57]" /><span className="size-2.5 rounded-full bg-[#febc2e]" /><span className="size-2.5 rounded-full bg-[#28c840]" />
             <span className="mx-auto flex items-center gap-1.5 truncate rounded-md bg-background px-3 py-0.5 font-mono text-[11px] text-muted-foreground"><Ic name="lock" className="size-3" />{s.url}</span>
           </div>
-          <div className="h-[340px] bg-background text-left sm:h-[420px]"><s.C step={step} /></div>
+          <div className="h-[340px] overflow-hidden rounded-b-[21px] bg-background text-left sm:h-[420px]"><s.C step={step} /></div>
         </div>
       </div>
       {/* scene picker */}

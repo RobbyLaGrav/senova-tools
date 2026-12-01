@@ -47,7 +47,7 @@ export default function Icons() {
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{ROWS.length} original icons drawn on one 24px grid, in outline and duotone, each with its own motion: arrows nudge, bells ring, hearts beat, everything else draws itself. Familiar names, lucide-compatible props, MIT licensed. Click any icon to copy it.</p>
         </div>
         <div className="flex items-center gap-1 rounded-xl border bg-muted/40 p-1 text-sm">
-          {[["Outline", false], ["Duotone", true]].map(([l, v]) => <button key={String(l)} onClick={() => setDuo(v as boolean)} className={cn("rounded-lg px-3 py-1", duo === v ? "bg-background font-medium shadow-sm" : "text-muted-foreground")}>{l as string}</button>)}
+          {[["Outline", false], ["Duotone", true]].map(([l, v]) => <button key={String(l)} onClick={() => setDuo(v as boolean)} className={cn("rounded-lg px-3 py-1", duo === v ? "bg-background dark:bg-input/40 font-medium shadow-sm" : "text-muted-foreground")}>{l as string}</button>)}
         </div>
       </div>
       <div className="sticky top-0 z-20 -mx-4 mt-8 flex flex-wrap items-center gap-4 border-b bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
@@ -55,7 +55,7 @@ export default function Icons() {
         <label className="flex items-center gap-2 text-xs text-muted-foreground">Stroke <input type="range" min={1} max={2.5} step={0.25} value={sw} onChange={(e) => setSw(+e.target.value)} className="w-24 accent-[var(--color-primary)]" /><span className="w-8 font-mono">{sw}</span></label>
         <label className="flex items-center gap-2 text-xs text-muted-foreground">Size <input type="range" min={16} max={40} step={4} value={size} onChange={(e) => setSize(+e.target.value)} className="w-24 accent-[var(--color-primary)]" /><span className="w-8 font-mono">{size}</span></label>
         <div className="flex items-center gap-1 rounded-lg bg-muted p-0.5 text-xs">
-          {[["off", "Static"], ["hover", "Animate on hover"], ["loop", "Loop"]].map(([v, l]) => <button key={v} onClick={() => setAnim(v!)} className={cn("rounded-md px-2.5 py-1", anim === v ? "bg-background font-medium shadow-sm" : "text-muted-foreground")}>{l}</button>)}
+          {[["off", "Static"], ["hover", "Animate on hover"], ["loop", "Loop"]].map(([v, l]) => <button key={v} onClick={() => setAnim(v!)} className={cn("rounded-md px-2.5 py-1", anim === v ? "bg-background dark:bg-input/40 font-medium shadow-sm" : "text-muted-foreground")}>{l}</button>)}
         </div>
         <span className="ml-auto text-xs text-muted-foreground">{list.length} shown</span>
       </div>

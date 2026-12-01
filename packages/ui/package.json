@@ -18,7 +18,8 @@
     "registry": "node scripts/build-registry.ts",
     "smoke": "node scripts/smoke.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "mcp": "node mcp/server.ts"
+    "mcp": "node mcp/server.ts",
+    "audit:craft": "node scripts/audit-craft.mjs"
   },
   "peerDependencies": {
     "react": "^19.3.1",

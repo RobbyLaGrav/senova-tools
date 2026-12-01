@@ -205,7 +205,7 @@ export default function ShellCommandFirst() {
       </footer>
 
       {notice ? (
-        <div role="status" className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 animate-rise rounded-full bg-foreground px-4 py-2 text-sm text-background shadow-lg">{notice}</div>
+        <div role="status" className="fixed bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.5rem))] left-1/2 z-40 -translate-x-1/2 animate-rise rounded-full bg-foreground px-4 py-2 text-sm text-background shadow-lg">{notice}</div>
       ) : null}
       <Palette isOpen={open} onOpenChange={setOpen} onRun={run} />
     </div>

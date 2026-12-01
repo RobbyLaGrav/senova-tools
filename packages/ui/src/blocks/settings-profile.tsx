@@ -103,7 +103,7 @@ export default function SettingsProfile() {
             </div>
           </FormSection>
 
-          <div className={`fixed inset-x-0 bottom-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-xl transition-[translate,opacity,visibility] duration-300 ease-out-expo ${dirty || saved ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-6 opacity-0"}`}>
+          <div className={`fixed inset-x-0 bottom-[max(1rem,calc(env(safe-area-inset-bottom)+0.5rem))] z-30 mx-auto w-[calc(100%-2rem)] max-w-xl transition-[translate,opacity,visibility] duration-300 ease-out-expo ${dirty || saved ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-6 opacity-0"}`}>
             <div className="flex items-center justify-between gap-3 rounded-2xl border bg-popover/95 p-2 pl-4 shadow-xl backdrop-blur">
               <span className="flex items-center gap-2 text-sm">
                 {saved ? <><Check className="size-4 text-success" /> Profile saved</> : <><Globe className="size-4 text-muted-foreground" /> Unsaved changes</>}

@@ -81,7 +81,7 @@ export default function HeroVideo() {
                 <div className="h-2 w-24 rounded-full bg-foreground/80" />
                 <div className="mt-3 grid gap-2">{[92, 76, 84, 60].map((w, i) => <div key={i} className="h-1.5 rounded-full bg-muted-foreground/25" style={{ width: `${w}%` }} />)}</div>
                 <div className="mt-5 grid grid-cols-3 gap-2">{[0, 1, 2].map((i) => <div key={i} className="aspect-[4/3] rounded-lg bg-gradient-to-br from-muted to-accent" />)}</div>
-                <div className="mt-5 hidden items-end gap-[3px] sm:flex">{Array.from({ length: 64 }).map((_, i) => <span key={i} className={i < 22 ? "w-full rounded-full bg-primary/70" : "w-full rounded-full bg-muted-foreground/25"} style={{ height: `${6 + Math.round(Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.31)) * 34)}px` }} />)}</div>
+                <div className="mt-5 hidden items-end gap-[2px] sm:flex">{Array.from({ length: 64 }).map((_, i) => <span key={i} className={i < 22 ? "w-full rounded-full bg-primary/70" : "w-full rounded-full bg-muted-foreground/25"} style={{ height: `${6 + Math.round(Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.31)) * 34)}px` }} />)}</div>
                 <div className="mt-4 hidden gap-2 text-[11px] sm:flex">{VIDEO.chapters.map((c, i) => <span key={c} className={i === 0 ? "rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary" : "rounded-full bg-muted px-2.5 py-1 text-muted-foreground"}>{String(i + 1).padStart(2, "0")} {c}</span>)}</div>
               </div>
               <div className="hidden w-40 flex-col items-center justify-end sm:flex">

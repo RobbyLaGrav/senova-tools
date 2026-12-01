@@ -25,7 +25,7 @@ export function Lead({ children }: { children: React.ReactNode }) {
 }
 
 export function Prose({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <p className={cn("mt-4 leading-7 text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-foreground", className)}>{children}</p>
+  return <p className={cn("mt-4 max-w-[68ch] leading-7 text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-foreground", className)}>{children}</p>
 }
 
 /** Numbered steps joined by a rail, for installation and setup instructions. */

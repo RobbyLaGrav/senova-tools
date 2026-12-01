@@ -62,7 +62,7 @@ function SignInCard() {
         <Button variant="outline" onPress={() => toast.success("Signed in with GitHub")}><GitHubIcon /> Continue with GitHub</Button>
         <Separator label="or" />
         <TextField label="Email" type="email" placeholder="you@company.com" />
-        <TextField label="Password" type="password" />
+        <TextField label="Password" type="password" autoComplete="current-password" />
         <Button isPending={busy} onPress={() => { setBusy(true); setTimeout(() => { setBusy(false); toast.success("Welcome back, Maya") }, 900) }}>Sign in</Button>
       </CardContent>
     </Card>

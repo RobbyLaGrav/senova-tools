@@ -29,7 +29,7 @@ function Wave() {
       {["Alex (Echo)", "Dana · Buyer"].map((who, r) => (
         <div key={who} className="flex items-center gap-4">
           <span className="w-24 shrink-0 text-xs text-muted-foreground">{who}</span>
-          <div className="flex h-12 flex-1 items-center gap-[3px]">{Array.from({ length: 48 }).map((_, i) => <span key={i} className={cn("flex-1 rounded-full", r === 0 ? "bg-primary/70" : "bg-chart-2/70")} style={{ height: `${12 + Math.abs(Math.sin(i * (r ? 0.7 : 0.45)) * Math.cos(i * 0.13)) * 88}%` }} />)}</div>
+          <div className="flex h-12 flex-1 items-center gap-[2px]">{Array.from({ length: 48 }).map((_, i) => <span key={i} className={cn("flex-1 rounded-full", r === 0 ? "bg-primary/70" : "bg-chart-2/70")} style={{ height: `${12 + Math.abs(Math.sin(i * (r ? 0.7 : 0.45)) * Math.cos(i * 0.13)) * 88}%` }} />)}</div>
         </div>
       ))}
       <p className="rounded-xl border bg-background p-3 text-sm"><span className="font-medium">Dana:</span> “If you can do SSO by March, we can sign this quarter.”<span className="ml-2 rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-medium">Buying signal</span></p>

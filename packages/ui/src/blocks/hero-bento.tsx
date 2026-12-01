@@ -53,7 +53,7 @@ export default function HeroBento() {
         <Tile className="md:col-span-3 lg:col-span-5">
           <div className="flex items-center justify-between text-xs text-muted-foreground"><span className="flex items-center gap-1.5"><Timer className="size-3.5" />Query latency, p95</span><span className="font-mono">last 24h</span></div>
           <p className="mt-3 text-4xl font-semibold tracking-tight">184<span className="text-lg text-muted-foreground">ms</span></p>
-          <div className="mt-4 flex h-14 items-end gap-[3px]">
+          <div className="mt-4 flex h-14 items-end gap-[2px]">
             {Array.from({ length: 36 }).map((_, i) => {
               const h = 30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 50 + (i % 5) * 4)
               return <span key={i} className={cn("flex-1 rounded-sm", i === 27 ? "bg-warning" : "bg-primary/30")} style={{ height: `${h}%` }} />

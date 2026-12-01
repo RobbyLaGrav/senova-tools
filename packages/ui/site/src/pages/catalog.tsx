@@ -108,7 +108,7 @@ function Navigator({ current, kind = "components", onNavigate, autoFocus }: { cu
 
   return (
     <div className="flex h-full min-h-0 w-full">
-      <nav aria-label="Sections" className="flex w-[76px] shrink-0 flex-col items-stretch gap-0.5 overflow-y-auto border-r bg-muted/30 px-1.5 py-3 [scrollbar-width:none]">
+      <nav aria-label="Sections" className="flex w-[76px] shrink-0 flex-col items-stretch gap-0.5 overflow-y-auto overscroll-contain border-r bg-muted/30 px-1.5 py-3 [scrollbar-width:none]">
         <A href={base} onClick={onNavigate} title={`All ${noun}`} className={cn("flex flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-[10.5px] font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground", !current && "text-foreground")}>
           <LayoutGrid className="size-[18px]" />All
         </A>
@@ -119,7 +119,7 @@ function Navigator({ current, kind = "components", onNavigate, autoFocus }: { cu
           return (
             <button key={x.name} type="button" onClick={() => { setSection(x.name); setQ("") }} aria-pressed={on} title={`${x.name} · ${count(x)}`}
               className={cn("relative flex flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-center text-[10.5px] font-medium leading-tight outline-none transition focus-visible:ring-[3px] focus-visible:ring-ring",
-                on ? "bg-background text-foreground shadow-xs ring-1 ring-border" : "text-muted-foreground hover:bg-accent hover:text-foreground")}>
+                on ? "bg-background dark:bg-input/40 text-foreground shadow-xs ring-1 ring-border" : "text-muted-foreground hover:bg-accent hover:text-foreground")}>
               <I className="size-[18px]" />
               <span className="line-clamp-2 break-words">{x.name}</span>
               {x.name === here ? <span aria-hidden className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" /> : null}
@@ -166,9 +166,9 @@ function Navigator({ current, kind = "components", onNavigate, autoFocus }: { cu
               </div>
               {sec.groups.map((g) => (
                 <div key={g.name} className="mt-3">
-                  {sec.groups.length > 1 ? <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">{g.name}</div> : null}
+                  {sec.groups.length > 1 ? <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{g.name}</div> : null}
                   {g.items.map((e) => (
-                    <A key={e.slug} href={`${base}/${e.slug}`} onClick={onNavigate} aria-current={current === e.slug ? "page" : undefined}
+                    <A key={e.slug} href={`${base}/${e.slug}`} onClick={onNavigate} aria-current={current === e.slug ? "page" : undefined} title={e.meta.title}
                       className={cn("block truncate rounded-md px-2 py-1 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground", current === e.slug && "bg-accent font-medium text-foreground")}>{shortTitle(e.meta.title)}</A>
                   ))}
                 </div>
@@ -226,7 +226,7 @@ function ComponentCard({ e }: { e: Entry }) {
       </div>
       <div className="border-t px-4 py-3">
         <div className="flex items-center gap-2 text-sm font-medium">{e.meta.title}{e.meta.isNew ? <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">NEW</span> : null}</div>
-        <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{e.meta.description}</div>
+        <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground" title={e.meta.description}>{e.meta.description}</div>
       </div>
     </A>
   )
@@ -270,7 +270,7 @@ export function ComponentsIndex() {
               <p className="mt-1 text-sm text-muted-foreground">{section.blurb}</p>
               {section.groups.map((g) => (
                 <div key={g.name} className="mt-6">
-                  {section.groups.length > 1 ? <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g.name}</h3> : null}
+                  {section.groups.length > 1 ? <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{g.name}</h3> : null}
                   <WhenNear minHeight={280}>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{entriesOf(g).map((e) => <ComponentCard key={e.slug} e={e} />)}</div>
                   </WhenNear>
@@ -287,7 +287,7 @@ export function ComponentsIndex() {
 function Tabs({ tabs, value, onChange }: { tabs: string[]; value: string; onChange: (v: string) => void }) {
   return (
     <div className="inline-flex rounded-lg bg-muted p-0.5 text-sm">
-      {tabs.map((t) => <button key={t} onClick={() => onChange(t)} className={cn("rounded-md px-3 py-1 transition", value === t ? "bg-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t}</button>)}
+      {tabs.map((t) => <button key={t} onClick={() => onChange(t)} className={cn("rounded-md px-3 py-1 transition", value === t ? "bg-background dark:bg-input/40 font-medium shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t}</button>)}
     </div>
   )
 }
@@ -296,7 +296,7 @@ function Install({ slug }: { slug: string }) {
   const cmd = installCommand(slug)
   return (
     <div className="flex items-center gap-2 overflow-hidden rounded-xl border bg-muted/40 px-3 py-2 font-mono text-xs">
-      <span className="select-none text-muted-foreground">$</span><span className="flex-1 truncate">{cmd}</span><CopyButton text={cmd} />
+      <span className="select-none text-muted-foreground">$</span><span className="flex-1 truncate" title={cmd}>{cmd}</span><CopyButton text={cmd} />
     </div>
   )
 }
@@ -353,12 +353,12 @@ export function ComponentPage({ slug }: { slug: string }) {
               <div className="ml-auto flex items-center gap-1">
                 <div role="group" aria-label="Preview width" className="hidden items-center rounded-lg bg-muted p-0.5 sm:flex">
                   {([["fill", Monitor, "Full width"], ["tablet", Tablet, "Tablet width"], ["phone", Smartphone, "Phone width"]] as const).map(([k, Ic, label]) => (
-                    <button key={k} type="button" aria-label={label} title={label} aria-pressed={frame === k} onClick={() => setFrame(k)} className={cn("grid size-7 place-items-center rounded-md transition", frame === k ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}><Ic className="size-3.5" /></button>
+                    <button key={k} type="button" aria-label={label} title={label} aria-pressed={frame === k} onClick={() => setFrame(k)} className={cn("grid size-7 place-items-center rounded-md transition", frame === k ? "bg-background dark:bg-input/40 text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}><Ic className="size-3.5" /></button>
                   ))}
                 </div>
                 <div role="group" aria-label="Preview colours" className="flex items-center rounded-lg bg-muted p-0.5 text-xs">
                   {([["page", "Auto"], ["light", "Light"], ["dark", "Dark"]] as const).map(([k, label]) => (
-                    <button key={k} type="button" aria-pressed={scheme === k} onClick={() => setScheme(k)} className={cn("rounded-md px-2 py-1 transition", scheme === k ? "bg-background font-medium text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>{label}</button>
+                    <button key={k} type="button" aria-pressed={scheme === k} onClick={() => setScheme(k)} className={cn("rounded-md px-2 py-1 transition", scheme === k ? "bg-background dark:bg-input/40 font-medium text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>{label}</button>
                   ))}
                 </div>
                 <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" aria-label="Open in new tab" title="Open in new tab" className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><ExternalLink className="size-3.5" /></a>
@@ -451,7 +451,7 @@ export function ComponentPage({ slug }: { slug: string }) {
               {related.map((r) => (
                 <A key={r.slug} href={`/components/${r.slug}`} className="rounded-xl border bg-card px-4 py-3 transition hover:border-foreground/25">
                   <div className="text-sm font-medium">{r.meta.title}</div>
-                  <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{r.meta.description}</div>
+                  <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground" title={r.meta.description}>{r.meta.description}</div>
                 </A>
               ))}
             </div>
@@ -502,7 +502,7 @@ export function BlocksIndex() {
             <p className="mt-1 text-sm text-muted-foreground">{s.blurb}</p>
             {s.groups.map(([g, list]) => (
               <div key={g} className="mt-6">
-                {s.groups.length > 1 ? <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g} <span className="font-normal">{list.length}</span></h3> : null}
+                {s.groups.length > 1 ? <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{g} <span className="font-normal">{list.length}</span></h3> : null}
                 <div className="grid gap-6 md:grid-cols-2">{list.map((e) => <BlockCard key={e.slug} e={e} />)}</div>
               </div>
             ))}
@@ -530,7 +530,7 @@ export function BlockCard({ e, base = "/blocks", detail = false }: { e: Entry; b
       <div className="mt-3 flex items-center justify-between">
         <div><div className="text-sm font-medium">{detail ? shortTitle(e.meta.title) : e.meta.title}</div><div className="text-xs text-muted-foreground">{e.meta.category === "Marketing" ? blockGroup(e.slug, e.meta.category) : e.meta.category}</div></div>
       </div>
-      {detail ? <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{e.meta.description}</p> : null}
+      {detail ? <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground" title={e.meta.description}>{e.meta.description}</p> : null}
     </A>
   )
 }
@@ -564,7 +564,7 @@ function AppPreviewPage({ e, base, tab, setTab, width, setWidth, code }: { e: En
           <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
           {tab === "Preview" ? (
             <div className="hidden rounded-lg bg-muted p-0.5 sm:inline-flex">
-              {DEVICES.map(([w, Icon, l]) => <button key={w} aria-label={l} title={l} onClick={() => setWidth(w)} className={cn("rounded-md px-2.5 py-1.5", width === w ? "bg-background shadow-sm" : "text-muted-foreground")}><Icon className="size-4" /></button>)}
+              {DEVICES.map(([w, Icon, l]) => <button key={w} aria-label={l} title={l} onClick={() => setWidth(w)} className={cn("rounded-md px-2.5 py-1.5", width === w ? "bg-background dark:bg-input/40 shadow-sm" : "text-muted-foreground")}><Icon className="size-4" /></button>)}
             </div>
           ) : null}
           <CopyButton text={installCommand(e.slug)} className="size-8 rounded-lg border" />
@@ -600,7 +600,7 @@ function RelatedBlocks({ e, base }: { e: Entry; base: string }) {
         {list.slice(0, 9).map((r) => (
           <A key={r.slug} href={`${base}/${r.slug}`} className="rounded-xl border bg-card px-4 py-3 transition hover:border-primary/40 hover:shadow-sm">
             <div className="text-sm font-medium">{r.meta.title}</div>
-            <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{r.meta.description}</div>
+            <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground" title={r.meta.description}>{r.meta.description}</div>
           </A>
         ))}
       </div>

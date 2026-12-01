@@ -90,7 +90,7 @@ export function Code({ code, className, title, lang }: { code: string; className
   return (
     <div className={cn("group relative overflow-hidden rounded-xl border bg-muted/40", className)}>
       {title ? <div className="flex items-center justify-between border-b px-4 py-2 font-mono text-xs text-muted-foreground"><span>{title}</span><CopyButton text={code} /></div> : <CopyButton text={code} className="absolute right-2 top-2 z-10 bg-background/80 opacity-0 backdrop-blur group-hover:opacity-100" />}
-      <pre className="sh-code max-h-[560px] overflow-auto p-4 text-[12.5px] leading-relaxed"><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
+      <pre className="sh-code max-h-[560px] overflow-auto overscroll-contain p-4 text-[12.5px] leading-relaxed"><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
     </div>
   )
 }

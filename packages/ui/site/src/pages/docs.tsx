@@ -17,7 +17,7 @@ const PAGES = PAGE_GROUPS.flatMap((g) => g.pages)
 const hrefOf = (k: string) => (k === "introduction" ? "/docs" : `/docs/${k}`)
 
 function H2({ children }: { children: string }) { return <SectionHeading>{children}</SectionHeading> }
-function P({ children }: { children: React.ReactNode }) { return <p className="mt-4 leading-7 text-muted-foreground">{children}</p> }
+function P({ children }: { children: React.ReactNode }) { return <p className="mt-4 max-w-[68ch] leading-7 text-muted-foreground">{children}</p> }
 function C({ children }: { children: React.ReactNode }) { return <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">{children}</code> }
 
 const CONTENT: Record<string, () => React.ReactNode> = {
@@ -138,7 +138,7 @@ export default function Docs({ page = "introduction" }: { page?: string }) {
       <aside className="sticky top-0 hidden h-screen w-52 shrink-0 overflow-y-auto py-10 md:block">
         {PAGE_GROUPS.map((g, gi) => (
           <div key={g.name} className={gi ? "mt-6" : undefined}>
-            <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{g.name}</div>
+            <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{g.name}</div>
             {g.pages.map(([k, t]) => <A key={k} href={hrefOf(k)} aria-current={key === k ? "page" : undefined} className={cn("block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground", key === k && "bg-accent font-medium text-foreground")}>{t}</A>)}
           </div>
         ))}
