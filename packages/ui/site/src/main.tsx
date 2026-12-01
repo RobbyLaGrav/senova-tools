@@ -19,11 +19,13 @@ const Themes = React.lazy(() => import("@site/pages/themes"))
 const Agents = React.lazy(() => import("@site/pages/agents"))
 const Templates = React.lazy(() => import("@site/pages/templates"))
 const Icons = React.lazy(() => import("@site/pages/icons"))
-// Local redesign lab (not linked): /lab/a, /lab/b, /lab/c
+// Local redesign lab (not linked): /lab/a to /lab/d
 const LAB: Record<string, React.LazyExoticComponent<() => React.JSX.Element>> = {
   a: React.lazy(() => import("@site/lab/a-workbench")),
   b: React.lazy(() => import("@site/lab/b-editorial")),
   c: React.lazy(() => import("@site/lab/c-wall")),
+  d: React.lazy(() => import("@site/lab/d-atelier")),
+  e: React.lazy(() => import("@site/lab/e-obsidian")),
 }
 
 const COUNTS = { components: components.filter((c) => c.meta.category !== "Hooks").length, blocks: blocks.length, icons: Object.keys(icons).length }
