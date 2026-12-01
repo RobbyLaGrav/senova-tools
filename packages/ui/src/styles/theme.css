@@ -73,6 +73,8 @@
   --success: oklch(0.68 0.15 155);
   --warning: oklch(0.8 0.15 80);
   --info: oklch(0.68 0.14 245);
+  --chart-2: oklch(0.68 0.14 245);
+  --chart-5: oklch(0.68 0.18 300);
   --border: oklch(0.29 0.008 60);
   --input: oklch(0.33 0.009 60);
   --ring: oklch(0.65 0.2 16 / 0.55);

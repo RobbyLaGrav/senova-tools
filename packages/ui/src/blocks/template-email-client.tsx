@@ -137,7 +137,7 @@ export default function TemplateEmailClient() {
               <SidebarTrigger className="-ml-0.5" />
               <h1 className="text-lg font-semibold tracking-tight">{folderName}</h1>
               <div className="ml-auto flex rounded-lg bg-muted p-0.5 text-xs">
-                {(["all", "unread"] as const).map((t) => <AriaButton key={t} onPress={() => { setTab(t); setRefresh((n) => n + 1) }} className={cn("rounded-md px-2.5 py-1 font-medium capitalize outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", tab === t ? "bg-background shadow-sm" : "text-muted-foreground")}>{t}</AriaButton>)}
+                {(["all", "unread"] as const).map((t) => <AriaButton key={t} onPress={() => { setTab(t); setRefresh((n) => n + 1) }} className={cn("rounded-md px-2.5 py-1 font-medium capitalize outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", tab === t ? "bg-background dark:bg-input/30 shadow-sm" : "text-muted-foreground")}>{t}</AriaButton>)}
               </div>
             </div>
             <div className="p-3"><label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm focus-within:border-ring/60"><Search className="size-4 text-muted-foreground" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search mail" aria-label="Search mail" className="w-full bg-transparent outline-none placeholder:text-muted-foreground" /></label></div>

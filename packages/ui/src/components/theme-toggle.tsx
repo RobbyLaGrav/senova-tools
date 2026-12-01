@@ -117,7 +117,7 @@ export function ThemeToggleButton({ className, size = "md", onThemeChange }: The
       isSelected={dark}
       onChange={(next) => { applyTheme(next ? "dark" : "light"); setDark(next); onThemeChange?.(next ? "dark" : "light") }}
       className={cn(
-        "relative inline-flex shrink-0 cursor-default items-center justify-center overflow-hidden rounded-lg border border-input bg-background text-foreground shadow-xs outline-none transition-[background-color,transform]",
+        "relative inline-flex shrink-0 cursor-default items-center justify-center overflow-hidden rounded-lg border border-input bg-background dark:bg-input/30 text-foreground shadow-xs outline-none transition-[background-color,transform]",
         "data-[hovered]:bg-accent data-[pressed]:scale-95 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
         size === "sm" ? "size-8 [&_svg]:size-4" : size === "lg" ? "size-10 [&_svg]:size-5" : "size-9 [&_svg]:size-4",
         className,

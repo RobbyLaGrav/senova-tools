@@ -71,7 +71,7 @@ export default function FeaturesBento() {
           <Tile className="lg:col-span-2" title="Approvals in Slack" body="Route by amount, team or vendor. Approve with one tap.">
             <div className="grid h-64 content-center gap-2 px-5">
               {APPROVALS.map((a, i) => (
-                <div key={a.name} className={cn("flex items-center gap-3 rounded-xl border bg-background p-2.5 shadow-xs transition-transform", i === 1 && "translate-x-3 group-hover:translate-x-0")}>
+                <div key={a.name} className={cn("flex items-center gap-3 rounded-xl border bg-background dark:bg-input/30 p-2.5 shadow-xs transition-transform", i === 1 && "translate-x-3 group-hover:translate-x-0")}>
                   <Avatar name={a.name} size="sm" />
                   <div className="min-w-0 flex-1"><p className="truncate text-xs font-medium">{a.what}</p><p className="text-[11px] text-muted-foreground">{a.name} · {a.amt}</p></div>
                   <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-medium", a.ok ? "bg-success/12 text-success" : "bg-warning/18 text-warning-foreground dark:text-warning")}>{a.ok ? "Approved" : "Pending"}</span>

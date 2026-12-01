@@ -50,7 +50,7 @@ export default function AuthVerifyEmail() {
             </div>
           ) : (
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border bg-background dark:bg-input/30 px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
                 <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-primary/60" /><span className="relative size-2 rounded-full bg-primary" /></span>
                 Waiting for confirmation
               </span>

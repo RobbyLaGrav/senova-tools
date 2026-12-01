@@ -106,7 +106,7 @@ export function WorkspaceSwitcher({ workspaces, value, onChange, onCreate, onInv
           "group flex items-center gap-2.5 rounded-lg text-left outline-none transition-colors",
           "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring data-[pressed]:bg-accent",
           compact ? "p-1" : "h-12 w-full min-w-0 px-2",
-          variant === "outline" ? "border bg-background shadow-xs data-[hovered]:bg-accent" : "data-[hovered]:bg-accent",
+          variant === "outline" ? "border bg-background dark:bg-input/30 shadow-xs data-[hovered]:bg-accent" : "data-[hovered]:bg-accent",
           className,
         )}
       >

@@ -39,7 +39,7 @@ function Wave() {
 function Recap() {
   return (
     <div className="grid h-full content-center p-8">
-      <div className="rounded-xl border bg-background p-5 text-sm shadow-sm">
+      <div className="rounded-xl border bg-background dark:bg-input/30 p-5 text-sm shadow-sm">
         <p className="text-xs text-muted-foreground">Recap · Northwind × Acme · 32 min</p>
         <p className="mt-3 font-semibold">Decisions</p>
         <ul className="mt-1 list-disc pl-5 text-muted-foreground"><li>Pilot with 40 seats starting Feb 3</li><li>Security review owned by Dana’s team</li></ul>

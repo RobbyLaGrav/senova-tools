@@ -203,7 +203,7 @@ export function MarkdownEditor({ value, defaultValue = "", onChange, placeholder
   ]
 
   return (
-    <div data-slot="markdown-editor" className={cn("flex w-full flex-col overflow-hidden rounded-xl border border-input bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30", className)}>
+    <div data-slot="markdown-editor" className={cn("flex w-full flex-col overflow-hidden rounded-xl border border-input bg-background dark:bg-input/30 shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30", className)}>
       <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(k as "write" | "preview")} className="gap-0">
         <div className="flex flex-wrap items-center justify-between gap-x-2 border-b bg-muted/30 pl-1 pr-1.5">
           <TabList aria-label="Editor mode" className="shrink-0 shadow-none">

@@ -150,7 +150,7 @@ export function FileUpload({ accept, maxSize, maxFiles, allowsMultiple = true, o
           "data-[disabled]:opacity-50",
         )}
       >
-        <span className="flex size-12 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-xs transition-[transform,color] duration-300 ease-spring group-data-[drop-target]/drop:-translate-y-1 group-data-[drop-target]/drop:scale-110 group-data-[drop-target]/drop:text-primary">
+        <span className="flex size-12 items-center justify-center rounded-full border bg-background dark:bg-input/30 text-muted-foreground shadow-xs transition-[transform,color] duration-300 ease-spring group-data-[drop-target]/drop:-translate-y-1 group-data-[drop-target]/drop:scale-110 group-data-[drop-target]/drop:text-primary">
           <UploadCloud className="size-5" aria-hidden />
         </span>
         <div className="flex flex-col gap-1">

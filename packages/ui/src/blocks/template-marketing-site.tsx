@@ -276,7 +276,7 @@ function HowItWorks() {
           {steps.map((s, i) => (
             <li key={s.n} className="relative">
               {i < 2 ? <span aria-hidden className="absolute left-14 right-0 top-5 hidden h-px bg-gradient-to-r from-border to-transparent md:block" /> : null}
-              <span className="grid size-10 place-items-center rounded-full border bg-background font-mono text-sm font-semibold shadow-xs">{s.n}</span>
+              <span className="grid size-10 place-items-center rounded-full border bg-background dark:bg-input/30 font-mono text-sm font-semibold shadow-xs">{s.n}</span>
               <h3 className="mt-5 text-lg font-semibold tracking-tight">{s.t}</h3>
               <p className="mt-2 text-muted-foreground">{s.d}</p>
             </li>

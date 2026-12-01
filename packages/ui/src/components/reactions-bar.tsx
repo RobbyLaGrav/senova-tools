@@ -91,7 +91,7 @@ export function ReactionsBar({
               onChange={() => toggle(r.emoji)}
               aria-label={`${r.emoji} ${r.users.length} ${r.users.length === 1 ? "reaction" : "reactions"}${mine ? ", including yours" : ""}`}
               className={cn(
-                "group/chip inline-flex cursor-default select-none items-center gap-1.5 rounded-full border bg-background font-medium tabular-nums text-muted-foreground shadow-xs outline-none",
+                "group/chip inline-flex cursor-default select-none items-center gap-1.5 rounded-full border bg-background dark:bg-input/30 font-medium tabular-nums text-muted-foreground shadow-xs outline-none",
                 "transition-[background-color,border-color,color,transform] duration-150",
                 "data-[hovered]:border-foreground/20 data-[hovered]:bg-accent data-[pressed]:scale-95",
                 "data-[selected]:border-primary/40 data-[selected]:bg-primary/10 data-[selected]:text-primary",

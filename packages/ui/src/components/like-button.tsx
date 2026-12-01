@@ -18,7 +18,7 @@ export const likeButtonVariants = cva(
     variants: {
       variant: {
         ghost: "data-[hovered]:bg-destructive/8",
-        outline: "border border-input bg-background shadow-xs data-[hovered]:border-destructive/30 data-[selected]:border-destructive/30 data-[selected]:bg-destructive/8",
+        outline: "border border-input bg-background dark:bg-input/30 shadow-xs data-[hovered]:border-destructive/30 data-[selected]:border-destructive/30 data-[selected]:bg-destructive/8",
         soft: "bg-muted data-[selected]:bg-destructive/12",
       },
       size: {

@@ -306,7 +306,7 @@ export function IconPicker({ label, value: valueProp, defaultValue = null, onCha
       <DialogTrigger isOpen={open} onOpenChange={setOpen}>
         <AriaButton
           aria-labelledby={label ? `${labelId} ${labelId}-v` : undefined}
-          className="flex h-9 w-full items-center gap-2.5 rounded-lg border border-input bg-background pl-1.5 pr-3 text-left text-sm shadow-xs outline-none transition-[border-color,box-shadow] data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40"
+          className="flex h-9 w-full items-center gap-2.5 rounded-lg border border-input bg-background dark:bg-input/30 pl-1.5 pr-3 text-left text-sm shadow-xs outline-none transition-[border-color,box-shadow] data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40"
         >
           <span className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
             {Icon ? <Icon aria-hidden className="size-4" /> : <Search aria-hidden className="size-3.5 text-muted-foreground" />}

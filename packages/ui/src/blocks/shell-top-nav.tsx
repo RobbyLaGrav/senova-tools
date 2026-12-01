@@ -223,7 +223,7 @@ export default function ShellTopNav() {
         <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
           <div className="grid gap-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="border-b bg-muted/40 p-4 sm:p-6 lg:border-b-0 lg:border-r">
-              <div className="overflow-hidden rounded-lg border bg-background shadow-sm" aria-label="Production preview" role="img">
+              <div className="overflow-hidden rounded-lg border bg-background dark:bg-input/30 shadow-sm" aria-label="Production preview" role="img">
                 <div className="flex items-center gap-1.5 border-b px-3 py-2">
                   <span className="size-2 rounded-full bg-muted-foreground/30" />
                   <span className="size-2 rounded-full bg-muted-foreground/30" />

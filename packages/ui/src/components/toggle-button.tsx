@@ -22,7 +22,7 @@ export const toggleButtonVariants = cva(
           "data-[selected]:bg-accent data-[selected]:text-foreground",
         ],
         outline: [
-          "border border-input bg-background text-muted-foreground shadow-xs data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
+          "border border-input bg-background dark:bg-input/30 text-muted-foreground shadow-xs data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
           "data-[selected]:border-foreground/20 data-[selected]:bg-accent data-[selected]:text-foreground",
         ],
         soft: [
@@ -30,7 +30,7 @@ export const toggleButtonVariants = cva(
           "data-[selected]:bg-primary/12 data-[selected]:text-primary",
         ],
         solid: [
-          "border border-input bg-background text-foreground shadow-xs data-[hovered]:bg-accent",
+          "border border-input bg-background dark:bg-input/30 text-foreground shadow-xs data-[hovered]:bg-accent",
           "data-[selected]:border-primary data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:shadow-sm data-[selected]:shadow-primary/25",
         ],
       },

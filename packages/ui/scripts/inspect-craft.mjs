@@ -80,7 +80,7 @@ export function inspectCraft(opts = {}) {
   /* 1. concentric corners: a box sitting in its parent's curve takes the parent's radius minus the gap */
   if (want("concentric")) {
     for (const el of all) {
-      if (el.closest("svg")) continue
+      if (el.closest("svg, [data-free-shape]")) continue // illustrations opt out: their shapes aren't containers
       const s = cs(el)
       if (!visibleBox(s) || !shown(el)) continue
       const r = el.getBoundingClientRect()
@@ -111,8 +111,12 @@ export function inspectCraft(opts = {}) {
         if (d <= 1 && ps.overflow !== "visible") continue // clipped by the parent: its own corner can't show
         const isCircle = rr >= Math.min(r.width, r.height) / 2 - 0.5
         if (isCircle && !parentPill) continue // round things (avatars, dots) read as round anywhere
+        if (isCircle && Math.abs(pr.width - pr.height) < 1) continue // a dot on a round avatar is a badge, not a nested shape
         const expect = Math.max(0, R - d)
         if (expect < 2) continue // tucked so deep into the corner that no curve is left to match
+        // "tight" (default): the gap is at most half the outer radius, where a mismatch shows plainly.
+        // "strict": any shape inside the curve at all.
+        if (opts.concentric !== "strict" && d > R / 2) continue
         if (Math.abs(rr - expect) > Math.max(1.5, R * 0.12)) { add("concentric", el, `${c} r ${rr.toFixed(1)} should be ${expect.toFixed(1)} (parent ${R.toFixed(1)} − gap ${d.toFixed(1)})`); break }
       }
     }

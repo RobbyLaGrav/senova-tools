@@ -259,7 +259,7 @@ export default function ShellIconRail() {
         </nav>
       </aside>
 
-      <main className="flex min-w-0 flex-1 flex-col bg-background md:my-2 md:mr-2 md:rounded-xl md:border md:shadow-xs lg:ml-0">
+      <main className="flex min-w-0 flex-1 flex-col bg-background dark:bg-input/30 md:my-2 md:mr-2 md:rounded-xl md:border md:shadow-xs lg:ml-0">
         <header className="flex h-12 shrink-0 items-center gap-3 border-b px-4">
           <h1 className="truncate text-sm font-semibold">{current.label}</h1>
           <span className="text-xs tabular-nums text-muted-foreground">{issues.length}</span>

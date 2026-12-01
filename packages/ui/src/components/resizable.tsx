@@ -263,7 +263,7 @@ export function ResizableHandle({ withHandle, step = 5, className, "aria-label":
         <span
           aria-hidden
           className={cn(
-            "z-10 flex items-center justify-center rounded-sm border bg-background text-muted-foreground shadow-xs transition-colors group-hover:border-primary/50 group-hover:text-foreground group-data-[dragging]:border-primary",
+            "z-10 flex items-center justify-center rounded-sm border bg-background dark:bg-input/30 text-muted-foreground shadow-xs transition-colors group-hover:border-primary/50 group-hover:text-foreground group-data-[dragging]:border-primary",
             horizontal ? "h-6 w-3.5" : "h-3.5 w-6 [&_svg]:rotate-90",
           )}
         >

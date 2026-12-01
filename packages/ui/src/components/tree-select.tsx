@@ -367,7 +367,7 @@ export function TreeSelect(props: TreeSelectProps) {
       <div
           ref={triggerRef}
           className={cn(
-            "relative flex h-9 w-full min-w-0 items-center rounded-lg border border-input bg-background shadow-xs transition-[border-color,box-shadow]",
+            "relative flex h-9 w-full min-w-0 items-center rounded-lg border border-input bg-background dark:bg-input/30 shadow-xs transition-[border-color,box-shadow]",
             "hover:border-foreground/25 has-[[data-focus-visible]]:border-ring has-[[data-focus-visible]]:ring-[3px] has-[[data-focus-visible]]:ring-ring/40",
             isOpen && "border-ring ring-[3px] ring-ring/40",
             isInvalid && "border-destructive",

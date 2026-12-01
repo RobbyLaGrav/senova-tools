@@ -11,7 +11,7 @@ export const toggleGroupVariants = cva("inline-flex w-fit items-center data-[dis
   variants: {
     variant: {
       /** Joined segments inside one bordered surface. */
-      outline: "gap-0.5 rounded-lg border border-input bg-background p-0.5 shadow-xs data-[orientation=vertical]:flex-col",
+      outline: "gap-0.5 rounded-lg border border-input bg-background dark:bg-input/30 p-0.5 shadow-xs data-[orientation=vertical]:flex-col",
       /** Separate buttons with a small gap. */
       ghost: "gap-1 data-[orientation=vertical]:flex-col",
       /** Muted track, selected item lifts out as a card. */

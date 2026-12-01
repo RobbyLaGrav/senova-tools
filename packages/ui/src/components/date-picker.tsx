@@ -23,7 +23,7 @@ import { Calendar } from "@/components/ui/calendar"
 
 /** The bordered group that holds date segments and the calendar button. Shared by the date pickers. */
 export const pickerGroupStyles = cn(
-  "flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-background pl-3 pr-1 shadow-xs transition-[border-color,box-shadow]",
+  "flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-background dark:bg-input/30 pl-3 pr-1 shadow-xs transition-[border-color,box-shadow]",
   "data-[hovered]:border-foreground/25 data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/40",
   "group-data-[invalid]:border-destructive data-[disabled]:opacity-50",
 )

@@ -58,7 +58,7 @@ export function SuggestionChips({ suggestions, onSelect, variant = "chips", colu
             "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring data-[pressed]:scale-[0.98]",
             cards
               ? "flex items-start gap-3 rounded-xl border bg-card p-3.5 text-left shadow-xs data-[hovered]:border-foreground/20 data-[hovered]:shadow-sm"
-              : "inline-flex h-9 items-center gap-2 rounded-full border bg-background px-3.5 text-sm shadow-xs data-[hovered]:border-foreground/20 data-[hovered]:bg-accent",
+              : "inline-flex h-9 items-center gap-2 rounded-full border bg-background dark:bg-input/30 px-3.5 text-sm shadow-xs data-[hovered]:border-foreground/20 data-[hovered]:bg-accent",
           )}
         >
           {s.icon ? (

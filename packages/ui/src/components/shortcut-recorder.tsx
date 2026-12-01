@@ -176,7 +176,7 @@ export function ShortcutRecorder({ value, defaultValue = null, onChange, getConf
     <div data-slot="shortcut-recorder" className={cn("inline-flex flex-col gap-1.5", className)}>
       <div
         className={cn(
-          "relative flex h-9 min-w-44 items-center rounded-lg border border-input bg-background shadow-xs transition-[border-color,box-shadow]",
+          "relative flex h-9 min-w-44 items-center rounded-lg border border-input bg-background dark:bg-input/30 shadow-xs transition-[border-color,box-shadow]",
           recording && "border-ring ring-[3px] ring-ring/40",
           conflict && !recording && "border-warning",
           isDisabled && "opacity-50",

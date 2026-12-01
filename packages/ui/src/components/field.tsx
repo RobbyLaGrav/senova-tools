@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 /** Shared input surface styles. Use on any text-like control so every input looks the same. */
 export const inputStyles = cn(
-  "w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow]",
+  "w-full min-w-0 rounded-lg border border-input bg-background dark:bg-input/30 px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow]",
   "placeholder:text-muted-foreground/70",
   "data-[hovered]:border-foreground/25",
   "data-[focused]:border-ring data-[focused]:ring-[3px] data-[focused]:ring-ring/40",
@@ -34,7 +34,7 @@ export function FieldGroup({ className, ...props }: GroupProps) {
       {...props}
       className={composeRenderProps(className, (c) =>
         cn(
-          "flex h-9 items-center overflow-hidden rounded-lg border border-input bg-background shadow-xs transition-[border-color,box-shadow]",
+          "flex h-9 items-center overflow-hidden rounded-lg border border-input bg-background dark:bg-input/30 shadow-xs transition-[border-color,box-shadow]",
           "data-[hovered]:border-foreground/25 data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/40",
           "data-[invalid]:border-destructive data-[disabled]:opacity-50",
           "[&_input]:h-full [&_input]:border-0 [&_input]:bg-transparent [&_input]:shadow-none [&_input]:outline-none [&_input]:ring-0",

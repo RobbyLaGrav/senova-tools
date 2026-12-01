@@ -99,7 +99,7 @@ export default function AiPromptComposer() {
                     <span className="flex size-10 items-center justify-center rounded-lg bg-destructive/10 text-destructive"><FileText className="size-5" /></span>
                   )}
                   <span className="min-w-0"><span className="block max-w-36 truncate text-xs font-medium">{f.name}</span><span className="block text-[11px] text-muted-foreground">{f.kind === "image" ? "Image" : "PDF"} · {f.size}</span></span>
-                  <Button variant="secondary" size="icon-xs" aria-label={`Remove ${f.name}`} onPress={() => setFiles(files.filter((x) => x.id !== f.id))} className="absolute -right-1.5 -top-1.5 size-5 rounded-full border bg-background shadow-xs [&_svg]:size-3"><X /></Button>
+                  <Button variant="secondary" size="icon-xs" aria-label={`Remove ${f.name}`} onPress={() => setFiles(files.filter((x) => x.id !== f.id))} className="absolute -right-1.5 -top-1.5 size-5 rounded-full border bg-background dark:bg-input/30 shadow-xs [&_svg]:size-3"><X /></Button>
                 </div>
               ))}
             </div>

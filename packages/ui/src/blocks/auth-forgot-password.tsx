@@ -45,7 +45,7 @@ export default function AuthForgotPassword() {
       </div>
       <div className="flex flex-1 items-center justify-center px-4 pb-16">
         <div className="w-full max-w-[420px] rounded-2xl border bg-card p-6 shadow-sm sm:p-9">
-          <div className="relative mb-6 flex size-12 items-center justify-center rounded-xl border bg-background shadow-xs">
+          <div className="relative mb-6 flex size-12 items-center justify-center rounded-xl border bg-background dark:bg-input/30 shadow-xs">
             <Mail className={cn("size-5 transition-all duration-500", sent ? "scale-0 opacity-0" : "scale-100")} />
             <Send className={cn("absolute size-5 text-primary transition-all duration-500 ease-spring", sent ? "translate-x-0 scale-100 opacity-100" : "-translate-x-3 scale-50 opacity-0")} />
           </div>

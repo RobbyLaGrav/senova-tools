@@ -126,7 +126,7 @@ export function MegaMenuPanelLink({ title, description, icon, badge, className, 
         )}
       >
         {icon ? (
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground shadow-xs transition-colors group-data-[hovered]/link:border-primary/30 group-data-[hovered]/link:text-primary [&_svg]:size-[18px]">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background dark:bg-input/30 text-muted-foreground shadow-xs transition-colors group-data-[hovered]/link:border-primary/30 group-data-[hovered]/link:text-primary [&_svg]:size-[18px]">
             {icon}
           </span>
         ) : null}

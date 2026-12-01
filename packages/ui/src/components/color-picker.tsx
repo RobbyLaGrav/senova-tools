@@ -33,7 +33,7 @@ function EyeDropperButton() {
           /* cancelled */
         }
       }}
-      className="flex size-9 shrink-0 cursor-default items-center justify-center rounded-lg border border-input bg-background text-muted-foreground shadow-xs outline-none transition-colors data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50"
+      className="flex size-9 shrink-0 cursor-default items-center justify-center rounded-lg border border-input bg-background dark:bg-input/30 text-muted-foreground shadow-xs outline-none transition-colors data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50"
     >
       <Pipette aria-hidden className="size-4" />
     </AriaButton>
@@ -73,7 +73,7 @@ export function ColorPicker({ label = "Colour", presets = DEFAULT_PRESETS, showA
             "group/cp inline-flex cursor-default items-center gap-2 outline-none transition-[background-color,box-shadow,border-color]",
             "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50",
             variant === "field"
-              ? "h-9 rounded-lg border border-input bg-background pl-1.5 pr-2.5 shadow-xs data-[hovered]:border-foreground/25 data-[pressed]:bg-accent"
+              ? "h-9 rounded-lg border border-input bg-background dark:bg-input/30 pl-1.5 pr-2.5 shadow-xs data-[hovered]:border-foreground/25 data-[pressed]:bg-accent"
               : "rounded-lg p-0.5 data-[hovered]:bg-accent",
             className,
           )}

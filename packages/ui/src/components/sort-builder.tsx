@@ -97,7 +97,7 @@ export function SortBuilder({ fields, value, defaultValue = [], onChange, maxRul
                   aria-label={`${label(r.field)}: ${r.direction === "asc" ? "ascending" : "descending"}. Press to reverse`}
                   onPress={() => patch(r.id, { direction: r.direction === "asc" ? "desc" : "asc" })}
                   className={cn(
-                    "inline-flex h-9 min-w-36 cursor-default whitespace-nowrap items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[background-color,transform]",
+                    "inline-flex h-9 min-w-36 cursor-default whitespace-nowrap items-center gap-2 rounded-lg border border-input bg-background dark:bg-input/30 px-3 text-sm shadow-xs outline-none transition-[background-color,transform]",
                     "data-[hovered]:bg-accent data-[pressed]:scale-[0.97] data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50",
                   )}
                 >

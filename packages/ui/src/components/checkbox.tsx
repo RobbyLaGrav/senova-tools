@@ -16,7 +16,7 @@ export function CheckboxIndicator({ className, size = "md" }: { className?: stri
     <span
       aria-hidden
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-[5px] border border-input bg-background text-primary-foreground shadow-xs",
+        "relative flex shrink-0 items-center justify-center rounded-[5px] border border-input bg-background dark:bg-input/30 text-primary-foreground shadow-xs",
         "transition-[background-color,border-color,box-shadow,transform] duration-150",
         "group-data-[hovered]/checkbox:border-foreground/35 group-data-[pressed]/checkbox:scale-90",
         "group-data-[selected]/checkbox:border-primary group-data-[selected]/checkbox:bg-primary group-data-[indeterminate]/checkbox:border-primary group-data-[indeterminate]/checkbox:bg-primary",

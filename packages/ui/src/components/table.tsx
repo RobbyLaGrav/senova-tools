@@ -88,7 +88,7 @@ export function Table({ dense, className, ...props }: TableProps) {
 }
 
 const checkboxBox = cn(
-  "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-background text-primary-foreground shadow-xs transition-colors",
+  "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input bg-background dark:bg-input/30 text-primary-foreground shadow-xs transition-colors",
   "group-data-[selected]:border-primary group-data-[selected]:bg-primary group-data-[indeterminate]:border-primary group-data-[indeterminate]:bg-primary",
   "group-data-[hovered]:border-foreground/40 group-data-[focus-visible]:ring-[3px] group-data-[focus-visible]:ring-ring",
   "group-data-[disabled]:opacity-50",

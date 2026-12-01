@@ -39,7 +39,7 @@ export function DateInput({ className, bare, ...props }: DateInputProps) {
         cn(
           "flex items-center whitespace-nowrap text-sm",
           !bare && [
-            "h-9 w-full min-w-0 rounded-lg border border-input bg-background px-3 shadow-xs transition-[border-color,box-shadow]",
+            "h-9 w-full min-w-0 rounded-lg border border-input bg-background dark:bg-input/30 px-3 shadow-xs transition-[border-color,box-shadow]",
             "data-[hovered]:border-foreground/25 data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/40",
             "data-[invalid]:border-destructive data-[invalid]:data-[focus-within]:ring-destructive/25 data-[disabled]:opacity-50",
           ],

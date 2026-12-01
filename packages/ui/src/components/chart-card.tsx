@@ -68,7 +68,7 @@ function PeriodSelect({ periods, value, defaultValue, onChange }: { periods: Cha
     <AriaSelect aria-label="Period" {...props} onSelectionChange={(k) => k != null && onChange?.(String(k))} className="group">
       <AriaButton
         className={cn(
-          "inline-flex h-8 items-center gap-1.5 rounded-lg border border-input bg-background px-2.5 text-xs font-medium text-foreground shadow-xs outline-none transition-[border-color,box-shadow]",
+          "inline-flex h-8 items-center gap-1.5 rounded-lg border border-input bg-background dark:bg-input/30 px-2.5 text-xs font-medium text-foreground shadow-xs outline-none transition-[border-color,box-shadow]",
           "data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40",
         )}
       >

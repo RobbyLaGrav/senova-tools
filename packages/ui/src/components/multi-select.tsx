@@ -95,7 +95,7 @@ export function MultiSelect<T extends { id: Key }>({
       <div
         ref={groupRef}
         className={cn(
-          "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-background p-1 shadow-xs transition-[border-color,box-shadow]",
+          "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-background dark:bg-input/30 p-1 shadow-xs transition-[border-color,box-shadow]",
           "hover:border-foreground/25 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/40",
           "group-data-[invalid]:border-destructive",
           props.isDisabled && "pointer-events-none opacity-50",

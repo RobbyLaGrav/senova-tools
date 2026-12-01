@@ -111,7 +111,7 @@ export default function ContentContactSplit() {
                 key={of.city}
                 onPress={() => setOffice(i)}
                 aria-pressed={office === i}
-                className={cn("rounded-lg px-2 py-2 text-sm font-medium outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", office === i ? "bg-background shadow-sm" : "text-muted-foreground data-[hovered]:text-foreground")}
+                className={cn("rounded-lg px-2 py-2 text-sm font-medium outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", office === i ? "bg-background dark:bg-input/30 shadow-sm" : "text-muted-foreground data-[hovered]:text-foreground")}
               >
                 {of.city}
               </AriaButton>

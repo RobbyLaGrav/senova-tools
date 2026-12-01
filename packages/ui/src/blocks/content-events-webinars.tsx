@@ -78,7 +78,7 @@ export default function ContentEventsWebinars() {
           <h3 className="text-xl font-semibold tracking-tight">Upcoming</h3>
           <div role="group" aria-label="Event type" className="flex gap-1 rounded-lg bg-muted p-0.5">
             {(["All", "Webinar", "Workshop", "In person"] as const).map((k) => (
-              <AriaButton key={k} onPress={() => { setKind(k); setRefresh((n) => n + 1) }} aria-pressed={kind === k} className={cn("rounded-md px-3 py-1 text-sm font-medium outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", kind === k ? "bg-background shadow-sm" : "text-muted-foreground data-[hovered]:text-foreground")}>{k}</AriaButton>
+              <AriaButton key={k} onPress={() => { setKind(k); setRefresh((n) => n + 1) }} aria-pressed={kind === k} className={cn("rounded-md px-3 py-1 text-sm font-medium outline-none transition-all data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", kind === k ? "bg-background dark:bg-input/30 shadow-sm" : "text-muted-foreground data-[hovered]:text-foreground")}>{k}</AriaButton>
             ))}
           </div>
         </div>

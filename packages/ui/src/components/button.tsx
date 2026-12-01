@@ -20,7 +20,7 @@ export const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow-sm shadow-primary/20 data-[hovered]:bg-primary/90",
         secondary: "bg-secondary text-secondary-foreground data-[hovered]:bg-secondary/70",
-        outline: "border border-input bg-background shadow-xs data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
+        outline: "border border-input bg-background dark:bg-input/30 shadow-xs data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
         ghost: "data-[hovered]:bg-accent data-[hovered]:text-accent-foreground",
         soft: "bg-primary/10 text-primary data-[hovered]:bg-primary/15",
         link: "h-auto px-0 text-primary underline-offset-4 data-[hovered]:underline",

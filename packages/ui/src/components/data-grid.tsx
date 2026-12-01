@@ -123,7 +123,7 @@ function pageList(page: number, count: number): (number | "…")[] {
 }
 
 const iconBtn = cn(
-  "inline-flex size-8 items-center justify-center rounded-md border border-input bg-background text-foreground shadow-xs outline-none transition-colors",
+  "inline-flex size-8 items-center justify-center rounded-md border border-input bg-background dark:bg-input/30 text-foreground shadow-xs outline-none transition-colors",
   "data-[hovered]:bg-accent data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring data-[disabled]:opacity-40 [&_svg]:size-4",
 )
 
@@ -244,7 +244,7 @@ export function DataGrid<T extends object>({
                 <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <AriaInput
                   placeholder={searchPlaceholder}
-                  className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-8 text-sm shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 data-[hovered]:border-foreground/25 data-[focused]:border-ring data-[focused]:ring-[3px] data-[focused]:ring-ring/40 [&::-webkit-search-cancel-button]:hidden"
+                  className="h-9 w-full rounded-lg border border-input bg-background dark:bg-input/30 pl-8 pr-8 text-sm shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 data-[hovered]:border-foreground/25 data-[focused]:border-ring data-[focused]:ring-[3px] data-[focused]:ring-ring/40 [&::-webkit-search-cancel-button]:hidden"
                 />
                 <AriaButton className="absolute right-1.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring group-data-[empty]:hidden">
                   <X className="size-3.5" />

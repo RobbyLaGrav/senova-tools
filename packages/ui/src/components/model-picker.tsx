@@ -111,7 +111,7 @@ export function ModelPicker({ models, variant = "chip", label, className, ...pro
           "data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40",
           chip
             ? "h-8 w-fit rounded-full px-2 pr-2.5 font-medium data-[hovered]:bg-accent data-[pressed]:bg-accent"
-            : "@container h-10 w-full rounded-lg border border-input bg-background px-2.5 shadow-xs data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring",
+            : "@container h-10 w-full rounded-lg border border-input bg-background dark:bg-input/30 px-2.5 shadow-xs data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring",
         )}
       >
         <SelectValue<ModelOption> className="flex min-w-0 flex-1 items-center gap-2 text-left">

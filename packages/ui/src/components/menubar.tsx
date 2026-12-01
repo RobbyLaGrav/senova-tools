@@ -42,7 +42,7 @@ export function Menubar({ children, className, ...props }: MenubarProps) {
       <Toolbar
         aria-label="Menu bar"
         {...props}
-        className={composeRenderProps(className, (c) => cn("flex h-10 w-fit items-center gap-0.5 rounded-xl border bg-background p-1 shadow-xs", c))}
+        className={composeRenderProps(className, (c) => cn("flex h-10 w-fit items-center gap-0.5 rounded-xl border bg-background dark:bg-input/30 p-1 shadow-xs", c))}
       >
         {items.map((child, i) => (
           <IndexCtx.Provider key={child.key ?? i} value={i}>

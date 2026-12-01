@@ -131,7 +131,7 @@ export function MonthPicker({ label, placeholder = "Select month", isDisabled, c
           isDisabled={isDisabled}
           aria-labelledby={label ? `${labelId} ${labelId}-value` : undefined}
           className={cn(
-            "flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-background px-3 text-left text-sm shadow-xs outline-none transition-[border-color,box-shadow]",
+            "flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-background dark:bg-input/30 px-3 text-left text-sm shadow-xs outline-none transition-[border-color,box-shadow]",
             "data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40 data-[pressed]:border-ring data-[disabled]:opacity-50",
           )}
         >

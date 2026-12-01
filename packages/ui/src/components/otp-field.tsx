@@ -66,7 +66,7 @@ export function OtpField({ label, description, errorMessage, length = 6, groupSi
                   data-active={isActive || undefined}
                   data-filled={ch ? true : undefined}
                   className={cn(
-                    "relative flex items-center justify-center rounded-lg border border-input bg-background font-mono font-medium tabular-nums shadow-xs",
+                    "relative flex items-center justify-center rounded-lg border border-input bg-background dark:bg-input/30 font-mono font-medium tabular-nums shadow-xs",
                     "transition-[border-color,box-shadow,transform] duration-150",
                     "data-[active]:border-ring data-[active]:ring-[3px] data-[active]:ring-ring/40",
                     "group-data-[invalid]:border-destructive group-data-[invalid]:data-[active]:ring-destructive/25",

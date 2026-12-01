@@ -10,7 +10,7 @@ import { Minus, Plus } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 export const appStepperVariants = cva(
-  "relative inline-flex shrink-0 items-center rounded-full border bg-background shadow-xs transition-[border-color,box-shadow] has-[input[data-editing]]:border-ring has-[input[data-editing]]:ring-[3px] has-[input[data-editing]]:ring-ring/30",
+  "relative inline-flex shrink-0 items-center rounded-full border bg-background dark:bg-input/30 shadow-xs transition-[border-color,box-shadow] has-[input[data-editing]]:border-ring has-[input[data-editing]]:ring-[3px] has-[input[data-editing]]:ring-ring/30",
   {
     variants: {
       size: {

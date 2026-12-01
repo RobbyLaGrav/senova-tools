@@ -98,7 +98,7 @@ export function TagField({ label, description, placeholder = "Add a tag…", val
       <div
         onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); inputRef.current?.focus() } }}
         className={cn(
-          "flex min-h-9 w-full cursor-text flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background px-1.5 py-1.5 shadow-xs transition-[border-color,box-shadow]",
+          "flex min-h-9 w-full cursor-text flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background dark:bg-input/30 px-1.5 py-1.5 shadow-xs transition-[border-color,box-shadow]",
           "hover:border-foreground/25 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/40",
           "group-data-[invalid]:border-destructive group-data-[invalid]:focus-within:ring-destructive/25 group-data-[disabled]:cursor-not-allowed group-data-[disabled]:opacity-50",
         )}

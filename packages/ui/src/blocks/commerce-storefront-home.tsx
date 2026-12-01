@@ -170,7 +170,7 @@ export default function CommerceStorefrontHome() {
       <section className="border-y bg-muted/30">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[{ i: <Truck />, t: "Free shipping over $75", d: "Carbon-neutral, plastic-free packing" }, { i: <RotateCcw />, t: "30-day returns", d: "Changed your mind? No problem" }, { i: <ShieldCheck />, t: "Breakage covered", d: "We replace anything that arrives chipped" }, { i: <Leaf />, t: "Fairly made", d: "Makers paid upfront, always" }].map((v) => (
-            <div key={v.t} className="flex gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background text-primary shadow-xs [&_svg]:size-5">{v.i}</span><div><div className="font-medium">{v.t}</div><div className="text-sm text-muted-foreground">{v.d}</div></div></div>
+            <div key={v.t} className="flex gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background dark:bg-input/30 text-primary shadow-xs [&_svg]:size-5">{v.i}</span><div><div className="font-medium">{v.t}</div><div className="text-sm text-muted-foreground">{v.d}</div></div></div>
           ))}
         </div>
       </section>

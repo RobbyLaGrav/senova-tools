@@ -221,7 +221,7 @@ function Roadmap({ focus }: { focus?: string }) {
               <div className="relative">
                 <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${WEEKS.length}, minmax(0,1fr))` }}>{WEEKS.map((w) => <div key={w} className="border-l" />)}</div>
                 <div className="absolute inset-y-0 w-px bg-primary" style={{ left: `${(now / WEEKS.length) * 100}%` }} />
-                <div className="absolute top-1/2 h-7 -translate-y-1/2 overflow-hidden rounded-md border bg-background shadow-xs" style={{ left: `calc(${(p.start / WEEKS.length) * 100}% + 4px)`, width: `calc(${((p.end - p.start) / WEEKS.length) * 100}% - 8px)` }}>
+                <div className="absolute top-1/2 h-7 -translate-y-1/2 overflow-hidden rounded-md border bg-background dark:bg-input/30 shadow-xs" style={{ left: `calc(${(p.start / WEEKS.length) * 100}% + 4px)`, width: `calc(${((p.end - p.start) / WEEKS.length) * 100}% - 8px)` }}>
                   <div className={cn("h-full opacity-25", p.tone)} style={{ width: `${p.progress}%` }} />
                   <span className="absolute inset-0 flex items-center gap-2 px-2.5 text-xs font-medium"><span className={cn("size-2 rounded-full", p.tone)} />{p.progress}%</span>
                 </div>

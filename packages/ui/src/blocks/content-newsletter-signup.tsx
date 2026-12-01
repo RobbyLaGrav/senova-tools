@@ -91,7 +91,7 @@ export default function ContentNewsletterSignup() {
                 <span className="text-muted-foreground">Digest</span>
                 <div role="radiogroup" aria-label="Frequency" className="flex rounded-lg bg-muted p-0.5">
                   {(["weekly", "monthly"] as const).map((f) => (
-                    <button key={f} type="button" role="radio" aria-checked={freq === f} onClick={() => { setFreq(f); setPulse((p) => p + 1) }} className={cn("rounded-md px-3 py-1 text-sm font-medium capitalize outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring", freq === f ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
+                    <button key={f} type="button" role="radio" aria-checked={freq === f} onClick={() => { setFreq(f); setPulse((p) => p + 1) }} className={cn("rounded-md px-3 py-1 text-sm font-medium capitalize outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring", freq === f ? "bg-background dark:bg-input/30 shadow-sm" : "text-muted-foreground hover:text-foreground")}>
                       {f}
                     </button>
                   ))}

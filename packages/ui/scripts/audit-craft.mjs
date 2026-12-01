@@ -5,7 +5,7 @@
 // site's pages, in light, dark, phone (touch), reduced-motion and keyboard runs. Prints a table of rules with the
 // number of pages that break each one, and writes every finding to OUT (default craft.json).
 //   BASE=http://127.0.0.1:5173 node scripts/audit-craft.mjs [slug ...]
-//   KINDS=components,blocks,site  RULES=concentric,contrast  CONC=6  OUT=craft.json
+//   KINDS=components,blocks,site  RULES=concentric,contrast  CONC=6  OUT=craft.json  CONCENTRIC=tight|strict
 import { createRequire } from "node:module"
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -127,7 +127,7 @@ for (const [name, run] of Object.entries(RUNS)) {
         if (p.view) await page.waitForSelector("#view-root", { timeout: 15000 })
         await page.waitForTimeout(p.view ? 600 : 1500)
         if (rules.length) {
-          const r = await page.evaluate(inspectCraft, { rules, mode: run.mode })
+          const r = await page.evaluate(inspectCraft, { rules, mode: run.mode, concentric: process.env.CONCENTRIC ?? "tight" })
           for (const [rule, items] of Object.entries(r.items)) note(rule, `${p.key}${name === "light" ? "" : ` (${name})`}`, items)
         }
         if (extra.includes("focus") && p.view) note("focus", p.key, await focusCheck(page))

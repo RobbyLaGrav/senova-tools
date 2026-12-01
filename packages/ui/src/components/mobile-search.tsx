@@ -410,7 +410,7 @@ export function MobileSearch<T extends MobileSearchItem>({
                   })
                 }
                 className={cn(
-                  "flex h-8 shrink-0 cursor-default items-center gap-1.5 rounded-lg bg-background px-2.5 text-[13px] font-medium shadow-xs outline-none ring-1 ring-border transition-[background-color,color,transform] duration-150",
+                  "flex h-8 shrink-0 cursor-default items-center gap-1.5 rounded-lg bg-background dark:bg-input/30 px-2.5 text-[13px] font-medium shadow-xs outline-none ring-1 ring-border transition-[background-color,color,transform] duration-150",
                   "data-[pressed]:scale-95 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring",
                   "data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:ring-primary",
                   "[&_svg]:size-3.5",

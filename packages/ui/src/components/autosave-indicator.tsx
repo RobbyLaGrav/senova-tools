@@ -201,7 +201,7 @@ export const autosaveIndicatorVariants = cva("inline-flex min-w-0 items-center g
   variants: {
     appearance: {
       plain: "",
-      pill: "rounded-full border bg-background px-2.5 shadow-xs",
+      pill: "rounded-full border bg-background dark:bg-input/30 px-2.5 shadow-xs",
     },
     size: {
       sm: "h-6 text-xs [&_svg]:size-3.5",

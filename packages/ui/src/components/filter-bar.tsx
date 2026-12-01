@@ -97,7 +97,7 @@ export function FilterBar({ fields, value, onChange, search, actions, summary, c
           const labels = selected.map((id) => f.options.find((o) => o.id === id)?.label ?? id)
           const summaryText = labels.length > 2 ? `${labels.length} selected` : labels.join(", ")
           return (
-            <div key={f.id} className="flex h-8 min-w-0 max-w-full items-center overflow-hidden rounded-lg border bg-background text-sm shadow-xs animate-zoom-in">
+            <div key={f.id} className="flex h-8 min-w-0 max-w-full items-center overflow-hidden rounded-lg border bg-background dark:bg-input/30 text-sm shadow-xs animate-zoom-in">
               <MenuTrigger>
                 <AriaButton
                   aria-label={`${f.label} is ${labels.join(", ")}. Edit filter`}

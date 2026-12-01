@@ -79,7 +79,7 @@ export function Autocomplete<T extends object>({ label, placeholder = "Search", 
           <div
             ref={fieldRef}
             className={cn(
-              "flex h-10 items-center gap-2 rounded-xl border border-input bg-background px-3 shadow-xs transition-[border-color,box-shadow]",
+              "flex h-10 items-center gap-2 rounded-xl border border-input bg-background dark:bg-input/30 px-3 shadow-xs transition-[border-color,box-shadow]",
               "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/40",
             )}
           >

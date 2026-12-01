@@ -29,7 +29,7 @@ export function Select<T extends object>({ label, description, errorMessage, ite
       {label ? <Label>{label}</Label> : null}
       <AriaButton
         className={cn(
-          "flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow]",
+          "flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background dark:bg-input/30 px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow]",
           "data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40",
           "group-data-[invalid]:border-destructive data-[disabled]:opacity-50",
         )}

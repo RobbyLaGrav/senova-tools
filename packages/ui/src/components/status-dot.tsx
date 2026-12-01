@@ -53,7 +53,7 @@ export function StatusDot({ tone = "success", size, pulse, label, pill, classNam
       data-slot="status-dot"
       className={cn(
         "inline-flex items-center gap-2 text-sm",
-        pill && "rounded-full border bg-background py-0.5 pl-2 pr-2.5 text-xs font-medium shadow-xs",
+        pill && "rounded-full border bg-background dark:bg-input/30 py-0.5 pl-2 pr-2.5 text-xs font-medium shadow-xs",
         className,
       )}
       {...props}

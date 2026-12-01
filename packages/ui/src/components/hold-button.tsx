@@ -19,7 +19,7 @@ export const holdButtonVariants = cva(
       variant: {
         destructive: "border border-destructive/30 bg-destructive/8 text-destructive data-[hovered]:bg-destructive/12 [--hold-fill:var(--color-destructive)] [--hold-fg:var(--color-destructive-foreground)]",
         default: "border border-primary/30 bg-primary/8 text-primary data-[hovered]:bg-primary/12 [--hold-fill:var(--color-primary)] [--hold-fg:var(--color-primary-foreground)]",
-        outline: "border border-input bg-background text-foreground shadow-xs data-[hovered]:bg-accent [--hold-fill:var(--color-foreground)] [--hold-fg:var(--color-background)]",
+        outline: "border border-input bg-background dark:bg-input/30 text-foreground shadow-xs data-[hovered]:bg-accent [--hold-fill:var(--color-foreground)] [--hold-fg:var(--color-background)]",
       },
       size: {
         sm: "h-8 px-3 text-sm",

@@ -30,7 +30,7 @@ function Visual({ step }: { step: number }) {
     <div className="relative aspect-square w-full overflow-hidden rounded-3xl border bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-card [background-size:18px_18px]">
       <div className={cn("absolute inset-8 transition-all duration-700 ease-out-expo", code && "inset-y-8 left-8 right-[48%]")}>
         <div className={cn("absolute rounded-lg border-2 transition-all duration-700 ease-out-expo", tidy ? "left-0 top-0 h-8 w-1/2 rotate-0" : "left-[4%] top-[3%] h-9 w-[46%] -rotate-2 border-dashed", comp ? "border-transparent bg-foreground/90" : "border-foreground/60")} />
-        <div className={cn("absolute rounded-lg border-2 transition-all duration-700 ease-out-expo", tidy ? "left-0 top-14 h-10 w-full rotate-0" : "left-[8%] top-[24%] h-12 w-[80%] rotate-1 border-dashed", comp ? "border-input bg-background shadow-xs" : "border-foreground/60")}>
+        <div className={cn("absolute rounded-lg border-2 transition-all duration-700 ease-out-expo", tidy ? "left-0 top-14 h-10 w-full rotate-0" : "left-[8%] top-[24%] h-12 w-[80%] rotate-1 border-dashed", comp ? "border-input bg-background dark:bg-input/30 shadow-xs" : "border-foreground/60")}>
           {comp ? <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">you@company.com</span> : null}
         </div>
         <div className={cn("absolute rounded-lg border-2 transition-all duration-700 ease-out-expo", tidy ? "left-0 top-28 h-10 w-full rotate-0" : "left-[2%] top-[46%] h-11 w-[70%] -rotate-1 border-dashed", comp ? "border-transparent bg-primary" : "border-foreground/60")}>

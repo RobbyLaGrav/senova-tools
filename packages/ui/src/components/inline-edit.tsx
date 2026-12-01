@@ -119,7 +119,7 @@ export function InlineEdit({ value, defaultValue = "", onSave, placeholder = "Un
             onFocus={(e) => e.currentTarget.select()}
             style={{ width: `calc(${Math.max(draft.length, placeholder.length, 4) + 2}ch + 1rem)` }}
             className={cn(
-              "-mx-2 max-w-full rounded-md border border-ring bg-background px-2 shadow-xs outline-none ring-[3px] ring-ring/30 transition-[box-shadow,border-color]",
+              "-mx-2 max-w-full rounded-md border border-ring bg-background dark:bg-input/30 px-2 shadow-xs outline-none ring-[3px] ring-ring/30 transition-[box-shadow,border-color]",
               "data-[invalid]:border-destructive data-[invalid]:ring-destructive/20",
               textBase,
             )}

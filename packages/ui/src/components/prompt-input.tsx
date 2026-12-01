@@ -114,7 +114,7 @@ export function AttachmentChip({ attachment, onRemove, className }: { attachment
   const Icon = k.icon
   const uploading = attachment.progress != null && attachment.progress < 1
   return (
-    <span className={cn("group/chip relative flex h-11 max-w-56 animate-zoom-in items-center gap-2.5 rounded-xl border bg-background py-1.5 pl-1.5 pr-2.5 text-left shadow-xs", className)}>
+    <span className={cn("group/chip relative flex h-11 max-w-56 animate-zoom-in items-center gap-2.5 rounded-xl border bg-background dark:bg-input/30 py-1.5 pl-1.5 pr-2.5 text-left shadow-xs", className)}>
       <span className={cn("relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg [&_svg]:size-4", k.tile)}>
         <Icon aria-hidden />
         {uploading ? (
@@ -132,7 +132,7 @@ export function AttachmentChip({ attachment, onRemove, className }: { attachment
         <AriaButton
           aria-label={`Remove ${attachment.name}`}
           onPress={onRemove}
-          className="absolute -right-1.5 -top-1.5 flex size-5 cursor-default items-center justify-center rounded-full border bg-background text-muted-foreground opacity-0 shadow-sm outline-none transition-opacity data-[hovered]:text-foreground data-[focus-visible]:opacity-100 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring group-hover/chip:opacity-100 [@media(hover:none)]:opacity-100"
+          className="absolute -right-1.5 -top-1.5 flex size-5 cursor-default items-center justify-center rounded-full border bg-background dark:bg-input/30 text-muted-foreground opacity-0 shadow-sm outline-none transition-opacity data-[hovered]:text-foreground data-[focus-visible]:opacity-100 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring group-hover/chip:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <X className="size-3" />
         </AriaButton>

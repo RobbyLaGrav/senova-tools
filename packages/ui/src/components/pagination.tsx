@@ -45,7 +45,7 @@ export function PaginationButton({ className, isActive, ...props }: AriaButtonPr
       aria-current={isActive ? "page" : undefined}
       data-active={isActive || undefined}
       className={composeRenderProps(className, (c) =>
-        cn(pageButton, isActive && "bg-background text-foreground shadow-xs ring-1 ring-border data-[hovered]:bg-background", c),
+        cn(pageButton, isActive && "bg-background dark:bg-input/30 text-foreground shadow-xs ring-1 ring-border data-[hovered]:bg-background dark:data-[hovered]:bg-input/40", c),
       )}
     />
   )

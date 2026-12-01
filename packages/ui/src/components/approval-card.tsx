@@ -137,7 +137,7 @@ export function ApprovalCard({
     >
       <span aria-hidden className={cn("absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r to-transparent", r.edge)} />
       <div className="flex items-start gap-3 p-4 pb-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-background shadow-xs [&_svg]:size-5">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-background dark:bg-input/30 shadow-xs [&_svg]:size-5">
           {icon ?? (risk === "high" ? <ShieldAlert /> : <ShieldCheck />)}
         </span>
         <div className="min-w-0 flex-1">
@@ -187,7 +187,7 @@ export function ApprovalCard({
             Deny <ChevronRight className="-ml-1 opacity-60" />
           </Button>
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <div className="flex h-8 items-center rounded-md border bg-background shadow-xs">
+            <div className="flex h-8 items-center rounded-md border bg-background dark:bg-input/30 shadow-xs">
               <AriaButton
                 onPress={() => decide({ type: "always", scope })}
                 className="h-full cursor-default rounded-l-md px-3 text-sm font-medium outline-none transition-colors data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-inset data-[focus-visible]:ring-ring"

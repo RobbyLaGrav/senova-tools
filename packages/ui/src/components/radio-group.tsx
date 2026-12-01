@@ -15,7 +15,7 @@ export function RadioIndicator({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-xs",
+        "relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background dark:bg-input/30 shadow-xs",
         "transition-[border-color,box-shadow,background-color,transform] duration-150",
         "group-data-[hovered]/radio:border-foreground/35 group-data-[pressed]/radio:scale-90",
         "group-data-[selected]/radio:border-primary group-data-[selected]/radio:bg-primary",

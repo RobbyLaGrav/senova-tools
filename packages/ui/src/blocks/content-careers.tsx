@@ -97,7 +97,7 @@ export default function ContentCareers() {
                   key={t}
                   onPress={() => { setTeam(t); setRefresh((n) => n + 1) }}
                   aria-pressed={team === t}
-                  className={cn("h-8 shrink-0 rounded-lg px-3 text-sm font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", team === t ? "bg-background text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground data-[hovered]:text-foreground")}
+                  className={cn("h-8 shrink-0 rounded-lg px-3 text-sm font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring", team === t ? "bg-background dark:bg-input/30 text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground data-[hovered]:text-foreground")}
                 >
                   {t}
                 </AriaButton>
