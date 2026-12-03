@@ -19,30 +19,12 @@ const Themes = React.lazy(() => import("@site/pages/themes"))
 const Agents = React.lazy(() => import("@site/pages/agents"))
 const Templates = React.lazy(() => import("@site/pages/templates"))
 const Icons = React.lazy(() => import("@site/pages/icons"))
-// Local redesign lab (not linked): /lab/a, /lab/b, /lab/c
-const LAB: Record<string, React.LazyExoticComponent<() => React.JSX.Element>> = {
-  a: React.lazy(() => import("@site/lab/a-workbench")),
-  b: React.lazy(() => import("@site/lab/b-editorial")),
-  c: React.lazy(() => import("@site/lab/c-wall")),
-}
-
 const COUNTS = { components: components.filter((c) => c.meta.category !== "Hooks").length, blocks: blocks.length, icons: Object.keys(icons).length }
 
 function Routes() {
   const path = usePath().replace(/\/+$/, "") || "/"
   const seg = path.split("/").filter(Boolean)
   if (seg[0] === "view") return <View kind={seg[1]} slug={seg[2]} />
-  if (seg[0] === "lab" && seg[1] && LAB[seg[1]]) {
-    const Lab = LAB[seg[1]]!
-    return (
-      <SiteMotion>
-        <div className="relative isolate min-h-screen">
-          <div className="site-brand"><SiteBinaryField /></div>
-          <React.Suspense fallback={<div className="h-screen" />}><Lab /></React.Suspense>
-        </div>
-      </SiteMotion>
-    )
-  }
   let page: React.ReactNode
   if (path === "/") page = <Home />
   else if (seg[0] === "docs") page = <Docs page={seg[1] ?? "introduction"} />
