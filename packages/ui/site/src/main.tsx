@@ -9,6 +9,8 @@ import { Header, Footer } from "@site/parts/shell"
 import { SiteBinaryField } from "@site/brand/binary-field"
 import { SiteMotion } from "@site/brand/site-motion"
 import { reloadForNewBuild } from "@site/parts/preview"
+import { components, blocks } from "@site/registry"
+import { icons } from "@/components/ui/icons"
 import { ComponentsIndex, ComponentPage, BlocksIndex, BlockPage, View, NotFound } from "@site/pages/catalog"
 
 const Home = React.lazy(() => import("@site/pages/home"))
@@ -17,6 +19,7 @@ const Themes = React.lazy(() => import("@site/pages/themes"))
 const Agents = React.lazy(() => import("@site/pages/agents"))
 const Templates = React.lazy(() => import("@site/pages/templates"))
 const Icons = React.lazy(() => import("@site/pages/icons"))
+const COUNTS = { components: components.filter((c) => c.meta.category !== "Hooks").length, blocks: blocks.length, icons: Object.keys(icons).length }
 
 function Routes() {
   const path = usePath().replace(/\/+$/, "") || "/"
@@ -43,7 +46,7 @@ function Routes() {
         <div className="site-brand"><SiteBinaryField /></div>
         <Header />
         <div className="relative flex-1"><React.Suspense fallback={<div className="h-screen" />}>{page}</React.Suspense></div>
-        <div className="relative z-10"><Footer /></div>
+        <div className="relative z-10"><Footer counts={COUNTS} /></div>
       </div>
     </SiteMotion>
   )

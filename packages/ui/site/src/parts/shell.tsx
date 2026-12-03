@@ -77,16 +77,42 @@ export function Header() {
   )
 }
 
-export function Footer() {
+const FOOTER_COLUMNS: { title: string; links: { href: string; label: string; raw?: boolean }[] }[] = [
+  { title: "Library", links: [{ href: "/components", label: "Components" }, { href: "/blocks", label: "Blocks" }, { href: "/templates", label: "Templates" }, { href: "/icons", label: "Icons" }, { href: "/themes", label: "Theme builder" }] },
+  { title: "Docs", links: [{ href: "/docs/installation", label: "Installation" }, { href: "/docs/theming", label: "Theming" }, { href: "/docs/accessibility", label: "Accessibility" }, { href: "/docs/registry", label: "Registry and CLI" }, { href: "/docs/contributing", label: "Contributing" }] },
+  { title: "For agents", links: [{ href: "/agents", label: "MCP server" }, { href: "/llms.txt", label: "llms.txt", raw: true }, { href: "/llms-full.txt", label: "llms-full.txt", raw: true }, { href: "/catalog.json", label: "catalog.json", raw: true }, { href: "/r/index.json", label: "Registry index", raw: true }] },
+]
+
+export function Footer({ counts }: { counts?: { components: number; blocks: number; icons: number } }) {
   return (
-    <footer className="border-t">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-6 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3"><Logo /><span>Built by Senova Systems. Open source under the MIT licence.</span></div>
-        <div className="flex gap-5">
-          <A href="/docs" className="hover:text-foreground">Docs</A>
-          <a href={withBase("/llms.txt")} className="hover:text-foreground">llms.txt</a>
-          <a href={withBase("/r/index.json")} className="hover:text-foreground">Registry</a>
-          <A href="/agents" className="hover:text-foreground">MCP</A>
+    <footer className="border-t bg-background/70 backdrop-blur-sm">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="max-w-sm">
+          <Logo />
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Open-source React components, blocks and icons on React Aria and Tailwind CSS v4. Copy the source, keep it, change it.</p>
+          {counts ? (
+            <dl className="mt-6 flex gap-6 text-sm">
+              {([["components", counts.components], ["blocks", counts.blocks], ["icons", counts.icons]] as const).map(([l, n]) => (
+                <div key={l}><dd className="text-xl font-semibold tabular-nums tracking-tight text-foreground">{n}</dd><dt className="text-xs text-muted-foreground">{l}</dt></div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
+        {FOOTER_COLUMNS.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.title}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {c.links.map((l) => (
+                <li key={l.href}>{l.raw ? <a href={withBase(l.href)} className="text-foreground/80 transition-colors hover:text-foreground">{l.label}</a> : <A href={l.href} className="text-foreground/80 transition-colors hover:text-foreground">{l.label}</A>}</li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="border-t">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-6 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span>© 2026 Senova Systems LLC. Code under the MIT licence.</span>
+          <span>Built with Senova UI, of course.</span>
         </div>
       </div>
     </footer>

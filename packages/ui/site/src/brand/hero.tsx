@@ -299,6 +299,46 @@ function Actions() {
   )
 }
 
+const STACK = ["React Aria", "Tailwind CSS v4", "shadcn CLI", "MCP server", "MIT"]
+
+/** Under the wordmark: the one command to start, what it's built on, and live counts. Replaces a tagline with proof. */
+function ProofRow() {
+  const cmd = "npx shadcn@latest add senova-ui/theme"
+  const full = `npx shadcn@latest add ${typeof window === "undefined" ? "" : location.origin}${import.meta.env.BASE_URL}r/theme.json`
+  const [copied, setCopied] = React.useState(false)
+  return (
+    <div className="hero-card-in flex flex-col gap-4 pt-[min(1.25rem,2svh)] pb-[min(2.25rem,4svh)] lg:flex-row lg:items-center lg:justify-between" {...rise(560)}>
+      <button
+        type="button"
+        onClick={() => { navigator.clipboard?.writeText(full).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1600) }}
+        className="group flex w-full max-w-md items-center gap-3 rounded-full border border-hairline bg-site/70 py-2 pr-2 pl-4 text-left [font-family:'Geist_Mono',ui-monospace,Menlo,monospace] text-[13px] backdrop-blur-sm transition-colors hover:border-ink/25 focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:outline-none"
+        aria-label={copied ? "Copied install command" : `Copy install command: ${full}`}
+      >
+        <span className="text-brand-cobalt">$</span>
+        <span className="flex-1 truncate">{cmd}</span>
+        <span className="rounded-full bg-ink/5 px-2.5 py-1 font-sans text-xs font-medium text-ink-muted group-hover:text-ink">{copied ? "Copied" : "Copy"}</span>
+      </button>
+      <ul aria-label="Built on" className="hidden flex-wrap sm:flex items-center gap-x-1 gap-y-2 text-[13px] text-ink-muted">
+        {STACK.map((t, i) => (
+          <li key={t} className="flex items-center gap-1">
+            {i ? <span aria-hidden className="mx-1.5 size-1 rounded-full bg-ink/20" /> : null}{t}
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-6">
+      <dl className="flex items-center gap-6 text-ink">
+        {([[COUNTS.components, "components"], [COUNTS.blocks, "blocks"], [COUNTS.icons, "icons"]] as const).map(([n, l]) => (
+          <div key={l} className="flex items-baseline gap-1.5"><dt className="sr-only">{l}</dt><dd className="font-display text-2xl font-semibold tracking-tight tabular-nums">{n}</dd><span aria-hidden className="text-xs text-ink-muted">{l}</span></div>
+        ))}
+      </dl>
+        <a href="#parts" className="group hidden items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink xl:inline-flex">
+          What&apos;s inside<ArrowRight className="size-3.5 rotate-90 transition-transform group-hover:translate-y-0.5" strokeWidth={2} />
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export function Hero() {
   const section = React.useRef<HTMLElement>(null)
   const stage = React.useRef<HTMLDivElement>(null)
@@ -393,20 +433,7 @@ export function Hero() {
 
         <Wordmark mouseX={clientX} mouseY={clientY} />
 
-        <div className="flex flex-col gap-3 pt-[min(1.25rem,2svh)] pb-[min(2.5rem,4svh)] sm:flex-row sm:items-end sm:justify-between">
-          <p className="font-display text-lg leading-tight font-medium sm:text-2xl">
-            Components, blocks and icons,
-            <br />
-            <span className="text-ink-muted">by the people who build with them.</span>
-          </p>
-          <a
-            href="#parts"
-            className="group inline-flex items-center gap-2 self-start font-mono text-xs text-ink-muted transition-colors hover:text-ink sm:self-auto"
-          >
-            What&apos;s inside
-            <ArrowRight className="size-3.5 rotate-90 transition-transform group-hover:translate-y-0.5" strokeWidth={2} />
-          </a>
-        </div>
+        <ProofRow />
         <div className="brand-hairline" />
       </div>
     </section>

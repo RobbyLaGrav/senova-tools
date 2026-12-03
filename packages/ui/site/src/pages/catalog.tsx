@@ -17,7 +17,7 @@ const ORDERED: Entry[] = [...ORDERED_COMPONENT_SLUGS.map((s) => bySlug.get(s)).f
 const HOOK_COUNT = components.filter((e) => e.meta.category === "Hooks").length
 const entriesOf = (g: { items: string[] }) => g.items.map((s) => bySlug.get(s)).filter(Boolean) as Entry[]
 
-const SECTION_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
+export const SECTION_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   Actions: MousePointerClick, Inputs: TextCursor, Pickers: CalendarDays, Forms: ClipboardList, Overlays: Layers, Navigation: Compass,
   Layout: LayoutGrid, "Data Display": Table, Feedback: Bell, Charts: BarChart3, Media: ImageIcon, Typography: Type, Motion: Sparkle,
   AI: Bot, Collaboration: Users, Signature: PenTool, Mobile: Smartphone, Utilities: Wrench, Hooks: Braces,
@@ -184,22 +184,32 @@ function Navigator({ current, kind = "components", onNavigate, autoFocus }: { cu
 
 function SearchBox({ q, setQ, placeholder }: { q: string; setQ: (s: string) => void; placeholder: string }) {
   return (
-    <div className="relative max-w-md">
+    <div className="relative max-w-xl">
       <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="h-10 w-full rounded-xl border bg-background pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="h-11 w-full rounded-xl border bg-background pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/40" />
     </div>
   )
 }
 
-/** Chips that jump to a section on the page. */
+/** Tiles that jump to a section on the page: icon, name and count, so the whole library reads at a glance. */
 function JumpTo({ items }: { items: { name: string; count: number }[] }) {
   return (
-    <nav aria-label="Sections" className="flex flex-wrap gap-1.5">
-      {items.map((s) => (
-        <a key={s.name} href={`#${slugId(s.name)}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(slugId(s.name))?.scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", `#${slugId(s.name)}`) }} className="rounded-full border px-3 py-1 text-xs text-muted-foreground transition hover:text-foreground">
-          {s.name} <span className="opacity-60">{s.count}</span>
-        </a>
-      ))}
+    <nav aria-label="Sections" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+      {items.map((s) => {
+        const Icon = SECTION_ICON[s.name] ?? BLOCK_ICON[s.name] ?? LayoutGrid
+        return (
+          <a
+            key={s.name}
+            href={`#${slugId(s.name)}`}
+            onClick={(ev) => { ev.preventDefault(); document.getElementById(slugId(s.name))?.scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", `#${slugId(s.name)}`) }}
+            className="group flex items-center gap-2.5 rounded-xl border bg-card px-3 py-2.5 text-sm transition hover:border-primary/35 hover:shadow-sm"
+          >
+            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground transition group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="size-3.5" /></span>
+            <span className="truncate font-medium">{s.name}</span>
+            <span className="ml-auto text-xs tabular-nums text-muted-foreground">{s.count}</span>
+          </a>
+        )
+      })}
     </nav>
   )
 }
@@ -297,6 +307,8 @@ export function ComponentPage({ slug }: { slug: string }) {
   const e = components.find((c) => c.slug === slug)
   const [tab, setTab] = React.useState("Preview")
   const [how, setHow] = React.useState("CLI")
+  const [frame, setFrame] = React.useState<"fill" | "tablet" | "phone">("fill")
+  const [scheme, setScheme] = React.useState<"page" | "light" | "dark">("page")
   const example = useRaw(e?.example)
   const source = useRaw(e?.sources[0]?.load)
   if (!e) return <NotFound />
@@ -331,15 +343,35 @@ export function ComponentPage({ slug }: { slug: string }) {
           <Chip href={`${REGISTRY_URL}/${slug}.json`} external>Registry JSON <ExternalLink className="size-3" /></Chip>
         </MetaChips>
 
+        {!isHook ? <div className="mt-6 max-w-xl"><Install slug={slug} /></div> : null}
+
         <SectionHeading index={n("Preview")}>Preview</SectionHeading>
-        <div className="mt-5 flex items-center justify-between gap-4">
-          <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
-          <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">Open in new tab <ExternalLink className="size-3" /></a>
-        </div>
-        <div className="mt-3">
+        <div className="mt-5 overflow-hidden rounded-2xl border bg-card">
+          <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 px-2.5 py-2">
+            <Tabs tabs={["Preview", "Code"]} value={tab} onChange={setTab} />
+            {tab === "Preview" ? (
+              <div className="ml-auto flex items-center gap-1">
+                <div role="group" aria-label="Preview width" className="hidden items-center rounded-lg bg-muted p-0.5 sm:flex">
+                  {([["fill", Monitor, "Full width"], ["tablet", Tablet, "Tablet width"], ["phone", Smartphone, "Phone width"]] as const).map(([k, Ic, label]) => (
+                    <button key={k} type="button" aria-label={label} title={label} aria-pressed={frame === k} onClick={() => setFrame(k)} className={cn("grid size-7 place-items-center rounded-md transition", frame === k ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}><Ic className="size-3.5" /></button>
+                  ))}
+                </div>
+                <div role="group" aria-label="Preview colours" className="flex items-center rounded-lg bg-muted p-0.5 text-xs">
+                  {([["page", "Auto"], ["light", "Light"], ["dark", "Dark"]] as const).map(([k, label]) => (
+                    <button key={k} type="button" aria-pressed={scheme === k} onClick={() => setScheme(k)} className={cn("rounded-md px-2 py-1 transition", scheme === k ? "bg-background font-medium text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>{label}</button>
+                  ))}
+                </div>
+                <a href={withBase(`/view/components/${slug}`)} target="_blank" rel="noreferrer" aria-label="Open in new tab" title="Open in new tab" className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><ExternalLink className="size-3.5" /></a>
+              </div>
+            ) : null}
+          </div>
           {tab === "Preview" ? (
-            <div className="rounded-2xl border bg-dots p-6 sm:p-10"><Fit mode="width" minHeight={300}><div className="@container flex min-h-[300px] w-full items-center justify-center"><Render entry={e} /></div></Fit></div>
-          ) : <Code code={stripHeader(example)} title={`examples/${slug}.tsx`} />}
+            <div className={cn("bg-dots p-6 transition-colors sm:p-10", scheme === "dark" && "dark", scheme === "light" && "light")} style={scheme === "page" ? undefined : { backgroundColor: "var(--background)", color: "var(--foreground)" }}>
+              <div className="mx-auto transition-[max-width] duration-300" style={{ maxWidth: frame === "phone" ? 390 : frame === "tablet" ? 768 : undefined }}>
+                <Fit mode="width" minHeight={220}><div className="@container flex min-h-[220px] w-full items-center justify-center text-foreground"><Render entry={e} /></div></Fit>
+              </div>
+            </div>
+          ) : <Code className="rounded-none border-0" code={stripHeader(example)} title={`examples/${slug}.tsx`} />}
         </div>
 
         <SectionHeading index={n("Installation")}>Installation</SectionHeading>
@@ -482,7 +514,7 @@ export function BlocksIndex() {
   )
 }
 
-export function BlockCard({ e, base = "/blocks" }: { e: Entry; base?: string }) {
+export function BlockCard({ e, base = "/blocks", detail = false }: { e: Entry; base?: string; detail?: boolean }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const [visible, setVisible] = React.useState(false)
   React.useEffect(() => {
@@ -496,8 +528,9 @@ export function BlockCard({ e, base = "/blocks" }: { e: Entry; base?: string }) 
         {visible ? <iframe title={e.meta.title} src={withBase(`/view/blocks/${e.slug}`)} loading="lazy" className="pointer-events-none absolute left-0 top-0 h-[250%] w-[250%] origin-top-left scale-[0.4] border-0" tabIndex={-1} /> : null}
       </div>
       <div className="mt-3 flex items-center justify-between">
-        <div><div className="text-sm font-medium">{e.meta.title}</div><div className="text-xs text-muted-foreground">{e.meta.category === "Marketing" ? blockGroup(e.slug, e.meta.category) : e.meta.category}</div></div>
+        <div><div className="text-sm font-medium">{detail ? shortTitle(e.meta.title) : e.meta.title}</div><div className="text-xs text-muted-foreground">{e.meta.category === "Marketing" ? blockGroup(e.slug, e.meta.category) : e.meta.category}</div></div>
       </div>
+      {detail ? <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{e.meta.description}</p> : null}
     </A>
   )
 }
