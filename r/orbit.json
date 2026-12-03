@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbit",
+  "type": "registry:ui",
+  "title": "Orbit",
+  "description": "Icons travelling around a centre on circular paths, evenly spaced and always upright.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/orbit.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface OrbitProps extends React.ComponentProps<\"div\"> {\n  /** Orbit radius in px. Default 120. */\n  radius?: number\n  /** Seconds per revolution. Default 24. */\n  duration?: number\n  /** Orbit counter-clockwise. */\n  reverse?: boolean\n  /** Draw the circular path. Default true. */\n  path?: boolean\n  /** Size of each orbiting item box in px. Default 40. */\n  itemSize?: number\n  /** Start angle offset in degrees. */\n  offset?: number\n  /** Pause the orbit while hovered. */\n  pauseOnHover?: boolean\n}\n\nconst KEYFRAMES =\n  \"@keyframes senova-orbit{from{transform:rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(var(--orbit-angle) * -1))}to{transform:rotate(calc(var(--orbit-angle) + 360deg)) translateX(var(--orbit-radius)) rotate(calc((var(--orbit-angle) + 360deg) * -1))}}\"\n\n/**\n * Children travel around a circular path, evenly spaced and always upright. Place one or more Orbits (different\n * radii and directions) inside a `relative` box with something in the centre. Items should be small icons or avatars.\n */\nexport function Orbit({ radius = 120, duration = 24, reverse, path = true, itemSize = 40, offset = 0, pauseOnHover, className, children, ...props }: OrbitProps) {\n  const items = React.Children.toArray(children)\n  return (\n    <div data-slot=\"orbit\" className={cn(\"group/orbit pointer-events-none absolute inset-0 flex items-center justify-center\", className)} {...props}>\n      <style href=\"senova-orbit\" precedence=\"senova\">{KEYFRAMES}</style>\n      {path ? (\n        <svg aria-hidden className=\"absolute overflow-visible\" width={radius * 2} height={radius * 2}>\n          <circle cx={radius} cy={radius} r={radius} fill=\"none\" className=\"stroke-foreground/10\" strokeWidth={1} strokeDasharray=\"3 5\" />\n        </svg>\n      ) : null}\n      {items.map((child, i) => (\n        <div\n          key={i}\n          className={cn(\"pointer-events-auto absolute flex items-center justify-center\", pauseOnHover && \"group-hover/orbit:[animation-play-state:paused]\")}\n          style={{\n            width: itemSize,\n            height: itemSize,\n            \"--orbit-angle\": `${offset + (360 / items.length) * i}deg`,\n            \"--orbit-radius\": `${radius}px`,\n            transform: \"rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(var(--orbit-angle) * -1))\",\n            animation: `senova-orbit ${duration}s linear infinite${reverse ? \" reverse\" : \"\"}`,\n          } as React.CSSProperties}\n        >\n          {child}\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "orbiting circles",
+      "integrations",
+      "icons",
+      "circle",
+      "rotate",
+      "hero"
+    ],
+    "agent": "Stack several <Orbit radius duration reverse> inside a `relative` square with a centre element. Children are the orbiting items (icons, avatars). itemSize, offset (start angle), path (dashed ring), pauseOnHover. Great for integrations sections.",
+    "exports": [
+      "Orbit"
+    ],
+    "example": "import { Cloud, Database, GitBranch, Mail, MessageSquare, Shield, Terminal, Zap } from \"@/components/ui/icons\"\nimport type { ReactNode } from \"react\"\nimport { Orbit } from \"@/components/ui/orbit\"\nimport { GitHubIcon, GoogleIcon } from \"@/components/ui/brand-icons\"\n\nexport const meta = {\n  title: \"Orbit\",\n  description: \"Icons travelling around a centre on circular paths, evenly spaced and always upright.\",\n  category: \"Motion\",\n  tags: [\"orbiting circles\", \"integrations\", \"icons\", \"circle\", \"rotate\", \"hero\"],\n  agent: \"Stack several <Orbit radius duration reverse> inside a `relative` square with a centre element. Children are the orbiting items (icons, avatars). itemSize, offset (start angle), path (dashed ring), pauseOnHover. Great for integrations sections.\",\n}\n\nfunction Chip({ children }: { children: ReactNode }) {\n  return <span className=\"flex size-full items-center justify-center rounded-full border bg-card text-foreground/80 shadow-sm [&_svg]:size-[45%]\">{children}</span>\n}\n\nexport default function Example() {\n  return (\n    <div className=\"relative size-[360px]\">\n      <div className=\"absolute inset-0 m-auto flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-from to-brand-to text-2xl font-semibold text-white shadow-xl shadow-brand-to/30\">\n        S\n      </div>\n      <Orbit radius={80} duration={18} itemSize={34}>\n        <Chip><Zap /></Chip>\n        <Chip><Database /></Chip>\n        <Chip><Shield /></Chip>\n      </Orbit>\n      <Orbit radius={150} duration={30} reverse itemSize={44} offset={20} pauseOnHover>\n        <Chip><GitHubIcon /></Chip>\n        <Chip><Mail /></Chip>\n        <Chip><GoogleIcon /></Chip>\n        <Chip><MessageSquare /></Chip>\n        <Chip><Cloud /></Chip>\n        <Chip><Terminal /></Chip>\n        <Chip><GitBranch /></Chip>\n      </Orbit>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/orbit"
+  }
+}

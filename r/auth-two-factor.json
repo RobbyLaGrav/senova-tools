@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-two-factor",
+  "type": "registry:block",
+  "title": "Two-factor: authenticator code",
+  "description": "Second-step verification with a six-digit OTP field that auto-submits, method switching (app or SMS), a resend timer, backup codes and trust-this-device.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/checkbox.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/otp-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/segmented-control.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-interval.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/auth-two-factor.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Form } from \"react-aria-components\"\nimport { ArrowLeft, Check, MessageSquareText, ShieldCheck, Smartphone } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { OtpField } from \"@/components/ui/otp-field\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { useInterval } from \"@/hooks/use-interval\"\n\nexport const meta = {\n  title: \"Two-factor: authenticator code\",\n  description: \"Second-step verification with a six-digit OTP field that auto-submits, method switching (app or SMS), a resend timer, backup codes and trust-this-device.\",\n  category: \"Auth\",\n  tags: [\"2fa\", \"two factor\", \"mfa\", \"otp\", \"verification code\", \"totp\"],\n  agent: \"Show after password sign-in when MFA is on. Replace verify() with your MFA check; DEMO_CODE is the accepted code in this demo.\",\n  height: 720,\n}\n\nconst DEMO_CODE = \"246810\"\nconst METHODS = [\n  { id: \"app\", label: \"Authenticator app\", hint: \"Open Google Authenticator, 1Password or Authy\", icon: Smartphone },\n  { id: \"sms\", label: \"Text message\", hint: \"Sent to •••• •••• 4821\", icon: MessageSquareText },\n] as const\n\nexport default function AuthTwoFactor() {\n  const [method, setMethod] = React.useState<\"app\" | \"sms\">(\"app\")\n  const [mode, setMode] = React.useState<\"otp\" | \"backup\">(\"otp\")\n  const [code, setCode] = React.useState(\"\")\n  const [state, setState] = React.useState<\"idle\" | \"checking\" | \"error\" | \"ok\">(\"idle\")\n  const [left, setLeft] = React.useState(0)\n  useInterval(() => setLeft((s) => s - 1), left > 0 ? 1000 : null)\n\n  const verify = (c: string) => {\n    setState(\"checking\")\n    setTimeout(() => setState(c === DEMO_CODE || mode === \"backup\" ? \"ok\" : \"error\"), 800)\n  }\n  const m = METHODS.find((x) => x.id === method)!\n\n  return (\n    <div className=\"flex min-h-[720px] items-center justify-center bg-background px-4 py-12\">\n      <div className=\"w-full max-w-[440px]\">\n        <div className=\"mb-8 flex items-center gap-2.5\">\n          <span className=\"flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary\"><ShieldCheck className=\"size-5\" /></span>\n          <div className=\"text-sm\"><p className=\"font-semibold tracking-tight\">Sentinel</p><p className=\"text-muted-foreground\">Signing in as noah@sentinel.sh</p></div>\n        </div>\n\n        {state === \"ok\" ? (\n          <div className=\"animate-rise rounded-2xl border bg-card p-8 text-center\">\n            <span className=\"mx-auto flex size-12 items-center justify-center rounded-full bg-success text-success-foreground\"><Check className=\"size-6\" strokeWidth={3} /></span>\n            <h1 className=\"mt-4 text-xl font-semibold tracking-tight\">Verified</h1>\n            <p className=\"mt-1 text-sm text-muted-foreground\">Taking you to your console…</p>\n            <Button variant=\"ghost\" size=\"sm\" className=\"mt-4\" onPress={() => { setState(\"idle\"); setCode(\"\") }}>Start over</Button>\n          </div>\n        ) : (\n          <>\n            <h1 className=\"text-2xl font-semibold tracking-tight\">Two-step verification</h1>\n            <p className=\"mt-2 text-sm text-muted-foreground\">{mode === \"otp\" ? m.hint + \" and enter the 6-digit code.\" : \"Enter one of the 10-character backup codes you saved when you set up 2FA.\"}</p>\n\n            {mode === \"otp\" ? (\n              <>\n                <SegmentedControl aria-label=\"Verification method\" fullWidth value={method} onChange={(v) => { const id = v as \"app\" | \"sms\"; setMethod(id); setCode(\"\"); setState(\"idle\"); if (id === \"sms\") setLeft(30) }} className=\"mt-6\">\n                  {METHODS.map((x) => <SegmentedControlItem key={x.id} value={x.id} icon={<x.icon />}>{x.id === \"app\" ? \"Authenticator\" : \"SMS\"}</SegmentedControlItem>)}\n                </SegmentedControl>\n                <Form className=\"mt-7 grid gap-5\" onSubmit={(e) => { e.preventDefault(); verify(code) }}>\n                  <OtpField\n                    aria-label=\"Verification code\"\n                    size=\"lg\"\n                    value={code}\n                    onChange={(v) => { setCode(v); if (state === \"error\") setState(\"idle\") }}\n                    onComplete={verify}\n                    isInvalid={state === \"error\"}\n                    errorMessage=\"That code didn't match. Codes refresh every 30 seconds.\"\n                    autoFocus\n                  />\n                  <Checkbox defaultSelected>Trust this device for 30 days</Checkbox>\n                  <Button type=\"submit\" size=\"lg\" className=\"w-full\" isPending={state === \"checking\"} isDisabled={code.length < 6}>Verify</Button>\n                </Form>\n                <div className=\"mt-6 flex flex-wrap items-center justify-between gap-2 text-sm\">\n                  {method === \"sms\" ? (\n                    left > 0 ? <span className=\"tabular-nums text-muted-foreground\">Resend code in 0:{String(left).padStart(2, \"0\")}</span>\n                      : <Button variant=\"link\" className=\"h-auto px-0 text-sm\" onPress={() => setLeft(30)}>Resend code</Button>\n                  ) : <span className=\"text-muted-foreground\">Demo code: <span className=\"font-mono text-foreground\">{DEMO_CODE}</span></span>}\n                  <Button variant=\"link\" className=\"h-auto px-0 text-sm\" onPress={() => setMode(\"backup\")}>Use a backup code</Button>\n                </div>\n              </>\n            ) : (\n              <Form className=\"mt-7 grid animate-fade-in gap-5\" onSubmit={(e) => { e.preventDefault(); verify(\"\") }}>\n                <TextField label=\"Backup code\" name=\"backup\" placeholder=\"XXXXX-XXXXX\" className=\"[&_input]:font-mono [&_input]:tracking-widest\" isRequired autoFocus />\n                <Button type=\"submit\" size=\"lg\" className=\"w-full\" isPending={state === \"checking\"}>Verify backup code</Button>\n                <Button variant=\"ghost\" onPress={() => setMode(\"otp\")}><ArrowLeft /> Back to verification code</Button>\n              </Form>\n            )}\n            <p className=\"mt-10 border-t pt-5 text-xs leading-relaxed text-muted-foreground\">Lost access to your device? <a href=\"#\" className=\"font-medium text-foreground underline-offset-4 hover:underline\">Start account recovery</a>. Recovery takes up to 24 hours for your security.</p>\n          </>\n        )}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Auth"
+  ],
+  "meta": {
+    "tags": [
+      "2fa",
+      "two factor",
+      "mfa",
+      "otp",
+      "verification code",
+      "totp"
+    ],
+    "agent": "Show after password sign-in when MFA is on. Replace verify() with your MFA check; DEMO_CODE is the accepted code in this demo.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/auth-two-factor"
+  }
+}

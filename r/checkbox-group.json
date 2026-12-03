@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group",
+  "type": "registry:ui",
+  "title": "Checkbox Group",
+  "description": "A labelled set of checkboxes with one shared value, vertical or horizontal, with group validation.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/checkbox.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox-group.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { CheckboxGroup as AriaCheckboxGroup, composeRenderProps, type CheckboxGroupProps as AriaCheckboxGroupProps, type ValidationResult } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\n\nexport { Checkbox, type CheckboxProps } from \"@/components/ui/checkbox\"\n\nexport interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, \"children\"> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  orientation?: \"vertical\" | \"horizontal\"\n  children: React.ReactNode\n}\n\n/**\n * A labelled set of checkboxes sharing one value array. Children are Checkbox elements with a `value`.\n * Control with `value` / `onChange`; `isRequired` or `validate` for group-level validation.\n */\nexport function CheckboxGroup({ label, description, errorMessage, orientation = \"vertical\", className, children, ...props }: CheckboxGroupProps) {\n  return (\n    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (c) => cn(\"flex flex-col gap-2.5\", c))}>\n      {label ? <Label className=\"mb-0.5\">{label}</Label> : null}\n      {description ? <FieldDescription className=\"-mt-1.5 mb-0.5\">{description}</FieldDescription> : null}\n      <div className={cn(\"flex\", orientation === \"vertical\" ? \"flex-col gap-3\" : \"flex-wrap gap-x-6 gap-y-3\")}>{children}</div>\n      <FieldError>{errorMessage}</FieldError>\n    </AriaCheckboxGroup>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "checkbox",
+      "group",
+      "multi select",
+      "options",
+      "permissions"
+    ],
+    "agent": "Use for picking several options from a short list (under ~8). Children are Checkbox with value. Props: label, description, value/onChange, orientation, isRequired + errorMessage. For visual option tiles use CheckboxCards; for long lists use a multi-select ListBox.",
+    "exports": [
+      "CheckboxGroup",
+      "Checkbox"
+    ],
+    "example": "import { useState } from \"react\"\nimport { Checkbox, CheckboxGroup } from \"@/components/ui/checkbox-group\"\n\nexport const meta = {\n  title: \"Checkbox Group\",\n  description: \"A labelled set of checkboxes with one shared value, vertical or horizontal, with group validation.\",\n  category: \"Inputs\",\n  tags: [\"checkbox\", \"group\", \"multi select\", \"options\", \"permissions\"],\n  agent: \"Use for picking several options from a short list (under ~8). Children are Checkbox with value. Props: label, description, value/onChange, orientation, isRequired + errorMessage. For visual option tiles use CheckboxCards; for long lists use a multi-select ListBox.\",\n}\n\nconst LABELS: Record<string, string> = { read: \"view\", comment: \"comment\", edit: \"edit\", invite: \"invite\" }\n\nexport default function Example() {\n  const [perms, setPerms] = useState([\"read\", \"comment\"])\n  return (\n    <div className=\"grid w-full max-w-2xl gap-10 @xs:grid-cols-2\">\n      <div className=\"flex flex-col gap-4\">\n        <CheckboxGroup label=\"Workspace permissions\" description=\"What guests can do in Northwind.\" value={perms} onChange={setPerms}>\n          <Checkbox value=\"read\" description=\"Browse docs, boards and files.\">View content</Checkbox>\n          <Checkbox value=\"comment\" description=\"Leave comments and reactions.\">Comment</Checkbox>\n          <Checkbox value=\"edit\" description=\"Change content they can see.\">Edit</Checkbox>\n          <Checkbox value=\"invite\" isDisabled description=\"Only available on the Business plan.\">Invite others</Checkbox>\n        </CheckboxGroup>\n        <p className=\"text-xs text-muted-foreground\">Guests can: <span className=\"font-medium text-foreground\">{perms.map((p) => LABELS[p]).join(\", \") || \"nothing yet\"}</span></p>\n      </div>\n      <div className=\"flex flex-col gap-8\">\n        <CheckboxGroup label=\"Working days\" orientation=\"horizontal\" defaultValue={[\"mon\", \"tue\", \"wed\", \"thu\", \"fri\"]}>\n          {[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"].map((d) => (\n            <Checkbox key={d} value={d.toLowerCase()}>{d}</Checkbox>\n          ))}\n        </CheckboxGroup>\n        <CheckboxGroup label=\"Dietary needs\" isRequired isInvalid errorMessage=\"Pick at least one option, or “None”.\">\n          <Checkbox value=\"vegetarian\">Vegetarian</Checkbox>\n          <Checkbox value=\"gluten\">Gluten free</Checkbox>\n          <Checkbox value=\"none\">None</Checkbox>\n        </CheckboxGroup>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/checkbox-group"
+  }
+}

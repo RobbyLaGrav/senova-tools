@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-cards",
+  "type": "registry:ui",
+  "title": "Checkbox Cards",
+  "description": "Multi-select option cards in a responsive grid with icons, descriptions and a footer slot.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/checkbox.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox-cards.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { CheckboxButton, CheckboxField, CheckboxGroup, Text, composeRenderProps, type CheckboxFieldProps, type CheckboxGroupProps, type ValidationResult } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\nimport { CheckboxIndicator } from \"@/components/ui/checkbox\"\n\nexport interface CheckboxCardsProps extends Omit<CheckboxGroupProps, \"children\"> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  /** Grid columns at the `sm` breakpoint and up. One column on phones. */\n  columns?: 1 | 2 | 3 | 4\n  children: React.ReactNode\n}\n\n// Columns follow the width the group actually gets (container queries), not the viewport, so a narrow\n// card or sidebar never squeezes three columns into a few hundred pixels.\nconst cols = { 1: \"\", 2: \"@sm:grid-cols-2\", 3: \"@2xs:grid-cols-2 @lg:grid-cols-3\", 4: \"@md:grid-cols-2 @2xl:grid-cols-4\" }\n\n/**\n * A grid of selectable cards backed by a checkbox group (multi-select with icons and descriptions).\n * Children are CheckboxCard elements with a `value`; control with `value` / `onChange`.\n */\nexport function CheckboxCards({ label, description, errorMessage, columns = 3, className, children, ...props }: CheckboxCardsProps) {\n  return (\n    <CheckboxGroup {...props} className={composeRenderProps(className, (c) => cn(\"@container flex w-full flex-col gap-2\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <div className={cn(\"mt-1 grid grid-cols-1 gap-3\", cols[columns])}>{children}</div>\n      <FieldError>{errorMessage}</FieldError>\n    </CheckboxGroup>\n  )\n}\n\nexport interface CheckboxCardProps extends Omit<CheckboxFieldProps, \"children\"> {\n  /** Card title (the accessible label). */\n  title: React.ReactNode\n  description?: React.ReactNode\n  /** Leading icon or illustration. */\n  icon?: React.ReactNode\n  /** Extra content at the bottom, e.g. a price or badge. */\n  footer?: React.ReactNode\n}\n\n/** One selectable card in CheckboxCards. Pass `value`; the whole card toggles the checkbox. */\nexport function CheckboxCard({ title, description, icon, footer, className, ...props }: CheckboxCardProps) {\n  return (\n    <CheckboxField {...props} className={composeRenderProps(className, (c) => cn(\"flex\", c))}>\n      <CheckboxButton\n        className={cn(\n          \"group/checkbox relative flex w-full cursor-default flex-col gap-3 rounded-xl border bg-card p-4 text-left shadow-xs outline-none\",\n          \"transition-[border-color,background-color,box-shadow,transform] duration-200\",\n          \"data-[hovered]:border-foreground/20 data-[pressed]:scale-[0.985]\",\n          \"data-[selected]:border-primary data-[selected]:bg-primary/[0.04] data-[selected]:shadow-[0_0_0_1px_var(--color-primary)]\",\n          \"data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50\",\n          \"data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50\",\n        )}\n      >\n        <div className=\"flex items-start justify-between gap-3\">\n          {icon ? (\n            <span className=\"flex size-9 items-center justify-center rounded-lg border bg-background text-muted-foreground transition-colors group-data-[selected]/checkbox:border-primary/30 group-data-[selected]/checkbox:bg-primary/10 group-data-[selected]/checkbox:text-primary [&_svg]:size-[18px]\">\n              {icon}\n            </span>\n          ) : <span />}\n          <CheckboxIndicator className=\"rounded-full\" />\n        </div>\n        <div className=\"flex flex-col gap-1\">\n          <span className=\"text-sm font-medium leading-tight\">{title}</span>\n          {description ? <Text slot=\"description\" className=\"text-xs leading-snug text-muted-foreground\">{description}</Text> : null}\n        </div>\n        {footer ? <div className=\"mt-auto text-sm\">{footer}</div> : null}\n      </CheckboxButton>\n    </CheckboxField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "checkbox",
+      "cards",
+      "tiles",
+      "multi select",
+      "onboarding",
+      "add-ons"
+    ],
+    "agent": "Use for onboarding or add-on selection where each option needs an icon and a sentence. Children are CheckboxCard (value, title, description, icon, footer). Props: label, columns 1-4, value/onChange. For one choice use RadioCards.",
+    "exports": [
+      "CheckboxCards",
+      "CheckboxCard"
+    ],
+    "example": "import { useState } from \"react\"\nimport { BarChart3, CalendarDays, CreditCard, Mail, MessageSquare, Users } from \"@/components/ui/icons\"\nimport { CheckboxCard, CheckboxCards } from \"@/components/ui/checkbox-cards\"\n\nexport const meta = {\n  title: \"Checkbox Cards\",\n  description: \"Multi-select option cards in a responsive grid with icons, descriptions and a footer slot.\",\n  category: \"Inputs\",\n  tags: [\"checkbox\", \"cards\", \"tiles\", \"multi select\", \"onboarding\", \"add-ons\"],\n  agent: \"Use for onboarding or add-on selection where each option needs an icon and a sentence. Children are CheckboxCard (value, title, description, icon, footer). Props: label, columns 1-4, value/onChange. For one choice use RadioCards.\",\n}\n\nconst MODULES = [\n  { value: \"crm\", title: \"Contacts & CRM\", description: \"Track every customer conversation.\", icon: <Users />, price: \"Included\" },\n  { value: \"billing\", title: \"Billing\", description: \"Invoices, subscriptions and dunning.\", icon: <CreditCard />, price: \"+$12/mo\" },\n  { value: \"analytics\", title: \"Analytics\", description: \"Funnels, cohorts and live dashboards.\", icon: <BarChart3 />, price: \"+$18/mo\" },\n  { value: \"inbox\", title: \"Shared inbox\", description: \"Answer email as a team.\", icon: <Mail />, price: \"+$9/mo\" },\n  { value: \"chat\", title: \"Live chat\", description: \"Talk to visitors on your site.\", icon: <MessageSquare />, price: \"+$15/mo\" },\n  { value: \"booking\", title: \"Scheduling\", description: \"Let customers book time with you.\", icon: <CalendarDays />, price: \"+$6/mo\", disabled: true },\n]\n\nexport default function Example() {\n  const [value, setValue] = useState([\"crm\", \"analytics\"])\n  return (\n    <div className=\"w-full max-w-3xl\">\n      <CheckboxCards label=\"Choose your modules\" description=\"You can add or remove modules any time from Settings.\" value={value} onChange={setValue}>\n        {MODULES.map((m) => (\n          <CheckboxCard\n            key={m.value}\n            value={m.value}\n            title={m.title}\n            description={m.description}\n            icon={m.icon}\n            isDisabled={m.disabled}\n            footer={<span className=\"text-xs font-medium tabular-nums text-muted-foreground\">{m.disabled ? \"Coming soon\" : m.price}</span>}\n          />\n        ))}\n      </CheckboxCards>\n      <p className=\"mt-4 text-xs text-muted-foreground\">{value.length} modules selected</p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/checkbox-cards"
+  }
+}

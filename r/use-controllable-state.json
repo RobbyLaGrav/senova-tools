@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-controllable-state",
+  "type": "registry:hook",
+  "title": "useControllableState",
+  "description": "Make a component work both controlled (value + onChange) and uncontrolled (defaultValue) with one line.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-controllable-state.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\nexport interface UseControllableStateParams<T> {\n  /** Controlled value. When defined, the hook mirrors it. */\n  value?: T\n  /** Initial value when uncontrolled. */\n  defaultValue: T\n  /** Called with every requested change, controlled or not. */\n  onChange?: (value: T) => void\n}\n\n/**\n * State that can be controlled (`value` + `onChange`) or uncontrolled (`defaultValue`), the pattern every input uses.\n * Returns [value, setValue] where setValue accepts a value or updater.\n */\nexport function useControllableState<T>({ value, defaultValue, onChange }: UseControllableStateParams<T>) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const isControlled = value !== undefined\n  const current = isControlled ? (value as T) : internal\n  const currentRef = React.useRef(current)\n  currentRef.current = current\n  const onChangeRef = React.useRef(onChange)\n  onChangeRef.current = onChange\n\n  const setValue = React.useCallback(\n    (next: T | ((prev: T) => T)) => {\n      const resolved = typeof next === \"function\" ? (next as (p: T) => T)(currentRef.current) : next\n      if (Object.is(resolved, currentRef.current)) return\n      if (!isControlled) setInternal(resolved)\n      currentRef.current = resolved\n      onChangeRef.current?.(resolved)\n    },\n    [isControlled],\n  )\n\n  return [current, setValue] as const\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "controlled",
+      "uncontrolled",
+      "state",
+      "component api",
+      "props",
+      "hook"
+    ],
+    "agent": "Inside your component: const [value, setValue] = useControllableState({ value: props.value, defaultValue: props.defaultValue ?? x, onChange: props.onChange }). setValue accepts an updater; onChange fires in both modes.",
+    "exports": [
+      "useControllableState"
+    ],
+    "example": "import * as React from \"react\"\nimport { Star } from \"@/components/ui/icons\"\nimport { ToggleButton } from \"react-aria-components\"\nimport { useControllableState } from \"@/hooks/use-controllable-state\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"useControllableState\",\n  description: \"Make a component work both controlled (value + onChange) and uncontrolled (defaultValue) with one line.\",\n  category: \"Hooks\",\n  tags: [\"controlled\", \"uncontrolled\", \"state\", \"component api\", \"props\", \"hook\"],\n  agent: \"Inside your component: const [value, setValue] = useControllableState({ value: props.value, defaultValue: props.defaultValue ?? x, onChange: props.onChange }). setValue accepts an updater; onChange fires in both modes.\",\n}\n\ninterface RatingProps { value?: number; defaultValue?: number; onChange?: (v: number) => void; label: string }\n\nfunction Rating({ value, defaultValue = 0, onChange, label }: RatingProps) {\n  const [rating, setRating] = useControllableState({ value, defaultValue, onChange })\n  return (\n    <div role=\"group\" aria-label={label} className=\"flex gap-0.5\">\n      {[1, 2, 3, 4, 5].map((n) => (\n        <ToggleButton key={n} aria-label={`${n} star${n > 1 ? \"s\" : \"\"}`} isSelected={rating >= n} onChange={() => setRating(rating === n ? 0 : n)} className=\"rounded-md p-0.5 outline-none transition-transform data-[pressed]:scale-90 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">\n          <Star className={cn(\"size-6 transition-colors\", rating >= n ? \"fill-warning text-warning\" : \"text-muted-foreground/40\")} />\n        </ToggleButton>\n      ))}\n    </div>\n  )\n}\n\nexport default function Example() {\n  const [controlled, setControlled] = React.useState(3)\n  const [log, setLog] = React.useState<string[]>([])\n  return (\n    <div className=\"grid w-full max-w-2xl gap-4 @lg:grid-cols-2\">\n      <div className=\"flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs\">\n        <p className=\"text-sm font-semibold\">Uncontrolled</p>\n        <p className=\"font-mono text-xs text-muted-foreground\">{\"<Rating defaultValue={2} />\"}</p>\n        <Rating label=\"Uncontrolled rating\" defaultValue={2} onChange={(v) => setLog((l) => [`onChange(${v})`, ...l].slice(0, 3))} />\n        <ul className=\"mt-auto space-y-0.5 font-mono text-xs text-muted-foreground\">{log.map((l, i) => <li key={i}>{l}</li>)}</ul>\n      </div>\n      <div className=\"flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs\">\n        <p className=\"text-sm font-semibold\">Controlled by parent</p>\n        <p className=\"font-mono text-xs text-muted-foreground\">{`<Rating value={${controlled}} onChange={set} />`}</p>\n        <Rating label=\"Controlled rating\" value={controlled} onChange={setControlled} />\n        <div className=\"mt-auto flex gap-2\">\n          <Button size=\"sm\" variant=\"outline\" onPress={() => setControlled(0)}>Clear</Button>\n          <Button size=\"sm\" variant=\"outline\" onPress={() => setControlled(5)}>Set to 5</Button>\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-controllable-state"
+  }
+}

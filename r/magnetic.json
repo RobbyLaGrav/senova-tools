@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic",
+  "type": "registry:ui",
+  "title": "Magnetic",
+  "description": "A wrapper that pulls its child toward the cursor when nearby and springs it back on leave.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/magnetic.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface MagneticProps extends React.ComponentProps<\"span\"> {\n  /** How far the child follows the cursor, 0-1. Default 0.35. */\n  strength?: number\n  /** Extra px around the element where the pull starts. Default 60. */\n  radius?: number\n}\n\n/**\n * Wraps a child (usually a button or icon) and pulls it toward the cursor when nearby, springing back on leave.\n * Purely visual: focus and clicks are untouched. Ignored for touch input and reduced motion.\n */\nexport function Magnetic({ strength = 0.35, radius = 60, className, children, ...props }: MagneticProps) {\n  const ref = React.useRef<HTMLSpanElement>(null)\n\n  React.useEffect(() => {\n    const el = ref.current\n    if (!el) return\n    const fine = window.matchMedia(\"(pointer: fine)\")\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\")\n    let frame = 0\n    let active = false\n    const onMove = (e: PointerEvent) => {\n      if (!fine.matches || reduce.matches || e.pointerType === \"touch\") return\n      cancelAnimationFrame(frame)\n      frame = requestAnimationFrame(() => {\n        const r = el.getBoundingClientRect()\n        const cx = r.left + r.width / 2\n        const cy = r.top + r.height / 2\n        const dx = e.clientX - cx\n        const dy = e.clientY - cy\n        const inside = Math.abs(dx) < r.width / 2 + radius && Math.abs(dy) < r.height / 2 + radius\n        if (inside) {\n          active = true\n          el.style.transition = \"transform 160ms cubic-bezier(0.16, 1, 0.3, 1)\"\n          el.style.transform = `translate3d(${dx * strength}px, ${dy * strength}px, 0)`\n        } else if (active) {\n          active = false\n          el.style.transition = \"transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1)\"\n          el.style.transform = \"\"\n        }\n      })\n    }\n    window.addEventListener(\"pointermove\", onMove, { passive: true })\n    return () => { cancelAnimationFrame(frame); window.removeEventListener(\"pointermove\", onMove) }\n  }, [strength, radius])\n\n  return (\n    <span ref={ref} data-slot=\"magnetic\" className={cn(\"inline-block will-change-transform\", className)} {...props}>\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "cursor",
+      "hover",
+      "button",
+      "attract",
+      "pointer",
+      "micro-interaction"
+    ],
+    "agent": "Wrap a single CTA button or icon: <Magnetic><Button/></Magnetic>. strength (0-1, default 0.35) and radius (px of extra pull area). Use on one or two hero elements, not whole toolbars.",
+    "exports": [
+      "Magnetic"
+    ],
+    "example": "import { ArrowRight, Heart, Search } from \"@/components/ui/icons\"\nimport { GitHubIcon } from \"@/components/ui/brand-icons\"\nimport { Magnetic } from \"@/components/ui/magnetic\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"Magnetic\",\n  description: \"A wrapper that pulls its child toward the cursor when nearby and springs it back on leave.\",\n  category: \"Motion\",\n  tags: [\"cursor\", \"hover\", \"button\", \"attract\", \"pointer\", \"micro-interaction\"],\n  agent: \"Wrap a single CTA button or icon: <Magnetic><Button/></Magnetic>. strength (0-1, default 0.35) and radius (px of extra pull area). Use on one or two hero elements, not whole toolbars.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-12\">\n      <Magnetic strength={0.4} radius={80}>\n        <Button size=\"xl\" variant=\"gradient\">Start building <ArrowRight /></Button>\n      </Magnetic>\n      <div className=\"flex items-center gap-6\">\n        {[Search, Heart, GitHubIcon].map((Icon, i) => (\n          <Magnetic key={i} strength={0.5}>\n            <Button variant=\"outline\" size=\"icon-lg\" className=\"rounded-full\" aria-label={[\"Search\", \"Like\", \"Repository\"][i]}>\n              <Icon />\n            </Button>\n          </Magnetic>\n        ))}\n      </div>\n      <p className=\"text-sm text-muted-foreground\">Move your cursor near the buttons</p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/magnetic"
+  }
+}

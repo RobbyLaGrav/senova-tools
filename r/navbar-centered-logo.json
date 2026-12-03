@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-centered-logo",
+  "type": "registry:block",
+  "title": "Navbar: centered logo",
+  "description": "An editorial, store-style header with links split either side of a centered serif wordmark, a utility strip and a bag counter.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/navbar-centered-logo.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton } from \"react-aria-components\"\nimport { Menu, Search, ShoppingBag, User, X } from \"@/components/ui/icons\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Navbar: centered logo\",\n  description: \"An editorial, store-style header with links split either side of a centered serif wordmark, a utility strip and a bag counter.\",\n  category: \"Marketing\",\n  tags: [\"navbar\", \"centered logo\", \"ecommerce\", \"fashion\", \"editorial\", \"header\"],\n  agent: \"Use for retail, hospitality and lifestyle brands. Edit LEFT/RIGHT links and the wordmark. Phones get menu - logo - bag with a toggled link list.\",\n  height: 480,\n}\n\nconst LEFT = [\"New in\", \"Glassware\", \"Ceramics\", \"Lighting\"]\nconst RIGHT = [\"Journal\", \"Stores\"]\n\nexport default function NavbarCenteredLogo() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <div className=\"min-h-[480px] bg-background\">\n      <p className=\"bg-foreground py-2 text-center text-[11px] uppercase tracking-[0.2em] text-background\">Complimentary shipping over €150<span className=\"hidden sm:inline\"> · Hand-blown in Murano</span></p>\n      <header className=\"border-b\">\n        <div className=\"mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8\">\n          <nav aria-label=\"Shop\" className=\"hidden items-center gap-7 text-[13px] uppercase tracking-[0.14em] lg:flex\">\n            {LEFT.map((l) => <a key={l} href=\"#\" onClick={go(path(l))} className=\"relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100\">{l}</a>)}\n          </nav>\n          <AriaButton aria-label={open ? \"Close menu\" : \"Open menu\"} aria-expanded={open} onPress={() => setOpen((o) => !o)} className=\"-ml-2 grid size-10 place-items-center rounded-full outline-none data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring lg:hidden\">\n            {open ? <X className=\"size-5\" /> : <Menu className=\"size-5\" />}\n          </AriaButton>\n\n          <a href=\"#\" onClick={go(\"/\")} className=\"text-center font-display text-3xl italic tracking-tight sm:text-4xl\">Maison Verre</a>\n\n          <div className=\"flex items-center justify-end gap-7 text-[13px] uppercase tracking-[0.14em]\">\n            <nav aria-label=\"About\" className=\"hidden items-center gap-7 lg:flex\">\n              {RIGHT.map((l) => <a key={l} href=\"#\" onClick={go(path(l))} className=\"relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100\">{l}</a>)}\n            </nav>\n            <div className=\"flex items-center gap-1 sm:gap-2\">\n              <a href=\"#\" onClick={go(\"search\")} aria-label=\"Search\" className=\"hidden size-10 place-items-center rounded-full hover:bg-accent sm:grid\"><Search className=\"size-[18px]\" /></a>\n              <a href=\"#\" onClick={go(\"/account\")} aria-label=\"Account\" className=\"hidden size-10 place-items-center rounded-full hover:bg-accent sm:grid\"><User className=\"size-[18px]\" /></a>\n              <a href=\"#\" onClick={go(\"/bag\")} aria-label=\"Bag, 2 items\" className=\"relative grid size-10 place-items-center rounded-full hover:bg-accent\">\n                <ShoppingBag className=\"size-[18px]\" />\n                <span className=\"absolute right-1 top-1 grid size-4 place-items-center rounded-full bg-primary text-[9px] font-semibold text-primary-foreground\">2</span>\n              </a>\n            </div>\n          </div>\n        </div>\n        {open ? (\n          <nav aria-label=\"Mobile\" className=\"grid gap-1 border-t px-4 py-4 text-sm uppercase tracking-[0.14em] animate-slide-in-top lg:hidden\">\n            {[...LEFT, ...RIGHT].map((l) => <a key={l} href=\"#\" onClick={go(path(l))} className=\"py-2\">{l}</a>)}\n          </nav>\n        ) : null}\n      </header>\n\n      <div className=\"mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-8 md:grid-cols-[1.4fr_1fr]\">\n        <div className=\"relative flex min-h-60 items-end overflow-hidden rounded-sm bg-gradient-to-br from-[oklch(0.86_0.05_200)] via-[oklch(0.8_0.06_180)] to-[oklch(0.62_0.08_220)] p-8\">\n          <div aria-hidden className=\"absolute right-[18%] top-[12%] h-40 w-24 rounded-t-full rounded-b-3xl border-[6px] border-white/50 bg-white/20 backdrop-blur-sm\" />\n          <div aria-hidden className=\"absolute right-[38%] top-[30%] h-28 w-16 rounded-t-full rounded-b-2xl border-[5px] border-white/40 bg-white/15\" />\n          <div className=\"relative text-white\">\n            <p className=\"text-[11px] uppercase tracking-[0.2em]\">Autumn collection</p>\n            <p className=\"mt-2 font-display text-4xl italic\">The Laguna series</p>\n          </div>\n        </div>\n        <div className=\"hidden flex-col justify-end rounded-sm bg-muted p-8 md:flex\">\n          <p className=\"text-[11px] uppercase tracking-[0.2em] text-muted-foreground\">Journal</p>\n          <p className=\"mt-2 font-display text-2xl leading-snug\">Inside the furnace: a morning with our master glassblower</p>\n        </div>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n\n/** Demo: links say where they would go. Swap href=\"#\" for your real routes. */\nfunction go(to: string) {\n  return (e: React.MouseEvent) => {\n    e.preventDefault()\n    toast(`Would open ${to}`)\n  }\n}\nconst path = (label: string) => \"/\" + label.toLowerCase().replace(/&/g, \"and\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "navbar",
+      "centered logo",
+      "ecommerce",
+      "fashion",
+      "editorial",
+      "header"
+    ],
+    "agent": "Use for retail, hospitality and lifestyle brands. Edit LEFT/RIGHT links and the wordmark. Phones get menu - logo - bag with a toggled link list.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/navbar-centered-logo"
+  }
+}

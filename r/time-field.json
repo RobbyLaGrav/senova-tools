@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-field",
+  "type": "registry:ui",
+  "title": "Time Field",
+  "description": "Segmented time input that follows the user's 12 or 24 hour locale, with optional seconds and bounds.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/date-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/time-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { TimeField as AriaTimeField, composeRenderProps, type TimeFieldProps as AriaTimeFieldProps, type TimeValue, type ValidationResult } from \"react-aria-components\"\nimport { Clock } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\nimport { DateInput } from \"@/components/ui/date-field\"\n\nexport interface TimeFieldProps<T extends TimeValue> extends AriaTimeFieldProps<T> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  /** Show a clock icon inside the field. */\n  showIcon?: boolean\n}\n\n/**\n * Type a time with hour, minute (and optional second / AM-PM) segments, following the user's locale.\n * Values are `Time` objects from @internationalized/date. Use `granularity`, `hourCycle` and `minValue`/`maxValue`.\n */\nexport function TimeField<T extends TimeValue>({ label, description, errorMessage, showIcon = true, className, ...props }: TimeFieldProps<T>) {\n  return (\n    <AriaTimeField {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <div className=\"relative\">\n        {showIcon ? <Clock aria-hidden className=\"pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground\" /> : null}\n        <DateInput className={showIcon ? \"pl-9\" : undefined} />\n      </div>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaTimeField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "time",
+      "clock",
+      "hour",
+      "minute",
+      "schedule"
+    ],
+    "agent": "Use for typing a time of day. Values are Time objects from @internationalized/date. Props: granularity ('hour' | 'minute' | 'second'), hourCycle (12 | 24), minValue/maxValue. For a date and time together use DateTimePicker.",
+    "exports": [
+      "TimeField"
+    ],
+    "example": "import * as React from \"react\"\nimport { Time } from \"@internationalized/date\"\nimport { TimeField } from \"@/components/ui/time-field\"\n\nexport const meta = {\n  title: \"Time Field\",\n  description: \"Segmented time input that follows the user's 12 or 24 hour locale, with optional seconds and bounds.\",\n  category: \"Pickers\",\n  tags: [\"time\", \"clock\", \"hour\", \"minute\", \"schedule\"],\n  agent: \"Use for typing a time of day. Values are Time objects from @internationalized/date. Props: granularity ('hour' | 'minute' | 'second'), hourCycle (12 | 24), minValue/maxValue. For a date and time together use DateTimePicker.\",\n}\n\nexport default function Example() {\n  const [start, setStart] = React.useState<Time | null>(new Time(9, 0))\n  const [end, setEnd] = React.useState<Time | null>(new Time(17, 30))\n  const minutes = start && end ? end.compare(start) / 60000 : 0\n  const hours = Math.max(0, minutes / 60)\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-6\">\n      <div className=\"grid gap-4 @md:grid-cols-2\">\n        <TimeField label=\"Opens\" value={start} onChange={setStart} />\n        <TimeField label=\"Closes\" value={end} onChange={setEnd} minValue={start ?? undefined} errorMessage=\"Must be after opening time.\" validationBehavior=\"aria\" />\n      </div>\n      <div className=\"grid gap-4 @md:grid-cols-2\">\n        <TimeField label=\"24-hour, with seconds\" hourCycle={24} granularity=\"second\" defaultValue={new Time(23, 45, 10)} />\n        <TimeField label=\"No icon\" showIcon={false} defaultValue={new Time(7, 15)} isDisabled description=\"Disabled\" />\n      </div>\n      <p className=\"text-sm text-muted-foreground\">\n        Open for <span className=\"font-medium tabular-nums text-foreground\">{hours.toFixed(1)} hours</span> a day.\n      </p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/time-field"
+  }
+}

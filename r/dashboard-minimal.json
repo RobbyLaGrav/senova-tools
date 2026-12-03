@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-minimal",
+  "type": "registry:block",
+  "title": "Dashboard: calm and minimal",
+  "description": "A quiet dashboard with one serif headline number, a soft area chart, three supporting figures and a short note, laid out with generous whitespace and no chrome.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/area-chart.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/dashboard-minimal.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton } from \"react-aria-components\"\nimport { AreaChart } from \"@/components/ui/area-chart\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"Dashboard: calm and minimal\",\n  description: \"A quiet dashboard with one serif headline number, a soft area chart, three supporting figures and a short note, laid out with generous whitespace and no chrome.\",\n  category: \"Dashboard\",\n  tags: [\"minimal\", \"calm\", \"simple\", \"editorial\", \"whitespace\", \"founder\", \"overview\"],\n  agent: \"Use when a product needs a home that answers one question at a glance (a creator, newsletter or solo-founder tool). Replace SERIES per range and the three FIGURES. Range buttons switch the dataset.\",\n  height: 780,\n}\n\nconst RANGES = [\"7D\", \"30D\", \"90D\", \"1Y\"] as const\ntype Range = (typeof RANGES)[number]\n\nfunction make(n: number, base: number, growth: number, label: (i: number) => string) {\n  return Array.from({ length: n }, (_, i) => ({ t: label(i), value: Math.round(base + i * growth + Math.sin(i / 2.6) * base * 0.06) }))\n}\n\nconst SERIES: Record<Range, { headline: string; change: string; data: { t: string; value: number }[] }> = {\n  \"7D\": { headline: \"$3,140\", change: \"+6% on last week\", data: make(7, 410, 9, (i) => [\"Sat\", \"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"][i]) },\n  \"30D\": { headline: \"$12,480\", change: \"+18% on October\", data: make(30, 340, 4.2, (i) => `Nov ${i + 1}`) },\n  \"90D\": { headline: \"$33,920\", change: \"+31% on the prior 90 days\", data: make(13, 2100, 85, (i) => `Wk ${i + 36}`) },\n  \"1Y\": { headline: \"$118,300\", change: \"+64% year on year\", data: make(12, 6100, 520, (i) => [\"Dec\", \"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\"][i]) },\n}\n\nconst FIGURES = [\n  { label: \"Paying members\", value: \"1,284\", note: \"+42 this month\" },\n  { label: \"Open rate\", value: \"61%\", note: \"steady\" },\n  { label: \"Churned\", value: \"9\", note: \"lowest since June\" },\n]\n\nexport default function DashboardMinimal() {\n  const [range, setRange] = React.useState<Range>(\"30D\")\n  const s = SERIES[range]\n\n  return (\n    <div className=\"min-h-svh bg-background\">\n      <div className=\"mx-auto flex max-w-3xl flex-col px-6 py-14 sm:py-20\">\n        <div className=\"flex items-center justify-between text-sm text-muted-foreground\">\n          <span className=\"flex items-center gap-2\"><span className=\"size-2 rounded-full bg-primary\" /> Fieldnote Weekly</span>\n          <span>Friday, Nov 28</span>\n        </div>\n\n        <p className=\"mt-16 text-sm text-muted-foreground\">Revenue</p>\n        <p key={range} className=\"mt-2 animate-fade-in font-display text-6xl tracking-tight sm:text-7xl\">{s.headline}</p>\n        <p className=\"mt-3 text-sm text-muted-foreground\">{s.change}</p>\n\n        <div className=\"mt-10\">\n          <AreaChart key={range} data={s.data} index=\"t\" series={[{ key: \"value\", label: \"Revenue\" }]} valueFormat=\"currency\" height={180} showYAxis={false} showGrid={false} curve=\"monotone\" />\n        </div>\n        <div className=\"mt-4 flex justify-center gap-1\" role=\"group\" aria-label=\"Range\">\n          {RANGES.map((r) => (\n            <AriaButton\n              key={r}\n              onPress={() => setRange(r)}\n              aria-pressed={range === r}\n              className={cn(\n                \"h-7 rounded-full px-3 text-xs font-medium outline-none transition-colors data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\",\n                range === r ? \"bg-foreground text-background\" : \"text-muted-foreground data-[hovered]:text-foreground\",\n              )}\n            >\n              {r}\n            </AriaButton>\n          ))}\n        </div>\n\n        <dl className=\"mt-20 grid grid-cols-1 gap-10 sm:grid-cols-3\">\n          {FIGURES.map((f) => (\n            <div key={f.label}>\n              <dt className=\"text-sm text-muted-foreground\">{f.label}</dt>\n              <dd className=\"mt-2 text-3xl font-medium tabular-nums tracking-tight\">{f.value}</dd>\n              <dd className=\"mt-1 text-xs text-muted-foreground\">{f.note}</dd>\n            </div>\n          ))}\n        </dl>\n\n        <p className=\"mt-20 max-w-xl border-l-2 border-primary/40 pl-4 text-sm leading-6 text-muted-foreground\">\n          Tuesday's issue on pricing psychology was your best-read post this quarter. Consider a follow-up before the holiday slowdown.\n        </p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Dashboard"
+  ],
+  "meta": {
+    "tags": [
+      "minimal",
+      "calm",
+      "simple",
+      "editorial",
+      "whitespace",
+      "founder",
+      "overview"
+    ],
+    "agent": "Use when a product needs a home that answers one question at a glance (a creator, newsletter or solo-founder tool). Replace SERIES per range and the three FIGURES. Range buttons switch the dataset.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/dashboard-minimal"
+  }
+}

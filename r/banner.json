@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner",
+  "type": "registry:ui",
+  "title": "Banner",
+  "description": "Full-width announcement bar in six styles with eyebrow, icon, trailing link or action and a dismiss button.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/banner.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, Link as AriaLink } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { ArrowRight, X } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nexport const bannerVariants = cva(\"relative flex w-full items-center justify-center gap-x-3 gap-y-1 px-10 py-2.5 text-sm\", {\n  variants: {\n    variant: {\n      default: \"border-b bg-muted/60 text-foreground\",\n      brand: \"bg-gradient-to-r from-brand-from to-brand-to text-white\",\n      inverted: \"bg-foreground text-background\",\n      info: \"border-b border-info/20 bg-info/10 text-foreground\",\n      warning: \"border-b border-warning/30 bg-warning/15 text-foreground\",\n      destructive: \"bg-destructive text-destructive-foreground\",\n    },\n  },\n  defaultVariants: { variant: \"default\" },\n})\n\nexport interface BannerProps extends React.ComponentProps<\"div\">, VariantProps<typeof bannerVariants> {\n  icon?: React.ReactNode\n  /** Short badge before the message, e.g. \"New\". */\n  eyebrow?: React.ReactNode\n  /** Trailing link. */\n  link?: { href: string; label: React.ReactNode; onPress?: () => void }\n  /** Trailing custom action (button) instead of a link. */\n  action?: React.ReactNode\n  dismissible?: boolean\n  onDismiss?: () => void\n  /** Stick to the top of the viewport. */\n  sticky?: boolean\n}\n\n/** Full-width announcement bar for launches, incidents or trials. Place at the very top of the page; keep it to one line. */\nexport function Banner({ variant = \"default\", icon, eyebrow, link, action, dismissible, onDismiss, sticky, className, children, ...props }: BannerProps) {\n  const [open, setOpen] = React.useState(true)\n  if (!open) return null\n  const loud = variant === \"brand\" || variant === \"inverted\" || variant === \"destructive\"\n  return (\n    <div role=\"region\" aria-label=\"Announcement\" data-slot=\"banner\" className={cn(bannerVariants({ variant }), sticky && \"sticky top-0 z-40\", className)} {...props}>\n      <div className=\"flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center\">\n        {icon ? <span className={cn(\"shrink-0 [&_svg]:size-4\", !loud && \"text-muted-foreground\")}>{icon}</span> : null}\n        {eyebrow ? (\n          <span className={cn(\"rounded-full px-2 py-0.5 text-xs font-semibold\", loud ? \"bg-white/20\" : \"bg-primary/10 text-primary\")}>{eyebrow}</span>\n        ) : null}\n        <span className=\"text-pretty\">{children}</span>\n        {link ? (\n          <AriaLink\n            href={link.href}\n            onPress={link.onPress}\n            className={cn(\n              \"group inline-flex items-center gap-1 rounded-sm font-semibold underline-offset-4 outline-none data-[hovered]:underline data-[focus-visible]:ring-2\",\n              loud ? \"data-[focus-visible]:ring-white/70\" : \"text-primary data-[focus-visible]:ring-ring\",\n            )}\n          >\n            {link.label}\n            <ArrowRight aria-hidden className=\"size-3.5 transition-transform group-data-[hovered]:translate-x-0.5\" />\n          </AriaLink>\n        ) : null}\n        {action}\n      </div>\n      {dismissible ? (\n        <AriaButton\n          aria-label=\"Dismiss announcement\"\n          onPress={() => { setOpen(false); onDismiss?.() }}\n          className={cn(\n            \"absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-colors data-[focus-visible]:ring-2\",\n            loud ? \"text-current/80 data-[hovered]:bg-white/15 data-[focus-visible]:ring-white/70\" : \"text-muted-foreground data-[hovered]:bg-foreground/5 data-[hovered]:text-foreground data-[focus-visible]:ring-ring\",\n          )}\n        >\n          <X className=\"size-4\" />\n        </AriaButton>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "banner",
+      "announcement",
+      "notice",
+      "promo",
+      "incident",
+      "top bar"
+    ],
+    "agent": "Place at the very top of a page or app shell for launches, trials, incidents. `variant` (default, brand, inverted, info, warning, destructive), `eyebrow`, `link` {href,label} or `action`, `dismissible`, `sticky`. Keep copy to one line. For messages inside content use Alert.",
+    "exports": [
+      "bannerVariants",
+      "Banner"
+    ],
+    "example": "import { AlertTriangle, Gift, Sparkles } from \"@/components/ui/icons\"\nimport { Banner } from \"@/components/ui/banner\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Banner\",\n  description: \"Full-width announcement bar in six styles with eyebrow, icon, trailing link or action and a dismiss button.\",\n  category: \"Feedback\",\n  tags: [\"banner\", \"announcement\", \"notice\", \"promo\", \"incident\", \"top bar\"],\n  agent: \"Place at the very top of a page or app shell for launches, trials, incidents. `variant` (default, brand, inverted, info, warning, destructive), `eyebrow`, `link` {href,label} or `action`, `dismissible`, `sticky`. Keep copy to one line. For messages inside content use Alert.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-[860px] max-w-full flex-col gap-4\">\n      <div className=\"overflow-hidden rounded-xl border shadow-xs\">\n        <Banner variant=\"brand\" eyebrow=\"New\" icon={<Sparkles />} link={{ href: \"#\", label: \"See what's new\", onPress: () => toast.info(\"Opening the changelog\", { description: \"AI follow-ups shipped Nov 24.\" }) }} dismissible>\n          Lumen AI now drafts follow-ups from your call notes.\n        </Banner>\n        <div className=\"flex h-20 items-center gap-3 bg-background px-5\">\n          <span className=\"size-6 rounded-md bg-gradient-to-br from-brand-from to-brand-to\" />\n          <span className=\"h-2.5 w-24 rounded-full bg-muted\" />\n          <span className=\"ml-auto h-2.5 w-14 rounded-full bg-muted\" />\n          <span className=\"h-2.5 w-14 rounded-full bg-muted\" />\n        </div>\n      </div>\n      <div className=\"overflow-hidden rounded-xl border\">\n        <Banner link={{ href: \"#\", label: \"Choose a plan\", onPress: () => toast.info(\"Opening plans and pricing\", { description: \"Pick a plan before your Growth trial ends in 9 days.\" }) }} dismissible>\n          <span className=\"font-medium\">9 days left</span> <span className=\"text-muted-foreground\">in your Growth trial.</span>\n        </Banner>\n      </div>\n      <div className=\"overflow-hidden rounded-xl border\">\n        <Banner variant=\"warning\" icon={<AlertTriangle />} link={{ href: \"#\", label: \"Status page\", onPress: () => toast.info(\"Opening status.lumen.io\", { description: \"Webhooks: degraded performance, investigating.\" }) }}>\n          Webhook deliveries are delayed by up to 4 minutes. We're on it.\n        </Banner>\n      </div>\n      <div className=\"overflow-hidden rounded-xl\">\n        <Banner variant=\"inverted\" icon={<Gift />} action={<Button size=\"xs\" variant=\"secondary\" onPress={() => toast.success(\"20% off applied\", { description: \"Your discount is saved for annual checkout through Monday.\" })}>Claim 20% off</Button>} dismissible>\n          Black Friday: annual plans are 20% off through Monday.\n        </Banner>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/banner"
+  }
+}

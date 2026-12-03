@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Shared input surface styles. Use on any text-like control so every input looks the same.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Label as AriaLabel, Text, FieldError as AriaFieldError, Group, type LabelProps, type TextProps, type FieldErrorProps, type GroupProps, composeRenderProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\n\n/** Shared input surface styles. Use on any text-like control so every input looks the same. */\nexport const inputStyles = cn(\n  \"w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow]\",\n  \"placeholder:text-muted-foreground/70\",\n  \"data-[hovered]:border-foreground/25\",\n  \"data-[focused]:border-ring data-[focused]:ring-[3px] data-[focused]:ring-ring/40\",\n  \"data-[invalid]:border-destructive data-[invalid]:data-[focused]:ring-destructive/25\",\n  \"data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50\",\n)\n\nexport function Label({ className, ...props }: LabelProps) {\n  return <AriaLabel {...props} className={cn(\"text-sm font-medium leading-none text-foreground\", className)} />\n}\n\nexport function FieldDescription({ className, ...props }: TextProps) {\n  return <Text {...props} slot=\"description\" className={cn(\"text-xs text-muted-foreground\", className)} />\n}\n\nexport function FieldError({ className, ...props }: FieldErrorProps) {\n  return <AriaFieldError {...props} className={composeRenderProps(className, (c) => cn(\"text-xs font-medium text-destructive\", c))} />\n}\n\n/** A bordered group that holds an input with leading/trailing adornments (icons, buttons, units). */\nexport function FieldGroup({ className, ...props }: GroupProps) {\n  return (\n    <Group\n      {...props}\n      className={composeRenderProps(className, (c) =>\n        cn(\n          \"flex h-9 items-center overflow-hidden rounded-lg border border-input bg-background shadow-xs transition-[border-color,box-shadow]\",\n          \"data-[hovered]:border-foreground/25 data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/40\",\n          \"data-[invalid]:border-destructive data-[disabled]:opacity-50\",\n          \"[&_input]:h-full [&_input]:border-0 [&_input]:bg-transparent [&_input]:shadow-none [&_input]:outline-none [&_input]:ring-0\",\n          c,\n        ),\n      )}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Utilities"
+  ],
+  "meta": {
+    "tags": [],
+    "agent": "",
+    "exports": [
+      "inputStyles",
+      "Label",
+      "FieldDescription",
+      "FieldError",
+      "FieldGroup"
+    ],
+    "docs": "https://robbylagrav.github.io/senova-tools/components/field"
+  }
+}

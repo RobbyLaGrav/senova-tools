@@ -1,0 +1,1 @@
+import{i as e}from"./ColorSwatch-VE7Bxnvz.js";import{Ff as t,If as n}from"./index-DyH_lmHh.js";var r=n(t(),1);function i(t){return(0,r.useMemo)(()=>{if(typeof t==`string`)try{return e(t)}catch{return}return t},[t])}export{i as t};

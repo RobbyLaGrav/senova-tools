@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "container",
+  "type": "registry:ui",
+  "title": "Container",
+  "description": "Responsive max-width wrapper with consistent gutters, in seven sizes from prose to full width.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/container.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const containerVariants = cva(\"mx-auto w-full\", {\n  variants: {\n    size: {\n      sm: \"max-w-2xl\",\n      md: \"max-w-4xl\",\n      lg: \"max-w-6xl\",\n      xl: \"max-w-7xl\",\n      \"2xl\": \"max-w-[96rem]\",\n      prose: \"max-w-[68ch]\",\n      full: \"max-w-none\",\n    },\n    padding: {\n      none: \"\",\n      sm: \"px-4\",\n      md: \"px-4 sm:px-6 lg:px-8\",\n      lg: \"px-6 sm:px-10 lg:px-16\",\n    },\n  },\n  defaultVariants: { size: \"xl\", padding: \"md\" },\n})\n\nexport interface ContainerProps extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof containerVariants> {\n  /** Element to render. Default \"div\". */\n  as?: \"div\" | \"section\" | \"main\" | \"header\" | \"footer\" | \"article\" | \"nav\" | \"aside\"\n  ref?: React.Ref<HTMLElement>\n}\n\n/**\n * Centres content with a responsive max width and side gutters. Wrap each page section's content in one.\n * Sizes: sm 672px · md 896px · lg 1152px · xl 1280px (default) · 2xl 1536px · prose 68ch · full.\n */\nexport function Container({ as: Comp = \"div\", size, padding, className, ...props }: ContainerProps) {\n  return <Comp data-slot=\"container\" className={cn(containerVariants({ size, padding }), className)} {...(props as React.HTMLAttributes<HTMLDivElement>)} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "container",
+      "wrapper",
+      "max width",
+      "layout",
+      "centered",
+      "gutter"
+    ],
+    "agent": "Wrap each page section's content: <section className='py-24'><Container size='xl'>...</Container></section>. size: sm | md | lg | xl (default, 1280px) | 2xl | prose (68ch, for articles) | full. padding: none | sm | md (default) | lg. `as` changes the element.",
+    "exports": [
+      "containerVariants",
+      "Container"
+    ],
+    "example": "import * as React from \"react\"\nimport { Container } from \"@/components/ui/container\"\n\nexport const meta = {\n  title: \"Container\",\n  description: \"Responsive max-width wrapper with consistent gutters, in seven sizes from prose to full width.\",\n  category: \"Layout\",\n  tags: [\"container\", \"wrapper\", \"max width\", \"layout\", \"centered\", \"gutter\"],\n  agent: \"Wrap each page section's content: <section className='py-24'><Container size='xl'>...</Container></section>. size: sm | md | lg | xl (default, 1280px) | 2xl | prose (68ch, for articles) | full. padding: none | sm | md (default) | lg. `as` changes the element.\",\n}\n\nconst SCREEN = 1440\n\nconst SIZES = [\n  { size: \"sm\", name: \"sm\", width: \"672px\", use: \"Forms, sign-in\" },\n  { size: \"prose\", name: \"prose\", width: \"68ch\", use: \"Articles, docs\" },\n  { size: \"md\", name: \"md\", width: \"896px\", use: \"Settings, blog index\" },\n  { size: \"lg\", name: \"lg\", width: \"1152px\", use: \"Dashboards\" },\n  { size: \"xl\", name: \"xl\", width: \"1280px\", use: \"Marketing pages (default)\" },\n] as const\n\nexport default function Example() {\n  // Every bar is a real <Container> laid out on a 1440px-wide strip and scaled down to fit, so widths are true to scale.\n  const track = React.useRef<HTMLDivElement>(null)\n  const [scale, setScale] = React.useState(0.5)\n  React.useLayoutEffect(() => {\n    const el = track.current\n    if (!el) return\n    const read = () => setScale(el.clientWidth / SCREEN)\n    read()\n    const ro = new ResizeObserver(read)\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [])\n  return (\n    <div className=\"w-full max-w-3xl rounded-xl border bg-card p-5 shadow-xs @md:p-6\">\n      <div className=\"flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1\">\n        <h3 className=\"text-base font-semibold tracking-tight\">Max widths on a 1440px screen</h3>\n        <span className=\"text-xs text-muted-foreground\">Drawn to scale · centred with mx-auto</span>\n      </div>\n      <div className=\"mt-5 grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 @md:grid-cols-[7.5rem_minmax(0,1fr)]\">\n        {SIZES.map((s, i) => (\n          <React.Fragment key={s.size}>\n            <div className=\"min-w-0 leading-tight\">\n              <div className=\"font-mono text-xs font-medium text-primary\">{s.name}</div>\n              <div className=\"truncate text-[11px] text-muted-foreground\">{s.width}</div>\n            </div>\n            <div ref={i === 0 ? track : undefined} className=\"relative h-7 overflow-hidden rounded-md bg-muted/60\">\n              <div className=\"absolute left-0 top-0 origin-top-left\" style={{ width: SCREEN, height: 28 / scale, transform: `scale(${scale})` }}>\n                <Container size={s.size} padding=\"none\" className=\"h-full\">\n                  <div className=\"h-full rounded-xl border-2 border-dashed border-primary/50 bg-primary/10\" />\n                </Container>\n              </div>\n              <span className=\"pointer-events-none absolute inset-0 hidden items-center justify-center text-[11px] font-medium text-foreground/70 @md:flex\">{s.use}</span>\n            </div>\n          </React.Fragment>\n        ))}\n      </div>\n      <p className=\"mt-5 text-sm text-muted-foreground\">\n        Full-width sections keep their background edge to edge; the Container inside holds the content. <code className=\"rounded bg-muted px-1 py-0.5 font-mono text-xs\">padding</code> adds 16–64px gutters that grow at sm and lg.\n      </p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/container"
+  }
+}

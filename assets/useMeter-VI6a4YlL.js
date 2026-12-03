@@ -1,0 +1,1 @@
+import{Lu as e}from"./index-DyH_lmHh.js";function t(t){let{progressBarProps:n,labelProps:r}=e(t);return{meterProps:{...n,role:`meter`},labelProps:r}}export{t};

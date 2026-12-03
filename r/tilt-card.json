@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "type": "registry:ui",
+  "title": "Tilt Card",
+  "description": "A 3D card that tilts toward the pointer with a moving glare and springs back when you leave.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tilt-card.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface TiltCardProps extends React.ComponentProps<\"div\"> {\n  /** Maximum tilt in degrees. Default 12. */\n  maxTilt?: number\n  /** Scale while hovered. Default 1.03. */\n  scale?: number\n  /** Show a moving glare highlight. Default true. */\n  glare?: boolean\n  /** CSS perspective in px; lower is more dramatic. Default 900. */\n  perspective?: number\n  /** Class for the inner tilting surface. */\n  innerClassName?: string\n}\n\n/**\n * A 3D card that tilts toward the pointer with a glare highlight and springs back on leave.\n * Children can pop forward with `[transform:translateZ(40px)]` (preserve-3d is on). Disabled for touch and reduced motion.\n */\nexport function TiltCard({ maxTilt = 12, scale = 1.03, glare = true, perspective = 900, className, innerClassName, children, style, ...props }: TiltCardProps) {\n  const inner = React.useRef<HTMLDivElement>(null)\n  const frame = React.useRef(0)\n\n  React.useEffect(() => () => cancelAnimationFrame(frame.current), [])\n\n  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {\n    const el = inner.current\n    if (!el || e.pointerType === \"touch\" || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    const { clientX, clientY } = e\n    cancelAnimationFrame(frame.current)\n    frame.current = requestAnimationFrame(() => {\n      const r = el.getBoundingClientRect()\n      const px = (clientX - r.left) / r.width\n      const py = (clientY - r.top) / r.height\n      el.style.transition = \"transform 120ms ease-out\"\n      el.style.transform = `rotateX(${(0.5 - py) * maxTilt * 2}deg) rotateY(${(px - 0.5) * maxTilt * 2}deg) scale3d(${scale}, ${scale}, ${scale})`\n      el.style.setProperty(\"--glare-x\", `${px * 100}%`)\n      el.style.setProperty(\"--glare-y\", `${py * 100}%`)\n      el.style.setProperty(\"--glare-o\", \"1\")\n    })\n  }\n  const onLeave = () => {\n    const el = inner.current\n    if (!el) return\n    cancelAnimationFrame(frame.current)\n    el.style.transition = \"transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1)\"\n    el.style.transform = \"\"\n    el.style.setProperty(\"--glare-o\", \"0\")\n  }\n\n  return (\n    <div\n      data-slot=\"tilt-card\"\n      className={cn(\"relative\", className)}\n      style={{ perspective: `${perspective}px`, ...style }}\n      onPointerMove={onMove}\n      onPointerLeave={onLeave}\n      {...props}\n    >\n      <div\n        ref={inner}\n        className={cn(\"relative size-full overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-lg [transform-style:preserve-3d] will-change-transform\", innerClassName)}\n      >\n        {children}\n        {glare ? (\n          <div\n            aria-hidden\n            className=\"pointer-events-none absolute inset-0 rounded-[inherit] mix-blend-soft-light transition-opacity duration-500\"\n            style={{\n              opacity: \"var(--glare-o, 0)\",\n              background: \"radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 0%), color-mix(in oklch, white 70%, transparent), transparent 55%)\",\n            }}\n          />\n        ) : null}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "3d",
+      "parallax",
+      "hover",
+      "perspective",
+      "glare",
+      "card"
+    ],
+    "agent": "Wrap showcase content (a credit card, product shot, ticket). maxTilt degrees, scale on hover, glare, perspective. Children can pop out with [transform:translateZ(40px)]. Size it with className; style the surface with innerClassName.",
+    "exports": [
+      "TiltCard"
+    ],
+    "example": "import { Headphones } from \"@/components/ui/icons\"\nimport { TiltCard } from \"@/components/ui/tilt-card\"\n\nexport const meta = {\n  title: \"Tilt Card\",\n  description: \"A 3D card that tilts toward the pointer with a moving glare and springs back when you leave.\",\n  category: \"Motion\",\n  tags: [\"3d\", \"parallax\", \"hover\", \"perspective\", \"glare\", \"card\"],\n  agent: \"Wrap showcase content (a credit card, product shot, ticket). maxTilt degrees, scale on hover, glare, perspective. Children can pop out with [transform:translateZ(40px)]. Size it with className; style the surface with innerClassName.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-10\">\n      <TiltCard className=\"h-52 w-80\" innerClassName=\"border-0 bg-gradient-to-br from-brand-from to-brand-to text-white shadow-xl shadow-brand-to/30\">\n        <div className=\"flex h-full flex-col justify-between p-6 [transform:translateZ(40px)]\">\n          <div className=\"flex items-center justify-between\">\n            <span className=\"text-lg font-semibold tracking-tight\">Lumen</span>\n            <span className=\"h-8 w-11 rounded-md bg-white/25 ring-1 ring-white/40\" />\n          </div>\n          <div>\n            <p className=\"whitespace-nowrap font-mono text-[17px] tracking-[0.12em]\">4821 •••• •••• 0937</p>\n            <div className=\"mt-3 flex justify-between text-xs uppercase tracking-wider text-white/80\">\n              <span>Ada Nwosu</span>\n              <span>09/29</span>\n            </div>\n          </div>\n        </div>\n      </TiltCard>\n      <TiltCard maxTilt={8} className=\"w-64\">\n        <div className=\"p-5\">\n          <div className=\"flex h-32 items-center justify-center rounded-xl bg-gradient-to-br from-chart-2/25 to-chart-5/25 [transform:translateZ(30px)]\">\n            <Headphones className=\"size-14 text-foreground/70\" strokeWidth={1.5} />\n          </div>\n          <div className=\"mt-4 [transform:translateZ(20px)]\">\n            <p className=\"font-semibold tracking-tight\">Halcyon Studio Pro</p>\n            <p className=\"text-sm text-muted-foreground\">Adaptive noise cancelling</p>\n            <p className=\"mt-3 text-lg font-semibold\">$349</p>\n          </div>\n        </div>\n      </TiltCard>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/tilt-card"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-sitemap",
+  "type": "registry:block",
+  "title": "Footer: full sitemap",
+  "description": "A dense, many-column sitemap footer for large sites with breadcrumb, region selector and collapsible sections on phones.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/footer-sitemap.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, Disclosure, DisclosurePanel, Heading } from \"react-aria-components\"\nimport { ChevronDown, ChevronRight, Globe } from \"@/components/ui/icons\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Footer: full sitemap\",\n  description: \"A dense, many-column sitemap footer for large sites with breadcrumb, region selector and collapsible sections on phones.\",\n  category: \"Marketing\",\n  tags: [\"footer\", \"sitemap\", \"mega footer\", \"many columns\", \"enterprise\", \"links\"],\n  agent: \"Use on large product/company sites with many sections. Edit SITEMAP. On small screens each column becomes an accessible Disclosure.\",\n  height: 450,\n}\n\nconst SITEMAP = [\n  { title: \"Products\", links: [\"Acme Cloud\", \"Acme Data\", \"Acme AI Studio\", \"Acme Edge\", \"Acme Identity\", \"Acme Observe\", \"All products\"] },\n  { title: \"Solutions\", links: [\"Financial services\", \"Healthcare\", \"Retail\", \"Public sector\", \"Media\", \"Manufacturing\"] },\n  { title: \"Developers\", links: [\"Documentation\", \"API reference\", \"SDKs\", \"CLI\", \"Code samples\", \"Status\", \"Release notes\"] },\n  { title: \"Resources\", links: [\"Blog\", \"Case studies\", \"Webinars\", \"Reports\", \"Events\", \"Training\"] },\n  { title: \"Partners\", links: [\"Find a partner\", \"Become a partner\", \"Marketplace\", \"Partner portal\"] },\n  { title: \"Support\", links: [\"Help center\", \"Contact sales\", \"Community\", \"Professional services\", \"Trust center\"] },\n  { title: \"Company\", links: [\"About\", \"Leadership\", \"Careers\", \"Newsroom\", \"Investors\", \"Sustainability\"] },\n]\n\nexport default function FooterSitemap() {\n  return (\n    <footer className=\"bg-muted/50 text-sm\">\n      <div className=\"mx-auto max-w-7xl px-4 py-10 sm:px-6\">\n        <nav aria-label=\"Breadcrumb\" className=\"flex items-center gap-1.5 border-b pb-4 text-xs text-muted-foreground\">\n          <a href=\"#\" onClick={go(\"/\")} className=\"font-semibold text-foreground\">Acme</a>\n          <ChevronRight className=\"size-3\" />\n          <a href=\"#\" onClick={go(\"/products\")} className=\"hover:text-foreground\">Products</a>\n          <ChevronRight className=\"size-3\" />\n          <span aria-current=\"page\">Acme AI Studio</span>\n        </nav>\n\n        {/* Desktop: all columns */}\n        <div className=\"mt-8 hidden gap-6 md:grid md:grid-cols-4 lg:grid-cols-7\">\n          {SITEMAP.map((s) => (\n            <nav key={s.title} aria-label={s.title}>\n              <h3 className=\"text-xs font-semibold\">{s.title}</h3>\n              <ul className=\"mt-3 space-y-2\">\n                {s.links.map((l) => <li key={l}><a href=\"#\" onClick={go(path(l))} className=\"text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline\">{l}</a></li>)}\n              </ul>\n            </nav>\n          ))}\n        </div>\n\n        {/* Phone: collapsible sections */}\n        <div className=\"mt-4 md:hidden\">\n          {SITEMAP.map((s) => (\n            <Disclosure key={s.title} className=\"group border-b\">\n              <Heading>\n                <AriaButton slot=\"trigger\" className=\"flex w-full items-center justify-between py-3.5 text-left text-sm font-medium outline-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">\n                  {s.title}\n                  <ChevronDown className=\"size-4 text-muted-foreground transition-transform group-data-[expanded]:rotate-180\" />\n                </AriaButton>\n              </Heading>\n              <DisclosurePanel>\n                <ul className=\"grid grid-cols-2 gap-2 pb-4\">\n                  {s.links.map((l) => <li key={l}><a href=\"#\" onClick={go(path(l))} className=\"text-muted-foreground hover:text-foreground\">{l}</a></li>)}\n                </ul>\n              </DisclosurePanel>\n            </Disclosure>\n          ))}\n        </div>\n\n        <div className=\"mt-10 flex flex-col gap-4 border-t pt-6 text-xs text-muted-foreground lg:flex-row lg:items-center lg:justify-between\">\n          <div className=\"flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6\">\n            <p>Copyright © 2026 Acme Corporation. All rights reserved.</p>\n            <div className=\"flex flex-wrap gap-x-4 gap-y-1\">\n              {[\"Privacy\", \"Terms of use\", \"Cookies\", \"Accessibility\", \"Modern Slavery Statement\", \"Sitemap\"].map((l, i) => (\n                <a key={l} href=\"#\" onClick={go(path(l))} className=\"hover:text-foreground\">{l}{i < 5 ? <span aria-hidden className=\"ml-4 hidden text-border sm:inline\">|</span> : null}</a>\n              ))}\n            </div>\n          </div>\n          <a href=\"#\" onClick={go(\"the region and language picker\")} className=\"flex w-fit items-center gap-1.5 hover:text-foreground\"><Globe className=\"size-3.5\" /> United States (English)</a>\n        </div>\n      </div>\n      <Toaster />\n    </footer>\n  )\n}\n\n/** Demo: links say where they would go. Swap href=\"#\" for your real routes. */\nfunction go(to: string) {\n  return (e: React.MouseEvent) => {\n    e.preventDefault()\n    toast(`Would open ${to}`)\n  }\n}\nconst path = (label: string) => \"/\" + label.toLowerCase().replace(/&/g, \"and\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "footer",
+      "sitemap",
+      "mega footer",
+      "many columns",
+      "enterprise",
+      "links"
+    ],
+    "agent": "Use on large product/company sites with many sections. Edit SITEMAP. On small screens each column becomes an accessible Disclosure.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/footer-sitemap"
+  }
+}

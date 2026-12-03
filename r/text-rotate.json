@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-rotate",
+  "type": "registry:ui",
+  "title": "Text Rotate",
+  "description": "Cycles words in place with a per-letter slide, blur or 3D drop transition, resizing smoothly to each word.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/text-rotate.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface TextRotateProps extends Omit<React.ComponentProps<\"span\">, \"children\"> {\n  /** Words or short phrases to cycle through. */\n  words: string[]\n  /** Time each word stays, in ms. Default 2400. */\n  interval?: number\n  /** Transition style. Default \"slide\". */\n  transition?: \"slide\" | \"blur\" | \"drop\"\n  /** Animate letter by letter. Default true. */\n  stagger?: boolean\n  /** Pause cycling. */\n  paused?: boolean\n  /** Class for the word itself (colour, gradient, weight). */\n  wordClassName?: string\n}\n\nconst STATES = {\n  slide: { idle: \"translate-y-[0.7em] opacity-0\", exit: \"-translate-y-[0.7em] opacity-0\", active: \"translate-y-0 opacity-100\" },\n  blur: { idle: \"translate-y-[0.25em] opacity-0 blur-[6px]\", exit: \"-translate-y-[0.15em] opacity-0 blur-[6px]\", active: \"translate-y-0 opacity-100 blur-0\" },\n  drop: { idle: \"-translate-y-[0.6em] rotate-x-90 opacity-0\", exit: \"translate-y-[0.6em] -rotate-x-90 opacity-0\", active: \"translate-y-0 rotate-x-0 opacity-100\" },\n}\n\n/**\n * Cycles through words in place with a per-letter slide, blur or drop transition, smoothly resizing to each word.\n * Put it inline in a headline: \"Ship <TextRotate words={[...]} /> faster\". The current word is exposed to screen readers.\n */\nexport function TextRotate({ words, interval = 2400, transition = \"slide\", stagger = true, paused, wordClassName, className, ...props }: TextRotateProps) {\n  const [index, setIndex] = React.useState(0)\n  const [prev, setPrev] = React.useState<number | null>(null)\n  const [width, setWidth] = React.useState<number | undefined>(undefined)\n  const refs = React.useRef<(HTMLSpanElement | null)[]>([])\n\n  React.useEffect(() => {\n    if (paused || words.length < 2) return\n    const id = setInterval(() => {\n      setIndex((i) => { setPrev(i); return (i + 1) % words.length })\n    }, interval)\n    return () => clearInterval(id)\n  }, [paused, interval, words.length])\n\n  React.useLayoutEffect(() => {\n    const el = refs.current[index]\n    if (!el) return\n    const measure = () => setWidth(el.offsetWidth)\n    measure()\n    const ro = new ResizeObserver(measure)\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [index, words])\n\n  const s = STATES[transition]\n  return (\n    <span\n      data-slot=\"text-rotate\"\n      className={cn(\"relative inline-grid justify-items-start whitespace-nowrap align-bottom transition-[width] duration-500 ease-out-expo [perspective:600px]\", className)}\n      style={{ width }}\n      {...props}\n    >\n      <span className=\"sr-only\">{words[index]}</span>\n      {words.map((word, wi) => {\n        const state = wi === index ? \"active\" : wi === prev ? \"exit\" : \"idle\"\n        const chars = stagger ? Array.from(word) : [word]\n        return (\n          <span\n            key={wi}\n            aria-hidden\n            ref={(el) => { refs.current[wi] = el }}\n            className={cn(\"col-start-1 row-start-1 inline-flex\", state === \"idle\" && \"pointer-events-none\", wordClassName)}\n          >\n            {chars.map((ch, ci) => (\n              <span\n                key={ci}\n                className={cn(\"inline-block whitespace-pre transition-[transform,opacity,filter] duration-500 ease-out-expo will-change-transform\", s[state])}\n                style={{ transitionDelay: `${state === \"idle\" ? 0 : ci * (state === \"exit\" ? 18 : 28)}ms`, transitionDuration: state === \"idle\" ? \"0ms\" : undefined }}\n              >\n                {ch}\n              </span>\n            ))}\n          </span>\n        )\n      })}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "rotating text",
+      "word cycle",
+      "hero",
+      "headline",
+      "flip words",
+      "animated text"
+    ],
+    "agent": "Put <TextRotate words={[...]} /> inline in a headline. transition: slide (default), blur, drop. interval in ms. wordClassName to colour the word (e.g. text-primary). Keep words similar in length and meaning.",
+    "exports": [
+      "TextRotate"
+    ],
+    "example": "import { TextRotate } from \"@/components/ui/text-rotate\"\n\nexport const meta = {\n  title: \"Text Rotate\",\n  description: \"Cycles words in place with a per-letter slide, blur or 3D drop transition, resizing smoothly to each word.\",\n  category: \"Motion\",\n  tags: [\"rotating text\", \"word cycle\", \"hero\", \"headline\", \"flip words\", \"animated text\"],\n  agent: \"Put <TextRotate words={[...]} /> inline in a headline. transition: slide (default), blur, drop. interval in ms. wordClassName to colour the word (e.g. text-primary). Keep words similar in length and meaning.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-10 text-center\">\n      <h2 className=\"text-5xl font-semibold tracking-tight\">\n        Build{\" \"}\n        <TextRotate words={[\"dashboards\", \"storefronts\", \"admin tools\", \"AI apps\"]} wordClassName=\"text-primary\" />\n        <br />\n        in an afternoon.\n      </h2>\n      <div className=\"grid gap-6 text-2xl font-medium tracking-tight sm:grid-cols-2\">\n        <p className=\"rounded-xl border bg-card px-6 py-5 shadow-xs\">\n          Feels{\" \"}\n          <TextRotate transition=\"blur\" interval={2000} words={[\"fast\", \"calm\", \"obvious\", \"yours\"]} wordClassName=\"font-display text-3xl italic\" />\n        </p>\n        <p className=\"rounded-xl border bg-card px-6 py-5 shadow-xs\">\n          Status:{\" \"}\n          <TextRotate transition=\"drop\" interval={1800} words={[\"Queued\", \"Building\", \"Testing\", \"Live\"]} wordClassName=\"font-mono text-xl text-success\" />\n        </p>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/text-rotate"
+  }
+}

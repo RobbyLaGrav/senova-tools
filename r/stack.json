@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack",
+  "type": "registry:ui",
+  "title": "Stack",
+  "description": "Flexbox layout primitives (Stack, HStack, VStack, Spacer) with gap, align, justify, wrap and a responsive direction.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/stack.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const stackVariants = cva(\"flex\", {\n  variants: {\n    direction: { row: \"flex-row\", column: \"flex-col\", \"row-reverse\": \"flex-row-reverse\", \"column-reverse\": \"flex-col-reverse\", responsive: \"flex-col sm:flex-row\" },\n    gap: { 0: \"gap-0\", 1: \"gap-1\", 2: \"gap-2\", 3: \"gap-3\", 4: \"gap-4\", 5: \"gap-5\", 6: \"gap-6\", 8: \"gap-8\", 10: \"gap-10\", 12: \"gap-12\", 16: \"gap-16\" },\n    align: { start: \"items-start\", center: \"items-center\", end: \"items-end\", stretch: \"items-stretch\", baseline: \"items-baseline\" },\n    justify: { start: \"justify-start\", center: \"justify-center\", end: \"justify-end\", between: \"justify-between\", around: \"justify-around\", evenly: \"justify-evenly\" },\n    wrap: { true: \"flex-wrap\", false: \"flex-nowrap\" },\n  },\n  defaultVariants: { direction: \"column\", gap: 4 },\n})\n\nexport interface StackProps extends React.ComponentProps<\"div\">, VariantProps<typeof stackVariants> {\n  /** Render as another element. Default \"div\". */\n  as?: \"div\" | \"section\" | \"ul\" | \"ol\" | \"li\" | \"nav\" | \"header\" | \"footer\" | \"form\"\n}\n\n/**\n * Flexbox layout primitive. `direction` (column by default, or \"responsive\" = column on mobile, row from sm),\n * `gap` on the 4px scale, `align`, `justify`, `wrap`. Use HStack/VStack for the common cases.\n */\nexport function Stack({ as = \"div\", direction, gap, align, justify, wrap, className, ...props }: StackProps) {\n  const Comp = as as \"div\"\n  return <Comp data-slot=\"stack\" className={cn(stackVariants({ direction, gap, align, justify, wrap }), className)} {...props} />\n}\n\n/** Horizontal Stack, vertically centred by default. */\nexport function HStack({ align = \"center\", ...props }: Omit<StackProps, \"direction\">) {\n  return <Stack direction=\"row\" align={align} {...props} />\n}\n\n/** Vertical Stack. */\nexport function VStack(props: Omit<StackProps, \"direction\">) {\n  return <Stack direction=\"column\" {...props} />\n}\n\n/** Flexible empty space that pushes siblings apart inside a Stack. */\nexport function Spacer({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div aria-hidden data-slot=\"spacer\" className={cn(\"flex-1 self-stretch\", className)} {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "stack",
+      "flex",
+      "hstack",
+      "vstack",
+      "spacer",
+      "layout primitive"
+    ],
+    "agent": "Use instead of ad-hoc flex classes for readable layout code. VStack (column) and HStack (row, centred) take gap (0-16 on the 4px scale), align, justify, wrap. direction='responsive' stacks on mobile and goes row from sm. Spacer pushes siblings apart. For grids use AutoGrid.",
+    "exports": [
+      "stackVariants",
+      "Stack",
+      "HStack",
+      "VStack",
+      "Spacer"
+    ],
+    "example": "import { HStack, Spacer, Stack, VStack } from \"@/components/ui/stack\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Stack\",\n  description: \"Flexbox layout primitives (Stack, HStack, VStack, Spacer) with gap, align, justify, wrap and a responsive direction.\",\n  category: \"Layout\",\n  tags: [\"stack\", \"flex\", \"hstack\", \"vstack\", \"spacer\", \"layout primitive\"],\n  agent: \"Use instead of ad-hoc flex classes for readable layout code. VStack (column) and HStack (row, centred) take gap (0-16 on the 4px scale), align, justify, wrap. direction='responsive' stacks on mobile and goes row from sm. Spacer pushes siblings apart. For grids use AutoGrid.\",\n}\n\nconst Box = ({ children, className = \"\" }: { children: React.ReactNode; className?: string }) => (\n  <div className={`rounded-md border border-dashed border-primary/40 bg-primary/5 px-3 py-2 text-xs font-medium text-primary ${className}`}>{children}</div>\n)\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-4xl gap-6 @2xl:grid-cols-2\">\n      <VStack gap={3} className=\"rounded-xl border bg-card p-5\">\n        <div className=\"text-xs font-medium text-muted-foreground\">VStack gap=3</div>\n        <Box>Account details</Box>\n        <Box>Notification preferences</Box>\n        <Box>Danger zone</Box>\n      </VStack>\n      <VStack gap={4} className=\"rounded-xl border bg-card p-5\">\n        <div className=\"text-xs font-medium text-muted-foreground\">HStack + Spacer</div>\n        <HStack gap={3}>\n          <Avatar name=\"Priya Raman\" size=\"sm\" />\n          <VStack gap={0}>\n            <span className=\"text-sm font-medium\">Priya Raman</span>\n            <span className=\"text-xs text-muted-foreground\">priya@fieldnote.app</span>\n          </VStack>\n          <Spacer />\n          <Badge variant=\"soft\">Admin</Badge>\n        </HStack>\n        <div className=\"text-xs font-medium text-muted-foreground\">HStack wrap justify=end</div>\n        <HStack gap={2} wrap justify=\"end\">\n          <Button variant=\"ghost\" size=\"sm\" onPress={() => toast(\"Changes discarded\", { description: \"Your post is back to the last saved draft.\" })}>Cancel</Button>\n          <Button variant=\"outline\" size=\"sm\" onPress={() => toast.success(\"Draft saved\", { description: \"Saved just now. Only you can see it.\" })}>Save draft</Button>\n          <Button size=\"sm\" onPress={() => toast.success(\"Published\", { description: \"Your post is live for the whole workspace.\" })}>Publish</Button>\n        </HStack>\n      </VStack>\n      <VStack gap={3} className=\"rounded-xl border bg-card p-5 @2xl:col-span-2\">\n        <div className=\"text-xs font-medium text-muted-foreground\">Stack direction=&quot;responsive&quot; · column on phones, row from sm</div>\n        <Stack direction=\"responsive\" gap={3} align=\"stretch\">\n          <Box className=\"flex-1\">Starter · $0</Box>\n          <Box className=\"flex-1\">Team · $12 per seat</Box>\n          <Box className=\"flex-1\">Business · $24 per seat</Box>\n        </Stack>\n      </VStack>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/stack"
+  }
+}

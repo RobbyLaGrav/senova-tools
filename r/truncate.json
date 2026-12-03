@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "truncate",
+  "type": "registry:ui",
+  "title": "Truncate",
+  "description": "Clamp text to any number of lines with an ellipsis, a full-text tooltip and an animated Show more toggle.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-controllable-state.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/truncate.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton } from \"react-aria-components\"\nimport { ChevronDown } from \"@/components/ui/icons\"\nimport { useControllableState } from \"@/hooks/use-controllable-state\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface TruncateProps extends Omit<React.ComponentProps<\"div\">, \"children\"> {\n  children: React.ReactNode\n  /** Number of visible lines before clamping. Default 3. */\n  lines?: number\n  /** Show a \"Show more\" / \"Show less\" toggle when the text overflows. Default true. */\n  expandable?: boolean\n  expanded?: boolean\n  defaultExpanded?: boolean\n  onExpandedChange?: (expanded: boolean) => void\n  moreLabel?: string\n  lessLabel?: string\n}\n\nfunction textOf(node: React.ReactNode): string {\n  if (node == null || typeof node === \"boolean\") return \"\"\n  if (typeof node === \"string\" || typeof node === \"number\") return String(node)\n  if (Array.isArray(node)) return node.map(textOf).join(\"\")\n  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children)\n  return \"\"\n}\n\n/**\n * Clamps text to N lines with an ellipsis. Detects real overflow, exposes the full text as a native tooltip,\n * and adds an accessible \"Show more\" toggle that animates the height. `lines={1}` for single-line truncation.\n */\nexport function Truncate({\n  children, lines = 3, expandable = true, expanded: expandedProp, defaultExpanded = false, onExpandedChange,\n  moreLabel = \"Show more\", lessLabel = \"Show less\", className, ...props\n}: TruncateProps) {\n  const [expanded, setExpanded] = useControllableState({ value: expandedProp, defaultValue: defaultExpanded, onChange: onExpandedChange })\n  const [overflows, setOverflows] = React.useState(false)\n  const textRef = React.useRef<HTMLDivElement>(null)\n  const id = React.useId()\n  const full = textOf(children)\n\n  React.useLayoutEffect(() => {\n    const el = textRef.current\n    if (!el) return\n    const check = () => {\n      if (expanded) return\n      setOverflows(el.scrollHeight - el.clientHeight > 1 || el.scrollWidth - el.clientWidth > 1)\n    }\n    check()\n    const ro = new ResizeObserver(check)\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [expanded, lines, children])\n\n  const toggle = () => {\n    const el = textRef.current\n    const next = !expanded\n    if (el && typeof el.animate === \"function\" && !window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      const from = el.getBoundingClientRect().height\n      setExpanded(next)\n      requestAnimationFrame(() => {\n        const to = el.getBoundingClientRect().height\n        el.animate([{ height: `${from}px`, overflow: \"hidden\" }, { height: `${to}px`, overflow: \"hidden\" }], { duration: 320, easing: \"cubic-bezier(0.16, 1, 0.3, 1)\" })\n      })\n    } else setExpanded(next)\n  }\n\n  const clamped = !expanded\n  return (\n    <div data-slot=\"truncate\" className={cn(\"text-[15px] leading-7 text-foreground/90\", className)} {...props}>\n      <div\n        ref={textRef}\n        id={id}\n        title={clamped && overflows && full ? full : undefined}\n        className={cn(clamped && lines === 1 && \"truncate\")}\n        style={clamped && lines > 1 ? { display: \"-webkit-box\", WebkitBoxOrient: \"vertical\", WebkitLineClamp: lines, overflow: \"hidden\" } : undefined}\n      >\n        {children}\n      </div>\n      {expandable && (overflows || expanded) ? (\n        <AriaButton\n          aria-expanded={expanded}\n          aria-controls={id}\n          onPress={toggle}\n          className=\"group mt-1.5 inline-flex cursor-default items-center gap-1 rounded-md text-sm font-medium text-primary outline-none transition-colors data-[hovered]:text-primary/80 data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring\"\n        >\n          {expanded ? lessLabel : moreLabel}\n          <ChevronDown aria-hidden className={cn(\"size-3.5 transition-transform duration-300 ease-out-expo\", expanded && \"rotate-180\")} />\n        </AriaButton>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "line clamp",
+      "ellipsis",
+      "read more",
+      "show more",
+      "overflow",
+      "expand"
+    ],
+    "agent": "Wrap long text: <Truncate lines={3}>. The toggle only appears when text actually overflows. lines={1} for single-line truncation (tables, list rows). expandable={false} to only clamp. Controlled via expanded/onExpandedChange.",
+    "exports": [
+      "Truncate"
+    ],
+    "example": "import { Truncate } from \"@/components/ui/truncate\"\n\nexport const meta = {\n  title: \"Truncate\",\n  description: \"Clamp text to any number of lines with an ellipsis, a full-text tooltip and an animated Show more toggle.\",\n  category: \"Typography\",\n  tags: [\"line clamp\", \"ellipsis\", \"read more\", \"show more\", \"overflow\", \"expand\"],\n  agent: \"Wrap long text: <Truncate lines={3}>. The toggle only appears when text actually overflows. lines={1} for single-line truncation (tables, list rows). expandable={false} to only clamp. Controlled via expanded/onExpandedChange.\",\n}\n\nconst review =\n  \"We moved our whole support operation over in a weekend. The import kept every tag and macro, the shared inbox finally feels fast, and the reporting answers the questions our COO actually asks on Monday mornings. The only thing we miss is the old keyboard shortcut for snoozing, and the team shipped a fix for that two days after we asked. Honestly the best migration we have done in years.\"\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-3xl gap-6 @2xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]\">\n      <div className=\"min-w-0 rounded-xl border bg-card p-5 shadow-xs\">\n        <div className=\"mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm\">\n          <span className=\"min-w-0 font-semibold\">Renata Silva · Head of Support, Halcyon</span>\n          <span className=\"text-warning\">★★★★★</span>\n        </div>\n        <Truncate lines={3}>{review}</Truncate>\n      </div>\n      <div className=\"flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs\">\n        <p className=\"text-xs font-medium uppercase tracking-wider text-muted-foreground\">Recent files</p>\n        {[\n          \"Q4-board-update-final-v3-with-appendix-and-financial-model.pdf\",\n          \"brand-guidelines-2026-revision-for-partner-agencies.fig\",\n          \"notes.md\",\n        ].map((f) => (\n          <div key={f} className=\"flex items-center gap-2 text-sm\">\n            <span className=\"size-2 shrink-0 rounded-full bg-primary/60\" />\n            <Truncate lines={1} expandable={false} className=\"min-w-0 text-sm leading-6\">{f}</Truncate>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/truncate"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography",
+  "type": "registry:ui",
+  "title": "Typography",
+  "description": "A cohesive type scale: headings, lead, body, small, muted, inline code and lists that share one rhythm.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/typography.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n/** Page title. One per page. `display` switches to the editorial serif face. */\nexport function H1({ className, display, ...props }: React.ComponentProps<\"h1\"> & { display?: boolean }) {\n  return (\n    <h1\n      data-slot=\"h1\"\n      className={cn(\n        \"scroll-m-20 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl\",\n        display && \"font-display font-normal tracking-[-0.01em] sm:text-6xl\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/** Section heading. */\nexport function H2({ className, ...props }: React.ComponentProps<\"h2\">) {\n  return <h2 data-slot=\"h2\" className={cn(\"scroll-m-20 text-balance text-3xl font-semibold leading-tight tracking-tight text-foreground\", className)} {...props} />\n}\n\n/** Sub-section heading. */\nexport function H3({ className, ...props }: React.ComponentProps<\"h3\">) {\n  return <h3 data-slot=\"h3\" className={cn(\"scroll-m-20 text-2xl font-semibold leading-snug tracking-tight text-foreground\", className)} {...props} />\n}\n\n/** Minor heading. */\nexport function H4({ className, ...props }: React.ComponentProps<\"h4\">) {\n  return <h4 data-slot=\"h4\" className={cn(\"scroll-m-20 text-lg font-semibold leading-snug tracking-tight text-foreground\", className)} {...props} />\n}\n\n/** Body paragraph with a comfortable measure and spacing between siblings. */\nexport function P({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"p\" className={cn(\"text-pretty text-[15px] leading-7 text-foreground/90 [&:not(:first-child)]:mt-5\", className)} {...props} />\n}\n\n/** Intro paragraph under a title. Larger and quieter than body text. */\nexport function Lead({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"lead\" className={cn(\"text-pretty text-xl leading-relaxed text-muted-foreground\", className)} {...props} />\n}\n\n/** Emphasised, slightly larger text for callouts and key figures. */\nexport function Large({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"large\" className={cn(\"text-lg font-semibold tracking-tight text-foreground\", className)} {...props} />\n}\n\n/** Fine print: captions, labels, metadata. */\nexport function Small({ className, ...props }: React.ComponentProps<\"small\">) {\n  return <small data-slot=\"small\" className={cn(\"text-sm font-medium leading-none\", className)} {...props} />\n}\n\n/** De-emphasised supporting text. */\nexport function Muted({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"muted\" className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n}\n\n/** Inline code span for identifiers, paths and commands inside running text. */\nexport function InlineCode({ className, ...props }: React.ComponentProps<\"code\">) {\n  return (\n    <code\n      data-slot=\"inline-code\"\n      className={cn(\"relative rounded-md border border-border/70 bg-muted px-[0.35em] py-[0.12em] font-mono text-[0.86em] font-medium text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport interface ListProps extends React.ComponentProps<\"ul\"> {\n  /** Render an ordered (numbered) list. */\n  ordered?: boolean\n}\n\n/** Bulleted or numbered list with tidy markers and rhythm. */\nexport function List({ className, ordered, ...props }: ListProps) {\n  const Comp = (ordered ? \"ol\" : \"ul\") as \"ul\"\n  return (\n    <Comp\n      data-slot=\"list\"\n      className={cn(\n        \"my-5 ml-6 space-y-2 text-[15px] leading-7 text-foreground/90 marker:text-muted-foreground\",\n        ordered ? \"list-decimal marker:font-medium marker:tabular-nums\" : \"list-disc\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/** A small uppercase label that sits above a heading. */\nexport function Eyebrow({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"eyebrow\" className={cn(\"text-xs font-semibold uppercase tracking-[0.14em] text-primary\", className)} {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "text",
+      "heading",
+      "h1",
+      "paragraph",
+      "type scale",
+      "lead",
+      "list"
+    ],
+    "agent": "Use H1–H4, P, Lead, Muted, Small, InlineCode and List for hand-built UI copy so spacing and tracking stay consistent. H1 `display` switches to the serif display face. For CMS/markdown HTML use Prose instead.",
+    "exports": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "P",
+      "Lead",
+      "Large",
+      "Small",
+      "Muted",
+      "InlineCode",
+      "List",
+      "Eyebrow"
+    ],
+    "example": "import { H1, H2, H3, H4, P, Lead, Large, Small, Muted, InlineCode, List, Eyebrow } from \"@/components/ui/typography\"\n\nexport const meta = {\n  title: \"Typography\",\n  description: \"A cohesive type scale: headings, lead, body, small, muted, inline code and lists that share one rhythm.\",\n  category: \"Typography\",\n  tags: [\"text\", \"heading\", \"h1\", \"paragraph\", \"type scale\", \"lead\", \"list\"],\n  agent: \"Use H1–H4, P, Lead, Muted, Small, InlineCode and List for hand-built UI copy so spacing and tracking stay consistent. H1 `display` switches to the serif display face. For CMS/markdown HTML use Prose instead.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-4xl gap-10 @2xl:grid-cols-[1fr_220px]\">\n      <article>\n        <Eyebrow>Engineering · 6 min read</Eyebrow>\n        <H1 className=\"mt-3\">Shipping a calmer on-call</H1>\n        <Lead className=\"mt-4\">How we cut pages by 64% in one quarter without hiding a single real incident.</Lead>\n        <H2 className=\"mt-10\">Start with the noise</H2>\n        <P>\n          Every alert now carries an owner and a runbook. We tagged each one in <InlineCode>alerts.yaml</InlineCode> and\n          deleted anything nobody could explain in a sentence.\n        </P>\n        <List>\n          <li>Merge duplicate alerts that fire on the same symptom.</li>\n          <li>Page only on user-facing impact; everything else goes to a queue.</li>\n          <li>Review the noisiest five every Monday.</li>\n        </List>\n        <H3 className=\"mt-8\">What we measured</H3>\n        <P>Pages per week, time to acknowledge, and how often the runbook actually helped.</P>\n      </article>\n      <aside className=\"flex flex-col gap-5 border-t pt-6 @2xl:border-l @2xl:border-t-0 @2xl:pl-6 @2xl:pt-1\">\n        <div>\n          <Muted>Pages per week</Muted>\n          <Large className=\"mt-1 text-3xl\">41 → 15</Large>\n        </div>\n        <div>\n          <H4>Scale</H4>\n          <ul className=\"mt-3 space-y-2 text-sm\">\n            <li className=\"flex items-baseline justify-between\"><span className=\"text-4xl font-semibold tracking-tight\">Aa</span><Small className=\"text-muted-foreground\">H1 · 48</Small></li>\n            <li className=\"flex items-baseline justify-between\"><span className=\"text-3xl font-semibold tracking-tight\">Aa</span><Small className=\"text-muted-foreground\">H2 · 30</Small></li>\n            <li className=\"flex items-baseline justify-between\"><span className=\"text-2xl font-semibold tracking-tight\">Aa</span><Small className=\"text-muted-foreground\">H3 · 24</Small></li>\n            <li className=\"flex items-baseline justify-between\"><span className=\"text-lg font-semibold\">Aa</span><Small className=\"text-muted-foreground\">H4 · 18</Small></li>\n            <li className=\"flex items-baseline justify-between\"><span className=\"text-[15px]\">Aa</span><Small className=\"text-muted-foreground\">Body · 15</Small></li>\n          </ul>\n        </div>\n        <Muted>Updated Nov 24 by Priya Raman</Muted>\n      </aside>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/typography"
+  }
+}

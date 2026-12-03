@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-area",
+  "type": "registry:ui",
+  "title": "Color Area",
+  "description": "A 2D gradient for choosing two colour channels at once, keyboard accessible on both axes.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/color-slider.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/color-area.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ColorArea as AriaColorArea, ColorThumb, composeRenderProps, type ColorAreaProps as AriaColorAreaProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { colorThumbStyles } from \"@/components/ui/color-slider\"\n\nexport interface ColorAreaProps extends AriaColorAreaProps {}\n\n/**\n * A 2D gradient for picking two colour channels at once (default saturation × brightness), with arrow-key support on both axes.\n * Set `xChannel` / `yChannel`; size it with className (default 192px square).\n */\nexport function ColorArea({ className, ...props }: ColorAreaProps) {\n  return (\n    <AriaColorArea\n      {...props}\n      className={composeRenderProps(className, (c) =>\n        cn(\"relative size-48 shrink-0 rounded-xl shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)] data-[disabled]:opacity-40\", c),\n      )}\n    >\n      <ColorThumb className={colorThumbStyles} />\n    </AriaColorArea>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "color",
+      "area",
+      "saturation",
+      "brightness",
+      "gradient",
+      "2d picker"
+    ],
+    "agent": "Use as the main surface of a colour editor, paired with a hue ColorSlider. Props: value/onChange (Color), xChannel/yChannel (default saturation/brightness for HSB), className for size. For a complete picker use ColorPicker.",
+    "exports": [
+      "ColorArea"
+    ],
+    "example": "import { useState } from \"react\"\nimport { parseColor } from \"react-aria-components\"\nimport { ColorArea } from \"@/components/ui/color-area\"\nimport { ColorSlider } from \"@/components/ui/color-slider\"\nimport { ColorSwatch } from \"@/components/ui/color-swatch\"\n\nexport const meta = {\n  title: \"Color Area\",\n  description: \"A 2D gradient for choosing two colour channels at once, keyboard accessible on both axes.\",\n  category: \"Pickers\",\n  tags: [\"color\", \"area\", \"saturation\", \"brightness\", \"gradient\", \"2d picker\"],\n  agent: \"Use as the main surface of a colour editor, paired with a hue ColorSlider. Props: value/onChange (Color), xChannel/yChannel (default saturation/brightness for HSB), className for size. For a complete picker use ColorPicker.\",\n}\n\nexport default function Example() {\n  const [color, setColor] = useState(parseColor(\"hsb(219, 72%, 86%)\"))\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-10\">\n      <div className=\"flex w-64 flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm\">\n        <ColorArea value={color} onChange={setColor} xChannel=\"saturation\" yChannel=\"brightness\" className=\"h-44 w-full\" />\n        <ColorSlider aria-label=\"Hue\" channel=\"hue\" value={color} onChange={setColor} showValue={false} />\n        <div className=\"flex items-center gap-3\">\n          <ColorSwatch color={color} size=\"md\" />\n          <div className=\"flex flex-col font-mono text-xs\">\n            <span>{color.toString(\"hex\")}</span>\n            <span className=\"text-muted-foreground\">{color.toFormat(\"hsl\").toString(\"hsl\")}</span>\n          </div>\n        </div>\n      </div>\n      <div className=\"flex flex-col items-center gap-2\">\n        <ColorArea defaultValue=\"rgb(120, 80, 220)\" xChannel=\"red\" yChannel=\"blue\" className=\"size-40 rounded-full\" aria-label=\"Red and blue\" />\n        <span className=\"text-xs text-muted-foreground\">Circular · red × blue channels</span>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/color-area"
+  }
+}

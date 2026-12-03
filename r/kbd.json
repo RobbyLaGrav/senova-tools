@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Keyboard keys and shortcut combos with symbol mapping and spoken labels for screen readers.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/kbd.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { Keyboard } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const kbdVariants = cva(\n  \"inline-flex shrink-0 select-none items-center justify-center gap-0.5 whitespace-nowrap rounded-md font-sans font-medium tabular-nums [&_svg]:size-3\",\n  {\n    variants: {\n      variant: {\n        outline: \"border border-border bg-background text-muted-foreground shadow-[inset_0_-1px_0_var(--color-border)]\",\n        soft: \"bg-muted text-muted-foreground\",\n        ghost: \"text-muted-foreground\",\n        inverted: \"bg-foreground/10 text-current\",\n      },\n      size: {\n        sm: \"h-5 min-w-5 px-1 text-[10.5px]\",\n        md: \"h-6 min-w-6 px-1.5 text-xs\",\n        lg: \"h-7 min-w-7 px-2 text-sm\",\n      },\n    },\n    defaultVariants: { variant: \"outline\", size: \"md\" },\n  },\n)\n\n/** Symbols for common modifier and special key names. */\nexport const KEY_SYMBOLS: Record<string, string> = {\n  mod: \"⌘\", cmd: \"⌘\", command: \"⌘\", meta: \"⌘\", ctrl: \"⌃\", control: \"⌃\", alt: \"⌥\", option: \"⌥\", shift: \"⇧\",\n  enter: \"↵\", return: \"↵\", backspace: \"⌫\", delete: \"⌦\", esc: \"Esc\", escape: \"Esc\", tab: \"⇥\", space: \"Space\",\n  up: \"↑\", down: \"↓\", left: \"←\", right: \"→\", capslock: \"⇪\",\n}\n\nconst KEY_NAMES: Record<string, string> = {\n  \"⌘\": \"Command\", \"⌃\": \"Control\", \"⌥\": \"Option\", \"⇧\": \"Shift\", \"↵\": \"Enter\", \"⌫\": \"Backspace\", \"⌦\": \"Delete\",\n  \"⇥\": \"Tab\", \"↑\": \"Up arrow\", \"↓\": \"Down arrow\", \"←\": \"Left arrow\", \"→\": \"Right arrow\", \"⇪\": \"Caps Lock\",\n}\n\nexport interface KbdProps extends React.ComponentProps<\"kbd\">, VariantProps<typeof kbdVariants> {}\n\n/** A single keyboard key, e.g. <Kbd>Esc</Kbd>. Use KbdCombo for shortcuts with several keys. */\nexport function Kbd({ className, variant, size, children, ...props }: KbdProps) {\n  const label = typeof children === \"string\" ? KEY_NAMES[children] : undefined\n  return (\n    <Keyboard data-slot=\"kbd\" title={label} {...props} className={cn(kbdVariants({ variant, size }), className)}>\n      {children}\n    </Keyboard>\n  )\n}\n\nexport interface KbdComboProps extends Omit<React.ComponentProps<\"kbd\">, \"children\">, VariantProps<typeof kbdVariants> {\n  /** Keys in order, e.g. [\"mod\", \"K\"] or [\"Ctrl\", \"Shift\", \"P\"]. Lowercase names (mod, shift, enter, alt) become symbols; capitalised words show as written. */\n  keys: string[]\n  /** Text between keys. Defaults to nothing (keys sit side by side); use \"+\" for Windows-style combos. */\n  separator?: React.ReactNode\n}\n\n/** A keyboard shortcut made of several keys, e.g. <KbdCombo keys={[\"mod\", \"K\"]} />. Screen readers hear the full key names. */\nexport function KbdCombo({ keys, separator, variant, size, className, ...props }: KbdComboProps) {\n  const shown = keys.map((k) => (k === k.toLowerCase() ? KEY_SYMBOLS[k] : undefined) ?? (k.length === 1 ? k.toUpperCase() : k))\n  const spoken = shown.map((k) => KEY_NAMES[k] ?? k).join(\" \")\n  return (\n    <kbd data-slot=\"kbd-combo\" aria-label={spoken} className={cn(\"inline-flex items-center gap-1 font-sans\", className)} {...props}>\n      {shown.map((k, i) => (\n        <React.Fragment key={i}>\n          {i > 0 && separator ? <span aria-hidden className=\"text-xs text-muted-foreground\">{separator}</span> : null}\n          <kbd aria-hidden className={kbdVariants({ variant, size })}>{k}</kbd>\n        </React.Fragment>\n      ))}\n    </kbd>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "keyboard",
+      "shortcut",
+      "hotkey",
+      "key",
+      "command"
+    ],
+    "agent": "Use Kbd for one key and KbdCombo for shortcuts (keys={['mod','K']}); names like mod, shift, enter, alt become ⌘ ⇧ ↵ ⌥. variant: outline (default), soft, ghost, inverted (on coloured backgrounds). Display only: it does not bind the shortcut.",
+    "exports": [
+      "kbdVariants",
+      "KEY_SYMBOLS",
+      "Kbd",
+      "KbdCombo"
+    ],
+    "example": "import { Search } from \"@/components/ui/icons\"\nimport { Kbd, KbdCombo } from \"@/components/ui/kbd\"\n\nexport const meta = {\n  title: \"Kbd\",\n  description: \"Keyboard keys and shortcut combos with symbol mapping and spoken labels for screen readers.\",\n  category: \"Typography\",\n  tags: [\"keyboard\", \"shortcut\", \"hotkey\", \"key\", \"command\"],\n  agent: \"Use Kbd for one key and KbdCombo for shortcuts (keys={['mod','K']}); names like mod, shift, enter, alt become ⌘ ⇧ ↵ ⌥. variant: outline (default), soft, ghost, inverted (on coloured backgrounds). Display only: it does not bind the shortcut.\",\n}\n\nconst SHORTCUTS = [\n  { label: \"Open command menu\", keys: [\"mod\", \"K\"] },\n  { label: \"New issue\", keys: [\"C\"] },\n  { label: \"Toggle sidebar\", keys: [\"mod\", \"shift\", \"S\"] },\n  { label: \"Send message\", keys: [\"mod\", \"enter\"] },\n  { label: \"Move between panes\", keys: [\"alt\", \"left\"] },\n]\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-6\">\n      <div className=\"flex h-10 items-center gap-2 rounded-lg border bg-background px-3 text-sm text-muted-foreground shadow-xs\">\n        <Search className=\"size-4\" />\n        <span className=\"flex-1\">Search docs…</span>\n        <KbdCombo keys={[\"mod\", \"K\"]} size=\"sm\" />\n      </div>\n      <div className=\"divide-y rounded-xl border bg-card\">\n        {SHORTCUTS.map((s) => (\n          <div key={s.label} className=\"flex items-center justify-between px-4 py-2.5 text-sm\">\n            <span>{s.label}</span>\n            <KbdCombo keys={s.keys} />\n          </div>\n        ))}\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground\">\n        <span className=\"inline-flex items-center gap-1.5\">Press <Kbd>Esc</Kbd> to close</span>\n        <KbdCombo keys={[\"Ctrl\", \"Shift\", \"P\"]} separator=\"+\" variant=\"soft\" />\n        <Kbd size=\"lg\">↵</Kbd>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/kbd"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker",
+  "type": "registry:ui",
+  "title": "Date Range Picker",
+  "description": "Start and end date fields with a two-month range calendar and a preset sidebar for common reporting periods.",
+  "dependencies": [
+    "@internationalized/date",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/date-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/date-picker.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/range-calendar.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/date-range-picker.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport {\n  Button as AriaButton,\n  DateRangePicker as AriaDateRangePicker,\n  DateRangePickerStateContext,\n  Group,\n  composeRenderProps,\n  type DateRange,\n  type DateRangePickerProps as AriaDateRangePickerProps,\n  type DateValue,\n  type ValidationResult,\n} from \"react-aria-components\"\nimport { endOfMonth, endOfYear, getLocalTimeZone, startOfMonth, startOfYear, today, type CalendarDate } from \"@internationalized/date\"\nimport { CalendarDays } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\nimport { DateInput } from \"@/components/ui/date-field\"\nimport { RangeCalendar } from \"@/components/ui/range-calendar\"\nimport { PickerPopover, pickerButtonStyles, pickerGroupStyles } from \"@/components/ui/date-picker\"\n\nexport interface DateRangePreset {\n  label: string\n  /** Returns the range for this preset, relative to `now`. */\n  range: (now: CalendarDate) => { start: CalendarDate; end: CalendarDate }\n}\n\n/** Common reporting ranges. Pass your own `presets` to replace them. */\nexport const defaultDateRangePresets: DateRangePreset[] = [\n  { label: \"Today\", range: (n) => ({ start: n, end: n }) },\n  { label: \"Yesterday\", range: (n) => ({ start: n.subtract({ days: 1 }), end: n.subtract({ days: 1 }) }) },\n  { label: \"Last 7 days\", range: (n) => ({ start: n.subtract({ days: 6 }), end: n }) },\n  { label: \"Last 30 days\", range: (n) => ({ start: n.subtract({ days: 29 }), end: n }) },\n  { label: \"This month\", range: (n) => ({ start: startOfMonth(n), end: endOfMonth(n) }) },\n  { label: \"Last month\", range: (n) => { const m = n.subtract({ months: 1 }); return { start: startOfMonth(m), end: endOfMonth(m) } } },\n  { label: \"This year\", range: (n) => ({ start: startOfYear(n), end: endOfYear(n) }) },\n]\n\nfunction Presets({ presets }: { presets: DateRangePreset[] }) {\n  const state = React.useContext(DateRangePickerStateContext)\n  const now = today(getLocalTimeZone())\n  const value = state?.value\n  return (\n    <div role=\"group\" aria-label=\"Presets\" className=\"flex gap-1 overflow-x-auto border-b p-2 sm:w-40 sm:flex-col sm:overflow-visible sm:border-b-0 sm:border-r\">\n      {presets.map((p) => {\n        const r = p.range(now)\n        const active = !!value?.start && !!value?.end && value.start.compare(r.start) === 0 && value.end.compare(r.end) === 0\n        return (\n          <AriaButton\n            key={p.label}\n            onPress={() => {\n              state?.setValue(r)\n              state?.close()\n            }}\n            className={cn(\n              \"shrink-0 cursor-default whitespace-nowrap rounded-md px-2.5 py-1.5 text-left text-sm outline-none transition-colors\",\n              \"data-[hovered]:bg-accent data-[hovered]:text-accent-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\",\n              active ? \"bg-primary/10 font-medium text-primary data-[hovered]:bg-primary/15 data-[hovered]:text-primary\" : \"text-foreground/80\",\n            )}\n          >\n            {p.label}\n          </AriaButton>\n        )\n      })}\n    </div>\n  )\n}\n\nexport interface DateRangePickerProps<T extends DateValue> extends AriaDateRangePickerProps<T> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  /** Quick ranges in a sidebar. Pass [] to hide the sidebar. */\n  presets?: DateRangePreset[]\n  /** Months shown in the popover (default 2). */\n  visibleMonths?: number\n}\n\n/**\n * A start and end date input with a two-month range calendar and a preset sidebar (Today, Last 7 days, This month...).\n * Value is { start, end } of CalendarDate. Supports minValue, maxValue, isDateUnavailable and validation.\n */\nexport function DateRangePicker<T extends DateValue>({ label, description, errorMessage, presets = defaultDateRangePresets, visibleMonths = 2, className, ...props }: DateRangePickerProps<T>) {\n  return (\n    <AriaDateRangePicker {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <Group className={pickerGroupStyles}>\n        <DateInput bare slot=\"start\" />\n        <span aria-hidden className=\"px-1 text-muted-foreground\">–</span>\n        <DateInput bare slot=\"end\" className=\"flex-1\" />\n        <AriaButton className={pickerButtonStyles}>\n          <CalendarDays />\n        </AriaButton>\n      </Group>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n      <PickerPopover>\n        <div className=\"flex flex-col sm:flex-row\">\n          {presets.length ? <Presets presets={presets} /> : null}\n          <div className=\"p-3\">\n            <RangeCalendar visibleMonths={visibleMonths} />\n          </div>\n        </div>\n      </PickerPopover>\n    </AriaDateRangePicker>\n  )\n}\n\nexport type { DateRange }\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "date range",
+      "period",
+      "analytics",
+      "filter",
+      "from to",
+      "presets"
+    ],
+    "agent": "Use for report filters and bookings. Value is { start, end } (CalendarDate). Props: presets (array of { label, range(now) }, [] to hide), visibleMonths, minValue/maxValue. Inline calendar without a field: RangeCalendar.",
+    "exports": [
+      "defaultDateRangePresets",
+      "DateRangePicker"
+    ],
+    "example": "import * as React from \"react\"\nimport { getLocalTimeZone, today } from \"@internationalized/date\"\nimport { DateRangePicker, type DateRange } from \"@/components/ui/date-range-picker\"\n\nexport const meta = {\n  title: \"Date Range Picker\",\n  description: \"Start and end date fields with a two-month range calendar and a preset sidebar for common reporting periods.\",\n  category: \"Pickers\",\n  tags: [\"date range\", \"period\", \"analytics\", \"filter\", \"from to\", \"presets\"],\n  agent: \"Use for report filters and bookings. Value is { start, end } (CalendarDate). Props: presets (array of { label, range(now) }, [] to hide), visibleMonths, minValue/maxValue. Inline calendar without a field: RangeCalendar.\",\n}\n\nexport default function Example() {\n  const now = today(getLocalTimeZone())\n  const [range, setRange] = React.useState<DateRange | null>({ start: now.subtract({ days: 6 }), end: now })\n  const days = range ? range.end.compare(range.start) + 1 : 0\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-6\">\n      <DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} maxValue={now} description={range ? `${days} days of data` : \"Pick a period\"} />\n      <DateRangePicker label=\"Trip dates\" presets={[]} minValue={now} visibleMonths={2} />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/date-range-picker"
+  }
+}

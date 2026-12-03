@@ -1,0 +1,1 @@
+import{t as e}from"./useGridSelectionCheckbox-BB9trx1S.js";import{r as t}from"./useGridListItem-DnoMYqpJ.js";function n(n,r){let{key:i}=n,{checkboxProps:a}=e(n,r);return{checkboxProps:{...a,"aria-labelledby":`${a.id} ${t(r,i)}`}}}export{n as t};

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card",
+  "type": "registry:ui",
+  "title": "Spotlight Card",
+  "description": "A card with a soft glow and border highlight that follow the cursor, driven by CSS variables.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/spotlight-card.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface SpotlightCardProps extends React.ComponentProps<\"div\"> {\n  /** Radius of the glow in px. Default 360. */\n  size?: number\n  /** Glow colour; any CSS colour or token var. Default the theme primary. */\n  color?: string\n  /** Also light up the border under the cursor. Default true. */\n  border?: boolean\n}\n\nconst BORDER_MASK = \"linear-gradient(black, black) content-box exclude, linear-gradient(black, black)\"\n\n/**\n * A card with a soft radial glow (and border highlight) that follows the pointer. Pure CSS variables, no re-renders.\n * Use in feature grids; content goes in children. Touch devices simply show the card.\n */\nexport function SpotlightCard({ size = 360, color = \"var(--primary)\", border = true, className, style, children, onPointerMove, ...props }: SpotlightCardProps) {\n  const ref = React.useRef<HTMLDivElement>(null)\n  const move = (e: React.PointerEvent<HTMLDivElement>) => {\n    onPointerMove?.(e)\n    const el = ref.current\n    if (!el || e.pointerType === \"touch\") return\n    const r = el.getBoundingClientRect()\n    el.style.setProperty(\"--spot-x\", `${e.clientX - r.left}px`)\n    el.style.setProperty(\"--spot-y\", `${e.clientY - r.top}px`)\n  }\n  const glow = (strength: number) => `radial-gradient(${size}px circle at var(--spot-x, 50%) var(--spot-y, -20%), color-mix(in oklch, ${color} ${strength}%, transparent), transparent 70%)`\n  return (\n    <div\n      ref={ref}\n      data-slot=\"spotlight-card\"\n      onPointerMove={move}\n      className={cn(\"group/spot relative isolate overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-xs\", className)}\n      style={style}\n      {...props}\n    >\n      <div aria-hidden className=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100\" style={{ background: glow(16) }} />\n      {border ? (\n        <div\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100\"\n          style={{ background: glow(70), mask: BORDER_MASK, WebkitMask: BORDER_MASK, WebkitMaskComposite: \"xor\" } as React.CSSProperties}\n        />\n      ) : null}\n      {children}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "glow",
+      "hover",
+      "cursor",
+      "feature card",
+      "radial gradient",
+      "spotlight"
+    ],
+    "agent": "Use for feature grids and pricing cards. size (glow radius px), color (any CSS colour or token var, default primary), border (highlight the border, default true). Content in children; add your own padding.",
+    "exports": [
+      "SpotlightCard"
+    ],
+    "example": "import { Gauge, ShieldCheck, Workflow } from \"@/components/ui/icons\"\nimport { SpotlightCard } from \"@/components/ui/spotlight-card\"\n\nexport const meta = {\n  title: \"Spotlight Card\",\n  description: \"A card with a soft glow and border highlight that follow the cursor, driven by CSS variables.\",\n  category: \"Motion\",\n  tags: [\"glow\", \"hover\", \"cursor\", \"feature card\", \"radial gradient\", \"spotlight\"],\n  agent: \"Use for feature grids and pricing cards. size (glow radius px), color (any CSS colour or token var, default primary), border (highlight the border, default true). Content in children; add your own padding.\",\n}\n\nconst features = [\n  { icon: Gauge, title: \"Edge-fast\", text: \"Pages render in 38 regions, so every user is close to a server.\", color: \"var(--primary)\" },\n  { icon: ShieldCheck, title: \"Secure by default\", text: \"SSO, audit logs and encryption at rest on every plan.\", color: \"var(--info)\" },\n  { icon: Workflow, title: \"Automations\", text: \"Trigger workflows from any event without writing glue code.\", color: \"var(--success)\" },\n]\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-4xl gap-4 @2xl:grid-cols-3\">\n      {features.map(({ icon: Icon, title, text, color }) => (\n        <SpotlightCard key={title} color={color} className=\"p-6\">\n          <div className=\"flex size-10 items-center justify-center rounded-lg border bg-background shadow-xs\">\n            <Icon className=\"size-5\" style={{ color }} />\n          </div>\n          <h3 className=\"mt-5 font-semibold tracking-tight\">{title}</h3>\n          <p className=\"mt-1.5 text-sm leading-6 text-muted-foreground\">{text}</p>\n        </SpotlightCard>\n      ))}\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/spotlight-card"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "Accessible linear progress bar with label, value, description, indeterminate state, four sizes and seven tones.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/progress.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ProgressBar, composeRenderProps, type ProgressBarProps } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\nimport { Label } from \"@/components/ui/field\"\n\nexport const progressTrackVariants = cva(\"relative w-full overflow-hidden rounded-full bg-muted\", {\n  variants: {\n    size: { xs: \"h-1\", sm: \"h-1.5\", md: \"h-2\", lg: \"h-3\" },\n  },\n  defaultVariants: { size: \"md\" },\n})\n\nexport const progressFillTones = {\n  primary: \"bg-primary\",\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  destructive: \"bg-destructive\",\n  info: \"bg-info\",\n  neutral: \"bg-foreground\",\n  gradient: \"bg-gradient-to-r from-brand-from to-brand-to\",\n}\n\nconst indeterminateTones: Record<keyof typeof progressFillTones, string> = {\n  primary: \"via-primary\",\n  success: \"via-success\",\n  warning: \"via-warning\",\n  destructive: \"via-destructive\",\n  info: \"via-info\",\n  neutral: \"via-foreground\",\n  gradient: \"via-brand-to\",\n}\n\nexport interface ProgressProps extends ProgressBarProps, VariantProps<typeof progressTrackVariants> {\n  label?: React.ReactNode\n  /** Show the formatted value (or `valueLabel`) on the right of the label. Default true when a label is set. */\n  showValue?: boolean\n  /** Muted helper text under the bar. */\n  description?: React.ReactNode\n  tone?: keyof typeof progressFillTones\n}\n\n/**\n * A linear progress bar (React Aria ProgressBar): labelled, determinate or `isIndeterminate`, four sizes and tones.\n * Use for task progress; for a static measurement within a range (disk usage, score) use Meter.\n */\nexport function Progress({ label, showValue, description, size, tone = \"primary\", className, ...props }: ProgressProps) {\n  return (\n    <ProgressBar {...props} className={composeRenderProps(className, (c) => cn(\"flex w-full flex-col gap-2\", c))}>\n      {({ percentage, valueText, isIndeterminate }) => (\n        <>\n          {label || showValue ? (\n            <div className=\"flex items-baseline justify-between gap-3\">\n              {label ? <Label>{label}</Label> : <span />}\n              {(showValue ?? !!label) && !isIndeterminate ? <span className=\"text-sm tabular-nums text-muted-foreground\">{valueText}</span> : null}\n            </div>\n          ) : null}\n          <div className={progressTrackVariants({ size })}>\n            {isIndeterminate ? (\n              <div\n                className={cn(\n                  \"absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent to-transparent bg-[length:45%_100%] bg-no-repeat [animation-duration:1.4s]\",\n                  indeterminateTones[tone],\n                )}\n              />\n            ) : (\n              <div\n                className={cn(\"h-full rounded-full transition-[width] duration-500 ease-out-expo\", progressFillTones[tone])}\n                style={{ width: `${percentage ?? 0}%` }}\n              />\n            )}\n          </div>\n          {description ? <p className=\"text-xs text-muted-foreground\">{description}</p> : null}\n        </>\n      )}\n    </ProgressBar>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "progress",
+      "loading",
+      "bar",
+      "upload",
+      "percent",
+      "indeterminate"
+    ],
+    "agent": "Use to show how far a task has got (upload, import, onboarding). Pass `value` (0-100 by default, or minValue/maxValue), `label`, `tone` and `size`; `isIndeterminate` when duration is unknown. For a measurement like storage used, use Meter or UsageMeter.",
+    "exports": [
+      "progressTrackVariants",
+      "progressFillTones",
+      "Progress"
+    ],
+    "example": "import * as React from \"react\"\nimport { Progress } from \"@/components/ui/progress\"\n\nexport const meta = {\n  title: \"Progress\",\n  description: \"Accessible linear progress bar with label, value, description, indeterminate state, four sizes and seven tones.\",\n  category: \"Feedback\",\n  tags: [\"progress\", \"loading\", \"bar\", \"upload\", \"percent\", \"indeterminate\"],\n  agent: \"Use to show how far a task has got (upload, import, onboarding). Pass `value` (0-100 by default, or minValue/maxValue), `label`, `tone` and `size`; `isIndeterminate` when duration is unknown. For a measurement like storage used, use Meter or UsageMeter.\",\n}\n\nexport default function Example() {\n  const [value, setValue] = React.useState(18)\n  React.useEffect(() => {\n    const t = window.setInterval(() => setValue((v) => (v >= 100 ? 8 : Math.min(100, v + 7))), 700)\n    return () => window.clearInterval(t)\n  }, [])\n  return (\n    <div className=\"grid w-[680px] max-w-full grid-cols-1 gap-x-10 gap-y-6 @xl:grid-cols-2 @xl:gap-y-7\">\n      <Progress label=\"Importing contacts\" value={value} description={`${Math.round(value * 124.8).toLocaleString()} of 12,480 rows`} />\n      <Progress label=\"Syncing with Salesforce\" isIndeterminate tone=\"info\" description=\"Waiting for the remote API…\" />\n      <Progress label=\"Profile completeness\" value={80} tone=\"success\" size=\"lg\" />\n      <Progress label=\"Storage\" value={92} tone=\"warning\" valueLabel=\"9.2 of 10 GB\" />\n      <Progress label=\"Failed checks\" value={3} maxValue={12} tone=\"destructive\" valueLabel=\"3 of 12\" size=\"sm\" />\n      <Progress label=\"Quarterly goal\" value={64} tone=\"gradient\" />\n      <div className=\"grid grid-cols-4 items-end gap-4 @xl:col-span-2 @xl:gap-6\">\n        {([[\"xs\", 40], [\"sm\", 55], [\"md\", 70], [\"lg\", 85]] as const).map(([size, v]) => (\n          <div key={size} className=\"flex flex-col gap-1.5\">\n            <Progress aria-label={`Size ${size}`} value={v} size={size} tone={size === \"lg\" ? \"neutral\" : undefined} />\n            <span className=\"font-mono text-[11px] text-muted-foreground\">{size}</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/progress"
+  }
+}

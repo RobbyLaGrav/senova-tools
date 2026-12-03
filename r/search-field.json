@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-field",
+  "type": "registry:ui",
+  "title": "Search Field",
+  "description": "Search input with clear button, Escape to clear, pending spinner and a working ⌘K focus shortcut.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/kbd.json",
+    "https://robbylagrav.github.io/senova-tools/r/spinner.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/search-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, Input, SearchField as AriaSearchField, composeRenderProps, type SearchFieldProps as AriaSearchFieldProps, type ValidationResult } from \"react-aria-components\"\nimport { Search, X } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, FieldGroup, Label } from \"@/components/ui/field\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { KbdCombo } from \"@/components/ui/kbd\"\n\nexport interface SearchFieldProps extends AriaSearchFieldProps {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  placeholder?: string\n  /**\n   * A global shortcut that focuses the field, e.g. \"mod+k\" or \"/\". Shown as a key hint while the field is empty.\n   * \"mod\" is ⌘ on Apple platforms and Ctrl elsewhere.\n   */\n  shortcut?: string\n  /** Show a spinner in place of the search icon (e.g. while results load). */\n  isPending?: boolean\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Rounded pill shape. */\n  pill?: boolean\n}\n\nfunction matches(e: KeyboardEvent, shortcut: string) {\n  const parts = shortcut.toLowerCase().split(\"+\")\n  const key = parts[parts.length - 1]\n  const mod = parts.includes(\"mod\")\n  const isMac = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent)\n  if (mod && !(isMac ? e.metaKey : e.ctrlKey)) return false\n  if (!mod && (e.metaKey || e.ctrlKey)) return false\n  if (parts.includes(\"shift\") !== e.shiftKey && key.length > 1) return false\n  return e.key.toLowerCase() === key\n}\n\n/**\n * A search input with icon, clear button (Escape clears too), optional pending spinner and ⌘K-style focus shortcut.\n * Use `onSubmit` for Enter and `onChange` for live filtering.\n */\nexport function SearchField({ label, description, errorMessage, placeholder = \"Search\", shortcut, isPending, size = \"md\", pill, className, ...props }: SearchFieldProps) {\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const [isMac, setIsMac] = React.useState(true)\n\n  React.useEffect(() => {\n    setIsMac(/mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent))\n    if (!shortcut) return\n    const onKey = (e: KeyboardEvent) => {\n      const target = e.target as HTMLElement | null\n      const typing = target && (target.isContentEditable || /input|textarea|select/i.test(target.tagName))\n      if (typing && !shortcut.includes(\"mod\")) return\n      if (matches(e, shortcut)) {\n        e.preventDefault()\n        inputRef.current?.focus()\n        inputRef.current?.select()\n      }\n    }\n    window.addEventListener(\"keydown\", onKey)\n    return () => window.removeEventListener(\"keydown\", onKey)\n  }, [shortcut])\n\n  const h = size === \"sm\" ? \"h-8\" : size === \"lg\" ? \"h-11\" : \"h-9\"\n  const keys = shortcut?.split(\"+\").map((k) => (k.toLowerCase() === \"mod\" ? (isMac ? \"mod\" : \"Ctrl\") : k))\n\n  return (\n    <AriaSearchField {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <FieldGroup className={cn(h, pill && \"rounded-full\", \"w-full\")}>\n        <span className=\"flex shrink-0 items-center pl-3 text-muted-foreground\" aria-hidden>\n          {isPending ? <Spinner size={size === \"lg\" ? 18 : 16} role=\"presentation\" aria-label={undefined} /> : <Search className={size === \"lg\" ? \"size-[18px]\" : \"size-4\"} />}\n        </span>\n        <Input\n          ref={inputRef}\n          placeholder={placeholder}\n          className={cn(\n            \"w-full min-w-0 flex-1 bg-transparent px-2 outline-none placeholder:text-muted-foreground/70 [&::-webkit-search-cancel-button]:hidden\",\n            size === \"lg\" ? \"text-base\" : \"text-sm\",\n          )}\n        />\n        {keys ? (\n          <KbdCombo keys={keys} size=\"sm\" className=\"mr-2 shrink-0 group-data-[empty]:flex [.group:not([data-empty])_&]:hidden\" />\n        ) : null}\n        <AriaButton\n          className={cn(\n            \"mr-1.5 flex size-6 shrink-0 cursor-default items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,opacity,transform]\",\n            \"data-[hovered]:bg-accent data-[hovered]:text-foreground data-[pressed]:scale-90 data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\",\n            \"group-data-[empty]:pointer-events-none group-data-[empty]:scale-75 group-data-[empty]:opacity-0\",\n            keys && \"group-data-[empty]:hidden\",\n            pill && \"rounded-full\",\n          )}\n        >\n          <X aria-hidden className=\"size-3.5\" />\n        </AriaButton>\n      </FieldGroup>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaSearchField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "search",
+      "filter",
+      "query",
+      "command k",
+      "shortcut"
+    ],
+    "agent": "Use for filtering lists or site search. Props: value/onChange for live filtering, onSubmit for Enter, shortcut ('mod+k' or '/') to focus from anywhere, isPending, size, pill. For search with suggestions use a ComboBox or Command palette.",
+    "exports": [
+      "SearchField"
+    ],
+    "example": "import { useMemo, useState } from \"react\"\nimport { SearchField } from \"@/components/ui/search-field\"\n\nexport const meta = {\n  title: \"Search Field\",\n  description: \"Search input with clear button, Escape to clear, pending spinner and a working ⌘K focus shortcut.\",\n  category: \"Inputs\",\n  tags: [\"search\", \"filter\", \"query\", \"command k\", \"shortcut\"],\n  agent: \"Use for filtering lists or site search. Props: value/onChange for live filtering, onSubmit for Enter, shortcut ('mod+k' or '/') to focus from anywhere, isPending, size, pill. For search with suggestions use a ComboBox or Command palette.\",\n}\n\nconst PEOPLE = [\"Ava Thompson\", \"Bilal Rahman\", \"Chloé Martin\", \"Diego Alvarez\", \"Elena Petrova\", \"Farah Haddad\", \"Grace Kim\", \"Hiro Tanaka\"]\n\nexport default function Example() {\n  const [q, setQ] = useState(\"\")\n  const results = useMemo(() => PEOPLE.filter((p) => p.toLowerCase().includes(q.toLowerCase())), [q])\n  return (\n    <div className=\"grid w-full max-w-2xl gap-8 @xl:grid-cols-2 @xl:gap-10\">\n      <div className=\"flex flex-col gap-3\">\n        <SearchField label=\"Team members\" placeholder=\"Filter by name\" value={q} onChange={setQ} shortcut=\"mod+k\" />\n        <ul className=\"flex flex-col divide-y rounded-lg border bg-card text-sm\">\n          {results.slice(0, 5).map((p) => <li key={p} className=\"px-3 py-2\">{p}</li>)}\n          {results.length === 0 ? <li className=\"px-3 py-6 text-center text-muted-foreground\">No one matches “{q}”</li> : null}\n        </ul>\n      </div>\n      <div className=\"flex flex-col gap-6\">\n        <SearchField aria-label=\"Search docs\" placeholder=\"Search documentation…\" pill shortcut=\"/\" />\n        <SearchField aria-label=\"Search orders\" placeholder=\"Order number or email\" defaultValue=\"ORD-4821\" isPending size=\"sm\" />\n        <SearchField aria-label=\"Search the store\" placeholder=\"Search 12,000 products\" size=\"lg\" />\n        <SearchField aria-label=\"Search archive\" placeholder=\"Archive is read-only\" isDisabled />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/search-field"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portal",
+  "type": "registry:ui",
+  "title": "Portal",
+  "description": "Render children into document.body (or any container) after mount, escaping overflow and z-index traps.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/portal.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { createPortal } from \"react-dom\"\n\nexport interface PortalProps {\n  children: React.ReactNode\n  /** Where to render. An element, a ref, or a function returning one. Default: document.body. */\n  container?: Element | React.RefObject<Element | null> | (() => Element | null) | null\n  /** Render in place instead of portalling. */\n  disabled?: boolean\n}\n\n/**\n * Renders children into document.body (or `container`) after mount, escaping overflow and stacking contexts.\n * SSR-safe. React Aria overlays already portal themselves; use this for custom floating UI, toasts and backdrops.\n */\nexport function Portal({ children, container, disabled }: PortalProps) {\n  const [target, setTarget] = React.useState<Element | null>(null)\n  React.useLayoutEffect(() => {\n    if (disabled) return\n    const el = typeof container === \"function\" ? container() : container && \"current\" in container ? container.current : container\n    setTarget(el ?? document.body)\n  }, [container, disabled])\n  if (disabled) return <>{children}</>\n  return target ? createPortal(children, target) : null\n}\n"
+    }
+  ],
+  "categories": [
+    "Utilities"
+  ],
+  "meta": {
+    "tags": [
+      "portal",
+      "createPortal",
+      "overlay",
+      "layer",
+      "z-index",
+      "teleport"
+    ],
+    "agent": "Wrap floating UI that must escape a clipped or transformed parent: <Portal>{toast}</Portal>. container accepts an element, ref or function; disabled renders inline. React Aria overlays (Dialog, Popover, Menu) already portal, so you rarely need this for them.",
+    "exports": [
+      "Portal"
+    ],
+    "example": "import * as React from \"react\"\nimport { CheckCircle2, X } from \"@/components/ui/icons\"\nimport { Button as AriaButton } from \"react-aria-components\"\nimport { Portal } from \"@/components/ui/portal\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"Portal\",\n  description: \"Render children into document.body (or any container) after mount, escaping overflow and z-index traps.\",\n  category: \"Utilities\",\n  tags: [\"portal\", \"createPortal\", \"overlay\", \"layer\", \"z-index\", \"teleport\"],\n  agent: \"Wrap floating UI that must escape a clipped or transformed parent: <Portal>{toast}</Portal>. container accepts an element, ref or function; disabled renders inline. React Aria overlays (Dialog, Popover, Menu) already portal, so you rarely need this for them.\",\n}\n\nexport default function Example() {\n  const [toasts, setToasts] = React.useState<number[]>([])\n  const add = () => {\n    const id = Date.now()\n    setToasts((t) => [...t, id].slice(-3))\n    setTimeout(() => setToasts((t) => t.filter((x) => x !== id)), 3500)\n  }\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"relative h-40 w-80 overflow-hidden rounded-xl border bg-card p-4 shadow-xs\">\n        <p className=\"text-sm font-medium\">A clipped container</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">It has overflow: hidden, but the toast escapes to the bottom of the page.</p>\n        <Button className=\"mt-4\" size=\"sm\" onPress={add}>Save changes</Button>\n      </div>\n      <Portal>\n        <div aria-live=\"polite\" className=\"pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col gap-2\">\n          {toasts.map((id) => (\n            <div key={id} role=\"status\" className=\"pointer-events-auto flex w-72 animate-slide-in-bottom items-center gap-3 rounded-xl border bg-popover p-3 text-sm text-popover-foreground shadow-lg\">\n              <CheckCircle2 className=\"size-4 shrink-0 text-success\" />\n              <span className=\"flex-1\">Changes saved to “Launch plan”</span>\n              <AriaButton aria-label=\"Dismiss\" onPress={() => setToasts((t) => t.filter((x) => x !== id))} className=\"rounded p-0.5 text-muted-foreground outline-none data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">\n                <X className=\"size-3.5\" />\n              </AriaButton>\n            </div>\n          ))}\n        </div>\n      </Portal>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/portal"
+  }
+}

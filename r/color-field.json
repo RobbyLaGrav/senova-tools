@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-field",
+  "type": "registry:ui",
+  "title": "Color Field",
+  "description": "Hex colour input with a live swatch preview, shorthand parsing and arrow-key nudging; also edits single channels.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/color-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ColorField as AriaColorField, ColorFieldStateContext, ColorSwatch, Input, composeRenderProps, type ColorFieldProps as AriaColorFieldProps, type ValidationResult } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, FieldGroup, Label } from \"@/components/ui/field\"\n\nfunction FieldSwatch() {\n  const state = React.useContext(ColorFieldStateContext)\n  const color = state?.colorValue\n  return (\n    <span className=\"ml-1.5 flex size-6 shrink-0 overflow-hidden rounded-md\">\n      {color ? (\n        <ColorSwatch color={color} className=\"size-full rounded-md shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] transition-[background] duration-150\" />\n      ) : (\n        <span aria-hidden className=\"size-full rounded-md border border-dashed border-input\" />\n      )}\n    </span>\n  )\n}\n\nexport interface ColorFieldProps extends AriaColorFieldProps {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  placeholder?: string\n  /** Show the live swatch before the input (hex mode only). */\n  showSwatch?: boolean\n}\n\n/**\n * A text input for a colour in hex (or a single channel via `channel`), with a live swatch preview.\n * Accepts \"#f80\", \"ff8800\" and \"#ff8800\"; arrow keys nudge the value. Controlled with `value` / `onChange` (Color | null).\n */\nexport function ColorField({ label, description, errorMessage, placeholder = \"#000000\", showSwatch = true, className, ...props }: ColorFieldProps) {\n  const swatch = showSwatch && !props.channel\n  return (\n    <AriaColorField {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <FieldGroup className=\"w-full\">\n        {swatch ? <FieldSwatch /> : null}\n        <Input placeholder={placeholder} className={cn(\"w-full min-w-0 flex-1 bg-transparent px-3 font-mono text-sm uppercase tabular-nums outline-none placeholder:normal-case placeholder:text-muted-foreground/60\", swatch && \"pl-2\")} />\n      </FieldGroup>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaColorField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "color",
+      "hex",
+      "input",
+      "brand color",
+      "field"
+    ],
+    "agent": "Use where people type or paste exact colours (brand settings, tokens). Props: value/onChange (Color | null), label, showSwatch, channel ('hue', 'red'…) for numeric channel editing, isRequired. For visual picking use ColorPicker.",
+    "exports": [
+      "ColorField"
+    ],
+    "example": "import { useState } from \"react\"\nimport { parseColor, type Color } from \"react-aria-components\"\nimport { ColorField } from \"@/components/ui/color-field\"\n\nexport const meta = {\n  title: \"Color Field\",\n  description: \"Hex colour input with a live swatch preview, shorthand parsing and arrow-key nudging; also edits single channels.\",\n  category: \"Pickers\",\n  tags: [\"color\", \"hex\", \"input\", \"brand color\", \"field\"],\n  agent: \"Use where people type or paste exact colours (brand settings, tokens). Props: value/onChange (Color | null), label, showSwatch, channel ('hue', 'red'…) for numeric channel editing, isRequired. For visual picking use ColorPicker.\",\n}\n\nexport default function Example() {\n  const [brand, setBrand] = useState<Color | null>(parseColor(\"#F26B3A\"))\n  const [hsl, setHsl] = useState<Color | null>(parseColor(\"hsl(220, 75%, 55%)\"))\n  return (\n    <div className=\"grid w-full max-w-2xl items-start gap-x-10 gap-y-6 @xl:grid-cols-2\">\n      <div className=\"flex flex-col gap-3\">\n        <ColorField label=\"Brand colour\" value={brand} onChange={setBrand} description=\"Used for buttons, links and focus rings.\" />\n        <div className=\"flex items-center gap-3 rounded-xl border bg-card p-3 shadow-xs\">\n          <span className=\"rounded-md px-3 py-1.5 text-sm font-medium text-white shadow-sm\" style={{ background: brand?.toString(\"css\") ?? \"transparent\" }}>Get started</span>\n          <span className=\"text-sm font-medium underline underline-offset-4\" style={{ color: brand?.toString(\"css\") }}>Read the docs</span>\n        </div>\n      </div>\n      <div className=\"flex flex-col gap-3\">\n        <span className=\"text-sm font-medium\">Edit by channel</span>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <ColorField label=\"Hue\" channel=\"hue\" value={hsl} onChange={setHsl} />\n          <ColorField label=\"Sat.\" channel=\"saturation\" value={hsl} onChange={setHsl} />\n          <ColorField label=\"Light.\" channel=\"lightness\" value={hsl} onChange={setHsl} />\n        </div>\n        <div className=\"h-12 rounded-xl ring-1 ring-inset ring-foreground/10\" style={{ background: hsl?.toString(\"css\") }} />\n      </div>\n      <ColorField label=\"Background\" defaultValue=\"#0F172A\" />\n      <ColorField label=\"Accent\" placeholder=\"e.g. #22C55E\" isInvalid errorMessage=\"Enter a valid hex colour.\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/color-field"
+  }
+}

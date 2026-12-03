@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-sticky-bar",
+  "type": "registry:block",
+  "title": "CTA: sticky bottom bar",
+  "description": "A floating, dismissible call-to-action bar pinned to the bottom of the viewport, shown over a sample article with a countdown offer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/cta-sticky-bar.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Gift, X } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"CTA: sticky bottom bar\",\n  description: \"A floating, dismissible call-to-action bar pinned to the bottom of the viewport, shown over a sample article with a countdown offer.\",\n  category: \"Marketing\",\n  tags: [\"cta\", \"sticky\", \"bottom bar\", \"floating\", \"promo\", \"offer\", \"countdown\"],\n  agent: \"Use on blog/docs/long pages. The bar is `sticky bottom-4` inside its section; move it to the page root with `fixed inset-x-4 bottom-4` to pin it site-wide. Edit OFFER.\",\n  height: 560,\n}\n\nconst OFFER = { title: \"Black Friday: 40% off Inkwell Pro\", detail: \"Unlimited documents, AI drafting and custom domains.\", code: \"INK40\", endsInHours: 31 }\n\nfunction useCountdown(hours: number) {\n  const [left, setLeft] = React.useState(hours * 3600)\n  React.useEffect(() => {\n    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000)\n    return () => clearInterval(t)\n  }, [])\n  const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60\n  return [h, m, s].map((n) => String(n).padStart(2, \"0\"))\n}\n\nexport default function CtaStickyBar() {\n  const [open, setOpen] = React.useState(true)\n  const [claimed, setClaimed] = React.useState(false)\n  const [h, m, s] = useCountdown(OFFER.endsInHours)\n\n  return (\n    <section className=\"relative bg-background\">\n      {/* Sample page content */}\n      <article className=\"mx-auto max-w-2xl px-4 pb-10 pt-16 sm:px-6\">\n        <p className=\"text-sm text-muted-foreground\">Writing · 7 min read</p>\n        <h2 className=\"mt-3 text-balance font-display text-4xl leading-tight tracking-tight sm:text-5xl\">The case for writing your first draft badly</h2>\n        <div className=\"mt-8 space-y-5 text-[17px] leading-relaxed text-muted-foreground\">\n          <p>Every great essay you've read started as something embarrassing. The difference between people who publish and people who don't is rarely talent; it's a willingness to let the first version be bad.</p>\n          <p>Perfectionism masquerades as quality control, but it's really fear wearing a nice jacket. When you edit while you draft, you're asking one part of your brain to create and another to judge, at the same time.</p>\n          <p>Try this instead: set a timer for twenty-five minutes and write without deleting a single word. Typos stay. Bad sentences stay. You're not writing an essay; you're building the clay you'll sculpt tomorrow.</p>\n          <p>Most of the clay will go. That's fine. What remains will be better than anything you could have written by polishing sentence one for an hour.</p>\n        </div>\n      </article>\n\n      {open ? (\n        <div className=\"z-20 px-4 pb-4 sm:sticky sm:bottom-4 sm:px-6\">\n          <div role=\"region\" aria-label=\"Special offer\" className=\"relative mx-auto flex max-w-4xl flex-col gap-4 rounded-2xl border bg-popover/90 p-4 shadow-xl backdrop-blur-xl animate-slide-in-bottom sm:flex-row sm:items-center sm:gap-5 sm:pl-5\">\n            <div className=\"flex min-w-0 items-center gap-4\">\n              <span className=\"grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white\"><Gift className=\"size-5\" /></span>\n              <div className=\"min-w-0 pr-8 sm:pr-0\">\n                <p className=\"font-semibold tracking-tight\">{OFFER.title}</p>\n                <p className=\"text-sm text-muted-foreground\">{OFFER.detail} Code <span className=\"font-mono font-medium text-foreground\">{OFFER.code}</span></p>\n              </div>\n            </div>\n            <div className=\"flex items-center gap-4 sm:ml-auto\">\n              <div className=\"flex gap-1 font-mono text-sm tabular-nums\" aria-label={`Offer ends in ${h} hours ${m} minutes`}>\n                {[h, m, s].map((v, i) => (\n                  <React.Fragment key={i}>\n                    <span className=\"rounded-md bg-muted px-1.5 py-1\">{v}</span>\n                    {i < 2 ? <span className=\"py-1 text-muted-foreground\">:</span> : null}\n                  </React.Fragment>\n                ))}\n              </div>\n              <Button className=\"ml-auto sm:ml-0\" variant={claimed ? \"soft\" : \"default\"} onPress={() => { navigator.clipboard?.writeText(OFFER.code).catch(() => {}); setClaimed(true) }}>{claimed ? `Code ${OFFER.code} copied` : \"Claim offer\"}</Button>\n            </div>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Dismiss offer\" className=\"absolute right-3 top-3 sm:static\" onPress={() => setOpen(false)}><X /></Button>\n          </div>\n        </div>\n      ) : (\n        <div className=\"px-4 pb-10 text-center\">\n          <Button variant=\"outline\" size=\"sm\" onPress={() => setOpen(true)}>Show the offer bar again</Button>\n        </div>\n      )}\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "cta",
+      "sticky",
+      "bottom bar",
+      "floating",
+      "promo",
+      "offer",
+      "countdown"
+    ],
+    "agent": "Use on blog/docs/long pages. The bar is `sticky bottom-4` inside its section; move it to the page root with `fixed inset-x-4 bottom-4` to pin it site-wide. Edit OFFER.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/cta-sticky-bar"
+  }
+}

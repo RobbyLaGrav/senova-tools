@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-signup",
+  "type": "registry:block",
+  "title": "Signup: password strength and terms",
+  "description": "Account creation with name, work email, a live password strength meter and rule checklist, required terms consent and OAuth shortcuts.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/brand-icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/checkbox.json",
+    "https://robbylagrav.github.io/senova-tools/r/confetti.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/password-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/separator.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/auth-signup.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Form } from \"react-aria-components\"\nimport { Check } from \"@/components/ui/icons\"\nimport { GitHubIcon, GoogleIcon } from \"@/components/ui/brand-icons\"\nimport { Button, LinkButton } from \"@/components/ui/button\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { PasswordField } from \"@/components/ui/password-field\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { Separator } from \"@/components/ui/separator\"\nimport { fire } from \"@/components/ui/confetti\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Signup: password strength and terms\",\n  description: \"Account creation with name, work email, a live password strength meter and rule checklist, required terms consent and OAuth shortcuts.\",\n  category: \"Auth\",\n  tags: [\"signup\", \"register\", \"create account\", \"password strength\", \"terms\"],\n  agent: \"Use as /signup. Replace the submit timeout with your registration call; pass server errors through Form validationErrors keyed by field name.\",\n  height: 860,\n}\n\nconst PERKS = [\"14-day trial of every Pro feature\", \"No credit card required\", \"Invite up to 5 teammates free\"]\n\nexport default function AuthSignup() {\n  const [pending, setPending] = React.useState(false)\n  const [created, setCreated] = React.useState<string | null>(null)\n  const [social, setSocial] = React.useState<string | null>(null)\n  const oauth = (via: string) => {\n    setSocial(via)\n    setTimeout(() => { setSocial(null); setCreated(\"there\"); toast.success(`Signed up with ${via}`) }, 1000)\n  }\n\n  return (\n    <div className=\"min-h-[860px] bg-background\">\n      <header className=\"flex items-center justify-between border-b px-4 py-4 sm:px-8\">\n        <div className=\"flex items-center gap-2 font-semibold tracking-tight\">\n          <span className=\"grid size-7 grid-cols-2 gap-0.5 rounded-lg bg-primary p-1.5\"><span className=\"rounded-sm bg-primary-foreground\" /><span className=\"rounded-sm bg-primary-foreground/50\" /><span className=\"rounded-sm bg-primary-foreground/50\" /><span className=\"rounded-sm bg-primary-foreground\" /></span>\n          Halcyon\n        </div>\n        <p className=\"text-sm text-muted-foreground\"><span className=\"hidden sm:inline\">Have an account? </span><LinkButton variant=\"outline\" size=\"sm\" href=\"#\" onPress={() => toast(\"Taking you to sign in\", { description: \"Use the email you signed up with.\" })}>Sign in</LinkButton></p>\n      </header>\n\n      <div className=\"mx-auto max-w-md px-4 py-12 sm:py-16\">\n        {created ? (\n          <div className=\"relative animate-rise rounded-2xl border bg-card p-8 text-center shadow-sm\">\n            <span className=\"mx-auto flex size-12 items-center justify-center rounded-full bg-success text-success-foreground\"><Check className=\"size-6\" strokeWidth={3} /></span>\n            <h1 className=\"mt-5 text-2xl font-semibold tracking-tight\">Welcome aboard, {created.split(\" \")[0]}</h1>\n            <p className=\"mt-2 text-sm text-muted-foreground\">Your workspace is ready. We sent a confirmation to your inbox.</p>\n            <Button className=\"mt-6 w-full\" onPress={() => setCreated(null)}>Go to workspace</Button>\n          </div>\n        ) : (\n          <>\n            <h1 className=\"text-3xl font-semibold tracking-tight\">Create your account</h1>\n            <ul className=\"mt-4 grid gap-1.5 text-sm text-muted-foreground\">\n              {PERKS.map((p) => <li key={p} className=\"flex items-center gap-2\"><Check className=\"size-4 text-success\" />{p}</li>)}\n            </ul>\n\n            <div className=\"mt-8 grid grid-cols-2 gap-2.5\">\n              <Button variant=\"outline\" isPending={social === \"Google\"} onPress={() => oauth(\"Google\")}><GoogleIcon /> Google</Button>\n              <Button variant=\"outline\" isPending={social === \"GitHub\"} onPress={() => oauth(\"GitHub\")}><GitHubIcon /> GitHub</Button>\n            </div>\n            <Separator label=\"or sign up with email\" className=\"my-6\" />\n\n            <Form\n              className=\"grid gap-5\"\n              onSubmit={(e) => {\n                e.preventDefault()\n                const data = new FormData(e.currentTarget)\n                setPending(true)\n                setTimeout(() => { setPending(false); setCreated(String(data.get(\"name\") || \"there\")); void fire({ particleCount: 90, spread: 80, origin: { x: 0.5, y: 0.35 } }) }, 1200)\n              }}\n            >\n              <div className=\"grid gap-5 sm:grid-cols-2\">\n                <TextField label=\"Full name\" name=\"name\" placeholder=\"Priya Raman\" autoComplete=\"name\" isRequired />\n                <TextField label=\"Company\" name=\"company\" placeholder=\"Raman & Co.\" />\n              </div>\n              <TextField label=\"Work email\" type=\"email\" name=\"email\" placeholder=\"priya@company.com\" autoComplete=\"email\" isRequired />\n              <PasswordField name=\"password\" showStrength showRules isRequired minLength={8} placeholder=\"Create a password\" />\n              <Checkbox name=\"terms\" isRequired errorMessage=\"You must accept the terms to continue\" description=\"We'll only email you about your account and major product updates.\">\n                <span className=\"font-normal\">I agree to the <a href=\"#\" onClick={(e) => { e.preventDefault(); toast(\"Terms of Service\", { description: \"Opens the full terms in a new tab.\" }) }} className=\"font-medium text-primary underline-offset-4 hover:underline\">Terms of Service</a> and <a href=\"#\" onClick={(e) => { e.preventDefault(); toast(\"Privacy Policy\", { description: \"Opens the privacy policy in a new tab.\" }) }} className=\"font-medium text-primary underline-offset-4 hover:underline\">Privacy Policy</a></span>\n              </Checkbox>\n              <Button type=\"submit\" size=\"lg\" className=\"w-full\" isPending={pending}>Create account</Button>\n            </Form>\n          </>\n        )}\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Auth"
+  ],
+  "meta": {
+    "tags": [
+      "signup",
+      "register",
+      "create account",
+      "password strength",
+      "terms"
+    ],
+    "agent": "Use as /signup. Replace the submit timeout with your registration call; pass server errors through Form validationErrors keyed by field name.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/auth-signup"
+  }
+}

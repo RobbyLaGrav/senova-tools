@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Choose one option from a collapsible list, with typeahead and full keyboard support.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/list-box.json",
+    "https://robbylagrav.github.io/senova-tools/r/popover.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/select.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Select as AriaSelect, SelectValue, Button as AriaButton, type SelectProps as AriaSelectProps, type ValidationResult, composeRenderProps } from \"react-aria-components\"\nimport { ChevronsUpDown } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { Label, FieldDescription, FieldError } from \"@/components/ui/field\"\nimport { PopoverSurface } from \"@/components/ui/popover\"\nimport { ListBox } from \"@/components/ui/list-box\"\n\nexport { ListBoxItem as SelectItem, ListBoxHeader as SelectHeader, ListBoxSection as SelectSection, ListBoxSeparator as SelectSeparator } from \"@/components/ui/list-box\"\n\nexport interface SelectProps<T extends object> extends Omit<AriaSelectProps<T>, \"children\"> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  items?: Iterable<T>\n  children: React.ReactNode | ((item: T) => React.ReactNode)\n}\n\n/**\n * Pick one option from a list. Children are SelectItem elements, or pass `items` and a render function.\n * Controlled with `selectedKey` / `onSelectionChange`.\n */\nexport function Select<T extends object>({ label, description, errorMessage, items, children, className, ...props }: SelectProps<T>) {\n  return (\n    <AriaSelect {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <AriaButton\n        className={cn(\n          \"flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow]\",\n          \"data-[hovered]:border-foreground/25 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/40\",\n          \"group-data-[invalid]:border-destructive data-[disabled]:opacity-50\",\n        )}\n      >\n        <SelectValue className=\"truncate text-left data-[placeholder]:text-muted-foreground\" />\n        <ChevronsUpDown aria-hidden className=\"size-4 shrink-0 text-muted-foreground\" />\n      </AriaButton>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n      <PopoverSurface className=\"min-w-[var(--trigger-width)]\">\n        <ListBox items={items}>{children}</ListBox>\n      </PopoverSurface>\n    </AriaSelect>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "dropdown",
+      "picker",
+      "option",
+      "form"
+    ],
+    "agent": "Use for 4-15 fixed options. Fewer than 4: RadioGroup or SegmentedControl. Searchable or many: ComboBox.",
+    "exports": [
+      "Select",
+      "SelectItem",
+      "SelectHeader",
+      "SelectSection",
+      "SelectSeparator"
+    ],
+    "example": "import { Select, SelectItem } from \"@/components/ui/select\"\n\nexport const meta = {\n  title: \"Select\",\n  description: \"Choose one option from a collapsible list, with typeahead and full keyboard support.\",\n  category: \"Pickers\",\n  tags: [\"dropdown\", \"picker\", \"option\", \"form\"],\n  agent: \"Use for 4-15 fixed options. Fewer than 4: RadioGroup or SegmentedControl. Searchable or many: ComboBox.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-x-6 gap-y-5 @md:grid-cols-2\">\n      <Select label=\"Status\" defaultSelectedKey=\"active\" description=\"Shown on the customer’s profile.\">\n        <SelectItem id=\"lead\">Lead</SelectItem>\n        <SelectItem id=\"active\">Active customer</SelectItem>\n        <SelectItem id=\"churned\">Churned</SelectItem>\n        <SelectItem id=\"partner\">Partner</SelectItem>\n      </Select>\n      <Select label=\"Account owner\" placeholder=\"Choose an owner\">\n        <SelectItem id=\"maya\">Maya Okafor</SelectItem>\n        <SelectItem id=\"diego\">Diego Alvarez</SelectItem>\n        <SelectItem id=\"priya\">Priya Raman</SelectItem>\n        <SelectItem id=\"sam\">Sam Whitaker</SelectItem>\n      </Select>\n      <Select label=\"Renewal term\" placeholder=\"Choose a term\" isRequired isInvalid errorMessage=\"Pick a term before you save.\">\n        <SelectItem id=\"monthly\">Monthly</SelectItem>\n        <SelectItem id=\"annual\">Annual</SelectItem>\n        <SelectItem id=\"biennial\">Two years</SelectItem>\n      </Select>\n      <Select label=\"Data region\" defaultSelectedKey=\"eu\" isDisabled description=\"Set by your workspace admin.\">\n        <SelectItem id=\"us\">United States</SelectItem>\n        <SelectItem id=\"eu\">European Union</SelectItem>\n      </Select>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/select"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-login-centered",
+  "type": "registry:block",
+  "title": "Login: centered card",
+  "description": "A focused, centered sign-in card on a soft grid backdrop with remember-me, forgot password and an SSO shortcut.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/checkbox.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/password-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/separator.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/auth-login-centered.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Form } from \"react-aria-components\"\nimport { ArrowRight, KeyRound, ShieldCheck } from \"@/components/ui/icons\"\nimport { Button, LinkButton } from \"@/components/ui/button\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { PasswordField } from \"@/components/ui/password-field\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\nimport { Separator } from \"@/components/ui/separator\"\n\nexport const meta = {\n  title: \"Login: centered card\",\n  description: \"A focused, centered sign-in card on a soft grid backdrop with remember-me, forgot password and an SSO shortcut.\",\n  category: \"Auth\",\n  tags: [\"login\", \"sign in\", \"auth\", \"centered\", \"card\"],\n  agent: \"Use as a minimal /login route. Replace BRAND and the onSubmit timeout with your auth call; the SSO link should route to your SSO flow.\",\n  height: 760,\n}\n\nconst BRAND = { name: \"Lumen\", tagline: \"Analytics for product teams\" }\n\nexport default function AuthLoginCentered() {\n  const [pending, setPending] = React.useState(false)\n  const [done, setDone] = React.useState(false)\n\n  return (\n    <div className=\"relative flex min-h-[760px] flex-col items-center justify-center overflow-hidden bg-background px-4 py-16\">\n      <div aria-hidden className=\"pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)] opacity-60\" />\n      <div aria-hidden className=\"pointer-events-none absolute left-1/2 top-1/3 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl\" />\n\n      <div className=\"relative w-full max-w-[400px]\">\n        <div className=\"mb-8 flex flex-col items-center text-center\">\n          <span className=\"mb-5 flex size-11 items-center justify-center rounded-xl bg-foreground text-background shadow-lg\">\n            <svg viewBox=\"0 0 24 24\" className=\"size-5\" fill=\"none\" stroke=\"currentColor\" strokeWidth={2.4} aria-hidden><path d=\"M5 4v16h14\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /><path d=\"M10 13l3-3 3 3 3-4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></svg>\n          </span>\n          <h1 className=\"text-2xl font-semibold tracking-tight\">Sign in to {BRAND.name}</h1>\n          <p className=\"mt-1.5 text-sm text-muted-foreground\">Welcome back. Pick up where your team left off.</p>\n        </div>\n\n        <div className=\"rounded-2xl border bg-card p-6 shadow-xl shadow-foreground/[0.04] sm:p-8\">\n          {done ? (\n            <div className=\"flex animate-fade-in flex-col items-center py-6 text-center\">\n              <span className=\"flex size-12 items-center justify-center rounded-full bg-success/12 text-success\"><ShieldCheck className=\"size-6\" /></span>\n              <p className=\"mt-4 font-medium\">You're signed in</p>\n              <p className=\"mt-1 text-sm text-muted-foreground\">Redirecting to your dashboard…</p>\n              <Button variant=\"ghost\" size=\"sm\" className=\"mt-4\" onPress={() => setDone(false)}>Back to sign in</Button>\n            </div>\n          ) : (\n            <Form\n              className=\"grid gap-5\"\n              onSubmit={(e) => {\n                e.preventDefault()\n                setPending(true)\n                setTimeout(() => { setPending(false); setDone(true) }, 1100)\n              }}\n            >\n              <TextField label=\"Email\" type=\"email\" name=\"email\" placeholder=\"you@company.com\" autoComplete=\"email\" isRequired />\n              <div className=\"relative\">\n                <PasswordField name=\"password\" isRequired placeholder=\"••••••••\" />\n                <LinkButton variant=\"link\" href=\"#\" className=\"h-auto px-0 absolute right-0 top-0 text-xs font-medium\" onPress={() => toast(\"Reset link sent\", { description: \"Check your inbox for a link to choose a new password.\" })}>Forgot password?</LinkButton>\n              </div>\n              <Checkbox name=\"remember\" defaultSelected>Keep me signed in for 30 days</Checkbox>\n              <Button type=\"submit\" size=\"lg\" className=\"w-full\" isPending={pending}>Sign in <ArrowRight /></Button>\n            </Form>\n          )}\n          <Separator label=\"or\" className=\"my-6\" />\n          <Button variant=\"outline\" className=\"w-full\" onPress={() => toast.info(\"Redirecting to your identity provider\", { description: \"Enter your work email to find your company's SSO.\" })}><KeyRound /> Sign in with SSO</Button>\n        </div>\n\n        <p className=\"mt-6 text-center text-sm text-muted-foreground\">\n          New to {BRAND.name}? <LinkButton variant=\"link\" href=\"#\" className=\"h-auto px-0 text-sm\" onPress={() => toast.success(\"Your 14-day trial is ready\", { description: \"No credit card needed.\" })}>Start a free trial</LinkButton>\n        </p>\n        <p className=\"mt-10 text-center text-xs text-muted-foreground/80\">\n          Protected by enterprise-grade encryption · <a href=\"#\" onClick={(e) => { e.preventDefault(); toast(\"Privacy Policy\", { description: \"Opens in a new tab in your app.\" }) }} className=\"underline-offset-4 hover:underline\">Privacy</a> · <a href=\"#\" onClick={(e) => { e.preventDefault(); toast(\"Terms of Service\", { description: \"Opens in a new tab in your app.\" }) }} className=\"underline-offset-4 hover:underline\">Terms</a>\n        </p>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Auth"
+  ],
+  "meta": {
+    "tags": [
+      "login",
+      "sign in",
+      "auth",
+      "centered",
+      "card"
+    ],
+    "agent": "Use as a minimal /login route. Replace BRAND and the onSubmit timeout with your auth call; the SSO link should route to your SSO flow.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/auth-login-centered"
+  }
+}

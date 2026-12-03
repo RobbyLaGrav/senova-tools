@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "content-404",
+  "type": "registry:block",
+  "title": "404: eyes that follow you",
+  "description": "A playful not-found page where the zeros of 404 are googly eyes that follow the pointer and blink, with a search field and helpful destinations.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/search-field.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/content-404.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Link as AriaLink } from \"react-aria-components\"\nimport { ArrowLeft, BookOpen, Home, LifeBuoy, Newspaper } from \"@/components/ui/icons\"\nimport { LinkButton } from \"@/components/ui/button\"\nimport { SearchField } from \"@/components/ui/search-field\"\n\nexport const meta = {\n  title: \"404: eyes that follow you\",\n  description: \"A playful not-found page where the zeros of 404 are googly eyes that follow the pointer and blink, with a search field and helpful destinations.\",\n  category: \"Content\",\n  tags: [\"404\", \"not found\", \"error\", \"playful\", \"empty\", \"page\"],\n  agent: \"Use as the not-found route. Replace LINKS and copy; wire the search to your site search. Eyes track the pointer in an effect and stay still for reduced-motion users.\",\n  height: 760,\n}\n\nconst LINKS = [\n  { icon: Home, label: \"Homepage\", hint: \"Start from the top\", href: \"#\" },\n  { icon: BookOpen, label: \"Documentation\", hint: \"Guides and API reference\", href: \"#\" },\n  { icon: Newspaper, label: \"Blog\", hint: \"What we've been up to\", href: \"#\" },\n  { icon: LifeBuoy, label: \"Support\", hint: \"Talk to a human\", href: \"#\" },\n]\n\nfunction Eye({ look, blink }: { look: { x: number; y: number }; blink: boolean }) {\n  return (\n    <span className=\"relative grid aspect-square w-[0.24em] place-items-center overflow-hidden rounded-full border-[0.025em] border-foreground bg-card\">\n      <span\n        className=\"block size-[0.11em] rounded-full bg-foreground transition-transform duration-150 ease-out\"\n        style={{ transform: `translate(${look.x * 0.045}em, ${look.y * 0.045}em)` }}\n      >\n        <span className=\"ml-[0.022em] mt-[0.02em] block size-[0.03em] rounded-full bg-background\" />\n      </span>\n      <span className=\"absolute inset-x-0 top-0 bg-foreground transition-[height] duration-100\" style={{ height: blink ? \"100%\" : \"0%\" }} />\n    </span>\n  )\n}\n\nexport default function Content404() {\n  const ref = React.useRef<HTMLDivElement>(null)\n  const [look, setLook] = React.useState({ x: 0, y: 0.3 })\n  const [blink, setBlink] = React.useState(false)\n\n  React.useEffect(() => {\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    const onMove = (e: PointerEvent) => {\n      const r = ref.current?.getBoundingClientRect()\n      if (!r) return\n      const dx = e.clientX - (r.left + r.width / 2)\n      const dy = e.clientY - (r.top + r.height / 2)\n      const d = Math.max(1, Math.hypot(dx, dy))\n      const k = Math.min(1, d / 300)\n      setLook({ x: (dx / d) * k, y: (dy / d) * k })\n    }\n    window.addEventListener(\"pointermove\", onMove)\n    const t = setInterval(() => { setBlink(true); setTimeout(() => setBlink(false), 140) }, 3800)\n    return () => { window.removeEventListener(\"pointermove\", onMove); clearInterval(t) }\n  }, [])\n\n  return (\n    <section className=\"relative isolate flex min-h-[760px] items-center overflow-hidden bg-background px-4 py-16 sm:px-6\">\n      <div aria-hidden className=\"absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)]\" style={{ backgroundImage: \"radial-gradient(circle at 1px 1px, var(--color-border) 1px, transparent 0)\", backgroundSize: \"22px 22px\" }} />\n      <div className=\"mx-auto w-full max-w-3xl text-center\">\n        <div ref={ref} aria-hidden className=\"flex select-none items-center justify-center gap-[0.06em] text-[clamp(6rem,24vw,13rem)] font-semibold leading-none tracking-tighter\">\n          <span>4</span>\n          <span className=\"relative flex h-[0.74em] w-[0.6em] flex-col items-center justify-center gap-[0.04em] rounded-[0.3em] border-[0.1em] border-foreground transition-transform duration-300 ease-spring hover:rotate-6\">\n            <span className=\"flex gap-[0.03em]\">\n              <Eye look={look} blink={blink} />\n              <Eye look={look} blink={blink} />\n            </span>\n            <span className=\"h-[0.02em] w-[0.1em] rounded-full bg-foreground\" style={{ transform: `translateX(${look.x * 0.03}em)` }} />\n          </span>\n          <span>4</span>\n        </div>\n        <h1 className=\"mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl\">We looked everywhere. Twice.</h1>\n        <p className=\"mx-auto mt-3 max-w-md text-pretty text-muted-foreground\">The page you're after has moved, been renamed, or never existed. Error 404, but no hard feelings.</p>\n        <SearchField aria-label=\"Search the site\" placeholder=\"Search Orbit…\" size=\"lg\" pill className=\"mx-auto mt-8 max-w-md\" />\n        <ul className=\"mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 text-left sm:grid-cols-4\">\n          {LINKS.map((l) => (\n            <li key={l.label}>\n              <AriaLink href={l.href} className=\"group flex h-full flex-col rounded-xl border bg-card p-3.5 outline-none transition-all data-[hovered]:-translate-y-0.5 data-[hovered]:shadow-sm data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">\n                <l.icon className=\"size-4 text-muted-foreground transition-colors group-data-[hovered]:text-primary\" />\n                <span className=\"mt-3 text-sm font-medium\">{l.label}</span>\n                <span className=\"text-xs text-muted-foreground\">{l.hint}</span>\n              </AriaLink>\n            </li>\n          ))}\n        </ul>\n        <LinkButton href=\"#\" variant=\"ghost\" className=\"mt-8\"><ArrowLeft />Go back</LinkButton>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Content"
+  ],
+  "meta": {
+    "tags": [
+      "404",
+      "not found",
+      "error",
+      "playful",
+      "empty",
+      "page"
+    ],
+    "agent": "Use as the not-found route. Replace LINKS and copy; wire the search to your site search. Eyes track the pointer in an effect and stay still for reduced-motion users.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/content-404"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "type": "registry:ui",
+  "title": "Callout",
+  "description": "Docs-style aside in five types (note, tip, important, warning, danger) with icon, accent rule, inline code and link styling.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/callout.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { AlertTriangle, Info, Lightbulb, ShieldAlert, Star } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nexport const calloutVariants = cva(\n  \"relative flex gap-3 overflow-hidden rounded-lg border border-l-[3px] py-3.5 pl-4 pr-5 text-sm leading-relaxed [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-foreground/[0.06] [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-[0.85em]\",\n  {\n    variants: {\n      type: {\n        note: \"border-info/20 border-l-info bg-info/[0.05] [&_[data-slot=callout-icon]]:text-info\",\n        tip: \"border-success/20 border-l-success bg-success/[0.05] [&_[data-slot=callout-icon]]:text-success\",\n        important: \"border-chart-5/20 border-l-chart-5 bg-chart-5/[0.05] [&_[data-slot=callout-icon]]:text-chart-5\",\n        warning: \"border-warning/30 border-l-warning bg-warning/[0.08] [&_[data-slot=callout-icon]]:text-warning-foreground dark:[&_[data-slot=callout-icon]]:text-warning\",\n        danger: \"border-destructive/20 border-l-destructive bg-destructive/[0.05] [&_[data-slot=callout-icon]]:text-destructive\",\n      },\n    },\n    defaultVariants: { type: \"note\" },\n  },\n)\n\nconst meta = {\n  note: { icon: Info, title: \"Note\" },\n  tip: { icon: Lightbulb, title: \"Tip\" },\n  important: { icon: Star, title: \"Important\" },\n  warning: { icon: AlertTriangle, title: \"Warning\" },\n  danger: { icon: ShieldAlert, title: \"Danger\" },\n}\n\nexport interface CalloutProps extends Omit<React.ComponentProps<\"aside\">, \"title\">, VariantProps<typeof calloutVariants> {\n  /** Heading. Defaults to the type name (\"Note\", \"Tip\"…); pass `false` to hide. */\n  title?: React.ReactNode | false\n  /** Replace the default icon. */\n  icon?: React.ReactNode\n}\n\n/** Documentation callout (note, tip, important, warning, danger) for highlighting asides in long-form content. Supports inline code and links. */\nexport function Callout({ type = \"note\", title, icon, className, children, ...props }: CalloutProps) {\n  const m = meta[type ?? \"note\"]\n  const Icon = m.icon\n  return (\n    <aside data-slot=\"callout\" className={cn(calloutVariants({ type }), className)} {...props}>\n      <span data-slot=\"callout-icon\" className=\"mt-0.5 shrink-0 [&_svg]:size-4\">{icon ?? <Icon aria-hidden />}</span>\n      <div className=\"min-w-0 flex-1\">\n        {title !== false ? <p className=\"mb-0.5 font-semibold tracking-tight text-foreground\">{title ?? m.title}</p> : null}\n        <div className=\"text-foreground/80 [&>p+p]:mt-2\">{children}</div>\n      </div>\n    </aside>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "callout",
+      "admonition",
+      "docs",
+      "note",
+      "tip",
+      "warning",
+      "aside"
+    ],
+    "agent": "Use inside documentation, guides and changelogs. `type` picks colour and icon, `title` overrides the default heading (or false to hide). For app status messages use Alert.",
+    "exports": [
+      "calloutVariants",
+      "Callout"
+    ],
+    "example": "import { Callout } from \"@/components/ui/callout\"\n\nexport const meta = {\n  title: \"Callout\",\n  description: \"Docs-style aside in five types (note, tip, important, warning, danger) with icon, accent rule, inline code and link styling.\",\n  category: \"Feedback\",\n  tags: [\"callout\", \"admonition\", \"docs\", \"note\", \"tip\", \"warning\", \"aside\"],\n  agent: \"Use inside documentation, guides and changelogs. `type` picks colour and icon, `title` overrides the default heading (or false to hide). For app status messages use Alert.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-[620px] max-w-full flex-col gap-3\">\n      <Callout type=\"note\">\n        Webhooks are retried with exponential backoff for up to 72 hours. Return a <code>2xx</code> within 10 seconds to acknowledge.\n      </Callout>\n      <Callout type=\"tip\" title=\"Faster local development\">\n        Run <code>senova dev --tunnel</code> to receive production-like webhooks on localhost.\n      </Callout>\n      <Callout type=\"important\">\n        API keys created before Oct 1 use the legacy scope format. <a href=\"#\">Rotate them</a> to unlock fine-grained permissions.\n      </Callout>\n      <Callout type=\"warning\">Changing the default currency recalculates every open invoice. This can take a few minutes.</Callout>\n      <Callout type=\"danger\" title=\"Irreversible\">\n        Deleting a workspace removes all contacts, deals and files immediately. Exports are not kept.\n      </Callout>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/callout"
+  }
+}

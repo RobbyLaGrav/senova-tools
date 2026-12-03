@@ -1,0 +1,1 @@
+import{fp as e,pp as t}from"./index-MpoHmKJ-.js";var n=t(e(),1);function r({value:e,defaultValue:t,onChange:r}){let[i,a]=n.useState(t),o=e!==void 0,s=o?e:i,c=n.useRef(s);c.current=s;let l=n.useRef(r);return l.current=r,[s,n.useCallback(e=>{let t=typeof e==`function`?e(c.current):e;Object.is(t,c.current)||(o||a(t),c.current=t,l.current?.(t))},[o])]}export{r as t};

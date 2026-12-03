@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "Status Dot",
+  "description": "Pulsing live indicator with tones, sizes and an optional label or pill, for service health, presence and deploy state.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/status-dot.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nconst tones = {\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  destructive: \"bg-destructive\",\n  info: \"bg-info\",\n  primary: \"bg-primary\",\n  neutral: \"bg-muted-foreground/60\",\n}\n\nexport const statusDotVariants = cva(\"relative inline-flex shrink-0 rounded-full\", {\n  variants: {\n    tone: tones,\n    size: { sm: \"size-1.5\", md: \"size-2\", lg: \"size-2.5\" },\n  },\n  defaultVariants: { tone: \"success\", size: \"md\" },\n})\n\nexport type StatusDotTone = keyof typeof tones\n\nexport interface StatusDotProps extends Omit<React.ComponentProps<\"span\">, \"children\">, VariantProps<typeof statusDotVariants> {\n  /** Animated halo for live / in-progress states. */\n  pulse?: boolean\n  /** Visible text next to the dot. Without it, pass `aria-label` so the status is announced. */\n  label?: React.ReactNode\n  /** Render the label inside a soft pill. */\n  pill?: boolean\n}\n\n/** A small coloured status indicator with optional pulsing halo and label. Never rely on colour alone: give it a label. */\nexport function StatusDot({ tone = \"success\", size, pulse, label, pill, className, ...props }: StatusDotProps) {\n  const t = tone ?? \"success\"\n  const dot = (\n    <span className=\"relative inline-flex\">\n      {pulse ? <span aria-hidden className={cn(\"absolute inset-0 animate-ping-slow rounded-full opacity-70\", tones[t])} /> : null}\n      <span aria-hidden className={cn(statusDotVariants({ tone: t, size }))} />\n    </span>\n  )\n  if (!label) {\n    return (\n      <span role=\"img\" data-slot=\"status-dot\" className={cn(\"inline-flex items-center\", className)} {...props}>\n        {dot}\n      </span>\n    )\n  }\n  return (\n    <span\n      data-slot=\"status-dot\"\n      className={cn(\n        \"inline-flex items-center gap-2 text-sm\",\n        pill && \"rounded-full border bg-background py-0.5 pl-2 pr-2.5 text-xs font-medium shadow-xs\",\n        className,\n      )}\n      {...props}\n    >\n      {dot}\n      <span>{label}</span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "status",
+      "indicator",
+      "live",
+      "online",
+      "health",
+      "presence",
+      "pulse"
+    ],
+    "agent": "Use to show state at a glance (online, degraded, live). `tone` sets the colour, `pulse` animates live states, `label` adds text (always give a label or aria-label). For a person's presence on an avatar use Avatar's `status` instead.",
+    "exports": [
+      "statusDotVariants",
+      "StatusDot"
+    ],
+    "example": "import { StatusDot } from \"@/components/ui/status-dot\"\n\nexport const meta = {\n  title: \"Status Dot\",\n  description: \"Pulsing live indicator with tones, sizes and an optional label or pill, for service health, presence and deploy state.\",\n  category: \"Feedback\",\n  tags: [\"status\", \"indicator\", \"live\", \"online\", \"health\", \"presence\", \"pulse\"],\n  agent: \"Use to show state at a glance (online, degraded, live). `tone` sets the colour, `pulse` animates live states, `label` adds text (always give a label or aria-label). For a person's presence on an avatar use Avatar's `status` instead.\",\n}\n\nconst SERVICES = [\n  { name: \"API\", status: \"Operational\", tone: \"success\" as const, latency: \"84ms\" },\n  { name: \"Webhooks\", status: \"Degraded\", tone: \"warning\" as const, latency: \"1.2s\" },\n  { name: \"Dashboard\", status: \"Operational\", tone: \"success\" as const, latency: \"132ms\" },\n  { name: \"Search index\", status: \"Outage\", tone: \"destructive\" as const, latency: \"—\" },\n  { name: \"Email delivery\", status: \"Maintenance\", tone: \"info\" as const, latency: \"—\" },\n]\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-[720px] max-w-full grid-cols-1 gap-6 @xl:grid-cols-[1.3fr_1fr]\">\n      <div className=\"rounded-xl border bg-card shadow-xs\">\n        <div className=\"flex items-center justify-between border-b px-4 py-3\">\n          <span className=\"text-sm font-semibold tracking-tight\">System status</span>\n          <StatusDot tone=\"warning\" pulse label=\"Partial degradation\" pill />\n        </div>\n        <ul className=\"divide-y\">\n          {SERVICES.map((s) => (\n            <li key={s.name} className=\"flex items-center gap-3 px-4 py-2.5 text-sm\">\n              <StatusDot tone={s.tone} pulse={s.tone !== \"success\" && s.tone !== \"info\"} aria-label={s.status} />\n              <span className=\"font-medium\">{s.name}</span>\n              <span className=\"ml-auto text-muted-foreground\">{s.status}</span>\n              <span className=\"w-14 text-right font-mono text-xs text-muted-foreground\">{s.latency}</span>\n            </li>\n          ))}\n        </ul>\n      </div>\n      <div className=\"flex flex-col items-start gap-4 rounded-xl border bg-card p-4 shadow-xs\">\n        <span className=\"text-xs font-medium text-muted-foreground\">With labels</span>\n        <StatusDot tone=\"destructive\" pulse label=\"Recording\" pill />\n        <StatusDot tone=\"success\" pulse label=\"Live · 1,284 viewers\" />\n        <StatusDot tone=\"primary\" pulse label=\"Deploying build #4821\" />\n        <StatusDot tone=\"neutral\" label=\"Offline since 09:42\" />\n        <div className=\"mt-auto flex w-full items-center gap-3 border-t pt-3 text-xs text-muted-foreground\">\n          <span className=\"mr-auto font-medium\">Sizes</span>\n          <StatusDot size=\"sm\" tone=\"info\" aria-label=\"Small\" /> sm\n          <StatusDot size=\"md\" tone=\"info\" aria-label=\"Medium\" /> md\n          <StatusDot size=\"lg\" tone=\"info\" aria-label=\"Large\" /> lg\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/status-dot"
+  }
+}

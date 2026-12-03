@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "Number Field",
+  "description": "Numeric input with stepper buttons, locale-aware currency, percent and unit formatting, and keyboard stepping.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/number-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, Input, NumberField as AriaNumberField, composeRenderProps, type NumberFieldProps as AriaNumberFieldProps, type ValidationResult } from \"react-aria-components\"\nimport { ChevronDown, ChevronUp, Minus, Plus } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, FieldGroup, Label } from \"@/components/ui/field\"\n\nconst stepButton = cn(\n  \"flex cursor-default items-center justify-center text-muted-foreground outline-none transition-[background-color,color]\",\n  \"data-[hovered]:bg-accent data-[hovered]:text-foreground data-[pressed]:bg-accent/70 data-[focus-visible]:bg-accent\",\n  \"data-[disabled]:pointer-events-none data-[disabled]:opacity-40\",\n)\n\nexport interface NumberFieldProps extends AriaNumberFieldProps {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  placeholder?: string\n  /** \"split\": − input + with buttons on both sides. \"stacked\": up/down chevrons on the right. */\n  variant?: \"split\" | \"stacked\"\n  /** Static text or icon before the number (e.g. a unit label). */\n  prefix?: React.ReactNode\n  size?: \"sm\" | \"md\" | \"lg\"\n}\n\n/**\n * A numeric input with stepper buttons, locale formatting (currency, percent, units) and arrow-key / wheel stepping.\n * Use `formatOptions` for currency or units, `minValue`/`maxValue`/`step` for bounds.\n */\nexport function NumberField({ label, description, errorMessage, placeholder, variant = \"split\", prefix, size = \"md\", className, ...props }: NumberFieldProps) {\n  const h = size === \"sm\" ? \"h-8\" : size === \"lg\" ? \"h-11\" : \"h-9\"\n  return (\n    <AriaNumberField {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <FieldGroup className={cn(h, \"w-full\")}>\n        {variant === \"split\" ? (\n          <AriaButton slot=\"decrement\" className={cn(stepButton, \"h-full aspect-square border-r [&_svg]:size-3.5\")}>\n            <Minus aria-hidden />\n          </AriaButton>\n        ) : null}\n        {prefix ? <span className=\"pl-3 text-sm text-muted-foreground [&_svg]:size-4\">{prefix}</span> : null}\n        <Input\n          placeholder={placeholder}\n          className={cn(\n            \"w-full min-w-0 flex-1 bg-transparent px-3 tabular-nums outline-none placeholder:text-muted-foreground/70\",\n            variant === \"split\" && \"text-center\",\n            prefix && \"pl-2\",\n            size === \"lg\" ? \"text-base\" : \"text-sm\",\n          )}\n        />\n        {variant === \"split\" ? (\n          <AriaButton slot=\"increment\" className={cn(stepButton, \"h-full aspect-square border-l [&_svg]:size-3.5\")}>\n            <Plus aria-hidden />\n          </AriaButton>\n        ) : (\n          <div className=\"flex h-full flex-col border-l\">\n            <AriaButton slot=\"increment\" className={cn(stepButton, \"w-7 flex-1 [&_svg]:size-3\")}>\n              <ChevronUp aria-hidden />\n            </AriaButton>\n            <AriaButton slot=\"decrement\" className={cn(stepButton, \"w-7 flex-1 border-t [&_svg]:size-3\")}>\n              <ChevronDown aria-hidden />\n            </AriaButton>\n          </div>\n        )}\n      </FieldGroup>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaNumberField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "number",
+      "stepper",
+      "quantity",
+      "currency",
+      "percent",
+      "units",
+      "spinbutton"
+    ],
+    "agent": "Use for exact numbers (quantity, price, dimensions). Props: label, value/onChange, minValue/maxValue/step, formatOptions ({style:'currency',currency:'EUR'} / percent / unit), variant 'split' (−/+) or 'stacked' (chevrons), prefix, size. For rough values use Slider.",
+    "exports": [
+      "NumberField"
+    ],
+    "example": "import { Ruler } from \"@/components/ui/icons\"\nimport { NumberField } from \"@/components/ui/number-field\"\n\nexport const meta = {\n  title: \"Number Field\",\n  description: \"Numeric input with stepper buttons, locale-aware currency, percent and unit formatting, and keyboard stepping.\",\n  category: \"Inputs\",\n  tags: [\"number\", \"stepper\", \"quantity\", \"currency\", \"percent\", \"units\", \"spinbutton\"],\n  agent: \"Use for exact numbers (quantity, price, dimensions). Props: label, value/onChange, minValue/maxValue/step, formatOptions ({style:'currency',currency:'EUR'} / percent / unit), variant 'split' (−/+) or 'stacked' (chevrons), prefix, size. For rough values use Slider.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-2xl gap-x-8 gap-y-6 @xl:grid-cols-2\">\n      <NumberField label=\"Quantity\" defaultValue={2} minValue={1} maxValue={20} description=\"Max 20 per order.\" className=\"sm:max-w-40\" />\n      <NumberField\n        label=\"Unit price\"\n        variant=\"stacked\"\n        defaultValue={49.5}\n        minValue={0}\n        step={0.5}\n        formatOptions={{ style: \"currency\", currency: \"USD\" }}\n      />\n      <NumberField label=\"Discount\" variant=\"stacked\" defaultValue={0.15} minValue={0} maxValue={1} step={0.05} formatOptions={{ style: \"percent\" }} />\n      <NumberField label=\"Height\" variant=\"stacked\" prefix={<Ruler />} defaultValue={182} minValue={50} maxValue={250} formatOptions={{ style: \"unit\", unit: \"centimeter\" }} />\n      <NumberField label=\"Distance\" defaultValue={42.2} step={0.1} formatOptions={{ style: \"unit\", unit: \"kilometer\", maximumFractionDigits: 1 }} size=\"lg\" />\n      <NumberField label=\"Guests\" defaultValue={12} minValue={1} maxValue={40} isInvalid errorMessage=\"The Garden Room seats 10. Pick a larger room.\" variant=\"stacked\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/number-field"
+  }
+}

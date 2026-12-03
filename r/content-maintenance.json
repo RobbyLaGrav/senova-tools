@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "content-maintenance",
+  "type": "registry:block",
+  "title": "Maintenance: scheduled window with live steps",
+  "description": "Scheduled-maintenance page with a progress ring, the maintenance window in the visitor's time zone, a live checklist of migration steps, and an opt-in to be notified when service resumes.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/switch.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/content-maintenance.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Link as AriaLink } from \"react-aria-components\"\nimport { ArrowUpRight, Check, LoaderCircle as Loader2, Wrench } from \"@/components/ui/icons\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { cn } from \"@/lib/utils\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Maintenance: scheduled window with live steps\",\n  description: \"Scheduled-maintenance page with a progress ring, the maintenance window in the visitor's time zone, a live checklist of migration steps, and an opt-in to be notified when service resumes.\",\n  category: \"Content\",\n  tags: [\"maintenance\", \"downtime\", \"status\", \"upgrade\", \"migration\", \"scheduled\", \"page\"],\n  agent: \"Use while your app is in planned maintenance. Replace WINDOW (start/end ISO) and STEPS; the demo advances steps on a timer, replace with real progress from your status API.\",\n  height: 760,\n}\n\nconst WINDOW = { start: \"2026-11-29T02:00:00Z\", end: \"2026-11-29T03:30:00Z\" }\nconst STEPS = [\"Pause background jobs\", \"Snapshot all databases\", \"Migrate to Postgres 17\", \"Rebuild search indexes\", \"Verify data integrity\", \"Resume traffic\"]\n\nfunction fmt(iso: string) {\n  return new Intl.DateTimeFormat(\"en-US\", { hour: \"numeric\", minute: \"2-digit\", timeZoneName: \"short\" }).format(new Date(iso))\n}\n\nexport default function ContentMaintenance() {\n  const [done, setDone] = React.useState(2)\n  const [notify, setNotify] = React.useState(false)\n  const [times, setTimes] = React.useState({ start: \"2:00 AM UTC\", end: \"3:30 AM UTC\" })\n\n  React.useEffect(() => {\n    setTimes({ start: fmt(WINDOW.start), end: fmt(WINDOW.end) })\n    const t = setInterval(() => setDone((d) => (d >= STEPS.length ? 2 : d + 1)), 2600)\n    return () => clearInterval(t)\n  }, [])\n\n  const pct = Math.round((done / STEPS.length) * 100)\n  const R = 52\n  const C = 2 * Math.PI * R\n\n  return (\n    <section className=\"flex min-h-[760px] items-center bg-muted/40 px-4 py-16 sm:px-6\">\n      <div className=\"mx-auto w-full max-w-4xl overflow-hidden rounded-3xl border bg-card shadow-sm\">\n        <div className=\"grid md:grid-cols-[1fr_1.1fr]\">\n          <div className=\"flex flex-col justify-between gap-10 border-b p-8 sm:p-10 md:border-b-0 md:border-r\">\n            <div>\n              <span className=\"grid size-11 place-items-center rounded-xl bg-warning/15 text-warning-foreground dark:text-warning\"><Wrench className=\"size-5\" /></span>\n              <h1 className=\"mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl\">We're upgrading Lumen.</h1>\n              <p className=\"mt-3 text-pretty text-muted-foreground\">Planned maintenance to move your data to faster infrastructure. Nothing will be lost, and you won't need to do anything.</p>\n            </div>\n            <dl className=\"grid grid-cols-2 gap-4 rounded-2xl bg-muted/60 p-4 text-sm\">\n              <div><dt className=\"text-muted-foreground\">Started</dt><dd className=\"mt-0.5 font-medium tabular-nums\">{times.start}</dd></div>\n              <div><dt className=\"text-muted-foreground\">Expected back</dt><dd className=\"mt-0.5 font-medium tabular-nums\">{times.end}</dd></div>\n            </dl>\n            <div className=\"space-y-4\">\n              <Switch isSelected={notify} onChange={setNotify} description=\"We'll send one email, nothing else.\" labelPosition=\"start\">Email me when Lumen is back</Switch>\n              <AriaLink href=\"#\" onPress={() => toast(\"Opening status.lumen.app\", { description: \"Live progress for this maintenance window.\" })} className=\"inline-flex items-center gap-1 text-sm font-medium text-primary outline-none data-[hovered]:underline data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">Follow on status.lumen.app<ArrowUpRight className=\"size-3.5\" /></AriaLink>\n            </div>\n          </div>\n\n          <div className=\"p-8 sm:p-10\">\n            <div className=\"flex items-center gap-6\">\n              <div className=\"relative size-32 shrink-0\" role=\"progressbar\" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label=\"Maintenance progress\">\n                <svg viewBox=\"0 0 120 120\" className=\"size-full -rotate-90\">\n                  <circle cx=\"60\" cy=\"60\" r={R} fill=\"none\" stroke=\"var(--color-muted)\" strokeWidth=\"10\" />\n                  <circle cx=\"60\" cy=\"60\" r={R} fill=\"none\" stroke=\"var(--color-primary)\" strokeWidth=\"10\" strokeLinecap=\"round\" strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)} className=\"transition-[stroke-dashoffset] duration-700 ease-out-expo\" />\n                </svg>\n                <span className=\"absolute inset-0 grid place-items-center text-2xl font-semibold tabular-nums tracking-tight\">{pct}%</span>\n              </div>\n              <div>\n                <p className=\"font-semibold\">{done >= STEPS.length ? \"Finishing up\" : STEPS[done]}</p>\n                <p className=\"mt-1 text-sm text-muted-foreground\">Step {Math.min(done + 1, STEPS.length)} of {STEPS.length}</p>\n              </div>\n            </div>\n            <ol className=\"mt-8 space-y-1\" aria-live=\"polite\">\n              {STEPS.map((s, i) => {\n                const st = i < done ? \"done\" : i === done ? \"active\" : \"todo\"\n                return (\n                  <li key={s} className={cn(\"flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors\", st === \"active\" && \"bg-primary/[0.06]\")}>\n                    <span className={cn(\"grid size-5 place-items-center rounded-full border\", st === \"done\" && \"border-success bg-success text-success-foreground\", st === \"active\" && \"border-primary text-primary\", st === \"todo\" && \"border-dashed\")}>\n                      {st === \"done\" ? <Check className=\"size-3\" /> : st === \"active\" ? <Loader2 className=\"size-3 animate-spin\" /> : null}\n                    </span>\n                    <span className={cn(st === \"todo\" && \"text-muted-foreground\", st === \"done\" && \"text-muted-foreground line-through decoration-border\")}>{s}</span>\n                  </li>\n                )\n              })}\n            </ol>\n          </div>\n        </div>\n      </div>\n      <Toaster />\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Content"
+  ],
+  "meta": {
+    "tags": [
+      "maintenance",
+      "downtime",
+      "status",
+      "upgrade",
+      "migration",
+      "scheduled",
+      "page"
+    ],
+    "agent": "Use while your app is in planned maintenance. Replace WINDOW (start/end ISO) and STEPS; the demo advances steps on a timer, replace with real progress from your status API.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/content-maintenance"
+  }
+}

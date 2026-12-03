@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-header",
+  "type": "registry:ui",
+  "title": "Section Header",
+  "description": "Eyebrow, title, description and actions that open a marketing section, centered or left-aligned, sans or serif display.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/section-header.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const sectionHeaderVariants = cva(\"flex flex-col\", {\n  variants: {\n    align: { left: \"items-start text-left\", center: \"mx-auto items-center text-center\" },\n    size: { sm: \"max-w-xl gap-2\", md: \"max-w-2xl gap-3\", lg: \"max-w-3xl gap-4\" },\n  },\n  defaultVariants: { align: \"center\", size: \"md\" },\n})\n\nconst titleSize = { sm: \"text-2xl sm:text-3xl\", md: \"text-3xl sm:text-4xl\", lg: \"text-4xl sm:text-5xl\" }\nconst displaySize = { sm: \"text-3xl sm:text-4xl\", md: \"text-4xl sm:text-5xl\", lg: \"text-5xl sm:text-6xl\" }\nconst descSize = { sm: \"text-sm sm:text-base\", md: \"text-base sm:text-lg\", lg: \"text-lg sm:text-xl\" }\n\nexport interface SectionHeaderProps extends Omit<React.ComponentProps<\"div\">, \"title\">, VariantProps<typeof sectionHeaderVariants> {\n  /** Small label above the title, e.g. \"Pricing\". Strings render as a pill. */\n  eyebrow?: React.ReactNode\n  title: React.ReactNode\n  description?: React.ReactNode\n  /** Buttons or links under the description. */\n  actions?: React.ReactNode\n  /** Heading level for the title. Default 2. */\n  level?: 1 | 2 | 3\n  /** \"sans\" (default) or \"display\" for the serif editorial face. */\n  font?: \"sans\" | \"display\"\n  /** Eyebrow style: a soft pill, plain primary text, or brand gradient text. */\n  eyebrowStyle?: \"pill\" | \"text\" | \"gradient\"\n}\n\n/**\n * The heading block that opens a marketing section: eyebrow, title, description and optional actions.\n * `align` center or left; `size` sm/md/lg; wrap words in <span className=\"text-gradient\"> style spans for emphasis.\n */\nexport function SectionHeader({\n  eyebrow,\n  title,\n  description,\n  actions,\n  level = 2,\n  font = \"sans\",\n  eyebrowStyle = \"pill\",\n  align,\n  size,\n  className,\n  ...props\n}: SectionHeaderProps) {\n  const H = `h${level}` as \"h1\" | \"h2\" | \"h3\"\n  const s = size ?? \"md\"\n  return (\n    <div data-slot=\"section-header\" className={cn(sectionHeaderVariants({ align, size }), className)} {...props}>\n      {eyebrow ? (\n        <div\n          className={cn(\n            \"text-sm font-medium\",\n            eyebrowStyle === \"pill\" && \"inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/8 px-3 py-1 text-xs text-primary [&_svg]:size-3.5\",\n            eyebrowStyle === \"text\" && \"text-primary\",\n            eyebrowStyle === \"gradient\" && \"bg-gradient-to-r from-brand-from to-brand-to bg-clip-text font-semibold uppercase tracking-wider text-transparent text-xs\",\n          )}\n        >\n          {eyebrow}\n        </div>\n      ) : null}\n      <H\n        className={cn(\n          \"text-balance text-foreground\",\n          font === \"display\" ? \"font-display font-normal tracking-tight\" : \"font-semibold tracking-tight\",\n          font === \"display\" ? displaySize[s] : titleSize[s],\n        )}\n      >\n        {title}\n      </H>\n      {description ? <p className={cn(\"text-pretty text-muted-foreground\", descSize[s])}>{description}</p> : null}\n      {actions ? <div className={cn(\"mt-3 flex flex-wrap gap-3\", (align ?? \"center\") === \"center\" && \"justify-center\")}>{actions}</div> : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "section header",
+      "heading",
+      "eyebrow",
+      "title",
+      "marketing",
+      "intro"
+    ],
+    "agent": "Use at the top of every marketing section (features, pricing, testimonials) for a consistent rhythm. Props: eyebrow, title, description, actions, align ('center' | 'left'), size ('sm' | 'md' | 'lg'), font ('sans' | 'display'), eyebrowStyle ('pill' | 'text' | 'gradient'), level. For app pages use PageHeader.",
+    "exports": [
+      "sectionHeaderVariants",
+      "SectionHeader"
+    ],
+    "example": "import { ArrowRight, Sparkles } from \"@/components/ui/icons\"\nimport { SectionHeader } from \"@/components/ui/section-header\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Section Header\",\n  description: \"Eyebrow, title, description and actions that open a marketing section, centered or left-aligned, sans or serif display.\",\n  category: \"Layout\",\n  tags: [\"section header\", \"heading\", \"eyebrow\", \"title\", \"marketing\", \"intro\"],\n  agent: \"Use at the top of every marketing section (features, pricing, testimonials) for a consistent rhythm. Props: eyebrow, title, description, actions, align ('center' | 'left'), size ('sm' | 'md' | 'lg'), font ('sans' | 'display'), eyebrowStyle ('pill' | 'text' | 'gradient'), level. For app pages use PageHeader.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-4xl flex-col gap-14 py-4\">\n      <SectionHeader\n        eyebrow={<><Sparkles /> Introducing Autopilot</>}\n        title=\"Your pipeline, updated while you sleep\"\n        description=\"Autopilot reads every email and call, then moves deals, logs next steps and flags risk before your Monday forecast.\"\n        actions={\n          <>\n            <Button onPress={() => toast.success(\"Your Autopilot trial has started\", { description: \"14 days free. Connect your inbox to begin.\" })}>Start free trial</Button>\n            <Button variant=\"ghost\" onPress={() => toast.info(\"Playing the 2-minute tour\", { description: \"How Autopilot updates deals from email and calls.\" })}>See how it works <ArrowRight /></Button>\n          </>\n        }\n      />\n      <div className=\"grid gap-10 border-t pt-10 @xl:grid-cols-2\">\n        <SectionHeader align=\"left\" size=\"sm\" eyebrowStyle=\"text\" eyebrow=\"Security\" title=\"Enterprise-grade from day one\" description=\"SOC 2 Type II, SSO, SCIM and audit logs on every Business plan.\" />\n        <SectionHeader align=\"left\" size=\"sm\" font=\"display\" eyebrowStyle=\"gradient\" eyebrow=\"Customer stories\" title=\"Loved by 4,000 calm teams\" description=\"From two-person studios to public companies.\" />\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/section-header"
+  }
+}

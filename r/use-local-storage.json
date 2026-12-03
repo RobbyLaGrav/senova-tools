@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-local-storage",
+  "type": "registry:hook",
+  "title": "useLocalStorage",
+  "description": "useState that persists to localStorage, SSR-safe and synced across components and browser tabs.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-local-storage.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\ntype SetValue<T> = (value: T | ((prev: T) => T)) => void\n\nconst EVENT = \"senova:local-storage\"\n\n/**\n * `useState` persisted to localStorage (JSON). SSR-safe: renders `initialValue` on the server and first paint,\n * stays in sync across hooks using the same key and across browser tabs. Returns [value, setValue, remove].\n */\nexport function useLocalStorage<T>(key: string, initialValue: T): [T, SetValue<T>, () => void] {\n  const initialRef = React.useRef(initialValue)\n  const cache = React.useRef<{ raw: string | null; value: T } | null>(null)\n\n  const read = React.useCallback((): T => {\n    let raw: string | null = null\n    try { raw = window.localStorage.getItem(key) } catch { raw = null }\n    if (cache.current && cache.current.raw === raw) return cache.current.value\n    let value = initialRef.current\n    if (raw !== null) {\n      try { value = JSON.parse(raw) as T } catch { value = initialRef.current }\n    }\n    cache.current = { raw, value }\n    return value\n  }, [key])\n\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      const onStorage = (e: StorageEvent) => { if (e.key === null || e.key === key) onChange() }\n      const onLocal = (e: Event) => { if ((e as CustomEvent<string>).detail === key) onChange() }\n      window.addEventListener(\"storage\", onStorage)\n      window.addEventListener(EVENT, onLocal)\n      return () => { window.removeEventListener(\"storage\", onStorage); window.removeEventListener(EVENT, onLocal) }\n    },\n    [key],\n  )\n\n  const value = React.useSyncExternalStore(subscribe, read, () => initialRef.current)\n\n  const setValue = React.useCallback<SetValue<T>>(\n    (next) => {\n      const prev = read()\n      const resolved = typeof next === \"function\" ? (next as (p: T) => T)(prev) : next\n      try { window.localStorage.setItem(key, JSON.stringify(resolved)) } catch { /* quota or private mode */ }\n      window.dispatchEvent(new CustomEvent(EVENT, { detail: key }))\n    },\n    [key, read],\n  )\n\n  const remove = React.useCallback(() => {\n    try { window.localStorage.removeItem(key) } catch { /* ignore */ }\n    window.dispatchEvent(new CustomEvent(EVENT, { detail: key }))\n  }, [key])\n\n  return [value, setValue, remove]\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "persist",
+      "storage",
+      "state",
+      "preferences",
+      "draft",
+      "hook"
+    ],
+    "agent": "const [value, setValue, remove] = useLocalStorage('key', initial). Values are JSON. Every hook with the same key stays in sync, including other tabs. Use for preferences and drafts, not secrets.",
+    "exports": [
+      "useLocalStorage"
+    ],
+    "example": "import { Minus, Plus, RotateCcw } from \"@/components/ui/icons\"\nimport { useLocalStorage } from \"@/hooks/use-local-storage\"\nimport { Button } from \"@/components/ui/button\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"useLocalStorage\",\n  description: \"useState that persists to localStorage, SSR-safe and synced across components and browser tabs.\",\n  category: \"Hooks\",\n  tags: [\"persist\", \"storage\", \"state\", \"preferences\", \"draft\", \"hook\"],\n  agent: \"const [value, setValue, remove] = useLocalStorage('key', initial). Values are JSON. Every hook with the same key stays in sync, including other tabs. Use for preferences and drafts, not secrets.\",\n}\n\nfunction Mirror() {\n  const [name] = useLocalStorage(\"senova-demo-name\", \"Ada\")\n  const [count] = useLocalStorage(\"senova-demo-count\", 3)\n  return (\n    <p className=\"rounded-lg bg-muted/50 px-3 py-2 text-sm text-muted-foreground\">\n      Another component reading the same keys: <span className=\"font-medium text-foreground\">{name || \"—\"}</span> has{\" \"}\n      <span className=\"font-medium tabular-nums text-foreground\">{count}</span> seats.\n    </p>\n  )\n}\n\nexport default function Example() {\n  const [name, setName, removeName] = useLocalStorage(\"senova-demo-name\", \"Ada\")\n  const [count, setCount, removeCount] = useLocalStorage(\"senova-demo-count\", 3)\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs\">\n      <TextField label=\"Workspace owner\" value={name} onChange={setName} description=\"Reload the page: it's still here.\" />\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-sm font-medium\">Seats</span>\n        <div className=\"flex items-center gap-2\">\n          <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Remove seat\" onPress={() => setCount((c) => Math.max(1, c - 1))}><Minus /></Button>\n          <span className=\"w-8 text-center text-lg font-semibold tabular-nums\">{count}</span>\n          <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Add seat\" onPress={() => setCount((c) => c + 1)}><Plus /></Button>\n        </div>\n      </div>\n      <Mirror />\n      <Button variant=\"ghost\" size=\"sm\" className=\"self-start\" onPress={() => { removeName(); removeCount(); toast.success(\"Saved values cleared\", { description: \"Back to the defaults: Ada with 3 seats.\" }) }}><RotateCcw /> Reset</Button>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-local-storage"
+  }
+}

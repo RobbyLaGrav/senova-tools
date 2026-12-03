@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-login-magic-link",
+  "type": "registry:block",
+  "title": "Login: magic link",
+  "description": "Passwordless sign-in: enter an email, then a calm 'check your inbox' state with mail app shortcuts and a resend countdown.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-interval.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/auth-login-magic-link.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Form } from \"react-aria-components\"\nimport { ArrowLeft, ArrowRight, MailCheck, Sparkles } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { useInterval } from \"@/hooks/use-interval\"\n\nexport const meta = {\n  title: \"Login: magic link\",\n  description: \"Passwordless sign-in: enter an email, then a calm 'check your inbox' state with mail app shortcuts and a resend countdown.\",\n  category: \"Auth\",\n  tags: [\"login\", \"magic link\", \"passwordless\", \"email\", \"auth\"],\n  agent: \"Use for passwordless products. Replace the submit timeout with your send-link API; RESEND_SECONDS controls the cooldown.\",\n  height: 720,\n}\n\nconst RESEND_SECONDS = 30\nconst MAIL_APPS = [\n  { label: \"Open Gmail\", href: \"https://mail.google.com\" },\n  { label: \"Open Outlook\", href: \"https://outlook.live.com\" },\n]\n\nexport default function AuthLoginMagicLink() {\n  const [email, setEmail] = React.useState(\"\")\n  const [step, setStep] = React.useState<\"enter\" | \"sent\">(\"enter\")\n  const [pending, setPending] = React.useState(false)\n  const [left, setLeft] = React.useState(0)\n\n  useInterval(() => setLeft((s) => Math.max(0, s - 1)), left > 0 ? 1000 : null)\n\n  const send = () => {\n    setPending(true)\n    setTimeout(() => { setPending(false); setStep(\"sent\"); setLeft(RESEND_SECONDS) }, 900)\n  }\n\n  return (\n    <div className=\"grid min-h-[720px] bg-background md:grid-cols-[1fr_1.1fr]\">\n      <div className=\"relative hidden overflow-hidden border-r bg-muted/60 p-12 md:flex md:flex-col md:justify-between dark:bg-card\">\n        <div className=\"flex items-center gap-2 font-display text-xl\">Fieldnote</div>\n        <div className=\"space-y-6\">\n          <p className=\"max-w-sm font-display text-4xl leading-[1.1] tracking-tight\">Write it down.<br />Find it later.<br /><span className=\"text-muted-foreground\">Never lose a thought.</span></p>\n          <div className=\"flex items-center gap-3 text-sm text-muted-foreground\"><Sparkles className=\"size-4 text-primary\" /> 48,000 researchers keep their notes here</div>\n        </div>\n        <svg aria-hidden viewBox=\"0 0 400 120\" className=\"absolute -right-10 bottom-24 w-[420px] text-foreground/[0.07]\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\">\n          {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M0 ${20 + i * 16} C 100 ${i * 16}, 300 ${40 + i * 16}, 400 ${20 + i * 16}`} />)}\n        </svg>\n        <p className=\"text-xs text-muted-foreground\">© 2026 Fieldnote Inc.</p>\n      </div>\n\n      <div className=\"flex items-center justify-center px-6 py-16\">\n        <div className=\"w-full max-w-sm\">\n          {step === \"enter\" ? (\n            <div key=\"enter\" className=\"animate-fade-in\">\n              <p className=\"mb-8 font-display text-xl md:hidden\">Fieldnote</p>\n              <h1 className=\"font-display text-3xl tracking-tight\">Sign in with email</h1>\n              <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">No password needed. We'll email you a secure link that signs you in instantly.</p>\n              <Form className=\"mt-8 grid gap-4\" onSubmit={(e) => { e.preventDefault(); send() }}>\n                <TextField label=\"Email address\" type=\"email\" name=\"email\" value={email} onChange={setEmail} placeholder=\"you@university.edu\" autoFocus isRequired />\n                <Button type=\"submit\" size=\"lg\" className=\"w-full\" isPending={pending}>Send magic link <ArrowRight /></Button>\n              </Form>\n              <p className=\"mt-6 text-xs leading-relaxed text-muted-foreground\">Links expire after 15 minutes and can only be used once.</p>\n            </div>\n          ) : (\n            <div key=\"sent\" className=\"animate-rise text-center\">\n              <div className=\"relative mx-auto mb-7 flex size-20 items-center justify-center\">\n                <span className=\"absolute inset-0 animate-ping-slow rounded-full bg-primary/15\" />\n                <span className=\"relative flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary\"><MailCheck className=\"size-9\" strokeWidth={1.6} /></span>\n              </div>\n              <h1 className=\"font-display text-3xl tracking-tight\">Check your inbox</h1>\n              <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground\">\n                We sent a sign-in link to<br /><span className=\"font-medium text-foreground\">{email || \"you@university.edu\"}</span>\n              </p>\n              <div className=\"mt-8 grid grid-cols-2 gap-2.5\">\n                {MAIL_APPS.map((a) => (\n                  <Button key={a.label} variant=\"outline\" onPress={() => window.open(a.href, \"_blank\", \"noopener\")}>{a.label}</Button>\n                ))}\n              </div>\n              <div className=\"mt-8 rounded-xl border border-dashed p-4 text-sm text-muted-foreground\">\n                Didn't get it? Check spam, or{\" \"}\n                {left > 0 ? (\n                  <span className=\"tabular-nums\">resend in 0:{String(left).padStart(2, \"0\")}</span>\n                ) : (\n                  <Button variant=\"link\" className=\"h-auto px-0 text-sm\" onPress={send} isPending={pending}>resend the link</Button>\n                )}\n              </div>\n              <Button variant=\"ghost\" size=\"sm\" className=\"mt-6 text-muted-foreground\" onPress={() => setStep(\"enter\")}><ArrowLeft /> Use a different email</Button>\n            </div>\n          )}\n        </div>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Auth"
+  ],
+  "meta": {
+    "tags": [
+      "login",
+      "magic link",
+      "passwordless",
+      "email",
+      "auth"
+    ],
+    "agent": "Use for passwordless products. Replace the submit timeout with your send-link API; RESEND_SECONDS controls the cooldown.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/auth-login-magic-link"
+  }
+}

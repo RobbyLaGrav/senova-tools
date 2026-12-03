@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:ui",
+  "title": "Marquee",
+  "description": "Seamless infinite scroll of logos or cards, horizontal or vertical, with faded edges and pause on hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/marquee.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface MarqueeProps extends React.ComponentProps<\"div\"> {\n  /** Scroll vertically instead of horizontally. Give the marquee a height. */\n  vertical?: boolean\n  /** Scroll right-to-left (or bottom-to-top when vertical) the other way. */\n  reverse?: boolean\n  /** Pause while hovered or while something inside has focus. Default true. */\n  pauseOnHover?: boolean\n  /** Fade the leading and trailing edges with a mask. Default true. */\n  fade?: boolean\n  /** Seconds for one full loop. Lower is faster. Default 40. */\n  duration?: number\n  /** Space between items, any CSS length. Default \"1rem\". */\n  gap?: string\n  /** Repeat the children inside each half when the content is narrower than the container. Default 1. */\n  repeat?: number\n}\n\n/**\n * Infinitely scrolling row (or column) of children: logos, testimonials, tags. Seamless loop, pause on hover,\n * faded edges, reverse and vertical modes. Duplicates are aria-hidden; with reduced motion it becomes a scrollable strip.\n */\nexport function Marquee({\n  vertical, reverse, pauseOnHover = true, fade = true, duration = 40, gap = \"1rem\", repeat = 1,\n  className, style, children, ...props\n}: MarqueeProps) {\n  const half = (hidden: boolean) => (\n    <div aria-hidden={hidden || undefined} className={cn(\"flex shrink-0 gap-(--marquee-gap)\", vertical ? \"flex-col\" : \"flex-row\")} {...(hidden ? { inert: true } : {})}>\n      {Array.from({ length: Math.max(1, repeat) }, (_, i) => (\n        <React.Fragment key={i}>{children}</React.Fragment>\n      ))}\n    </div>\n  )\n  const mask = vertical\n    ? \"linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)\"\n    : \"linear-gradient(to right, transparent, black 10%, black 90%, transparent)\"\n  return (\n    <div\n      data-slot=\"marquee\"\n      className={cn(\"group flex [contain:paint] motion-reduce:overflow-auto\", vertical ? \"flex-col\" : \"flex-row\", className)}\n      style={{ \"--marquee-duration\": `${duration}s`, \"--marquee-gap\": gap, ...(fade ? { maskImage: mask, WebkitMaskImage: mask } : {}), ...style } as React.CSSProperties}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"flex shrink-0 gap-(--marquee-gap) motion-reduce:animate-none\",\n          vertical ? \"h-max flex-col animate-marquee-vertical\" : \"w-max flex-row animate-marquee\",\n          reverse && \"[animation-direction:reverse]\",\n          pauseOnHover && \"group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]\",\n        )}\n      >\n        {half(false)}\n        {half(true)}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "ticker",
+      "logo cloud",
+      "carousel",
+      "infinite scroll",
+      "testimonials",
+      "scrolling"
+    ],
+    "agent": "Wrap repeated items in <Marquee>. duration (seconds per loop), reverse, vertical (needs a height), gap, pauseOnHover (default true), fade (default true), repeat when content is narrower than the container. Stack two rows with reverse for testimonial walls.",
+    "exports": [
+      "Marquee"
+    ],
+    "example": "import { Marquee } from \"@/components/ui/marquee\"\nimport { Avatar } from \"@/components/ui/avatar\"\n\nexport const meta = {\n  title: \"Marquee\",\n  description: \"Seamless infinite scroll of logos or cards, horizontal or vertical, with faded edges and pause on hover.\",\n  category: \"Motion\",\n  tags: [\"ticker\", \"logo cloud\", \"carousel\", \"infinite scroll\", \"testimonials\", \"scrolling\"],\n  agent: \"Wrap repeated items in <Marquee>. duration (seconds per loop), reverse, vertical (needs a height), gap, pauseOnHover (default true), fade (default true), repeat when content is narrower than the container. Stack two rows with reverse for testimonial walls.\",\n}\n\nconst logos = [\"Northwind\", \"Lumen\", \"Halcyon\", \"Fieldnote\", \"Orbit\", \"Acme\", \"Kestrel\", \"Juniper\"]\nconst quotes = [\n  { name: \"Ines Duarte\", role: \"Founder, Kestrel\", text: \"Setup took eleven minutes. I timed it.\" },\n  { name: \"Marcus Lee\", role: \"Eng Manager, Orbit\", text: \"Our designers and engineers finally argue about the right things.\" },\n  { name: \"Hana Sato\", role: \"PM, Juniper\", text: \"The keyboard shortcuts alone saved my team a day a week.\" },\n  { name: \"Tomás Rivera\", role: \"CTO, Acme\", text: \"We deleted 14,000 lines of bespoke UI code.\" },\n  { name: \"Grace Kim\", role: \"Designer, Lumen\", text: \"Dark mode that actually looks designed.\" },\n]\n\nfunction Quote({ q }: { q: (typeof quotes)[number] }) {\n  return (\n    <figure className=\"w-64 rounded-xl border bg-card p-4 text-sm shadow-xs\">\n      <blockquote className=\"text-foreground/90\">“{q.text}”</blockquote>\n      <figcaption className=\"mt-3 flex items-center gap-2\">\n        <Avatar size=\"xs\" name={q.name} aria-hidden />\n        <span className=\"text-xs\"><span className=\"font-medium\">{q.name}</span> <span className=\"text-muted-foreground\">· {q.role}</span></span>\n      </figcaption>\n    </figure>\n  )\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-4xl items-center gap-6 @2xl:grid-cols-[minmax(0,1fr)_260px]\">\n      <div className=\"flex min-w-0 flex-col gap-4 overflow-hidden py-1\">\n        <p className=\"text-center text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">Trusted by teams at</p>\n        <Marquee duration={30} gap=\"3rem\">\n          {logos.map((l) => (\n            <span key={l} className=\"flex items-center gap-2 text-xl font-semibold tracking-tight text-muted-foreground/80\">\n              <span className=\"size-5 rounded-md bg-gradient-to-br from-brand-from to-brand-to opacity-80\" />\n              {l}\n            </span>\n          ))}\n        </Marquee>\n        <Marquee duration={45} className=\"mt-4\">\n          {quotes.map((q) => <Quote key={q.name} q={q} />)}\n        </Marquee>\n        <Marquee duration={45} reverse>\n          {[...quotes].reverse().map((q) => <Quote key={q.name} q={q} />)}\n        </Marquee>\n      </div>\n      <Marquee vertical duration={25} className=\"h-[240px] w-full max-w-[280px] justify-self-center @2xl:h-[340px]\">\n        {quotes.map((q) => <Quote key={q.name} q={q} />)}\n      </Marquee>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/marquee"
+  }
+}

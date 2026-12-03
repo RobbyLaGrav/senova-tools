@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "type": "registry:ui",
+  "title": "Reveal",
+  "description": "Fades, slides and un-blurs content as it scrolls into view, with optional stagger for lists and grids.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-in-view.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/reveal.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { useInView } from \"@/hooks/use-in-view\"\nimport { cn } from \"@/lib/utils\"\n\nexport type RevealDirection = \"up\" | \"down\" | \"left\" | \"right\" | \"none\"\n\nexport interface RevealProps extends React.ComponentProps<\"div\"> {\n  /** Direction the content travels in from. Default \"up\". */\n  direction?: RevealDirection\n  /** Travel distance in px. Default 18. */\n  distance?: number\n  /** Add a blur-in. Default true. */\n  blur?: boolean\n  /** Also scale up from 0.96. */\n  zoom?: boolean\n  /** Ms before starting. */\n  delay?: number\n  /** Ms for the transition. Default 700. */\n  duration?: number\n  /** Animate each direct child in turn, this many ms apart. Wraps each child in a div. */\n  stagger?: number\n  /** Class for each stagger wrapper (e.g. to keep grid sizing). */\n  itemClassName?: string\n  /** Only reveal once (default) or every time it re-enters view. */\n  once?: boolean\n  /** Fraction visible before revealing, 0-1. Default 0.2. */\n  amount?: number\n}\n\nconst offset = (d: RevealDirection, px: number) =>\n  d === \"up\" ? `translate3d(0, ${px}px, 0)` : d === \"down\" ? `translate3d(0, ${-px}px, 0)` : d === \"left\" ? `translate3d(${px}px, 0, 0)` : d === \"right\" ? `translate3d(${-px}px, 0, 0)` : \"none\"\n\n/**\n * Fades and slides content in when it scrolls into view, optionally one child at a time (`stagger`).\n * Uses IntersectionObserver and CSS transitions; reduced motion shows content without movement.\n */\nexport function Reveal({\n  direction = \"up\", distance = 18, blur = true, zoom, delay = 0, duration = 700, stagger, itemClassName, once = true, amount = 0.2,\n  className, children, style, ...props\n}: RevealProps) {\n  const [ref, inView] = useInView<HTMLDivElement>({ once, amount })\n\n  const styleFor = (i: number): React.CSSProperties => ({\n    opacity: inView ? 1 : 0,\n    transform: inView ? \"none\" : `${offset(direction, distance)}${zoom ? \" scale(0.96)\" : \"\"}`,\n    filter: blur ? (inView ? \"blur(0)\" : \"blur(8px)\") : undefined,\n    transitionProperty: \"opacity, transform, filter\",\n    transitionDuration: `${duration}ms`,\n    transitionTimingFunction: \"cubic-bezier(0.16, 1, 0.3, 1)\",\n    transitionDelay: `${delay + i * (stagger ?? 0)}ms`,\n  })\n\n  if (stagger !== undefined) {\n    return (\n      <div ref={ref} data-slot=\"reveal\" data-revealed={inView || undefined} className={className} style={style} {...props}>\n        {React.Children.toArray(children).map((child, i) => (\n          <div key={React.isValidElement(child) && child.key != null ? child.key : i} className={itemClassName} style={styleFor(i)}>\n            {child}\n          </div>\n        ))}\n      </div>\n    )\n  }\n  return (\n    <div ref={ref} data-slot=\"reveal\" data-revealed={inView || undefined} className={cn(className)} style={{ ...styleFor(0), ...style }} {...props}>\n      {children}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "scroll animation",
+      "fade in",
+      "on view",
+      "stagger",
+      "entrance",
+      "aos"
+    ],
+    "agent": "Wrap sections in <Reveal>. direction (up/down/left/right/none), distance, blur, zoom, delay, duration. stagger={80} animates each direct child in turn (each is wrapped in a div; use itemClassName for grid sizing). once (default true).",
+    "exports": [
+      "Reveal"
+    ],
+    "example": "import * as React from \"react\"\nimport { BarChart3, Bell, Lock, Zap } from \"@/components/ui/icons\"\nimport { Reveal } from \"@/components/ui/reveal\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"Reveal\",\n  description: \"Fades, slides and un-blurs content as it scrolls into view, with optional stagger for lists and grids.\",\n  category: \"Motion\",\n  tags: [\"scroll animation\", \"fade in\", \"on view\", \"stagger\", \"entrance\", \"aos\"],\n  agent: \"Wrap sections in <Reveal>. direction (up/down/left/right/none), distance, blur, zoom, delay, duration. stagger={80} animates each direct child in turn (each is wrapped in a div; use itemClassName for grid sizing). once (default true).\",\n}\n\nconst items = [\n  { icon: Zap, title: \"Instant sync\", text: \"Changes appear for everyone in under 50ms.\" },\n  { icon: Lock, title: \"Granular access\", text: \"Share a page, a section or a single block.\" },\n  { icon: BarChart3, title: \"Usage insights\", text: \"See what's read, skimmed and ignored.\" },\n  { icon: Bell, title: \"Smart alerts\", text: \"Only the updates you actually care about.\" },\n]\n\nexport default function Example() {\n  const [run, setRun] = React.useState(0)\n  return (\n    <div className=\"flex w-full max-w-3xl flex-col items-center gap-6\">\n      <div key={run} className=\"flex w-full flex-col items-center gap-6\">\n        <Reveal className=\"text-center\">\n          <h2 className=\"text-3xl font-semibold tracking-tight\">Everything your docs were missing</h2>\n          <p className=\"mt-2 text-muted-foreground\">Four small things that add up to a calmer week.</p>\n        </Reveal>\n        <Reveal stagger={110} delay={250} className=\"grid w-full gap-3 @lg:grid-cols-2\">\n          {items.map(({ icon: Icon, title, text }) => (\n            <div key={title} className=\"flex h-full gap-3 rounded-xl border bg-card p-4 shadow-xs\">\n              <span className=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary\"><Icon className=\"size-4\" /></span>\n              <div>\n                <p className=\"font-medium\">{title}</p>\n                <p className=\"text-sm text-muted-foreground\">{text}</p>\n              </div>\n            </div>\n          ))}\n        </Reveal>\n      </div>\n      <Button variant=\"outline\" size=\"sm\" onPress={() => setRun((r) => r + 1)}>Replay</Button>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/reveal"
+  }
+}

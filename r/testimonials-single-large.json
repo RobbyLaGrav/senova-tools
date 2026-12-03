@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-single-large",
+  "type": "registry:block",
+  "title": "Testimonials: single large quote",
+  "description": "One oversized editorial quote in a serif display face beside a stylised portrait card, with the customer's logo and a link to the case study.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/testimonials-single-large.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport { ArrowRight } from \"@/components/ui/icons\"\nimport { LinkButton } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Testimonials: single large quote\",\n  description: \"One oversized editorial quote in a serif display face beside a stylised portrait card, with the customer's logo and a link to the case study.\",\n  category: \"Marketing\",\n  tags: [\"testimonial\", \"quote\", \"case study\", \"editorial\", \"portrait\", \"large\"],\n  agent: \"Use for one flagship customer story. Edit QUOTE; the portrait is a CSS illustration with initials (swap for an <img> if you have one).\",\n  height: 670,\n}\n\nconst QUOTE = {\n  text: \"Halcyon didn't just speed up our builds. It changed how often we're willing to ship. We went from a nervous Thursday release to forty deploys a day.\",\n  name: \"Imani Brooks\",\n  initials: \"IB\",\n  role: \"Director of Platform Engineering\",\n  company: \"Meridian Bank\",\n  stat: \"40×\",\n  statLabel: \"more deploys per day\",\n}\n\nfunction MeridianLogo() {\n  return (\n    <div className=\"flex items-center gap-2 text-foreground\">\n      <svg viewBox=\"0 0 24 24\" className=\"size-6\" aria-hidden>\n        <path d=\"M3 20 L9 6 L12 13 L15 6 L21 20\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2.2\" strokeLinejoin=\"round\" strokeLinecap=\"round\" />\n      </svg>\n      <span className=\"text-lg font-semibold tracking-tight\">Meridian</span>\n    </div>\n  )\n}\n\nexport default function TestimonialsSingleLarge() {\n  return (\n    <section className=\"overflow-hidden bg-background py-20 sm:py-28\">\n      <div className=\"mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[22rem_1fr] lg:gap-20\">\n        <div className=\"relative mx-auto w-full max-w-sm\">\n          <div aria-hidden className=\"absolute -inset-4 -z-0 rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-from/25 to-brand-to/25\" />\n          <div className=\"relative isolate aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-from to-brand-to shadow-xl\">\n            <div aria-hidden className=\"absolute inset-0 -z-10 overflow-hidden\">\n              <div className=\"absolute -right-16 -top-16 size-64 rounded-full border-[28px] border-white/10\" />\n              <div className=\"absolute -bottom-24 -left-10 size-72 rounded-full bg-black/15 blur-2xl\" />\n              <div className=\"absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]\" />\n            </div>\n            <span aria-hidden className=\"absolute left-7 top-5 font-display text-[9rem] leading-none text-white/95\">{QUOTE.initials}</span>\n            <div className=\"absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-white/15 p-4 text-white\">\n              <p className=\"text-3xl font-semibold tracking-tight\">{QUOTE.stat}</p>\n              <p className=\"text-sm text-white/85\">{QUOTE.statLabel}</p>\n            </div>\n            <span className=\"sr-only\">Portrait of {QUOTE.name}</span>\n          </div>\n        </div>\n\n        <figure>\n          <MeridianLogo />\n          <blockquote className=\"mt-8 font-display text-3xl leading-[1.15] tracking-tight text-balance sm:text-4xl lg:text-5xl\">\n            <span className=\"text-primary\">“</span>{QUOTE.text}<span className=\"text-primary\">”</span>\n          </blockquote>\n          <figcaption className=\"mt-10 flex flex-col gap-6 border-t pt-6 sm:flex-row sm:items-center sm:justify-between\">\n            <div>\n              <p className=\"font-semibold\">{QUOTE.name}</p>\n              <p className=\"text-sm text-muted-foreground\">{QUOTE.role}, {QUOTE.company}</p>\n            </div>\n            <LinkButton href=\"#\" onPress={() => toast(`Would open the ${QUOTE.company} case study`)} variant=\"outline\" className=\"w-fit\">Read the case study <ArrowRight /></LinkButton>\n          </figcaption>\n        </figure>\n      </div>\n      <Toaster />\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "testimonial",
+      "quote",
+      "case study",
+      "editorial",
+      "portrait",
+      "large"
+    ],
+    "agent": "Use for one flagship customer story. Edit QUOTE; the portrait is a CSS illustration with initials (swap for an <img> if you have one).",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/testimonials-single-large"
+  }
+}

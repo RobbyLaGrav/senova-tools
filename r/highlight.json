@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight",
+  "type": "registry:ui",
+  "title": "Highlight",
+  "description": "Marker-pen highlighted text that draws itself across the line when it scrolls into view.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-in-view.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/highlight.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { useInView } from \"@/hooks/use-in-view\"\nimport { cn } from \"@/lib/utils\"\n\nexport const highlightVariants = cva(\n  \"-mx-[0.1em] rounded-[0.2em] bg-transparent bg-no-repeat px-[0.1em] text-inherit transition-[background-size] ease-out-expo\",\n  {\n    variants: {\n      color: {\n        primary: \"[--hl:color-mix(in_oklch,var(--primary)_24%,transparent)]\",\n        yellow: \"[--hl:color-mix(in_oklch,var(--warning)_42%,transparent)]\",\n        green: \"[--hl:color-mix(in_oklch,var(--success)_26%,transparent)]\",\n        blue: \"[--hl:color-mix(in_oklch,var(--info)_24%,transparent)]\",\n        pink: \"[--hl:color-mix(in_oklch,var(--brand-to)_24%,transparent)]\",\n      },\n      variant: {\n        marker: \"bg-[linear-gradient(102deg,transparent_0.15em,var(--hl)_0.3em,var(--hl)_calc(100%-0.4em),transparent_100%)] [background-position:0_80%] [background-size:var(--hl-w)_76%]\",\n        underline: \"bg-[linear-gradient(var(--hl),var(--hl))] [background-position:0_100%] [background-size:var(--hl-w)_0.42em]\",\n      },\n    },\n    defaultVariants: { color: \"yellow\", variant: \"marker\" },\n  },\n)\n\nexport interface HighlightProps extends Omit<React.ComponentProps<\"mark\">, \"color\">, VariantProps<typeof highlightVariants> {\n  /** Draw the highlight when scrolled into view (true) or show it immediately (false). Default true. */\n  animate?: boolean\n  /** Delay before drawing, in ms. Use to stagger several highlights. */\n  delay?: number\n  /** Draw duration in ms. Default 1100. */\n  duration?: number\n}\n\n/**\n * Marker-pen highlighted text that draws itself left to right (across line breaks) when it scrolls into view.\n * Use sparingly, one or two phrases per paragraph. `variant=\"underline\"` for a thick underline.\n */\nexport function Highlight({ className, color, variant, animate = true, delay = 0, duration = 1100, style, ...props }: HighlightProps) {\n  const [ref, inView] = useInView<HTMLElement>({ once: true, amount: 0.6 })\n  const drawn = !animate || inView\n  return (\n    <mark\n      ref={ref}\n      data-slot=\"highlight\"\n      data-drawn={drawn || undefined}\n      className={cn(highlightVariants({ color, variant }), className)}\n      style={{ \"--hl-w\": drawn ? \"100%\" : \"0%\", transitionDuration: `${duration}ms`, transitionDelay: `${delay}ms`, ...style } as React.CSSProperties}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "marker",
+      "emphasis",
+      "mark",
+      "underline",
+      "animated text"
+    ],
+    "agent": "Wrap a key phrase in <Highlight>. color: yellow (default), primary, green, blue, pink. variant='underline' for a thick underline. Stagger several with delay. One or two per paragraph; it's a <mark>, so use it for genuinely highlighted text.",
+    "exports": [
+      "highlightVariants",
+      "Highlight"
+    ],
+    "example": "import { Highlight } from \"@/components/ui/highlight\"\n\nexport const meta = {\n  title: \"Highlight\",\n  description: \"Marker-pen highlighted text that draws itself across the line when it scrolls into view.\",\n  category: \"Typography\",\n  tags: [\"marker\", \"emphasis\", \"mark\", \"underline\", \"animated text\"],\n  agent: \"Wrap a key phrase in <Highlight>. color: yellow (default), primary, green, blue, pink. variant='underline' for a thick underline. Stagger several with delay. One or two per paragraph; it's a <mark>, so use it for genuinely highlighted text.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex max-w-2xl flex-col gap-8\">\n      <h2 className=\"text-balance text-4xl font-semibold leading-tight tracking-tight\">\n        Close your books <Highlight delay={200}>in two days</Highlight>, not <Highlight color=\"pink\" variant=\"underline\" delay={900}>two weeks</Highlight>.\n      </h2>\n      <p className=\"text-[17px] leading-8 text-foreground/85\">\n        Ledgerly matches transactions automatically, so your team only reviews the exceptions.{\" \"}\n        <Highlight color=\"green\" delay={1400}>Teams reconcile 92% of entries without touching them</Highlight>, and every change is\n        logged for audit. When something doesn&apos;t add up, you get <Highlight color=\"blue\" delay={2000}>a plain-English explanation</Highlight> instead of a spreadsheet.\n      </p>\n      <div className=\"flex flex-wrap gap-3 text-sm\">\n        <Highlight animate={false}>yellow</Highlight>\n        <Highlight animate={false} color=\"primary\">primary</Highlight>\n        <Highlight animate={false} color=\"green\">green</Highlight>\n        <Highlight animate={false} color=\"blue\">blue</Highlight>\n        <Highlight animate={false} color=\"pink\">pink</Highlight>\n        <Highlight animate={false} variant=\"underline\" color=\"primary\">underline</Highlight>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/highlight"
+  }
+}

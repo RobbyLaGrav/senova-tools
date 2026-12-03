@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-interval",
+  "type": "registry:hook",
+  "title": "useInterval",
+  "description": "A declarative setInterval: pass null to pause, change the delay live, never a stale closure.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-interval.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\n/**\n * Run `callback` every `delay` ms. Pass `null` as the delay to pause.\n * The latest callback is always called, so state inside it is never stale.\n */\nexport function useInterval(callback: () => void, delay: number | null) {\n  const saved = React.useRef(callback)\n  React.useLayoutEffect(() => { saved.current = callback })\n  React.useEffect(() => {\n    if (delay === null) return\n    const id = setInterval(() => saved.current(), delay)\n    return () => clearInterval(id)\n  }, [delay])\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "interval",
+      "timer",
+      "polling",
+      "tick",
+      "setInterval",
+      "hook"
+    ],
+    "agent": "useInterval(() => ..., delay). Pass null as delay to pause. The latest callback always runs, so reading state inside is safe. Use for polling, clocks and carousels; use useCountdown for countdowns.",
+    "exports": [
+      "useInterval"
+    ],
+    "example": "import * as React from \"react\"\nimport { Pause, Play, RotateCcw } from \"@/components/ui/icons\"\nimport { ToggleButton } from \"react-aria-components\"\nimport { useInterval } from \"@/hooks/use-interval\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"useInterval\",\n  description: \"A declarative setInterval: pass null to pause, change the delay live, never a stale closure.\",\n  category: \"Hooks\",\n  tags: [\"interval\", \"timer\", \"polling\", \"tick\", \"setInterval\", \"hook\"],\n  agent: \"useInterval(() => ..., delay). Pass null as delay to pause. The latest callback always runs, so reading state inside is safe. Use for polling, clocks and carousels; use useCountdown for countdowns.\",\n}\n\nexport default function Example() {\n  const [running, setRunning] = React.useState(true)\n  const [speed, setSpeed] = React.useState(1000)\n  const [ms, setMs] = React.useState(0)\n  const [laps, setLaps] = React.useState<number[]>([])\n  useInterval(() => setMs((m) => m + 100), running ? 100 * (1000 / speed) : null)\n  const fmt = (v: number) => `${String(Math.floor(v / 60000)).padStart(2, \"0\")}:${String(Math.floor((v / 1000) % 60)).padStart(2, \"0\")}.${Math.floor((v % 1000) / 100)}`\n  return (\n    <div className=\"flex w-full max-w-xs flex-col items-center gap-4 rounded-2xl border bg-card p-6 shadow-xs\">\n      <p className=\"font-mono text-5xl font-medium tabular-nums tracking-tight\">{fmt(ms)}</p>\n      <div className=\"flex gap-2\">\n        <Button variant={running ? \"outline\" : \"default\"} onPress={() => setRunning((r) => !r)}>{running ? <><Pause /> Pause</> : <><Play /> Start</>}</Button>\n        <Button variant=\"outline\" onPress={() => setLaps((l) => [ms, ...l].slice(0, 3))} isDisabled={!running}>Lap</Button>\n        <Button variant=\"ghost\" size=\"icon\" aria-label=\"Reset\" onPress={() => { setMs(0); setLaps([]) }}><RotateCcw /></Button>\n      </div>\n      <div className=\"flex gap-1 rounded-lg bg-muted p-0.5 text-xs\">\n        {[1000, 2000, 4000].map((s) => (\n          <ToggleButton key={s} isSelected={speed === s} onChange={() => { setSpeed(s); setRunning(true) }} className=\"rounded-md px-2.5 py-1 font-medium text-muted-foreground outline-none data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-sm data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">{s / 1000}× speed</ToggleButton>\n        ))}\n      </div>\n      {laps.length ? (\n        <ul className=\"w-full space-y-1 border-t pt-3 font-mono text-sm tabular-nums text-muted-foreground\">\n          {laps.map((l, i) => <li key={l + \"-\" + i} className=\"flex justify-between\"><span>Lap {laps.length - i}</span><span>{fmt(l)}</span></li>)}\n        </ul>\n      ) : null}\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-interval"
+  }
+}

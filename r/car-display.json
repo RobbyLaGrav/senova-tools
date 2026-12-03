@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "car-display",
+  "type": "registry:ui",
+  "title": "Car Display",
+  "description": "A landscape in-car screen mockup for drive-mode designs: dark glass bezel, a slim status strip with clock and outside temperature, and a screen that sizes its type from its own width. Standard (16:9) or wide (dashboard strip), dark by default so it doesn't glare at night.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/car-display.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface CarDisplayProps extends Omit<React.ComponentProps<\"div\">, \"title\"> {\n  /** \"wide\" (about 2.3:1, a dashboard strip) or \"standard\" (about 16:9). Default \"standard\". */\n  shape?: \"standard\" | \"wide\"\n  /** Frame width in px. Height follows the shape. Default 720; in a narrower parent the whole frame scales down rather than reflowing. */\n  width?: number\n  /** Screen colour scheme. In-car screens are dark by default so they don't glare at night. */\n  appearance?: \"dark\" | \"light\" | \"inherit\"\n  /** Show the top status strip (time, connection, outside temperature). Default true. */\n  statusStrip?: boolean\n  /** Clock text in the status strip. Default \"9:41\". */\n  time?: string\n  /** Outside temperature text, e.g. \"18°\". Omit to hide. */\n  temperature?: string\n  /** Left of the strip: the app name or screen title. */\n  title?: React.ReactNode\n  /** Class for the screen area that wraps children. */\n  screenClassName?: string\n}\n\n/**\n * A landscape in-car screen mockup for drive-mode designs: a dark glass bezel, a slim status strip and a screen that\n * sizes its type from its own width (use cqw units or the Drive components inside). Pure CSS; children fill the screen.\n */\nexport function CarDisplay({ shape = \"standard\", width = 720, appearance = \"dark\", statusStrip = true, time = \"9:41\", temperature, title, screenClassName, className, children, style, ...props }: CarDisplayProps) {\n  // The frame keeps its designed width and scales down as a whole in a narrower parent, the way a picture would:\n  // a real in-car screen never reflows to phone width, so its rows and targets shouldn't either.\n  const outer = React.useRef<HTMLDivElement>(null)\n  const [scale, setScale] = React.useState(1)\n  React.useLayoutEffect(() => {\n    const el = outer.current\n    if (!el) return\n    const ro = new ResizeObserver(() => setScale(Math.min(1, el.clientWidth / width)))\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [width])\n  return (\n    <div ref={outer} className=\"w-full\" style={{ maxWidth: width, marginInline: \"auto\" }}>\n    <div\n      {...props}\n      className={cn(\"relative mx-auto shrink-0 bg-[oklch(0.14_0.005_60)] shadow-xl ring-1 ring-black/20\", shape === \"wide\" ? \"aspect-[2.3/1]\" : \"aspect-[16/9]\", className)}\n      style={{ width, zoom: scale, padding: Math.max(6, width * 0.014), borderRadius: Math.max(12, width * 0.03), ...style }}\n    >\n      <div\n        className={cn(\n          \"relative flex size-full flex-col overflow-hidden bg-background text-foreground [container-type:inline-size] [container-name:car]\",\n          appearance === \"dark\" && \"dark\",\n          appearance === \"light\" && \"light\",\n          screenClassName,\n        )}\n        style={{ borderRadius: Math.max(8, width * 0.018) }}\n      >\n        {statusStrip ? (\n          <div className=\"flex h-[max(22px,4.4cqw)] shrink-0 items-center gap-[1.6cqw] px-[2.6cqw] text-[max(10px,1.7cqw)] font-medium text-muted-foreground\">\n            <span className=\"truncate font-semibold text-foreground\">{title}</span>\n            <span aria-hidden className=\"ml-auto flex items-center gap-[1.2cqw]\">\n              {temperature ? <span className=\"tabular-nums\">{temperature}</span> : null}\n              <svg viewBox=\"0 0 18 12\" className=\"h-[0.85em] fill-current\">\n                <rect x=\"0\" y=\"8\" width=\"3\" height=\"4\" rx=\"1\" />\n                <rect x=\"5\" y=\"5.5\" width=\"3\" height=\"6.5\" rx=\"1\" />\n                <rect x=\"10\" y=\"3\" width=\"3\" height=\"9\" rx=\"1\" />\n                <rect x=\"15\" y=\"0\" width=\"3\" height=\"12\" rx=\"1\" opacity=\".35\" />\n              </svg>\n            </span>\n            <time className=\"font-semibold tabular-nums text-foreground\">{time}</time>\n          </div>\n        ) : null}\n        <div className=\"relative min-h-0 flex-1\">{children}</div>\n      </div>\n    </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Mobile"
+  ],
+  "meta": {
+    "tags": [
+      "mobile",
+      "car",
+      "in-car",
+      "drive mode",
+      "driving",
+      "dashboard",
+      "head unit",
+      "mockup",
+      "frame",
+      "landscape",
+      "automotive"
+    ],
+    "agent": "Wrap drive-mode screens to show them in context: `<CarDisplay title=\"Crew\" time=\"8:12\" temperature=\"18°\" shape=\"standard|wide\" width={720}>…</CarDisplay>`. The screen is a container named `car`; size type with cqw units (or use DriveList, TurnCard, VoicePrompt, which already do). This is a mockup frame only: real in-car apps for Apple CarPlay or Android Auto are native apps built from the platform's own templates, and need the platform's approval.",
+    "exports": [
+      "CarDisplay"
+    ],
+    "example": "import * as React from \"react\"\nimport { Briefcase, MapPin, Phone } from \"@/components/ui/icons\"\nimport { CarDisplay } from \"@/components/ui/car-display\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\nexport const meta = {\n  title: \"Car Display\",\n  description: \"A landscape in-car screen mockup for drive-mode designs: dark glass bezel, a slim status strip with clock and outside temperature, and a screen that sizes its type from its own width. Standard (16:9) or wide (dashboard strip), dark by default so it doesn't glare at night.\",\n  category: \"Mobile\",\n  tags: [\"mobile\", \"car\", \"in-car\", \"drive mode\", \"driving\", \"dashboard\", \"head unit\", \"mockup\", \"frame\", \"landscape\", \"automotive\"],\n  agent: \"Wrap drive-mode screens to show them in context: `<CarDisplay title=\\\"Crew\\\" time=\\\"8:12\\\" temperature=\\\"18°\\\" shape=\\\"standard|wide\\\" width={720}>…</CarDisplay>`. The screen is a container named `car`; size type with cqw units (or use DriveList, TurnCard, VoicePrompt, which already do). This is a mockup frame only: real in-car apps for Apple CarPlay or Android Auto are native apps built from the platform's own templates, and need the platform's approval.\",\n}\n\nconst TILES = [\n  { icon: Briefcase, label: \"Jobs\", detail: \"4 today\" },\n  { icon: MapPin, label: \"Next stop\", detail: \"12 min\" },\n  { icon: Phone, label: \"Calls\", detail: \"1 missed\" },\n]\n\nexport default function Example() {\n  const [shape, setShape] = React.useState<\"standard\" | \"wide\">(\"standard\")\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4\">\n      <SegmentedControl aria-label=\"Screen shape\" value={shape} onChange={(v) => setShape(v as \"standard\" | \"wide\")}>\n        <SegmentedControlItem value=\"standard\">Standard</SegmentedControlItem>\n        <SegmentedControlItem value=\"wide\">Wide</SegmentedControlItem>\n      </SegmentedControl>\n      <CarDisplay shape={shape} title=\"Crew\" time=\"8:12\" temperature=\"18°\" width={640}>\n        <div className=\"grid size-full gap-[1.6cqw] p-[2cqw]\" style={{ gridTemplateColumns: \"repeat(3, minmax(0, 1fr))\" }}>\n          {TILES.map(({ icon: Icon, label, detail }) => (\n            <div key={label} className=\"flex flex-col justify-between rounded-[1.8cqw] bg-card p-[2.4cqw] ring-1 ring-border\">\n              <Icon aria-hidden className=\"size-[max(20px,4cqw)] text-primary\" />\n              <div>\n                <div className=\"text-[max(14px,3cqw)] font-semibold leading-tight\">{label}</div>\n                <div className=\"text-[max(12px,2.2cqw)] text-muted-foreground\">{detail}</div>\n              </div>\n            </div>\n          ))}\n        </div>\n      </CarDisplay>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/car-display"
+  }
+}

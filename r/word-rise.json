@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-rise",
+  "type": "registry:ui",
+  "title": "Word Rise",
+  "description": "A headline that rises in word by word, with an optional gradient accent phrase that reads as one sweep of colour.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/word-rise.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\ntype HeadingTag = \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"div\"\n\nexport interface WordRiseProps extends Omit<React.ComponentProps<\"h1\">, \"children\"> {\n  /** The plain part of the headline. */\n  text: string\n  /** Optional phrase shown in the gradient, after `text` (or before it with `accentFirst`). */\n  accent?: string\n  /** Plain text after the accent phrase. */\n  after?: string\n  /** Put the accent phrase first. */\n  accentFirst?: boolean\n  /** Element to render. Default \"h1\". */\n  as?: HeadingTag\n  /** Delay before the first word, in ms. Default 80. */\n  delay?: number\n  /** Gap between words, in ms. Default 55. */\n  stagger?: number\n  /** Seconds each word takes to rise. Default 0.9. */\n  duration?: number\n  /** Gradient stops for the accent phrase. Default the brand gradient. */\n  gradient?: string[]\n  /** Class for the accent words. */\n  accentClassName?: string\n}\n\nconst KEYFRAMES =\n  \"@keyframes senova-word-rise{from{opacity:0;transform:translateY(0.45em) rotate(2deg);filter:blur(8px)}}\" +\n  \"@media (prefers-reduced-motion: reduce){[data-slot=word-rise] [data-word]{animation:none!important}}\"\nconst DEFAULT_GRADIENT = [\"var(--brand-from)\", \"var(--primary)\", \"var(--brand-to)\"]\n\nconst words = (s?: string) => (s ? s.trim().split(/\\s+/).filter(Boolean) : [])\n\n/**\n * A headline that rises in word by word, with an optional gradient accent phrase whose words each show their slice\n * of one gradient. Pure CSS (no JS, no hydration wait), so it is safe for the page's largest headline. Re-run it by\n * changing its `key`.\n */\nexport function WordRise({\n  text, accent, after, accentFirst, as = \"h1\", delay = 80, stagger = 55, duration = 0.9, gradient = DEFAULT_GRADIENT,\n  accentClassName, className, ...props\n}: WordRiseProps) {\n  const Tag = as as React.ElementType\n  const lead = words(text)\n  const acc = words(accent)\n  const tail = words(after)\n  const accLen = acc.join(\" \").length\n  type Piece = { w: string; accentIndex?: number; offset?: number }\n  const accentPieces: Piece[] = []\n  let off = 0\n  acc.forEach((w, i) => { accentPieces.push({ w, accentIndex: i, offset: off }); off += w.length + 1 })\n  const plain = (list: string[]): Piece[] => list.map((w) => ({ w }))\n  const pieces = accentFirst ? [...accentPieces, ...plain(lead), ...plain(tail)] : [...plain(lead), ...accentPieces, ...plain(tail)]\n  const ease = \"var(--ease-out-expo, cubic-bezier(0.16,1,0.3,1))\"\n\n  return (\n    <Tag data-slot=\"word-rise\" className={cn(\"text-balance\", className)} {...props}>\n      <style href=\"senova-word-rise\" precedence=\"senova\">{KEYFRAMES}</style>\n      {pieces.map((p, i) => {\n        const isAccent = p.accentIndex !== undefined\n        // Slice one gradient across the accent words by character offset, so it reads as one continuous sweep.\n        const slice: React.CSSProperties | undefined = isAccent\n          ? {\n              backgroundImage: `linear-gradient(100deg, ${gradient.join(\", \")})`,\n              backgroundSize: `${(accLen / p.w.length) * 100}% 100%`,\n              backgroundPosition: `${accLen > p.w.length ? (p.offset! / (accLen - p.w.length)) * 100 : 50}% 50%`,\n              WebkitBackgroundClip: \"text\",\n            }\n          : undefined\n        return (\n          <React.Fragment key={i}>\n            {i > 0 ? \" \" : null}\n            <span\n              data-word\n              className={cn(\"inline-block\", isAccent && \"bg-clip-text pr-[0.04em] text-transparent\", isAccent && accentClassName)}\n              style={{ animation: `senova-word-rise ${duration}s ${ease} ${delay + i * stagger}ms both`, ...slice }}\n            >\n              {p.w}\n            </span>\n          </React.Fragment>\n        )\n      })}\n    </Tag>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Signature"
+  ],
+  "meta": {
+    "tags": [
+      "headline",
+      "hero",
+      "text animation",
+      "stagger",
+      "gradient text",
+      "entrance"
+    ],
+    "agent": "Use for the main hero headline: pure CSS, so it animates from server HTML before hydration. Props: text, accent (gradient phrase), after, as (h1/h2), stagger and delay in ms. Replay by changing key. For scroll-linked reveals use WordReveal; for typing use Typewriter.",
+    "exports": [
+      "WordRise"
+    ],
+    "example": "import * as React from \"react\"\nimport { RotateCcw } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { WordRise } from \"@/components/ui/word-rise\"\n\nexport const meta = {\n  title: \"Word Rise\",\n  description: \"A headline that rises in word by word, with an optional gradient accent phrase that reads as one sweep of colour.\",\n  category: \"Signature\",\n  tags: [\"headline\", \"hero\", \"text animation\", \"stagger\", \"gradient text\", \"entrance\"],\n  agent: \"Use for the main hero headline: pure CSS, so it animates from server HTML before hydration. Props: text, accent (gradient phrase), after, as (h1/h2), stagger and delay in ms. Replay by changing key. For scroll-linked reveals use WordReveal; for typing use Typewriter.\",\n}\n\nexport default function Example() {\n  const [run, setRun] = React.useState(0)\n  return (\n    <div className=\"flex w-full max-w-[820px] flex-col items-center gap-8 text-center\">\n      <div key={run} className=\"flex flex-col items-center gap-5\">\n        <WordRise text=\"The UI library your\" accent=\"agent already knows\" className=\"max-w-3xl font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl\" />\n        <WordRise as=\"p\" text=\"Ship the dashboard on Friday. Keep\" accent=\"every line\" after=\"of the source.\" delay={700} stagger={35} duration={0.7} className=\"max-w-xl text-lg text-muted-foreground\" />\n      </div>\n      <Button variant=\"outline\" size=\"sm\" onPress={() => setRun((n) => n + 1)}>\n        <RotateCcw /> Replay\n      </Button>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/word-rise"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typewriter",
+  "type": "registry:ui",
+  "title": "Typewriter",
+  "description": "Types and deletes phrases with human-feeling timing and a caret that only blinks while idle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/typewriter.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface TypewriterProps extends Omit<React.ComponentProps<\"span\">, \"children\"> {\n  /** Phrases to type, delete and cycle through. */\n  phrases: string[]\n  /** Ms per typed character. Default 55. */\n  typeSpeed?: number\n  /** Ms per deleted character. Default 28. */\n  deleteSpeed?: number\n  /** Ms to hold a finished phrase. Default 1800. */\n  pause?: number\n  /** Loop forever; when false, stops on the last phrase. Default true. */\n  loop?: boolean\n  /** Caret shape, or \"none\". Default \"bar\". */\n  caret?: \"bar\" | \"block\" | \"underscore\" | \"none\"\n  /** Class for the caret (e.g. a colour). */\n  caretClassName?: string\n}\n\n/**\n * Types and deletes phrases character by character with a blinking caret that stays solid while typing.\n * Slight timing jitter makes it feel human. Screen readers get the full phrase; reduced motion swaps phrases without typing.\n */\nexport function Typewriter({\n  phrases, typeSpeed = 55, deleteSpeed = 28, pause = 1800, loop = true, caret = \"bar\", caretClassName, className, ...props\n}: TypewriterProps) {\n  const [index, setIndex] = React.useState(0)\n  const [text, setText] = React.useState(\"\")\n  const [phase, setPhase] = React.useState<\"typing\" | \"holding\" | \"deleting\">(\"typing\")\n  const phrase = phrases[index % phrases.length] ?? \"\"\n\n  React.useEffect(() => {\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    let t: ReturnType<typeof setTimeout>\n    if (reduce) {\n      setText(phrase)\n      if (!loop && index >= phrases.length - 1) return\n      t = setTimeout(() => setIndex((i) => (i + 1) % phrases.length), pause + 1200)\n      return () => clearTimeout(t)\n    }\n    if (phase === \"typing\") {\n      if (text === phrase) { setPhase(\"holding\"); return }\n      const jitter = typeSpeed * (0.6 + Math.random() * 0.8)\n      const extra = /[,.!?]/.test(text.slice(-1)) ? typeSpeed * 4 : 0\n      t = setTimeout(() => setText(phrase.slice(0, text.length + 1)), jitter + extra)\n    } else if (phase === \"holding\") {\n      if (!loop && index >= phrases.length - 1) return\n      t = setTimeout(() => setPhase(\"deleting\"), pause)\n    } else {\n      if (text === \"\") { setIndex((i) => (i + 1) % phrases.length); setPhase(\"typing\"); return }\n      t = setTimeout(() => setText(text.slice(0, -1)), deleteSpeed)\n    }\n    return () => clearTimeout(t)\n  }, [text, phase, phrase, index, phrases.length, typeSpeed, deleteSpeed, pause, loop])\n\n  const typing = phase !== \"holding\"\n  return (\n    <span data-slot=\"typewriter\" className={cn(\"whitespace-pre-wrap\", className)} {...props}>\n      <span className=\"sr-only\">{phrase}</span>\n      <span aria-hidden>\n        {text}\n        {caret !== \"none\" ? (\n          <span\n            className={cn(\n              \"relative ml-[0.06em] inline-block bg-primary align-baseline\",\n              caret === \"bar\" && \"h-[1.05em] w-[0.08em] min-w-[2px] translate-y-[0.14em] rounded-full\",\n              caret === \"block\" && \"h-[1.05em] w-[0.55em] translate-y-[0.14em] opacity-80\",\n              caret === \"underscore\" && \"h-[0.1em] min-h-[2px] w-[0.6em]\",\n              !typing && \"animate-blink\",\n              caretClassName,\n            )}\n          />\n        ) : null}\n      </span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "typing",
+      "typed",
+      "caret",
+      "cursor",
+      "prompt",
+      "hero"
+    ],
+    "agent": "Use <Typewriter phrases={[...]} /> for hero taglines or AI prompt placeholders. typeSpeed/deleteSpeed/pause in ms, loop (default true), caret: bar, block, underscore, none. Screen readers get the full phrase.",
+    "exports": [
+      "Typewriter"
+    ],
+    "example": "import { Sparkles } from \"@/components/ui/icons\"\nimport { Typewriter } from \"@/components/ui/typewriter\"\n\nexport const meta = {\n  title: \"Typewriter\",\n  description: \"Types and deletes phrases with human-feeling timing and a caret that only blinks while idle.\",\n  category: \"Motion\",\n  tags: [\"typing\", \"typed\", \"caret\", \"cursor\", \"prompt\", \"hero\"],\n  agent: \"Use <Typewriter phrases={[...]} /> for hero taglines or AI prompt placeholders. typeSpeed/deleteSpeed/pause in ms, loop (default true), caret: bar, block, underscore, none. Screen readers get the full phrase.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col items-center gap-10\">\n      <h2 className=\"w-full text-4xl font-semibold leading-tight tracking-tight\">\n        The workspace for\n        <br />\n        <Typewriter className=\"text-primary\" phrases={[\"product teams.\", \"solo founders.\", \"remote studios.\", \"people who ship.\"]} />\n      </h2>\n      <div className=\"w-full rounded-2xl border bg-card p-2 shadow-md\">\n        <div className=\"flex items-center gap-3 rounded-xl bg-muted/50 px-4 py-3.5 text-[15px]\">\n          <Sparkles className=\"size-4 shrink-0 text-primary\" />\n          <Typewriter\n            className=\"text-muted-foreground\"\n            caret=\"block\"\n            caretClassName=\"bg-muted-foreground/60\"\n            typeSpeed={35}\n            phrases={[\"Summarise yesterday's support tickets\", \"Draft a launch email for the iOS app\", \"Find invoices over $5,000 from Q3\"]}\n          />\n        </div>\n      </div>\n      <div className=\"w-full rounded-xl border bg-foreground px-4 py-3 font-mono text-sm text-background\">\n        <span className=\"text-background/50\">~/acme $ </span>\n        <Typewriter caret=\"underscore\" caretClassName=\"bg-background\" phrases={[\"npx senova add data-table\", \"npm run deploy -- --prod\"]} />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/typewriter"
+  }
+}

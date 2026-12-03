@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-with-metrics",
+  "type": "registry:block",
+  "title": "Testimonials: quote with result metrics",
+  "description": "Case-study testimonials switchable by customer tab, each pairing a quote with three big before/after result metrics.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/avatar.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/testimonials-with-metrics.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport { Tab, TabList, TabPanel, Tabs } from \"react-aria-components\"\nimport { ArrowUpRight } from \"@/components/ui/icons\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { LinkButton } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Testimonials: quote with result metrics\",\n  description: \"Case-study testimonials switchable by customer tab, each pairing a quote with three big before/after result metrics.\",\n  category: \"Marketing\",\n  tags: [\"testimonials\", \"metrics\", \"case study\", \"results\", \"tabs\", \"roi\"],\n  agent: \"Use on B2B landing pages to prove ROI. Edit STORIES (quote + 3 metrics each). Tabs are React Aria (arrow-key navigation).\",\n  height: 730,\n}\n\nconst STORIES = [\n  {\n    id: \"fernway\",\n    company: \"Fernway\",\n    quote: \"Ledgerline closed our books in two days instead of twelve. Our finance team finally does finance, not copy-paste.\",\n    name: \"Grace Whitfield\",\n    role: \"CFO, Fernway\",\n    metrics: [\n      { value: \"2 days\", label: \"Month-end close\", from: \"was 12 days\" },\n      { value: \"$1.4M\", label: \"Cash found in duplicate spend\", from: \"first 90 days\" },\n      { value: \"94%\", label: \"Transactions auto-reconciled\", from: \"was 0%\" },\n    ],\n  },\n  {\n    id: \"tidepool\",\n    company: \"Tidepool\",\n    quote: \"We went from 3 entities to 11 across Europe without hiring a single extra accountant. Consolidation just happens.\",\n    name: \"Lukas Brenner\",\n    role: \"VP Finance, Tidepool\",\n    metrics: [\n      { value: \"11\", label: \"Entities consolidated\", from: \"was 3\" },\n      { value: \"0\", label: \"Accountants hired\", from: \"during expansion\" },\n      { value: \"6h\", label: \"Saved per person per week\", from: \"across finance\" },\n    ],\n  },\n  {\n    id: \"kestrel\",\n    company: \"Kestrel Health\",\n    quote: \"Our auditors asked what changed. Every entry has a trail, every approval has a name. The audit took half the time.\",\n    name: \"Nadia Haddad\",\n    role: \"Controller, Kestrel Health\",\n    metrics: [\n      { value: \"-52%\", label: \"Audit duration\", from: \"year over year\" },\n      { value: \"100%\", label: \"Entries with approval trail\", from: \"was ~60%\" },\n      { value: \"18\", label: \"Spreadsheets retired\", from: \"and counting\" },\n    ],\n  },\n]\n\nexport default function TestimonialsWithMetrics() {\n  return (\n    <section className=\"bg-muted/40 py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <h2 className=\"max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl\">Finance teams measure the difference</h2>\n\n        <Tabs defaultSelectedKey=\"fernway\" className=\"mt-10\">\n          <TabList aria-label=\"Customer stories\" className=\"flex gap-6 overflow-x-auto border-b\">\n            {STORIES.map((s) => (\n              <Tab\n                key={s.id}\n                id={s.id}\n                className=\"relative -mb-px shrink-0 cursor-default whitespace-nowrap border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground outline-none transition-colors data-[hovered]:text-foreground data-[selected]:border-foreground data-[selected]:text-foreground data-[focus-visible]:rounded-sm data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\"\n              >\n                {s.company}\n              </Tab>\n            ))}\n          </TabList>\n          {STORIES.map((s) => (\n            <TabPanel key={s.id} id={s.id} className=\"grid gap-10 pt-10 outline-none data-[entering]:animate-fade-in lg:grid-cols-[1.1fr_1fr] lg:gap-16\">\n              <figure className=\"flex flex-col justify-between\">\n                <blockquote className=\"text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl\">\"{s.quote}\"</blockquote>\n                <figcaption className=\"mt-8 flex flex-wrap items-center justify-between gap-4\">\n                  <div className=\"flex items-center gap-3\">\n                    <Avatar name={s.name} size=\"md\" />\n                    <div>\n                      <p className=\"font-semibold\">{s.name}</p>\n                      <p className=\"text-sm text-muted-foreground\">{s.role}</p>\n                    </div>\n                  </div>\n                  <LinkButton href=\"#\" onPress={() => toast(`Would open the ${s.company} story`)} variant=\"link\">Full story <ArrowUpRight /></LinkButton>\n                </figcaption>\n              </figure>\n              <dl className=\"grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3 lg:grid-cols-1\">\n                {s.metrics.map((m) => (\n                  <div key={m.label} className=\"flex flex-col justify-between gap-2 bg-card p-6 lg:flex-row lg:items-end\">\n                    <div>\n                      <dt className=\"text-sm text-muted-foreground\">{m.label}</dt>\n                      <p className=\"mt-0.5 text-xs text-muted-foreground/70\">{m.from}</p>\n                    </div>\n                    <dd className=\"bg-gradient-to-r from-brand-from to-brand-to bg-clip-text text-4xl font-semibold tracking-tight text-transparent lg:text-5xl\">{m.value}</dd>\n                  </div>\n                ))}\n              </dl>\n            </TabPanel>\n          ))}\n        </Tabs>\n      </div>\n      <Toaster />\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "testimonials",
+      "metrics",
+      "case study",
+      "results",
+      "tabs",
+      "roi"
+    ],
+    "agent": "Use on B2B landing pages to prove ROI. Edit STORIES (quote + 3 metrics each). Tabs are React Aria (arrow-key navigation).",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/testimonials-with-metrics"
+  }
+}

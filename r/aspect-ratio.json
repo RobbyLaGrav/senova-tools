@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect Ratio",
+  "description": "Keeps media and mockups at a fixed width-to-height ratio at any width, so layouts never jump while images load.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/aspect-ratio.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AspectRatioProps extends React.ComponentProps<\"div\"> {\n  /** Width / height, e.g. 16 / 9 (default), 4 / 3, 1. */\n  ratio?: number\n}\n\n/**\n * Keeps its content at a fixed width-to-height ratio at any width. Children (img, video, iframe, mockups) fill the box.\n * Images inside should use `object-cover` to crop instead of stretching.\n */\nexport function AspectRatio({ ratio = 16 / 9, className, style, ...props }: AspectRatioProps) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      className={cn(\"relative w-full overflow-hidden [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover [&>iframe]:size-full\", className)}\n      style={{ aspectRatio: String(ratio), ...style }}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "aspect ratio",
+      "ratio",
+      "media",
+      "video",
+      "image",
+      "16:9"
+    ],
+    "agent": "Wrap images, video embeds, maps and CSS mockups: <AspectRatio ratio={16 / 9}>. Direct img/video children fill and crop (object-cover). Common ratios: 16/9 video, 4/3 photos, 1 avatars/products, 3/4 portraits.",
+    "exports": [
+      "AspectRatio"
+    ],
+    "example": "import { Play } from \"@/components/ui/icons\"\nimport { AspectRatio } from \"@/components/ui/aspect-ratio\"\n\nexport const meta = {\n  title: \"Aspect Ratio\",\n  description: \"Keeps media and mockups at a fixed width-to-height ratio at any width, so layouts never jump while images load.\",\n  category: \"Layout\",\n  tags: [\"aspect ratio\", \"ratio\", \"media\", \"video\", \"image\", \"16:9\"],\n  agent: \"Wrap images, video embeds, maps and CSS mockups: <AspectRatio ratio={16 / 9}>. Direct img/video children fill and crop (object-cover). Common ratios: 16/9 video, 4/3 photos, 1 avatars/products, 3/4 portraits.\",\n}\n\nexport default function Example() {\n  // Phones: the 16/9 video spans the row and the two smaller tiles sit side by side under it.\n  return (\n    <div className=\"grid w-full max-w-4xl grid-cols-2 items-start gap-4 @xl:grid-cols-[2fr_1fr_1fr] @xl:gap-5\">\n      <figure className=\"col-span-2 flex flex-col gap-2 @xl:col-span-1\">\n        <AspectRatio ratio={16 / 9} className=\"rounded-xl border bg-gradient-to-br from-brand-from via-brand-to to-chart-2\">\n          <div className=\"absolute inset-0 flex items-center justify-center\">\n            <span className=\"flex size-14 items-center justify-center rounded-full bg-white/90 text-black shadow-lg\"><Play className=\"size-6 translate-x-0.5\" /></span>\n          </div>\n          <span className=\"absolute bottom-3 left-3 rounded-md bg-black/60 px-2 py-0.5 text-xs font-medium text-white\">12:48</span>\n        </AspectRatio>\n        <figcaption className=\"text-xs text-muted-foreground\">16 / 9 · Product tour</figcaption>\n      </figure>\n      <figure className=\"flex flex-col gap-2\">\n        <AspectRatio ratio={1} className=\"rounded-xl border bg-muted\">\n          <div className=\"absolute inset-[18%] rounded-2xl bg-gradient-to-br from-chart-3 to-chart-2 shadow-lg\" />\n        </AspectRatio>\n        <figcaption className=\"text-xs text-muted-foreground\">1 / 1 · Product</figcaption>\n      </figure>\n      <figure className=\"flex flex-col gap-2\">\n        <AspectRatio ratio={3 / 4} className=\"rounded-xl border bg-gradient-to-b from-chart-4/40 to-chart-1/40\">\n          <div className=\"absolute inset-x-4 bottom-4 h-1/3 rounded-lg bg-background/80 backdrop-blur\" />\n        </AspectRatio>\n        <figcaption className=\"text-xs text-muted-foreground\">3 / 4 · Portrait</figcaption>\n      </figure>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/aspect-ratio"
+  }
+}

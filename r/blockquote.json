@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blockquote",
+  "type": "registry:ui",
+  "title": "Blockquote",
+  "description": "Quotations in four styles, from a quiet inline quote to a large editorial pull quote with attribution.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/avatar.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/blockquote.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { cn } from \"@/lib/utils\"\n\nexport const blockquoteVariants = cva(\"relative\", {\n  variants: {\n    variant: {\n      default: \"border-l-2 border-primary/60 pl-5 text-[15px] italic leading-7 text-foreground/80\",\n      pull: \"mx-auto max-w-2xl text-center font-display text-3xl leading-[1.2] tracking-[-0.01em] text-foreground sm:text-4xl\",\n      card: \"overflow-hidden rounded-2xl border bg-card p-6 text-[15px] leading-7 text-card-foreground shadow-xs\",\n      accent: \"rounded-r-xl border-l-[3px] border-primary bg-primary/[0.06] py-4 pl-5 pr-6 text-[15px] leading-7 text-foreground\",\n    },\n  },\n  defaultVariants: { variant: \"default\" },\n})\n\nexport interface BlockquoteProps extends Omit<React.ComponentProps<\"figure\">, \"cite\">, VariantProps<typeof blockquoteVariants> {\n  /** Who said it. Rendered in a figcaption. */\n  author?: React.ReactNode\n  /** Their role and company, or the source title. */\n  source?: React.ReactNode\n  /** Avatar image URL; initials are used when omitted and `author` is a string. */\n  avatar?: string\n  /** Source URL for the quote (sets the `cite` attribute). */\n  cite?: string\n}\n\nfunction QuoteMark({ className }: { className?: string }) {\n  return (\n    <svg aria-hidden viewBox=\"0 0 32 24\" className={className} fill=\"currentColor\">\n      <path d=\"M0 24V14.4C0 6.6 4.3 1.8 12 0l1.5 3.3C9 4.8 6.9 7.6 6.6 11.4H12V24H0Zm19.5 0V14.4c0-7.8 4.3-12.6 12-14.4L33 3.3c-4.5 1.5-6.6 4.3-6.9 8.1h5.4V24h-12Z\" />\n    </svg>\n  )\n}\n\n/**\n * A quotation with optional attribution. `pull` is a large centred editorial pull quote; `card` suits testimonials;\n * `accent` is a tinted callout. Pass `author`/`source` for a semantic figcaption.\n */\nexport function Blockquote({ className, variant, author, source, avatar, cite, children, ...props }: BlockquoteProps) {\n  const isPull = variant === \"pull\"\n  const isCard = variant === \"card\"\n  return (\n    <figure data-slot=\"blockquote\" className={cn(blockquoteVariants({ variant }), className)} {...props}>\n      {isPull ? <QuoteMark className=\"mx-auto mb-6 h-6 w-8 text-primary\" /> : null}\n      {isCard ? <QuoteMark className=\"mb-4 h-5 w-7 text-primary/35\" /> : null}\n      <blockquote cite={cite} className={cn(isPull && \"text-balance\", isCard && \"relative\")}>\n        {children}\n      </blockquote>\n      {author ? (\n        <figcaption\n          className={cn(\n            \"mt-4 flex items-center gap-3 text-sm not-italic\",\n            isPull && \"mt-8 justify-center font-sans tracking-normal\",\n            isCard && \"mt-5 border-t pt-5\",\n          )}\n        >\n          {(isPull || isCard) && (typeof author === \"string\" || avatar) ? (\n            <Avatar aria-hidden size={isPull ? \"md\" : \"sm\"} name={typeof author === \"string\" ? author : \"\"} src={avatar} />\n          ) : isPull || isCard ? null : (\n            <span aria-hidden className=\"h-px w-5 bg-border\" />\n          )}\n          <span className={cn(\"flex flex-col leading-tight\", isPull && \"items-start text-left\")}>\n            <span className=\"font-semibold text-foreground\">{author}</span>\n            {source ? <span className=\"mt-0.5 text-[13px] text-muted-foreground\">{source}</span> : null}\n          </span>\n        </figcaption>\n      ) : null}\n    </figure>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "quote",
+      "pull quote",
+      "testimonial",
+      "citation",
+      "callout"
+    ],
+    "agent": "Use variant='pull' for one standout quote in an article or landing page, 'card' for testimonials, 'accent' for a tinted callout, default inside body copy. Pass author and source for a semantic figcaption; cite for the source URL.",
+    "exports": [
+      "blockquoteVariants",
+      "Blockquote"
+    ],
+    "example": "import { Blockquote } from \"@/components/ui/blockquote\"\n\nexport const meta = {\n  title: \"Blockquote\",\n  description: \"Quotations in four styles, from a quiet inline quote to a large editorial pull quote with attribution.\",\n  category: \"Typography\",\n  tags: [\"quote\", \"pull quote\", \"testimonial\", \"citation\", \"callout\"],\n  agent: \"Use variant='pull' for one standout quote in an article or landing page, 'card' for testimonials, 'accent' for a tinted callout, default inside body copy. Pass author and source for a semantic figcaption; cite for the source URL.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-3xl flex-col gap-12 py-4\">\n      <Blockquote variant=\"pull\" author=\"Maya Okafor\" source=\"Head of Design, Lumen\">\n        The best interface is the one that gets out of the way the moment you know what you want.\n      </Blockquote>\n      <div className=\"grid gap-6 @2xl:grid-cols-2\">\n        <Blockquote variant=\"card\" author=\"Daniel Brooks\" source=\"CTO, Northwind\">\n          We replaced three internal dashboards in a week. Our support team noticed before engineering did.\n        </Blockquote>\n        <div className=\"flex flex-col justify-center gap-6\">\n          <Blockquote author=\"Ursula K. Le Guin\">\n            The only thing that makes life possible is permanent, intolerable uncertainty.\n          </Blockquote>\n          <Blockquote variant=\"accent\">\n            Heads up: API keys created before March rotate automatically on December 1.\n          </Blockquote>\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/blockquote"
+  }
+}

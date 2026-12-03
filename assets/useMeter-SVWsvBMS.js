@@ -1,0 +1,1 @@
+import{md as e}from"./index-MpoHmKJ-.js";function t(t){let{progressBarProps:n,labelProps:r}=e(t);return{meterProps:{...n,role:`meter`},labelProps:r}}export{t};

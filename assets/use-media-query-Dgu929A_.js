@@ -1,0 +1,1 @@
+import{Ff as e,If as t}from"./index-DyH_lmHh.js";var n=t(e(),1);function r(e,t=!1){let r=n.useCallback(t=>{let n=window.matchMedia(e);return n.addEventListener(`change`,t),()=>n.removeEventListener(`change`,t)},[e]);return n.useSyncExternalStore(r,()=>window.matchMedia(e).matches,()=>t)}function i(){return r(`(prefers-reduced-motion: reduce)`)}export{i as n,r as t};

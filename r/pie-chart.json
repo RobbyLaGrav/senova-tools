@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pie-chart",
+  "type": "registry:ui",
+  "title": "Pie Chart",
+  "description": "Pie chart with outside labels on leader lines, slices that lift on hover and a tooltip with value and share.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/pie-chart.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { DonutChart, type DonutChartProps, type DonutDatum } from \"@/components/ui/donut-chart\"\n\nexport type PieDatum = DonutDatum\n\nexport interface PieChartProps extends Omit<DonutChartProps, \"variant\" | \"thickness\" | \"centerLabel\" | \"centerValue\"> {}\n\n/**\n * Pie chart with outside labels and leader lines, hover-to-lift slices and a tooltip. Built on DonutChart internals.\n * Keep to 2-5 slices; use DonutChart when you want a centre total, BarList for many categories.\n */\nexport function PieChart({ showLabels = true, showLegend = false, label = \"Pie chart\", height = 240, ...props }: PieChartProps) {\n  return <DonutChart variant=\"pie\" showLabels={showLabels} showLegend={showLegend} label={label} height={height} legendPosition=\"bottom\" {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Charts"
+  ],
+  "meta": {
+    "tags": [
+      "pie",
+      "share",
+      "composition",
+      "proportion",
+      "dataviz"
+    ],
+    "agent": "Use for 2-5 shares when labels can sit outside. Props: data ({name,value,color?}[]), valueFormat, showLabels, showLegend. Prefer DonutChart when a centre total matters, BarList for many categories.",
+    "exports": [
+      "PieChart"
+    ],
+    "example": "import { PieChart } from \"@/components/ui/pie-chart\"\n\nexport const meta = {\n  title: \"Pie Chart\",\n  description: \"Pie chart with outside labels on leader lines, slices that lift on hover and a tooltip with value and share.\",\n  category: \"Charts\",\n  tags: [\"pie\", \"share\", \"composition\", \"proportion\", \"dataviz\"],\n  agent: \"Use for 2-5 shares when labels can sit outside. Props: data ({name,value,color?}[]), valueFormat, showLabels, showLegend. Prefer DonutChart when a centre total matters, BarList for many categories.\",\n}\n\nconst PLANS = [\n  { name: \"Team\", value: 1840 },\n  { name: \"Business\", value: 960 },\n  { name: \"Starter\", value: 2310 },\n  { name: \"Enterprise\", value: 290 },\n]\n\nconst TICKETS = [\n  { name: \"Billing\", value: 412 },\n  { name: \"Integrations\", value: 286 },\n  { name: \"Bugs\", value: 198 },\n  { name: \"Onboarding\", value: 154 },\n]\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-4xl gap-8 @2xl:grid-cols-2\">\n      <div>\n        <h3 className=\"text-sm font-medium\">Active workspaces by plan</h3>\n        <PieChart data={PLANS} label=\"Active workspaces by plan\" />\n      </div>\n      <div>\n        <h3 className=\"text-sm font-medium\">Support tickets by topic</h3>\n        <PieChart data={TICKETS} showLabels={false} showLegend label=\"Support tickets by topic\" height={200} />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/pie-chart"
+  }
+}

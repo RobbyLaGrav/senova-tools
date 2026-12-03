@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Horizontal or vertical divider, optionally with a centred label.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/separator.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Separator as AriaSeparator, type SeparatorProps as AriaSeparatorProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface SeparatorProps extends AriaSeparatorProps {\n  /** Optional centred label, e.g. \"or\". Horizontal only. */\n  label?: React.ReactNode\n}\n\n/** A visual and semantic divider between content. */\nexport function Separator({ className, orientation = \"horizontal\", label, ...props }: SeparatorProps) {\n  if (label && orientation === \"horizontal\") {\n    return (\n      <div className={cn(\"flex items-center gap-3 text-xs text-muted-foreground\", className)}>\n        <AriaSeparator {...props} className=\"h-px flex-1 border-0 bg-border\" />\n        <span>{label}</span>\n        <AriaSeparator {...props} className=\"h-px flex-1 border-0 bg-border\" />\n      </div>\n    )\n  }\n  return <AriaSeparator {...props} orientation={orientation} className={cn(\"shrink-0 border-0 bg-border\", orientation === \"horizontal\" ? \"h-px w-full\" : \"h-full w-px self-stretch\", className)} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "divider",
+      "hr",
+      "rule"
+    ],
+    "agent": "Use between groups of content. label='or' for auth forms. Prefer spacing over separators when possible.",
+    "exports": [
+      "Separator"
+    ],
+    "example": "import { Separator } from \"@/components/ui/separator\"\n\nexport const meta = {\n  title: \"Separator\",\n  description: \"Horizontal or vertical divider, optionally with a centred label.\",\n  category: \"Layout\",\n  tags: [\"divider\", \"hr\", \"rule\"],\n  agent: \"Use between groups of content. label='or' for auth forms. Prefer spacing over separators when possible.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"w-80\">\n      <div className=\"text-sm font-medium\">Senova UI</div>\n      <p className=\"text-sm text-muted-foreground\">Accessible components for people and agents.</p>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center gap-4 text-sm\"><span>Docs</span><Separator orientation=\"vertical\" /><span>Blocks</span><Separator orientation=\"vertical\" /><span>Themes</span></div>\n      <Separator label=\"or\" className=\"my-6\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/separator"
+  }
+}

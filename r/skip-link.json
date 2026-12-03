@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skip-link",
+  "type": "registry:ui",
+  "title": "Skip Link",
+  "description": "An accessible “Skip to content” link: invisible until focused with Tab, then slides in and moves focus to the main landmark.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/skip-link.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Link as AriaLink, composeRenderProps, type LinkProps as AriaLinkProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\n\n/** Classes for the revealed (focused) skip link. Exported so previews and docs can show the visible state. */\nexport const skipLinkStyles = cn(\n  \"inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-background shadow-lg\",\n  \"ring-[3px] ring-ring ring-offset-2 ring-offset-background\",\n)\n\nexport interface SkipLinkProps extends Omit<AriaLinkProps, \"href\"> {\n  /** Id selector of the main content. Default \"#main-content\" (AppShell's main uses this id). */\n  href?: string\n  children?: React.ReactNode\n}\n\n/**\n * \"Skip to content\" link for keyboard and screen reader users: invisible until focused with Tab, then slides in top-left.\n * Render it as the very first focusable element on the page and point `href` at your main landmark's id.\n */\nexport function SkipLink({ href = \"#main-content\", children = \"Skip to content\", className, onPress, ...props }: SkipLinkProps) {\n  return (\n    <AriaLink\n      href={href}\n      {...props}\n      onPress={(e) => {\n        onPress?.(e)\n        // Move focus to the target so the next Tab continues from there, not from the top of the page.\n        const id = href.startsWith(\"#\") ? href.slice(1) : null\n        const target = id ? document.getElementById(id) : null\n        if (target) {\n          if (!target.hasAttribute(\"tabindex\")) target.setAttribute(\"tabindex\", \"-1\")\n          target.focus({ preventScroll: false })\n        }\n      }}\n      className={composeRenderProps(className, (c) =>\n        cn(\n          \"fixed left-4 top-4 z-[100] outline-none transition-[translate,opacity] duration-200 ease-out-expo\",\n          \"not-data-[focused]:pointer-events-none not-data-[focused]:-translate-y-[150%] not-data-[focused]:opacity-0\",\n          skipLinkStyles,\n          \"ring-0 data-[focus-visible]:ring-[3px]\",\n          c,\n        ),\n      )}\n    >\n      {children}\n    </AriaLink>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Navigation"
+  ],
+  "meta": {
+    "tags": [
+      "skip link",
+      "skip to content",
+      "accessibility",
+      "a11y",
+      "keyboard",
+      "bypass blocks"
+    ],
+    "agent": "Render <SkipLink /> as the first element in your root layout and give your <main> id='main-content' (AppShell does this). href changes the target. Required for WCAG 2.4.1 on pages with repeated navigation.",
+    "exports": [
+      "skipLinkStyles",
+      "SkipLink"
+    ],
+    "example": "import { CornerDownLeft } from \"@/components/ui/icons\"\nimport { SkipLink, skipLinkStyles } from \"@/components/ui/skip-link\"\n\nexport const meta = {\n  title: \"Skip Link\",\n  description: \"An accessible “Skip to content” link: invisible until focused with Tab, then slides in and moves focus to the main landmark.\",\n  category: \"Navigation\",\n  tags: [\"skip link\", \"skip to content\", \"accessibility\", \"a11y\", \"keyboard\", \"bypass blocks\"],\n  agent: \"Render <SkipLink /> as the first element in your root layout and give your <main> id='main-content' (AppShell does this). href changes the target. Required for WCAG 2.4.1 on pages with repeated navigation.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col items-center gap-6\">\n      <SkipLink href=\"#skip-demo-main\" />\n      <div className=\"w-full overflow-hidden rounded-xl border bg-card shadow-xs\">\n        <div className=\"relative flex h-12 items-center gap-4 border-b px-4 text-sm text-muted-foreground @md:gap-6\">\n          <span className={skipLinkStyles + \" pointer-events-none absolute left-3 top-1.5 z-10 scale-90 shadow-md\"} aria-hidden>\n            Skip to content <CornerDownLeft className=\"size-3.5 opacity-60\" />\n          </span>\n          <span className=\"ml-auto hidden @md:inline\">Products</span>\n          <span className=\"ml-auto @md:ml-0\">Pricing</span>\n          <span>Docs</span>\n        </div>\n        <main id=\"skip-demo-main\" className=\"p-6 text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\">\n          <div className=\"font-medium text-foreground\">Main content</div>\n          The skip link lets keyboard users jump past repeated navigation straight here.\n        </main>\n      </div>\n      <p className=\"text-sm text-muted-foreground\">\n        Click the page background and press <kbd className=\"rounded border bg-muted px-1.5 py-0.5 font-mono text-xs\">Tab</kbd> to reveal the real one (top-left).\n      </p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/skip-link"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-box",
+  "type": "registry:ui",
+  "title": "List Box",
+  "description": "Keyboard-navigable option list with single or multiple selection, sections, typeahead and check marks; the base of Select and ComboBox.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/list-box.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ListBox as AriaListBox, ListBoxItem as AriaListBoxItem, ListBoxSection, Header, Separator, type ListBoxProps, type ListBoxItemProps, composeRenderProps } from \"react-aria-components\"\nimport { Check } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\n/** Row styles shared by listbox options and menu items. */\nexport const itemStyles = cn(\n  \"group relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none\",\n  \"data-[focused]:bg-accent data-[focused]:text-accent-foreground data-[disabled]:opacity-50\",\n  \"[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground\",\n)\n\nexport function ListBox<T extends object>({ className, ...props }: ListBoxProps<T>) {\n  return <AriaListBox {...props} className={composeRenderProps(className, (c) => cn(\"max-h-72 overflow-auto p-1 outline-none\", c))} />\n}\n\n/** An option with a check mark when selected. Pass `textValue` when children are not plain text. */\nexport function ListBoxItem({ className, children, ...props }: ListBoxItemProps) {\n  const textValue = props.textValue ?? (typeof children === \"string\" ? children : undefined)\n  return (\n    <AriaListBoxItem {...props} textValue={textValue} className={composeRenderProps(className, (c) => cn(itemStyles, \"pr-8\", c))}>\n      {composeRenderProps(children, (kids, { isSelected }) => (\n        <>\n          {kids}\n          {isSelected ? <Check className=\"absolute right-2 !text-primary\" /> : null}\n        </>\n      ))}\n    </AriaListBoxItem>\n  )\n}\n\nexport function ListBoxHeader({ className, ...props }: React.ComponentProps<typeof Header>) {\n  return <Header {...props} className={cn(\"px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground\", className)} />\n}\n\nexport function ListBoxSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {\n  return <Separator {...props} className={cn(\"-mx-1 my-1 h-px bg-border\", className)} />\n}\n\nexport { ListBoxSection }\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "listbox",
+      "options",
+      "selection list",
+      "picker",
+      "settings nav"
+    ],
+    "agent": "Use for an always-visible list of choices (settings navigation, filters). Props: selectionMode ('single' | 'multiple'), selectedKeys/onSelectionChange, aria-label. Group with ListBoxSection + ListBoxHeader. In a dropdown use Select or ComboBox instead.",
+    "exports": [
+      "itemStyles",
+      "ListBox",
+      "ListBoxItem",
+      "ListBoxHeader",
+      "ListBoxSeparator",
+      "ListBoxSection"
+    ],
+    "example": "import * as React from \"react\"\nimport type { Selection } from \"react-aria-components\"\nimport { Bell, Globe, Lock, Palette, Plug, User } from \"@/components/ui/icons\"\nimport { ListBox, ListBoxHeader, ListBoxItem, ListBoxSection, ListBoxSeparator } from \"@/components/ui/list-box\"\n\nexport const meta = {\n  title: \"List Box\",\n  description: \"Keyboard-navigable option list with single or multiple selection, sections, typeahead and check marks; the base of Select and ComboBox.\",\n  category: \"Pickers\",\n  tags: [\"listbox\", \"options\", \"selection list\", \"picker\", \"settings nav\"],\n  agent: \"Use for an always-visible list of choices (settings navigation, filters). Props: selectionMode ('single' | 'multiple'), selectedKeys/onSelectionChange, aria-label. Group with ListBoxSection + ListBoxHeader. In a dropdown use Select or ComboBox instead.\",\n}\n\nconst languages = [\"TypeScript\", \"Rust\", \"Go\", \"Python\", \"Swift\", \"Kotlin\", \"Elixir\"]\n\nexport default function Example() {\n  const [page, setPage] = React.useState<Selection>(new Set([\"appearance\"]))\n  const [langs, setLangs] = React.useState<Selection>(new Set([\"TypeScript\", \"Rust\"]))\n  const count = langs === \"all\" ? languages.length : langs.size\n  return (\n    <div className=\"flex flex-col items-start gap-6 @lg:flex-row\">\n      <div className=\"w-60 rounded-xl border bg-card shadow-xs\">\n        <ListBox aria-label=\"Settings\" selectionMode=\"single\" disallowEmptySelection selectedKeys={page} onSelectionChange={setPage} className=\"max-h-none\">\n          <ListBoxSection>\n            <ListBoxHeader>Account</ListBoxHeader>\n            <ListBoxItem id=\"profile\" textValue=\"Profile\"><User /> Profile</ListBoxItem>\n            <ListBoxItem id=\"security\" textValue=\"Security\"><Lock /> Security</ListBoxItem>\n            <ListBoxItem id=\"notifications\" textValue=\"Notifications\"><Bell /> Notifications</ListBoxItem>\n          </ListBoxSection>\n          <ListBoxSeparator />\n          <ListBoxSection>\n            <ListBoxHeader>Workspace</ListBoxHeader>\n            <ListBoxItem id=\"appearance\" textValue=\"Appearance\"><Palette /> Appearance</ListBoxItem>\n            <ListBoxItem id=\"integrations\" textValue=\"Integrations\"><Plug /> Integrations</ListBoxItem>\n            <ListBoxItem id=\"domains\" textValue=\"Domains\" isDisabled><Globe /> Domains (Pro)</ListBoxItem>\n          </ListBoxSection>\n        </ListBox>\n      </div>\n      <div className=\"w-60\">\n        <p className=\"mb-2 flex items-baseline justify-between text-sm font-medium\">\n          Languages <span className=\"text-xs font-normal text-muted-foreground\">{count} selected</span>\n        </p>\n        <div className=\"rounded-xl border bg-card shadow-xs\">\n          <ListBox aria-label=\"Languages\" selectionMode=\"multiple\" selectedKeys={langs} onSelectionChange={setLangs} items={languages.map((l) => ({ id: l }))}>\n            {(item) => <ListBoxItem id={item.id}>{item.id}</ListBoxItem>}\n          </ListBox>\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/list-box"
+  }
+}

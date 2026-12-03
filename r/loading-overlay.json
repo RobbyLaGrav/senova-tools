@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-overlay",
+  "type": "registry:ui",
+  "title": "Loading Overlay",
+  "description": "Dims and locks a region while it reloads, with a spinner or determinate progress card, keeping layout stable.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/spinner.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/loading-overlay.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport interface LoadingOverlayProps extends React.ComponentProps<\"div\"> {\n  isLoading: boolean\n  /** Message under the spinner, e.g. \"Refreshing forecast…\". */\n  label?: React.ReactNode\n  /** 0–100: show a progress bar instead of an endless spinner. */\n  progress?: number\n  /** Blur the content underneath. Default true. */\n  blur?: boolean\n  /** \"card\" floats a small panel; \"plain\" shows the spinner directly on the dimmed content. */\n  variant?: \"card\" | \"plain\"\n}\n\n/**\n * Dims a region and shows a spinner (or progress) while it reloads. The content stays in place, becomes inert\n * and `aria-busy` so it can't be interacted with. Wrap only the part that is loading.\n */\nexport function LoadingOverlay({ isLoading, label, progress, blur = true, variant = \"card\", className, children, ...props }: LoadingOverlayProps) {\n  return (\n    <div data-slot=\"loading-overlay\" aria-busy={isLoading || undefined} className={cn(\"relative isolate\", className)} {...props}>\n      <div inert={isLoading} aria-hidden={isLoading || undefined} className={cn(\"transition-[filter,opacity] duration-300\", isLoading && \"opacity-60\", isLoading && blur && \"blur-[1.5px]\")}>\n        {children}\n      </div>\n      {isLoading ? (\n        <div role=\"status\" aria-live=\"polite\" className=\"absolute inset-0 z-10 flex animate-fade-in items-center justify-center rounded-[inherit] bg-background/40\">\n          <div className={cn(\"flex flex-col items-center gap-3\", variant === \"card\" && \"min-w-44 rounded-xl border bg-popover px-5 py-4 shadow-lg\")}>\n            {progress == null ? (\n              <Spinner size={22} className=\"text-primary\" aria-hidden />\n            ) : (\n              <div className=\"h-1.5 w-36 overflow-hidden rounded-full bg-muted\">\n                <div className=\"h-full rounded-full bg-primary transition-[width] duration-300\" style={{ width: `${Math.max(0, Math.min(100, progress))}%` }} />\n              </div>\n            )}\n            <span className=\"text-sm font-medium\">\n              {label ?? \"Loading…\"}\n              {progress != null ? <span className=\"ml-1.5 tabular-nums text-muted-foreground\">{Math.round(progress)}%</span> : null}\n            </span>\n          </div>\n        </div>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "loading",
+      "overlay",
+      "busy",
+      "spinner",
+      "refresh",
+      "blocking"
+    ],
+    "agent": "Wrap a region that refetches in place (chart, table, form) with `isLoading`. Content becomes inert and aria-busy. `label` for the message, `progress` (0-100) for a bar, variant='plain' for no card. For first loads prefer Skeleton.",
+    "exports": [
+      "LoadingOverlay"
+    ],
+    "example": "import * as React from \"react\"\nimport { RefreshCw } from \"@/components/ui/icons\"\nimport { LoadingOverlay } from \"@/components/ui/loading-overlay\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"Loading Overlay\",\n  description: \"Dims and locks a region while it reloads, with a spinner or determinate progress card, keeping layout stable.\",\n  category: \"Feedback\",\n  tags: [\"loading\", \"overlay\", \"busy\", \"spinner\", \"refresh\", \"blocking\"],\n  agent: \"Wrap a region that refetches in place (chart, table, form) with `isLoading`. Content becomes inert and aria-busy. `label` for the message, `progress` (0-100) for a bar, variant='plain' for no card. For first loads prefer Skeleton.\",\n}\n\nconst BARS = [42, 58, 51, 66, 72, 61, 80, 77, 88, 84, 93, 98]\n\nexport default function Example() {\n  const [loading, setLoading] = React.useState(true)\n  const [progress, setProgress] = React.useState(35)\n  React.useEffect(() => {\n    const t = window.setInterval(() => setProgress((p) => (p >= 100 ? 10 : p + 9)), 600)\n    return () => window.clearInterval(t)\n  }, [])\n  return (\n    <div className=\"grid w-[820px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-[1.4fr_1fr]\">\n      <div className=\"flex items-center justify-between gap-3 @xl:col-span-2\">\n        <p className=\"text-xs text-muted-foreground\">Spinner with blur · progress · plain, no blur</p>\n        <Button size=\"sm\" variant=\"secondary\" onPress={() => setLoading((l) => !l)}>\n          {loading ? \"Finish loading\" : \"Show loading\"}\n        </Button>\n      </div>\n      <LoadingOverlay isLoading={loading} label=\"Refreshing forecast…\" className=\"rounded-xl\">\n        <div className=\"rounded-xl border bg-card p-5 shadow-xs\">\n          <div className=\"flex items-center justify-between\">\n            <div>\n              <p className=\"text-sm text-muted-foreground\">Pipeline forecast</p>\n              <p className=\"text-2xl font-semibold tracking-tight\">$2.41M</p>\n            </div>\n            <Button size=\"sm\" variant=\"outline\" onPress={() => setLoading((l) => !l)}>\n              <RefreshCw /> {loading ? \"Stop\" : \"Refresh\"}\n            </Button>\n          </div>\n          <div className=\"mt-6 flex h-36 items-end gap-2\">\n            {BARS.map((b, i) => (\n              <div key={i} className=\"flex-1 rounded-t-md bg-gradient-to-t from-primary/70 to-primary/30\" style={{ height: `${b}%` }} />\n            ))}\n          </div>\n        </div>\n      </LoadingOverlay>\n      <div className=\"flex flex-col gap-3\">\n        <LoadingOverlay isLoading={loading} progress={progress} label=\"Exporting\" className=\"rounded-xl\">\n          <ul className=\"divide-y rounded-xl border bg-card text-sm shadow-xs\">\n            {[\"Northwind · $48,000\", \"Kestrel Bank · $64,000\", \"Tidal Health · $27,500\", \"Vantage AI · $15,600\"].map((r) => (\n              <li key={r} className=\"px-4 py-2.5\">{r}</li>\n            ))}\n          </ul>\n        </LoadingOverlay>\n        <LoadingOverlay isLoading={loading} variant=\"plain\" label=\"Saving\" blur={false} className=\"rounded-xl\">\n          <div className=\"h-16 rounded-xl border border-dashed bg-muted/40\" />\n        </LoadingOverlay>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/loading-overlay"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logos-with-stats",
+  "type": "registry:block",
+  "title": "Logo cloud: customers with results",
+  "description": "Split logo section: headline and aggregate numbers on the left, a list of customer wordmarks each paired with its headline result on the right.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/logos-with-stats.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { ArrowUpRight } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Logo cloud: customers with results\",\n  description: \"Split logo section: headline and aggregate numbers on the left, a list of customer wordmarks each paired with its headline result on the right.\",\n  category: \"Marketing\",\n  tags: [\"logos\", \"stats\", \"results\", \"customers\", \"case studies\", \"proof\"],\n  agent: \"Proof section for B2B pages. Replace TOTALS and CUSTOMERS (wordmark style, metric, label). Rows link to case studies.\",\n  height: 620,\n}\n\nconst TOTALS = [{ v: \"3,400+\", l: \"health systems and clinics\" }, { v: \"41M\", l: \"patient visits a year\" }, { v: \"4.8/5\", l: \"average G2 rating\" }]\nconst CUSTOMERS = [\n  { logo: \"Meridian Health\", style: \"font-semibold tracking-tight\", metric: \"−32%\", label: \"no-show rate in 6 months\", glyph: \"M\" },\n  { logo: \"Cedar & Pine\", style: \"font-display text-2xl italic\", metric: \"11 hrs\", label: \"saved per clinician each week\", glyph: \"C\" },\n  { logo: \"BAYVIEW\", style: \"font-black tracking-[0.2em] text-base\", metric: \"$2.8M\", label: \"recovered in denied claims\", glyph: \"B\" },\n  { logo: \"Kindred Pediatrics\", style: \"font-medium\", metric: \"94\", label: \"patient NPS, up from 61\", glyph: \"K\" },\n]\n\nexport default function LogosWithStats() {\n  return (\n    <section className=\"bg-background px-4 py-20 sm:px-6 sm:py-24\">\n      <div className=\"mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20\">\n        <div>\n          <h2 className=\"text-balance text-3xl font-semibold tracking-tight sm:text-4xl\">Care teams don’t switch EHR add-ons lightly. These ones did.</h2>\n          <dl className=\"mt-10 grid grid-cols-3 gap-4 border-t pt-8 lg:grid-cols-1 lg:gap-8\">\n            {TOTALS.map((t) => (\n              <div key={t.l}>\n                <dt className=\"sr-only\">{t.l}</dt>\n                <dd className=\"text-3xl font-semibold tracking-tight sm:text-4xl\">{t.v}</dd>\n                <dd className=\"mt-1 text-xs text-muted-foreground sm:text-sm\">{t.l}</dd>\n              </div>\n            ))}\n          </dl>\n        </div>\n        <ul className=\"divide-y self-start border-y\">\n          {CUSTOMERS.map((c, i) => (\n            <li key={c.logo}>\n              <a href=\"#\" onClick={go(`/customers${path(c.logo)}`)} className=\"group grid grid-cols-[1fr_auto] items-center gap-4 py-6 sm:grid-cols-[1.1fr_1fr_auto] sm:gap-8\">\n                <span className={cn(\"flex items-center gap-3 text-xl text-foreground/80 transition-colors group-hover:text-foreground\", c.style)}>\n                  <span className=\"grid size-9 shrink-0 place-items-center rounded-lg font-sans text-sm font-bold not-italic tracking-normal text-background\" style={{ background: `var(--color-chart-${i + 1})` }}>{c.glyph}</span>\n                  {c.logo}\n                </span>\n                <span className=\"col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto\">\n                  <span className=\"text-2xl font-semibold tracking-tight\">{c.metric}</span>\n                  <span className=\"ml-2 text-sm text-muted-foreground\">{c.label}</span>\n                </span>\n                <ArrowUpRight className=\"row-span-2 size-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground sm:row-span-1\" />\n              </a>\n            </li>\n          ))}\n        </ul>\n      </div>\n      <Toaster />\n    </section>\n  )\n}\n\n/** Demo: links say where they would go. Swap href=\"#\" for your real routes. */\nfunction go(to: string) {\n  return (e: React.MouseEvent) => {\n    e.preventDefault()\n    toast(`Would open ${to}`)\n  }\n}\nconst path = (label: string) => \"/\" + label.toLowerCase().replace(/&/g, \"and\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "logos",
+      "stats",
+      "results",
+      "customers",
+      "case studies",
+      "proof"
+    ],
+    "agent": "Proof section for B2B pages. Replace TOTALS and CUSTOMERS (wordmark style, metric, label). Rows link to case studies.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/logos-with-stats"
+  }
+}

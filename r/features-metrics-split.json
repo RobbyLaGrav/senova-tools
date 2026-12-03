@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "features-metrics-split",
+  "type": "registry:block",
+  "title": "Features: metrics split",
+  "description": "Split section where each feature is paired with a before/after metric bar, next to a sticky intro and customer attribution.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/features-metrics-split.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport { ArrowDownRight, ArrowUpRight, Clock as Clock3, PackageCheck, Warehouse } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"Features: metrics split\",\n  description: \"Split section where each feature is paired with a before/after metric bar, next to a sticky intro and customer attribution.\",\n  category: \"Marketing\",\n  tags: [\"features\", \"metrics\", \"results\", \"before after\", \"outcomes\", \"warehouse\"],\n  agent: \"Outcome-led features section. FEATURES each carry before/after numbers; bars scale to the larger value. Replace copy and the customer line.\",\n  height: 760,\n}\n\nconst FEATURES = [\n  { icon: Clock3, title: \"Pick paths, optimised live\", body: \"Pickers get the next best bin, not the next row. Orders reshuffle as priorities change.\", metric: \"Minutes per order\", before: 6.4, after: 2.1, unit: \"min\", better: \"down\" as const },\n  { icon: PackageCheck, title: \"Scan-to-verify packing\", body: \"Every item is checked against the order before the box closes. Mis-ships basically disappear.\", metric: \"Mis-ship rate\", before: 1.8, after: 0.09, unit: \"%\", better: \"down\" as const },\n  { icon: Warehouse, title: \"Slotting that learns\", body: \"Fast movers drift to the front automatically, based on the last 90 days of velocity.\", metric: \"Orders per labor hour\", before: 38, after: 71, unit: \"\", better: \"up\" as const },\n]\n\nexport default function FeaturesMetricsSplit() {\n  return (\n    <section className=\"bg-background px-4 py-20 sm:px-6 sm:py-24\">\n      <div className=\"mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20\">\n        <div className=\"lg:sticky lg:top-24 lg:self-start\">\n          <p className=\"text-sm font-semibold text-primary\">Stackyard WMS</p>\n          <h2 className=\"mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-5xl\">The numbers your ops review will actually brag about</h2>\n          <p className=\"mt-4 max-w-md text-pretty text-muted-foreground sm:text-lg\">Measured across 212 warehouses in their first 90 days on Stackyard, compared with the 90 days before.</p>\n          <figure className=\"mt-10 rounded-2xl bg-muted/50 p-6\">\n            <blockquote className=\"text-pretty font-medium\">“Peak season used to mean temps and overtime. This year we shipped 40% more with the same crew.”</blockquote>\n            <figcaption className=\"mt-4 flex items-center gap-3 text-sm\"><span className=\"grid size-9 place-items-center rounded-full bg-foreground text-xs font-semibold text-background\">DK</span><span><span className=\"block font-medium\">Dana Kowalski</span><span className=\"text-muted-foreground\">VP Fulfilment, Parcelhaus</span></span></figcaption>\n          </figure>\n        </div>\n        <div className=\"grid gap-4\">\n          {FEATURES.map((f) => {\n            const max = Math.max(f.before, f.after)\n            const change = f.better === \"down\" ? Math.round((1 - f.after / f.before) * 100) : Math.round((f.after / f.before - 1) * 100)\n            return (\n              <div key={f.title} className=\"rounded-2xl border p-6 sm:p-7\">\n                <div className=\"flex items-start justify-between gap-4\">\n                  <div className=\"flex gap-4\">\n                    <span className=\"grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary\"><f.icon className=\"size-5\" /></span>\n                    <div><h3 className=\"font-semibold tracking-tight\">{f.title}</h3><p className=\"mt-1 text-sm text-muted-foreground\">{f.body}</p></div>\n                  </div>\n                  <span className=\"flex shrink-0 items-center gap-0.5 rounded-full bg-success/12 px-2 py-1 text-sm font-semibold text-success\">\n                    {f.better === \"down\" ? <ArrowDownRight className=\"size-4\" /> : <ArrowUpRight className=\"size-4\" />}{change}%\n                  </span>\n                </div>\n                <div className=\"mt-6 grid gap-2.5 text-xs\">\n                  <p className=\"text-muted-foreground\">{f.metric}</p>\n                  {[[\"Before\", f.before, \"bg-muted-foreground/25\"], [\"After\", f.after, \"bg-primary\"]].map(([label, v, c]) => (\n                    <div key={label as string} className=\"flex items-center gap-3\">\n                      <span className=\"w-12 text-muted-foreground\">{label}</span>\n                      <div className=\"h-6 flex-1\"><div className={cn(\"flex h-full min-w-16 items-center justify-end rounded-md px-2 font-mono font-medium\", c as string, label === \"After\" && \"text-primary-foreground\")} style={{ width: `${((v as number) / max) * 100}%` }}>{v}{f.unit}</div></div>\n                    </div>\n                  ))}\n                </div>\n              </div>\n            )\n          })}\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "features",
+      "metrics",
+      "results",
+      "before after",
+      "outcomes",
+      "warehouse"
+    ],
+    "agent": "Outcome-led features section. FEATURES each carry before/after numbers; bars scale to the larger value. Replace copy and the customer line.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/features-metrics-split"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-credits",
+  "type": "registry:block",
+  "title": "Pricing: credit packs",
+  "description": "Selectable prepaid credit packs with bonus badges and per-credit rates, plus a live order summary showing what the credits buy.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/badge.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/pricing-credits.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Label, Radio, RadioGroup } from \"react-aria-components\"\nimport { Coins, Image as ImageIcon, Lock, Sparkles, Video, Wand2 } from \"@/components/ui/icons\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Pricing: credit packs\",\n  description: \"Selectable prepaid credit packs with bonus badges and per-credit rates, plus a live order summary showing what the credits buy.\",\n  category: \"Marketing\",\n  tags: [\"pricing\", \"credits\", \"packs\", \"prepaid\", \"ai\", \"top up\"],\n  agent: \"Use for pay-as-you-go/credit products (AI generation, SMS). Edit PACKS and COSTS. Selection is a React Aria RadioGroup; wire the checkout button.\",\n  height: 960,\n}\n\nconst PACKS = [\n  { id: \"s\", credits: 500, bonus: 0, price: 10 },\n  { id: \"m\", credits: 2_000, bonus: 200, price: 35, tag: \"Popular\" },\n  { id: \"l\", credits: 6_000, bonus: 1_000, price: 90 },\n  { id: \"xl\", credits: 20_000, bonus: 5_000, price: 250, tag: \"Best value\" },\n]\n\nconst COSTS = [\n  { icon: ImageIcon, label: \"Image (1024²)\", credits: 4 },\n  { icon: Wand2, label: \"Upscale 4×\", credits: 2 },\n  { icon: Video, label: \"Video, 5 sec\", credits: 40 },\n]\n\nexport default function PricingCredits() {\n  const [id, setId] = React.useState(\"m\")\n  const pack = PACKS.find((p) => p.id === id)!\n  const total = pack.credits + pack.bonus\n\n  return (\n    <section className=\"bg-background py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <div className=\"max-w-2xl\">\n          <Badge variant=\"soft\" className=\"gap-1.5\"><Coins /> Pay as you go</Badge>\n          <h2 className=\"mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-5xl\">Credits that never expire</h2>\n          <p className=\"mt-4 text-lg text-muted-foreground\">No subscription. Top up Pixelmint when you need to, and use credits across every model.</p>\n        </div>\n\n        <div className=\"mt-12 grid gap-8 lg:grid-cols-[1fr_22rem]\">\n          <RadioGroup value={id} onChange={setId} className=\"grid gap-3 sm:grid-cols-2\">\n            <Label className=\"sr-only\">Credit pack</Label>\n            {PACKS.map((p) => (\n              <Radio\n                key={p.id}\n                value={p.id}\n                className=\"group relative flex cursor-default flex-col rounded-2xl border bg-card p-5 outline-none transition-all data-[hovered]:border-foreground/25 data-[selected]:border-primary data-[selected]:shadow-md data-[selected]:ring-1 data-[selected]:ring-primary data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring\"\n              >\n                <div className=\"flex items-start justify-between gap-3\">\n                  <span className=\"grid size-5 place-items-center rounded-full border-2 border-input transition-colors group-data-[selected]:border-primary\">\n                    <span className=\"size-2.5 scale-0 rounded-full bg-primary transition-transform group-data-[selected]:scale-100\" />\n                  </span>\n                  {p.tag ? <Badge variant={p.tag === \"Best value\" ? \"success\" : \"soft\"} size=\"sm\">{p.tag}</Badge> : null}\n                </div>\n                <p className=\"mt-6 text-3xl font-semibold tracking-tight tabular-nums\">{p.credits.toLocaleString(\"en-US\")}</p>\n                <p className=\"mb-6 text-sm text-muted-foreground\">credits{p.bonus ? <span className=\"font-medium text-success\"> + {p.bonus.toLocaleString(\"en-US\")} bonus</span> : null}</p>\n                <div className=\"mt-auto flex items-end justify-between border-t pt-4\">\n                  <span className=\"text-xl font-semibold\">${p.price}</span>\n                  <span className=\"text-xs text-muted-foreground tabular-nums\">${((p.price / (p.credits + p.bonus)) * 100).toFixed(2)} / 100 cr</span>\n                </div>\n              </Radio>\n            ))}\n          </RadioGroup>\n\n          <aside className=\"flex flex-col rounded-2xl border bg-muted/50 p-6\">\n            <h3 className=\"font-semibold\">Order summary</h3>\n            <div className=\"mt-6 rounded-xl bg-gradient-to-br from-brand-from to-brand-to p-5 text-white shadow-lg shadow-brand-to/20\">\n              <div className=\"flex items-center gap-2 text-sm text-white/80\"><Sparkles className=\"size-4\" /> You'll receive</div>\n              <p className=\"mt-2 text-4xl font-semibold tracking-tight tabular-nums\" aria-live=\"polite\">{total.toLocaleString(\"en-US\")}</p>\n              <p className=\"text-sm text-white/80\">credits</p>\n            </div>\n            <p className=\"mt-6 text-xs font-medium uppercase tracking-wider text-muted-foreground\">That's about</p>\n            <ul className=\"mt-3 space-y-3 text-sm\">\n              {COSTS.map(({ icon: Icon, label, credits }) => (\n                <li key={label} className=\"flex items-center justify-between gap-3\">\n                  <span className=\"flex items-center gap-2.5 text-muted-foreground\"><Icon className=\"size-4\" />{label}</span>\n                  <span className=\"font-medium tabular-nums\">{Math.floor(total / credits).toLocaleString(\"en-US\")}×</span>\n                </li>\n              ))}\n            </ul>\n            <div className=\"mt-auto pt-8\">\n              <div className=\"flex items-baseline justify-between border-t pt-4\">\n                <span className=\"text-sm text-muted-foreground\">Total</span>\n                <span className=\"text-2xl font-semibold tabular-nums\">${pack.price}.00</span>\n              </div>\n              <Button size=\"lg\" className=\"mt-4 w-full\" onPress={() => { toast.promise(new Promise((done) => setTimeout(done, 900)), { loading: \"Opening secure checkout…\", success: `${total.toLocaleString(\"en-US\")} credits added to your balance`, error: \"Payment failed\" }) }}>Buy credits</Button>\n              <p className=\"mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground\"><Lock className=\"size-3\" /> Secure checkout · VAT calculated at payment</p>\n            </div>\n          </aside>\n        </div>\n      </div>\n      <Toaster />\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "pricing",
+      "credits",
+      "packs",
+      "prepaid",
+      "ai",
+      "top up"
+    ],
+    "agent": "Use for pay-as-you-go/credit products (AI generation, SMS). Edit PACKS and COSTS. Selection is a React Aria RadioGroup; wire the checkout button.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/pricing-credits"
+  }
+}

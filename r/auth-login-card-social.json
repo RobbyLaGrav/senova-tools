@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-login-card-social",
+  "type": "registry:block",
+  "title": "Login: social first card",
+  "description": "Sign-in card that leads with Google, GitHub, Apple and X buttons, remembers the last method used and keeps email as a quiet fallback.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/badge.json",
+    "https://robbylagrav.github.io/senova-tools/r/brand-icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/separator.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/auth-login-card-social.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Form } from \"react-aria-components\"\nimport { Mail } from \"@/components/ui/icons\"\nimport { AppleIcon, GitHubIcon, GoogleIcon, XIcon } from \"@/components/ui/brand-icons\"\nimport { Button, LinkButton } from \"@/components/ui/button\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { Separator } from \"@/components/ui/separator\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Login: social first card\",\n  description: \"Sign-in card that leads with Google, GitHub, Apple and X buttons, remembers the last method used and keeps email as a quiet fallback.\",\n  category: \"Auth\",\n  tags: [\"login\", \"social login\", \"oauth\", \"google\", \"github\", \"apple\"],\n  agent: \"Use when most users sign in with OAuth. Wire each provider button to your OAuth redirect; LAST_USED should come from a cookie.\",\n  height: 760,\n}\n\nconst PROVIDERS = [\n  { id: \"google\", label: \"Google\", icon: GoogleIcon },\n  { id: \"github\", label: \"GitHub\", icon: GitHubIcon },\n  { id: \"apple\", label: \"Apple\", icon: AppleIcon },\n  { id: \"x\", label: \"X\", icon: XIcon },\n] as const\nconst LAST_USED = \"github\"\n\nexport default function AuthLoginCardSocial() {\n  const [busy, setBusy] = React.useState<string | null>(null)\n  const [showEmail, setShowEmail] = React.useState(false)\n\n  const go = (id: string) => {\n    setBusy(id)\n    setTimeout(() => { setBusy(null); toast.success(id === \"email\" ? \"Check your inbox for a sign-in link\" : \"Signed in to Orbit\") }, 1400)\n  }\n\n  return (\n    <div className=\"flex min-h-[760px] items-center justify-center bg-muted/40 px-4 py-14\">\n      <div className=\"w-full max-w-md overflow-hidden rounded-2xl border bg-card shadow-lg\">\n        <div className=\"relative border-b bg-gradient-to-b from-primary/[0.07] to-transparent px-6 pb-6 pt-8 text-center sm:px-10\">\n          <div className=\"mx-auto mb-5 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-from to-brand-to shadow-md shadow-brand-to/30\">\n            <span className=\"size-4 rounded-full border-[3px] border-white\" />\n          </div>\n          <h1 className=\"text-xl font-semibold tracking-tight\">Continue to Orbit</h1>\n          <p className=\"mt-1 text-sm text-muted-foreground\">One account for every project and every teammate.</p>\n        </div>\n\n        <div className=\"px-6 py-7 sm:px-10\">\n          <div className=\"grid gap-2.5\">\n            {PROVIDERS.slice(0, 2).map((p) => (\n              <Button key={p.id} variant=\"outline\" size=\"lg\" className=\"relative w-full justify-center\" isPending={busy === p.id} onPress={() => go(p.id)}>\n                <p.icon /> Continue with {p.label}\n                {p.id === LAST_USED ? <Badge variant=\"soft\" size=\"sm\" className=\"absolute right-3\">Last used</Badge> : null}\n              </Button>\n            ))}\n            <div className=\"grid grid-cols-2 gap-2.5\">\n              {PROVIDERS.slice(2).map((p) => (\n                <Button key={p.id} variant=\"outline\" size=\"lg\" className=\"w-full\" isPending={busy === p.id} onPress={() => go(p.id)}>\n                  <p.icon /> {p.label}\n                </Button>\n              ))}\n            </div>\n          </div>\n\n          <Separator label=\"or\" className=\"my-6\" />\n\n          {showEmail ? (\n            <Form className=\"grid animate-fade-in gap-3\" onSubmit={(e) => { e.preventDefault(); go(\"email\") }}>\n              <TextField label=\"Work email\" type=\"email\" name=\"email\" placeholder=\"ada@orbit.dev\" autoFocus isRequired />\n              <Button type=\"submit\" className=\"w-full\" isPending={busy === \"email\"}>Continue with email</Button>\n            </Form>\n          ) : (\n            <Button variant=\"ghost\" className=\"w-full text-muted-foreground\" onPress={() => setShowEmail(true)}>\n              <Mail /> Continue with email\n            </Button>\n          )}\n        </div>\n\n        <div className=\"border-t bg-muted/40 px-6 py-4 text-center text-xs leading-relaxed text-muted-foreground sm:px-10\">\n          By continuing you agree to Orbit's <LinkButton variant=\"link\" href=\"#\" className=\"h-auto px-0 text-xs\" onPress={() => toast(\"Orbit Terms of Service\")}>Terms</LinkButton> and{\" \"}\n          <LinkButton variant=\"link\" href=\"#\" className=\"h-auto px-0 text-xs\" onPress={() => toast(\"Orbit Privacy Policy\")}>Privacy Policy</LinkButton>.\n        </div>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Auth"
+  ],
+  "meta": {
+    "tags": [
+      "login",
+      "social login",
+      "oauth",
+      "google",
+      "github",
+      "apple"
+    ],
+    "agent": "Use when most users sign in with OAuth. Wire each provider button to your OAuth redirect; LAST_USED should come from a cookie.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/auth-login-card-social"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "result",
+  "type": "registry:ui",
+  "title": "Result",
+  "description": "Outcome panel for the end of a flow: layered status icon, title, description, a details slot and next-step actions.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/result.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { Check, Info, LoaderCircle as Loader2, AlertTriangle as TriangleAlert, X } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nconst tone = {\n  success: { ring: \"bg-success/10 [&>span]:bg-success/15\", icon: \"bg-success text-success-foreground shadow-success/30\", Icon: Check },\n  error: { ring: \"bg-destructive/10 [&>span]:bg-destructive/15\", icon: \"bg-destructive text-destructive-foreground shadow-destructive/30\", Icon: X },\n  warning: { ring: \"bg-warning/15 [&>span]:bg-warning/25\", icon: \"bg-warning text-warning-foreground shadow-warning/30\", Icon: TriangleAlert },\n  info: { ring: \"bg-info/10 [&>span]:bg-info/15\", icon: \"bg-info text-info-foreground shadow-info/30\", Icon: Info },\n  pending: { ring: \"bg-muted [&>span]:bg-muted-foreground/10\", icon: \"bg-foreground text-background shadow-foreground/20\", Icon: Loader2 },\n}\n\nexport const resultVariants = cva(\"flex flex-col items-center text-center\", {\n  variants: {\n    variant: {\n      plain: \"\",\n      card: \"rounded-2xl border bg-card px-8 py-10 text-card-foreground shadow-sm\",\n    },\n    size: { md: \"gap-5\", lg: \"gap-6\" },\n  },\n  defaultVariants: { variant: \"plain\", size: \"md\" },\n})\n\nexport interface ResultProps extends Omit<React.ComponentProps<\"div\">, \"title\">, VariantProps<typeof resultVariants> {\n  status: keyof typeof tone\n  title: React.ReactNode\n  description?: React.ReactNode\n  /** Replace the status icon. */\n  icon?: React.ReactNode\n  /** Primary and secondary buttons. */\n  actions?: React.ReactNode\n  /** Extra details: a receipt, an error list, a DescriptionList. */\n  children?: React.ReactNode\n}\n\n/** Outcome screen after a flow (payment, import, deploy): big status icon, title, description, details and next actions. */\nexport function Result({ status, title, description, icon, actions, children, variant, size, className, ...props }: ResultProps) {\n  const t = tone[status]\n  const Icon = t.Icon\n  return (\n    <div role={status === \"error\" ? \"alert\" : \"status\"} data-slot=\"result\" className={cn(resultVariants({ variant, size }), className)} {...props}>\n      <div aria-hidden className={cn(\"flex items-center justify-center rounded-full p-3\", t.ring)}>\n        <span className=\"flex items-center justify-center rounded-full p-2.5\">\n          <span className={cn(\"flex size-12 items-center justify-center rounded-full shadow-lg [&_svg]:size-6\", t.icon)}>\n            {icon ?? <Icon strokeWidth={2.5} className={status === \"pending\" ? \"animate-spin\" : undefined} />}\n          </span>\n        </span>\n      </div>\n      <div className=\"flex max-w-md flex-col gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight text-balance\">{title}</h2>\n        {description ? <p className=\"text-sm text-muted-foreground text-pretty\">{description}</p> : null}\n      </div>\n      {children ? <div className=\"w-full max-w-md text-left\">{children}</div> : null}\n      {actions ? <div className=\"flex flex-wrap items-center justify-center gap-2\">{actions}</div> : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "result",
+      "success",
+      "error",
+      "confirmation",
+      "outcome",
+      "status page",
+      "receipt"
+    ],
+    "agent": "Use after payments, imports, deploys or form submissions. `status` success/error/warning/info/pending, `title`, `description`, children for details (receipt rows, error list), `actions` for next steps. variant='card' adds a surface. For an empty list use EmptyState.",
+    "exports": [
+      "resultVariants",
+      "Result"
+    ],
+    "example": "import { Download, RotateCcw } from \"@/components/ui/icons\"\nimport { Result } from \"@/components/ui/result\"\nimport * as React from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Result\",\n  description: \"Outcome panel for the end of a flow: layered status icon, title, description, a details slot and next-step actions.\",\n  category: \"Feedback\",\n  tags: [\"result\", \"success\", \"error\", \"confirmation\", \"outcome\", \"status page\", \"receipt\"],\n  agent: \"Use after payments, imports, deploys or form submissions. `status` success/error/warning/info/pending, `title`, `description`, children for details (receipt rows, error list), `actions` for next steps. variant='card' adds a surface. For an empty list use EmptyState.\",\n}\n\nexport default function Example() {\n  const [retrying, setRetrying] = React.useState(false)\n  const [fixed, setFixed] = React.useState(false)\n  const retry = () => {\n    setRetrying(true)\n    window.setTimeout(() => {\n      setRetrying(false)\n      setFixed(true)\n      toast.success(\"Import complete\", { description: \"2,480 contacts imported.\" })\n    }, 1300)\n  }\n  return (\n    <div className=\"grid w-[860px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-2\">\n      <Result\n        variant=\"card\"\n        status=\"success\"\n        title=\"Payment received\"\n        description=\"We emailed a receipt to billing@northwind.com. Your Scale plan is active.\"\n        actions={\n          <>\n            <Button onPress={() => toast.info(\"Opening your dashboard\", { description: \"Scale plan features are ready to use.\" })}>Go to dashboard</Button>\n            <Button variant=\"outline\" onPress={() => toast.success(\"INV-2093.pdf downloaded\", { description: \"$1,890.00 · Scale, annual\" })}><Download /> Invoice</Button>\n          </>\n        }\n      >\n        <dl className=\"divide-y rounded-lg border text-sm\">\n          {[\n            [\"Amount\", \"$1,890.00\"],\n            [\"Plan\", \"Scale · annual\"],\n            [\"Reference\", \"INV-2093\"],\n          ].map(([k, v]) => (\n            <div key={k} className=\"flex justify-between px-3 py-2\">\n              <dt className=\"text-muted-foreground\">{k}</dt>\n              <dd className=\"font-medium tabular-nums\">{v}</dd>\n            </div>\n          ))}\n        </dl>\n      </Result>\n      <Result\n        variant=\"card\"\n        status={fixed ? \"success\" : \"error\"}\n        title={fixed ? \"Import complete\" : \"Import failed\"}\n        description={fixed ? \"All 2,480 rows were imported after the fixes. Your contacts are ready.\" : \"3 of 2,480 rows couldn't be imported. Nothing was changed. Fix the rows and try again.\"}\n        actions={\n          fixed ? (\n            <Button variant=\"outline\" onPress={() => setFixed(false)}><RotateCcw /> Replay demo</Button>\n          ) : (\n            <>\n              <Button isPending={retrying} onPress={retry}><RotateCcw /> Try again</Button>\n              <Button variant=\"ghost\" onPress={() => toast.success(\"import-errors.csv downloaded\", { description: \"3 rows with the reason for each.\" })}>Download error report</Button>\n            </>\n          )\n        }\n      >\n        {fixed ? null : <ul className=\"space-y-1.5 rounded-lg bg-destructive/[0.06] px-3 py-2.5 font-mono text-xs text-destructive\">\n          <li>Row 214 · email “maya@” is not valid</li>\n          <li>Row 902 · company is required</li>\n          <li>Row 1,337 · duplicate id cus_8f2k</li>\n        </ul>}\n      </Result>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/result"
+  }
+}

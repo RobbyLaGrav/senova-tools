@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auto-grid",
+  "type": "registry:ui",
+  "title": "Auto Grid",
+  "description": "A breakpoint-free responsive grid: as many columns as fit at a minimum item width, never overflowing on phones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/auto-grid.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AutoGridProps extends React.ComponentProps<\"div\"> {\n  /** Minimum item width before wrapping to a new row. Number = px. Default 240. */\n  minItemWidth?: number | string\n  /** Gap between items, number = px. Default 16. */\n  gap?: number | string\n  /** \"fill\" keeps empty tracks so items stay the same width; \"fit\" stretches items to fill the row. Default \"fill\". */\n  mode?: \"fill\" | \"fit\"\n  /** Optional cap on columns, e.g. 4. */\n  maxColumns?: number\n}\n\nconst px = (v: number | string) => (typeof v === \"number\" ? `${v}px` : v)\n\n/**\n * A responsive grid with no breakpoints: as many columns as fit at `minItemWidth`, never overflowing on small screens.\n * Ideal for card collections, stat tiles and galleries.\n */\nexport function AutoGrid({ minItemWidth = 240, gap = 16, mode = \"fill\", maxColumns, className, style, ...props }: AutoGridProps) {\n  const min = px(minItemWidth)\n  const g = px(gap)\n  // With maxColumns, each track is at least (100% - gaps) / maxColumns so no more than that fit.\n  const track = maxColumns ? `max(${min}, calc((100% - ${maxColumns - 1} * ${g}) / ${maxColumns}))` : min\n  return (\n    <div\n      data-slot=\"auto-grid\"\n      className={cn(\"grid\", className)}\n      style={{ gridTemplateColumns: `repeat(auto-${mode}, minmax(min(${track}, 100%), 1fr))`, gap: g, ...style }}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "grid",
+      "auto fill",
+      "responsive grid",
+      "cards",
+      "tiles",
+      "layout"
+    ],
+    "agent": "Use for collections of equal cards (stats, integrations, team members) where the column count should follow available width. Props: minItemWidth (px, default 240), gap, mode ('fill' keeps widths even, 'fit' stretches), maxColumns. Use BentoGrid for mixed tile sizes, Masonry for varying heights.",
+    "exports": [
+      "AutoGrid"
+    ],
+    "example": "import { Activity, CreditCard, DollarSign, Smile, Target, Users, UserPlus, Timer } from \"@/components/ui/icons\"\nimport { AutoGrid } from \"@/components/ui/auto-grid\"\n\nexport const meta = {\n  title: \"Auto Grid\",\n  description: \"A breakpoint-free responsive grid: as many columns as fit at a minimum item width, never overflowing on phones.\",\n  category: \"Layout\",\n  tags: [\"grid\", \"auto fill\", \"responsive grid\", \"cards\", \"tiles\", \"layout\"],\n  agent: \"Use for collections of equal cards (stats, integrations, team members) where the column count should follow available width. Props: minItemWidth (px, default 240), gap, mode ('fill' keeps widths even, 'fit' stretches), maxColumns. Use BentoGrid for mixed tile sizes, Masonry for varying heights.\",\n}\n\nconst STATS = [\n  { label: \"Revenue\", value: \"$84,210\", delta: \"+12.4%\", icon: DollarSign },\n  { label: \"Subscribers\", value: \"2,914\", delta: \"+3.1%\", icon: Users },\n  { label: \"New trials\", value: \"318\", delta: \"+22%\", icon: UserPlus },\n  { label: \"Churn\", value: \"1.8%\", delta: \"−0.4 pts\", icon: Activity },\n  { label: \"ARPU\", value: \"$28.90\", delta: \"+$1.10\", icon: CreditCard },\n  { label: \"Time to value\", value: \"3.2 days\", delta: \"−0.6 days\", icon: Timer },\n  { label: \"NPS\", value: \"62\", delta: \"+4\", icon: Smile },\n  { label: \"Quota hit\", value: \"87%\", delta: \"+9 pts\", icon: Target },\n]\n\nexport default function Example() {\n  return (\n    <div className=\"w-full max-w-4xl resize-x overflow-auto rounded-xl border border-dashed p-4\" style={{ minWidth: 280 }}>\n      <AutoGrid minItemWidth={140} gap={12}>\n        {STATS.map(({ label, value, delta, icon: Icon }) => (\n          <div key={label} className=\"rounded-xl border bg-card p-4 shadow-xs\">\n            <div className=\"flex items-center justify-between gap-2 text-xs text-muted-foreground\">\n              <span className=\"truncate\">{label}</span>\n              <Icon className=\"size-4 shrink-0\" />\n            </div>\n            <div className=\"mt-2 text-2xl font-semibold tracking-tight tabular-nums\">{value}</div>\n            <div className=\"mt-1 text-xs text-success\">{delta}</div>\n          </div>\n        ))}\n      </AutoGrid>\n      <p className=\"mt-3 text-center text-xs text-muted-foreground\">Drag the bottom-right corner to resize: columns reflow with no breakpoints.</p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/auto-grid"
+  }
+}

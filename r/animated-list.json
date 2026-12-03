@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-list",
+  "type": "registry:ui",
+  "title": "Animated List",
+  "description": "Items arrive one by one at the top while the stack glides down, like notifications landing.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/animated-list.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AnimatedListProps extends Omit<React.ComponentProps<\"ul\">, \"children\"> {\n  /** The items, oldest first. Each new one enters at the top. */\n  children: React.ReactNode\n  /** Ms between items. Default 1600. */\n  delay?: number\n  /** Cycle through the items forever (a live feed). Default false. */\n  loop?: boolean\n  /** Maximum items visible; older ones leave from the bottom. Default: all. */\n  max?: number\n  /** Accessible label for the list. */\n  \"aria-label\"?: string\n}\n\n/**\n * Items appear one by one at the top and the stack slides down smoothly, like notifications arriving.\n * Uses FLIP with the Web Animations API (no library). `loop` + `max` make a perpetual live feed. Honours reduced motion.\n */\nexport function AnimatedList({ children, delay = 1600, loop = false, max, className, ...props }: AnimatedListProps) {\n  const items = React.Children.toArray(children)\n  const [count, setCount] = React.useState(1)\n  const listRef = React.useRef<HTMLUListElement>(null)\n  const prevTops = React.useRef(new Map<string, number>())\n\n  React.useEffect(() => {\n    if (!loop && count >= items.length) return\n    const t = setTimeout(() => setCount((c) => c + 1), delay)\n    return () => clearTimeout(t)\n  }, [count, delay, loop, items.length])\n\n  // Sequence numbers keep keys unique when looping through the same items.\n  const seq = Array.from({ length: Math.min(count, loop ? count : items.length) }, (_, i) => i)\n  const visible = seq.reverse().slice(0, max ?? Infinity)\n\n  React.useLayoutEffect(() => {\n    const list = listRef.current\n    if (!list) return\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    const next = new Map<string, number>()\n    for (const el of Array.from(list.children) as HTMLElement[]) {\n      const key = el.dataset.key!\n      const top = el.offsetTop\n      next.set(key, top)\n      if (reduce || typeof el.animate !== \"function\") continue\n      const before = prevTops.current.get(key)\n      if (before === undefined) {\n        el.animate(\n          [{ opacity: 0, transform: \"translateY(-16px) scale(0.92)\", filter: \"blur(4px)\" }, { opacity: 1, transform: \"none\", filter: \"blur(0)\" }],\n          { duration: 600, easing: \"cubic-bezier(0.34, 1.4, 0.64, 1)\", fill: \"backwards\" },\n        )\n      } else if (before !== top) {\n        el.animate([{ transform: `translateY(${before - top}px)` }, { transform: \"none\" }], { duration: 550, easing: \"cubic-bezier(0.16, 1, 0.3, 1)\" })\n      }\n    }\n    prevTops.current = next\n  }, [count])\n\n  return (\n    <ul ref={listRef} data-slot=\"animated-list\" className={cn(\"flex flex-col gap-3\", className)} {...props}>\n      {visible.map((n) => (\n        <li key={n} data-key={String(n)} className=\"list-none\">\n          {items[n % items.length]}\n        </li>\n      ))}\n    </ul>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "notifications",
+      "feed",
+      "activity",
+      "stack",
+      "list animation",
+      "live"
+    ],
+    "agent": "Pass items as children (oldest first). delay (ms between items), loop for a perpetual live feed, max to cap visible items. Animation uses FLIP with the Web Animations API. Good for hero mockups and activity feeds.",
+    "exports": [
+      "AnimatedList"
+    ],
+    "example": "import { CreditCard, GitMerge, MessageSquare, UserPlus, AlertTriangle, Star } from \"@/components/ui/icons\"\nimport { AnimatedList } from \"@/components/ui/animated-list\"\n\nexport const meta = {\n  title: \"Animated List\",\n  description: \"Items arrive one by one at the top while the stack glides down, like notifications landing.\",\n  category: \"Motion\",\n  tags: [\"notifications\", \"feed\", \"activity\", \"stack\", \"list animation\", \"live\"],\n  agent: \"Pass items as children (oldest first). delay (ms between items), loop for a perpetual live feed, max to cap visible items. Animation uses FLIP with the Web Animations API. Good for hero mockups and activity feeds.\",\n}\n\nconst events = [\n  { icon: CreditCard, title: \"Payment received\", detail: \"$2,400.00 from Halcyon Labs\", tone: \"bg-success/12 text-success\" },\n  { icon: UserPlus, title: \"New signup\", detail: \"maria@northwind.io joined Pro\", tone: \"bg-info/12 text-info\" },\n  { icon: MessageSquare, title: \"New comment\", detail: \"“Love the new onboarding flow!”\", tone: \"bg-primary/10 text-primary\" },\n  { icon: GitMerge, title: \"PR merged\", detail: \"#2481 Faster cold starts\", tone: \"bg-chart-5/12 text-chart-5\" },\n  { icon: AlertTriangle, title: \"Usage at 80%\", detail: \"API quota for Orbit workspace\", tone: \"bg-warning/18 text-warning-foreground dark:text-warning\" },\n  { icon: Star, title: \"5-star review\", detail: \"Kenji rated the iOS app\", tone: \"bg-chart-4/18 text-chart-4\" },\n]\n\nexport default function Example() {\n  return (\n    <div className=\"relative h-[360px] w-full max-w-sm overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]\">\n      <AnimatedList loop max={5} delay={1500} aria-label=\"Recent activity\" className=\"p-1\">\n        {events.map(({ icon: Icon, title, detail, tone }) => (\n          <div key={title} className=\"flex items-center gap-3 rounded-2xl border bg-card/90 p-3 shadow-sm backdrop-blur\">\n            <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>\n              <Icon className=\"size-5\" />\n            </span>\n            <div className=\"min-w-0 flex-1\">\n              <p className=\"text-sm font-medium\">{title}</p>\n              <p className=\"truncate text-sm text-muted-foreground\">{detail}</p>\n            </div>\n          </div>\n        ))}\n      </AnimatedList>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/animated-list"
+  }
+}

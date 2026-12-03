@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Inline alert in five tones with title, description, an action slot and a dismiss button, announced with the right ARIA role.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { AlertTriangle, CheckCircle2, Info, OctagonAlert, X, CircleDot } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nexport const alertVariants = cva(\"relative flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-sm\", {\n  variants: {\n    variant: {\n      neutral: \"bg-card text-card-foreground [&_[data-slot=alert-icon]]:text-muted-foreground\",\n      info: \"border-info/25 bg-info/[0.07] [&_[data-slot=alert-icon]]:text-info\",\n      success: \"border-success/25 bg-success/[0.07] [&_[data-slot=alert-icon]]:text-success\",\n      warning: \"border-warning/40 bg-warning/[0.1] [&_[data-slot=alert-icon]]:text-warning-foreground dark:[&_[data-slot=alert-icon]]:text-warning\",\n      destructive: \"border-destructive/25 bg-destructive/[0.06] [&_[data-slot=alert-icon]]:text-destructive [&_[data-slot=alert-title]]:text-destructive\",\n    },\n  },\n  defaultVariants: { variant: \"neutral\" },\n})\n\nconst icons = { neutral: CircleDot, info: Info, success: CheckCircle2, warning: AlertTriangle, destructive: OctagonAlert }\n\nexport interface AlertProps extends Omit<React.ComponentProps<\"div\">, \"title\">, VariantProps<typeof alertVariants> {\n  title?: React.ReactNode\n  /** Replace the default icon, or pass `null` to hide it. */\n  icon?: React.ReactNode | null\n  /** Button(s) or link on the right (or under the text on narrow layouts). */\n  action?: React.ReactNode\n  /** Show a close button. Uncontrolled unless `onDismiss` hides it for you. */\n  dismissible?: boolean\n  onDismiss?: () => void\n}\n\n/**\n * Inline message inside page content: info, success, warning or destructive, with title, description, action and dismiss.\n * Warnings and errors use role=\"alert\"; others role=\"status\". For page-wide announcements use Banner.\n */\nexport function Alert({ variant = \"neutral\", title, icon, action, dismissible, onDismiss, className, children, ...props }: AlertProps) {\n  const [open, setOpen] = React.useState(true)\n  if (!open) return null\n  const v = variant ?? \"neutral\"\n  const Icon = icons[v]\n  const urgent = v === \"destructive\" || v === \"warning\"\n  return (\n    <div role={urgent ? \"alert\" : \"status\"} data-slot=\"alert\" className={cn(alertVariants({ variant: v }), className)} {...props}>\n      {icon !== null ? (\n        <span data-slot=\"alert-icon\" className=\"mt-px shrink-0 [&_svg]:size-[18px]\">\n          {icon ?? <Icon aria-hidden />}\n        </span>\n      ) : null}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start\">\n        <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n          {title ? <p data-slot=\"alert-title\" className=\"font-semibold leading-5 tracking-tight\">{title}</p> : null}\n          {children ? <div className={cn(\"leading-5 text-pretty\", title ? \"text-foreground/75\" : \"text-foreground/90\")}>{children}</div> : null}\n        </div>\n        {action ? <div className=\"flex shrink-0 items-center gap-2 sm:-my-1\">{action}</div> : null}\n      </div>\n      {dismissible ? (\n        <AriaButton\n          aria-label=\"Dismiss\"\n          onPress={() => (onDismiss ? onDismiss() : setOpen(false))}\n          className=\"-mr-1.5 -mt-1 flex size-7 shrink-0 items-center justify-center rounded-md text-foreground/50 outline-none transition-colors data-[hovered]:bg-foreground/5 data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\"\n        >\n          <X className=\"size-4\" />\n        </AriaButton>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "alert",
+      "notice",
+      "message",
+      "warning",
+      "error",
+      "success",
+      "inline"
+    ],
+    "agent": "Use for contextual messages inside a page or form section. `variant` info/success/warning/destructive/neutral, `title` + children for the description, `action` for a button, `dismissible`. For transient feedback use a toast; for site-wide notices use Banner; for docs use Callout.",
+    "exports": [
+      "alertVariants",
+      "Alert"
+    ],
+    "example": "import { Alert } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\nimport * as React from \"react\"\n\nexport const meta = {\n  title: \"Alert\",\n  description: \"Inline alert in five tones with title, description, an action slot and a dismiss button, announced with the right ARIA role.\",\n  category: \"Feedback\",\n  tags: [\"alert\", \"notice\", \"message\", \"warning\", \"error\", \"success\", \"inline\"],\n  agent: \"Use for contextual messages inside a page or form section. `variant` info/success/warning/destructive/neutral, `title` + children for the description, `action` for a button, `dismissible`. For transient feedback use a toast; for site-wide notices use Banner; for docs use Callout.\",\n}\n\nexport default function Example() {\n  const [retrying, setRetrying] = React.useState(false)\n  const retry = () => {\n    setRetrying(true)\n    window.setTimeout(() => {\n      setRetrying(false)\n      toast.success(\"Payment succeeded\", { description: \"$1,890 charged to Visa ending 4242. Thanks for staying on Scale.\" })\n    }, 1200)\n  }\n  return (\n    <div className=\"flex w-[640px] max-w-full flex-col gap-3\">\n      <Alert variant=\"info\" title=\"Scheduled maintenance\" dismissible>\n        Reporting will be read-only on Sunday, Dec 6 from 02:00–03:00 UTC while we migrate to the new warehouse.\n      </Alert>\n      <Alert variant=\"success\" title=\"Domain verified\">\n        mail.northwind.com is ready to send. DKIM and SPF records look good.\n      </Alert>\n      <Alert variant=\"warning\" title=\"Your card expires soon\" action={<Button size=\"sm\" variant=\"outline\" onPress={() => toast.info(\"Opening billing settings\", { description: \"You'd update the Visa ending 4242 there.\" })}>Update card</Button>}>\n        The Visa ending 4242 expires on 12/26. Update it to avoid a failed renewal.\n      </Alert>\n      <Alert variant=\"destructive\" title=\"Payment failed\" action={<Button size=\"sm\" variant=\"destructive\" isPending={retrying} onPress={retry}>Retry payment</Button>}>\n        We couldn't charge $1,890 for the Scale plan. Your workspace stays active for 7 more days.\n      </Alert>\n      <Alert>You have 3 unsaved filters. They'll be kept for this session only.</Alert>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/alert"
+  }
+}

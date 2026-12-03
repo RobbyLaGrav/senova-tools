@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Non-modal floating panel anchored to its trigger, with optional arrow, focus containment, Escape to close and smart flipping.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/popover.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Popover as AriaPopover, Dialog as AriaDialog, DialogTrigger, OverlayArrow, type PopoverProps as AriaPopoverProps, type DialogProps, composeRenderProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\n\n/** Floating surface styles shared by Popover, Select, ComboBox, Menu and friends. */\nexport const popoverSurface = cn(\n  \"rounded-xl border bg-popover text-popover-foreground shadow-lg outline-none\",\n  \"data-[entering]:animate-zoom-in data-[exiting]:animate-zoom-out\",\n  \"data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left\",\n)\n\nexport { DialogTrigger as PopoverTrigger }\n\nexport interface PopoverProps extends Omit<AriaPopoverProps, \"children\"> {\n  children: React.ReactNode\n  showArrow?: boolean\n  /** Accessible label for the popover dialog when it has no heading. */\n  \"aria-label\"?: string\n  dialogProps?: DialogProps\n}\n\n/**\n * A non-modal floating panel anchored to a trigger. Wrap a Button and Popover in PopoverTrigger.\n * Focus is contained, Escape closes, and it flips to stay on screen.\n */\nexport function Popover({ children, showArrow, className, dialogProps, offset = 8, ...props }: PopoverProps) {\n  return (\n    <AriaPopover offset={offset} {...props} className={composeRenderProps(className, (c) => cn(popoverSurface, \"p-4\", c))}>\n      {showArrow ? (\n        <OverlayArrow className=\"group\">\n          <svg width={12} height={12} viewBox=\"0 0 12 12\" className=\"block fill-popover stroke-border group-data-[placement=bottom]:rotate-180 group-data-[placement=left]:-rotate-90 group-data-[placement=right]:rotate-90\">\n            <path d=\"M0 0 L6 6 L12 0\" />\n          </svg>\n        </OverlayArrow>\n      ) : null}\n      <AriaDialog aria-label={props[\"aria-label\"]} {...dialogProps} className=\"outline-none\">{children}</AriaDialog>\n    </AriaPopover>\n  )\n}\n\n/** A bare popover (no inner dialog) for listboxes and menus. Used internally by Select, ComboBox and Menu. */\nexport function PopoverSurface({ className, offset = 6, ...props }: AriaPopoverProps) {\n  return <AriaPopover offset={offset} {...props} className={composeRenderProps(className, (c) => cn(popoverSurface, c))} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Overlays"
+  ],
+  "meta": {
+    "tags": [
+      "floating",
+      "dropdown panel",
+      "flyout",
+      "share",
+      "filters"
+    ],
+    "agent": "Wrap a Button and <Popover> in <PopoverTrigger>. Use for small interactive panels (share, filters, quick settings). Props: placement, showArrow, offset, aria-label (when there is no heading). Menus of actions: Menu; text hints: Tooltip; confirmations: ConfirmPopover.",
+    "exports": [
+      "popoverSurface",
+      "Popover",
+      "PopoverSurface",
+      "PopoverTrigger"
+    ],
+    "example": "import * as React from \"react\"\nimport { Heading, ToggleButton, ToggleButtonGroup } from \"react-aria-components\"\nimport { Check, Copy, Globe, Link2, Lock, SlidersHorizontal } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Popover, PopoverTrigger } from \"@/components/ui/popover\"\nimport { Select, SelectItem } from \"@/components/ui/select\"\nimport { Input } from \"@/components/ui/text-field\"\n\nexport const meta = {\n  title: \"Popover\",\n  description: \"Non-modal floating panel anchored to its trigger, with optional arrow, focus containment, Escape to close and smart flipping.\",\n  category: \"Overlays\",\n  tags: [\"floating\", \"dropdown panel\", \"flyout\", \"share\", \"filters\"],\n  agent: \"Wrap a Button and <Popover> in <PopoverTrigger>. Use for small interactive panels (share, filters, quick settings). Props: placement, showArrow, offset, aria-label (when there is no heading). Menus of actions: Menu; text hints: Tooltip; confirmations: ConfirmPopover.\",\n}\n\nexport default function Example() {\n  const [copied, setCopied] = React.useState(false)\n  const [access, setAccess] = React.useState<\"restricted\" | \"anyone\">(\"anyone\")\n  const [filtersOpen, setFiltersOpen] = React.useState(false)\n  const close = () => setFiltersOpen(false)\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <PopoverTrigger>\n        <Button><Link2 /> Share</Button>\n        <Popover placement=\"bottom\" showArrow className=\"w-80\">\n          <Heading slot=\"title\" className=\"text-sm font-semibold tracking-tight\">Share “Q3 roadmap”</Heading>\n          <p className=\"mt-1 text-xs text-muted-foreground\">Anyone with the link can view. Only editors can change it.</p>\n          <div className=\"mt-3 flex gap-2\">\n            <Input aria-label=\"Share link\" readOnly value=\"https://orbit.app/d/q3-roadmap\" className=\"h-8 font-mono text-xs\" />\n            <Button\n              size=\"icon-sm\"\n              variant=\"outline\"\n              aria-label={copied ? \"Copied\" : \"Copy link\"}\n              onPress={() => {\n                setCopied(true)\n                setTimeout(() => setCopied(false), 1500)\n              }}\n            >\n              {copied ? <Check className=\"text-success\" /> : <Copy />}\n            </Button>\n          </div>\n          <ToggleButtonGroup\n            aria-label=\"General access\"\n            selectionMode=\"single\"\n            disallowEmptySelection\n            selectedKeys={[access]}\n            onSelectionChange={(k) => setAccess([...k][0] as \"restricted\" | \"anyone\")}\n            className=\"mt-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1\"\n          >\n            {([[\"restricted\", Lock, \"Restricted\"], [\"anyone\", Globe, \"Anyone with link\"]] as const).map(([id, Icon, label]) => (\n              <ToggleButton\n                key={id}\n                id={id}\n                className=\"flex h-8 cursor-default items-center justify-center gap-1.5 rounded-md text-xs font-medium text-muted-foreground outline-none transition-colors data-[hovered]:text-foreground data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-xs data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring [&_svg]:size-3.5\"\n              >\n                <Icon /> {label}\n              </ToggleButton>\n            ))}\n          </ToggleButtonGroup>\n        </Popover>\n      </PopoverTrigger>\n\n      <PopoverTrigger isOpen={filtersOpen} onOpenChange={setFiltersOpen}>\n        <Button variant=\"outline\"><SlidersHorizontal /> Filters</Button>\n        <Popover placement=\"bottom start\" aria-label=\"Filters\" className=\"w-72\">\n          <div className=\"flex flex-col gap-3\">\n              <Select label=\"Status\" defaultSelectedKey=\"open\">\n                <SelectItem id=\"open\">Open</SelectItem>\n                <SelectItem id=\"progress\">In progress</SelectItem>\n                <SelectItem id=\"done\">Done</SelectItem>\n              </Select>\n              <Select label=\"Owner\" defaultSelectedKey=\"me\">\n                <SelectItem id=\"me\">Assigned to me</SelectItem>\n                <SelectItem id=\"team\">My team</SelectItem>\n                <SelectItem id=\"any\">Anyone</SelectItem>\n              </Select>\n              <div className=\"flex justify-end gap-2 pt-1\">\n                <Button size=\"sm\" variant=\"ghost\" onPress={close}>Reset</Button>\n                <Button size=\"sm\" onPress={close}>Apply</Button>\n              </div>\n            </div>\n        </Popover>\n      </PopoverTrigger>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/popover"
+  }
+}

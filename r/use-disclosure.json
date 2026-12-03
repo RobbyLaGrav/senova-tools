@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-disclosure",
+  "type": "registry:hook",
+  "title": "useDisclosure",
+  "description": "Open, close and toggle state for dialogs, drawers and collapsible panels in one tidy object.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-disclosure.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\nexport interface UseDisclosureOptions {\n  defaultOpen?: boolean\n  /** Controlled open state. */\n  isOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n}\n\n/**\n * Open / close / toggle state for dialogs, popovers, drawers and disclosures.\n * Spread `getTriggerProps()` on a React Aria trigger and pass `isOpen` / `onOpenChange` to the overlay.\n */\nexport function useDisclosure({ defaultOpen = false, isOpen: controlled, onOpenChange }: UseDisclosureOptions = {}) {\n  const [internal, setInternal] = React.useState(defaultOpen)\n  const isOpen = controlled ?? internal\n  const ref = React.useRef(isOpen)\n  ref.current = isOpen\n  const cb = React.useRef(onOpenChange)\n  cb.current = onOpenChange\n\n  const setOpen = React.useCallback((next: boolean) => {\n    if (next === ref.current) return\n    if (controlled === undefined) setInternal(next)\n    ref.current = next\n    cb.current?.(next)\n  }, [controlled])\n\n  const open = React.useCallback(() => setOpen(true), [setOpen])\n  const close = React.useCallback(() => setOpen(false), [setOpen])\n  const toggle = React.useCallback(() => setOpen(!ref.current), [setOpen])\n  const id = React.useId()\n\n  return {\n    isOpen, open, close, toggle, setOpen, onOpenChange: setOpen,\n    /** Props for the element that opens it (works with React Aria `onPress`). */\n    getTriggerProps: () => ({ onPress: toggle, \"aria-expanded\": isOpen, \"aria-controls\": id }),\n    /** Props for the controlled panel. */\n    getPanelProps: () => ({ id, hidden: !isOpen }),\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "open",
+      "close",
+      "toggle",
+      "modal state",
+      "boolean",
+      "hook"
+    ],
+    "agent": "const d = useDisclosure(); pass d.isOpen and d.onOpenChange to a controlled overlay, call d.open/close/toggle anywhere. getTriggerProps()/getPanelProps() wire aria-expanded and aria-controls for custom panels. Supports controlled isOpen.",
+    "exports": [
+      "useDisclosure"
+    ],
+    "example": "import { Bell, ChevronDown, X } from \"@/components/ui/icons\"\nimport { useDisclosure } from \"@/hooks/use-disclosure\"\nimport { Button } from \"@/components/ui/button\"\nimport { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from \"@/components/ui/dialog\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"useDisclosure\",\n  description: \"Open, close and toggle state for dialogs, drawers and collapsible panels in one tidy object.\",\n  category: \"Hooks\",\n  tags: [\"open\", \"close\", \"toggle\", \"modal state\", \"boolean\", \"hook\"],\n  agent: \"const d = useDisclosure(); pass d.isOpen and d.onOpenChange to a controlled overlay, call d.open/close/toggle anywhere. getTriggerProps()/getPanelProps() wire aria-expanded and aria-controls for custom panels. Supports controlled isOpen.\",\n}\n\nexport default function Example() {\n  const dialog = useDisclosure()\n  const panel = useDisclosure({ defaultOpen: true })\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <div className=\"rounded-xl border bg-card shadow-xs\">\n        <Button variant=\"ghost\" className=\"h-12 w-full justify-between rounded-xl px-4\" {...panel.getTriggerProps()}>\n          <span className=\"flex items-center gap-2\"><Bell /> Notification settings</span>\n          <ChevronDown className={cn(\"transition-transform duration-300\", panel.isOpen && \"rotate-180\")} />\n        </Button>\n        <div {...panel.getPanelProps()} className=\"border-t px-4 py-3 text-sm text-muted-foreground\">\n          Email digests go out every Monday at 9:00. Mentions and assignments notify you immediately.\n          <div className=\"mt-3 flex gap-2\">\n            <Button size=\"sm\" variant=\"outline\" onPress={dialog.open}>Change schedule</Button>\n            <Button size=\"sm\" variant=\"ghost\" onPress={panel.close}><X /> Hide</Button>\n          </div>\n        </div>\n      </div>\n      <p className=\"text-center text-xs text-muted-foreground\">Panel is {panel.isOpen ? \"open\" : \"closed\"} · dialog is {dialog.isOpen ? \"open\" : \"closed\"}</p>\n      <DialogContent isOpen={dialog.isOpen} onOpenChange={dialog.onOpenChange}>\n          <DialogHeader>\n            <DialogTitle>Digest schedule</DialogTitle>\n            <DialogDescription>Opened and closed through useDisclosure.</DialogDescription>\n          </DialogHeader>\n          <DialogBody className=\"text-sm text-muted-foreground\">Weekly digests summarise everything you missed, grouped by project.</DialogBody>\n          <DialogFooter>\n            <Button variant=\"outline\" onPress={dialog.close}>Cancel</Button>\n            <Button onPress={dialog.close}>Save</Button>\n          </DialogFooter>\n      </DialogContent>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-disclosure"
+  }
+}

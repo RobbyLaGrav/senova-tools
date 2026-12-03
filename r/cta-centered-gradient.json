@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-centered-gradient",
+  "type": "registry:block",
+  "title": "CTA: centered gradient panel",
+  "description": "A bold, centered call to action on a slowly panning brand gradient with a dotted texture, concentric rings and two actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/dialog.json",
+    "https://robbylagrav.github.io/senova-tools/r/form.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/cta-centered-gradient.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { ArrowRight, CircleCheck } from \"@/components/ui/icons\"\nimport { LinkButton, Button } from \"@/components/ui/button\"\nimport { DialogContent, DialogDescription, DialogHeader, DialogTitle } from \"@/components/ui/dialog\"\nimport { Form } from \"@/components/ui/form\"\nimport { TextField } from \"@/components/ui/text-field\"\n\nexport const meta = {\n  title: \"CTA: centered gradient panel\",\n  description: \"A bold, centered call to action on a slowly panning brand gradient with a dotted texture, concentric rings and two actions.\",\n  category: \"Marketing\",\n  tags: [\"cta\", \"call to action\", \"gradient\", \"centered\", \"signup\"],\n  agent: \"Use as the closing section of a landing page. Edit the heading, copy and the two LinkButton hrefs. Gradient follows the theme's brand-from/brand-to.\",\n  height: 770,\n}\n\nexport default function CtaCenteredGradient() {\n  const [cta, setCta] = React.useState<Cta | null>(null)\n  return (\n    <section className=\"bg-background px-4 py-16 sm:px-6 sm:py-24\">\n      <div className=\"relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-from via-brand-to to-brand-from bg-[length:200%_200%] px-6 py-20 text-center text-white shadow-xl shadow-brand-to/20 animate-gradient sm:px-16 sm:py-24\">\n        <div aria-hidden className=\"absolute inset-0 -z-10 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]\" />\n        <div aria-hidden className=\"absolute left-1/2 top-1/2 -z-10 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15\" />\n        <div aria-hidden className=\"absolute left-1/2 top-1/2 -z-10 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20\" />\n        <div aria-hidden className=\"absolute left-1/2 top-1/2 -z-10 size-[16rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-2xl\" />\n\n        <p className=\"mx-auto w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur\">Free for teams up to 10</p>\n        <h2 className=\"mx-auto mt-6 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl\">Your roadmap, finally in one place</h2>\n        <p className=\"mx-auto mt-5 max-w-xl text-pretty text-lg text-white/85\">Stackwise connects planning, issues and releases so everyone knows what's shipping and why. Set up in five minutes.</p>\n        <div className=\"mt-10 flex flex-col justify-center gap-3 sm:flex-row\">\n          <LinkButton href=\"#\" onPress={() => setCta({ title: \"Get started free\", text: \"Free for teams up to 10. We'll send a link to set up your workspace.\", submit: \"Create workspace\", done: \"Check your inbox\" })} size=\"xl\" className=\"bg-white text-foreground shadow-lg data-[hovered]:bg-white/90\">Get started free <ArrowRight /></LinkButton>\n          <LinkButton href=\"#\" onPress={() => setCta({ title: \"Book a demo\", text: \"A 30-minute walkthrough with our team, tailored to how you plan today.\", submit: \"Request demo\", done: \"Demo requested\" })} size=\"xl\" className=\"border border-white/30 bg-white/10 text-white backdrop-blur data-[hovered]:bg-white/20\">Book a demo</LinkButton>\n        </div>\n        <p className=\"mt-6 text-sm text-white/70\">No credit card · Import from Jira, Linear or Asana</p>\n      </div>\n      <CtaDialog cta={cta} onClose={() => setCta(null)} />\n    </section>\n  )\n}\n\ntype Cta = { title: string; text: string; submit: string; done: string }\n\n/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */\nfunction CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {\n  const [sent, setSent] = React.useState(false)\n  const last = React.useRef(cta)\n  if (cta) last.current = cta\n  const c = last.current\n  return (\n    <DialogContent size=\"sm\" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>\n      {!c ? null : sent ? (\n        <div className=\"flex flex-col items-center gap-2 py-4 text-center\">\n          <CircleCheck className=\"mb-1 size-10 text-success\" />\n          <DialogTitle>{c.done}</DialogTitle>\n          <DialogDescription>We sent the next step to your inbox.</DialogDescription>\n        </div>\n      ) : (\n        <Form className=\"grid gap-4\" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>\n          <DialogHeader>\n            <DialogTitle>{c.title}</DialogTitle>\n            <DialogDescription>{c.text}</DialogDescription>\n          </DialogHeader>\n          <TextField name=\"email\" type=\"email\" label=\"Work email\" placeholder=\"you@company.com\" isRequired autoFocus />\n          <Button type=\"submit\" className=\"w-full\">{c.submit}</Button>\n        </Form>\n      )}\n    </DialogContent>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "cta",
+      "call to action",
+      "gradient",
+      "centered",
+      "signup"
+    ],
+    "agent": "Use as the closing section of a landing page. Edit the heading, copy and the two LinkButton hrefs. Gradient follows the theme's brand-from/brand-to.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/cta-centered-gradient"
+  }
+}

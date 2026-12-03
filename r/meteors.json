@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meteors",
+  "type": "registry:ui",
+  "title": "Meteors",
+  "description": "Falling meteor streaks for dark hero sections, launch announcements and empty states.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/meteors.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface MeteorsProps extends React.ComponentProps<\"div\"> {\n  /** How many meteors. Default 16. */\n  count?: number\n  /** Travel angle in degrees (215 falls down-left). Default 215. */\n  angle?: number\n  /** Min / max seconds per fall. Default [3, 9]. */\n  speed?: [number, number]\n  /** Tail length in px. Default 70. */\n  tail?: number\n}\n\nconst KEYFRAMES = \"@keyframes senova-meteor{0%{transform:rotate(var(--meteor-angle)) translateX(0);opacity:0}6%{opacity:1}70%{opacity:1}100%{transform:rotate(var(--meteor-angle)) translateX(-720px);opacity:0}}\"\n\ninterface Meteor { left: number; top: number; delay: number; duration: number; scale: number }\n\n/**\n * Falling meteor streaks for dark hero sections and empty states. Fills its nearest `relative` parent (add\n * `overflow-hidden` there). Positions are randomised after mount so server and client markup match. Hidden with reduced motion.\n */\nexport function Meteors({ count = 16, angle = 215, speed = [3, 9], tail = 70, className, style, ...props }: MeteorsProps) {\n  const [meteors, setMeteors] = React.useState<Meteor[]>([])\n  React.useEffect(() => {\n    setMeteors(\n      Array.from({ length: count }, () => {\n        const duration = speed[0] + Math.random() * (speed[1] - speed[0])\n        // Negative delays start each meteor mid-flight, so the sky is never empty on mount.\n        return { left: Math.random() * 120 - 5, top: Math.random() * 50 - 25, delay: -Math.random() * duration * 1.5, duration, scale: 0.6 + Math.random() * 0.6 }\n      }),\n    )\n  }, [count, speed[0], speed[1]]) // eslint-disable-line react-hooks/exhaustive-deps\n\n  return (\n    <div aria-hidden data-slot=\"meteors\" className={cn(\"pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden\", className)} style={{ \"--meteor-angle\": `${angle}deg`, ...style } as React.CSSProperties} {...props}>\n      <style href=\"senova-meteors\" precedence=\"senova\">{KEYFRAMES}</style>\n      {meteors.map((m, i) => (\n        <span\n          key={i}\n          className=\"absolute size-[3px] rounded-full bg-foreground/80 shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_8%,transparent),0_0_10px_1px_color-mix(in_oklch,var(--foreground)_35%,transparent)]\"\n          style={{ left: `${m.left}%`, top: `${m.top}%`, opacity: 0, animation: `senova-meteor ${m.duration}s linear ${m.delay}s infinite`, scale: m.scale } as React.CSSProperties}\n        >\n          <span className=\"absolute left-1/2 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-foreground/60 to-transparent\" style={{ width: tail }} />\n        </span>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "shooting stars",
+      "background",
+      "space",
+      "hero",
+      "streaks",
+      "decoration"
+    ],
+    "agent": "Place <Meteors /> inside a `relative overflow-hidden` container. count, angle (215 falls down-left), speed [min, max] seconds, tail length px. Looks best on dark or card surfaces; keep count modest.",
+    "exports": [
+      "Meteors"
+    ],
+    "example": "import { Meteors } from \"@/components/ui/meteors\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Meteors\",\n  description: \"Falling meteor streaks for dark hero sections, launch announcements and empty states.\",\n  category: \"Motion\",\n  tags: [\"shooting stars\", \"background\", \"space\", \"hero\", \"streaks\", \"decoration\"],\n  agent: \"Place <Meteors /> inside a `relative overflow-hidden` container. count, angle (215 falls down-left), speed [min, max] seconds, tail length px. Looks best on dark or card surfaces; keep count modest.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"dark relative flex h-[340px] w-full max-w-3xl flex-col items-center justify-center overflow-hidden rounded-2xl border bg-background px-6 text-center text-foreground\">\n      <Meteors count={22} />\n      <div className=\"pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/15 to-transparent\" />\n      <p className=\"relative text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground\">Launch week · Day 3</p>\n      <h2 className=\"relative mt-3 max-w-lg text-balance text-4xl font-semibold tracking-tight\">Edge functions, now in every region</h2>\n      <p className=\"relative mt-3 max-w-md text-muted-foreground\">Cold starts under 10ms, anywhere your users are.</p>\n      <Button className=\"relative mt-6\" variant=\"secondary\" onPress={() => toast.info(\"Opening the Day 3 announcement\", { description: \"Edge functions are live in all 32 regions.\" })}>Read the announcement</Button>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/meteors"
+  }
+}

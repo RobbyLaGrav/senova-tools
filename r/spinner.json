@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Small accessible loading indicator that inherits text colour.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/spinner.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface SpinnerProps extends React.SVGProps<SVGSVGElement> {\n  size?: number\n}\n\n/** A small, accessible loading spinner. Inherits the current text colour. */\nexport function Spinner({ size = 16, className, ...props }: SpinnerProps) {\n  return (\n    <svg role=\"status\" aria-label=\"Loading\" width={size} height={size} viewBox=\"0 0 24 24\" fill=\"none\"\n      className={cn(\"animate-spin\", className)} {...props}>\n      <circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" strokeOpacity=\"0.2\" strokeWidth=\"3\" />\n      <path d=\"M21 12a9 9 0 0 0-9-9\" stroke=\"currentColor\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "loading",
+      "loader",
+      "progress"
+    ],
+    "agent": "Use inline for short waits (<2s). For page or content loading prefer Skeleton.",
+    "exports": [
+      "Spinner"
+    ],
+    "example": "import * as React from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport const meta = {\n  title: \"Spinner\",\n  description: \"Small accessible loading indicator that inherits text colour.\",\n  category: \"Feedback\",\n  tags: [\"loading\", \"loader\", \"progress\"],\n  agent: \"Use inline for short waits (<2s). For page or content loading prefer Skeleton.\",\n}\n\nexport default function Example() {\n  const [state, setState] = React.useState<\"idle\" | \"saving\" | \"saved\">(\"idle\")\n  React.useEffect(() => {\n    if (state === \"idle\") return\n    const t = setTimeout(() => setState(state === \"saving\" ? \"saved\" : \"idle\"), state === \"saving\" ? 1600 : 1800)\n    return () => clearTimeout(t)\n  }, [state])\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <div className=\"flex items-center justify-between gap-4 rounded-xl border bg-card p-4 shadow-xs\">\n        <div className=\"min-w-0\">\n          <p className=\"text-sm font-medium\">Invoice settings</p>\n          <p className=\"text-xs text-muted-foreground\" aria-live=\"polite\">{state === \"saved\" ? \"All changes saved\" : \"Net 30 · USD · auto-reminders on\"}</p>\n        </div>\n        <Button size=\"sm\" onPress={() => setState(\"saving\")} isDisabled={state === \"saving\"}>\n          {state === \"saving\" ? <><Spinner size={14} /> Saving…</> : state === \"saved\" ? \"Saved\" : \"Save changes\"}\n        </Button>\n      </div>\n      <div className=\"flex items-center gap-2.5 rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground shadow-xs\">\n        <Spinner className=\"text-primary\" />\n        Syncing 12 invoices from QuickBooks…\n      </div>\n      <div className=\"flex items-end justify-center gap-8 pt-2\">\n        {[14, 16, 24, 32].map((s) => (\n          <div key={s} className=\"flex flex-col items-center gap-2\">\n            <Spinner size={s} className=\"text-muted-foreground\" />\n            <span className=\"font-mono text-[11px] text-muted-foreground\">{s}px</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/spinner"
+  }
+}

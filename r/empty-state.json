@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty State",
+  "description": "Friendly placeholder for empty lists, no-results and first-run screens, with layered icon, copy and next-step actions.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/empty-state.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const emptyStateVariants = cva(\"flex flex-col items-center justify-center text-center\", {\n  variants: {\n    variant: {\n      default: \"\",\n      dashed: \"rounded-xl border border-dashed bg-muted/30\",\n      card: \"rounded-xl border bg-card shadow-xs\",\n      subtle: \"rounded-xl bg-muted/40\",\n    },\n    size: {\n      sm: \"gap-3 px-4 py-6\",\n      md: \"gap-4 px-6 py-10\",\n      lg: \"gap-5 px-8 py-16\",\n    },\n  },\n  defaultVariants: { variant: \"default\", size: \"md\" },\n})\n\nexport interface EmptyStateProps extends Omit<React.ComponentProps<\"div\">, \"title\">, VariantProps<typeof emptyStateVariants> {\n  /** A lucide icon element or a small illustration. */\n  icon?: React.ReactNode\n  title: React.ReactNode\n  description?: React.ReactNode\n  /** Buttons or links. The first should be the primary next step. */\n  actions?: React.ReactNode\n}\n\n/** Placeholder for an empty list, search with no results or a first-run screen. Always offer a next step in `actions`. */\nexport function EmptyState({ icon, title, description, actions, variant, size = \"md\", className, children, ...props }: EmptyStateProps) {\n  return (\n    <div data-slot=\"empty-state\" className={cn(emptyStateVariants({ variant, size }), className)} {...props}>\n      {icon ? (\n        <div className=\"relative flex items-center justify-center\" aria-hidden>\n          {size !== \"sm\" ? (\n            <>\n              <span className=\"absolute size-24 rounded-full border border-dashed border-border/80\" />\n              <span className=\"absolute size-[4.5rem] rounded-full bg-muted/60\" />\n            </>\n          ) : null}\n          <span\n            className={cn(\n              \"relative flex items-center justify-center rounded-xl border bg-card text-muted-foreground shadow-sm\",\n              size === \"sm\" ? \"size-10 [&_svg]:size-5\" : \"size-12 [&_svg]:size-6\",\n            )}\n          >\n            {icon}\n          </span>\n        </div>\n      ) : null}\n      <div className={cn(\"flex max-w-sm flex-col gap-1.5\", icon && size !== \"sm\" && \"mt-4\")}>\n        <h3 className={cn(\"font-semibold tracking-tight text-foreground\", size === \"lg\" ? \"text-lg\" : \"text-base\", size === \"sm\" && \"text-sm\")}>{title}</h3>\n        {description ? <p className={cn(\"text-muted-foreground text-pretty\", size === \"sm\" ? \"text-xs\" : \"text-sm\")}>{description}</p> : null}\n      </div>\n      {children}\n      {actions ? <div className=\"mt-1 flex flex-wrap items-center justify-center gap-2\">{actions}</div> : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "empty",
+      "zero state",
+      "no results",
+      "blank slate",
+      "onboarding",
+      "placeholder"
+    ],
+    "agent": "Use whenever a list, table or page has nothing to show. Always give a next step in `actions`. `variant` default/dashed/card/subtle, `size` sm/md/lg, `icon` a lucide icon. DataGrid uses it automatically for no rows and no search results.",
+    "exports": [
+      "emptyStateVariants",
+      "EmptyState"
+    ],
+    "example": "import { Inbox, Plus, SearchX, Upload, Users } from \"@/components/ui/icons\"\nimport { EmptyState } from \"@/components/ui/empty-state\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Empty State\",\n  description: \"Friendly placeholder for empty lists, no-results and first-run screens, with layered icon, copy and next-step actions.\",\n  category: \"Feedback\",\n  tags: [\"empty\", \"zero state\", \"no results\", \"blank slate\", \"onboarding\", \"placeholder\"],\n  agent: \"Use whenever a list, table or page has nothing to show. Always give a next step in `actions`. `variant` default/dashed/card/subtle, `size` sm/md/lg, `icon` a lucide icon. DataGrid uses it automatically for no rows and no search results.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-[860px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-2\">\n      <EmptyState\n        variant=\"dashed\"\n        icon={<Users />}\n        title=\"No contacts yet\"\n        description=\"Import a CSV or connect your inbox and we'll pull in everyone you've emailed.\"\n        actions={\n          <>\n            <Button size=\"sm\" onPress={() => toast.promise(new Promise((r) => setTimeout(r, 1400)), { loading: \"Importing contacts.csv…\", success: \"248 contacts imported\", error: \"Import failed\" })}><Upload /> Import CSV</Button>\n            <Button size=\"sm\" variant=\"outline\" onPress={() => toast.success(\"Gmail connected\", { description: \"We're pulling in contacts from the last 12 months.\" })}>Connect Gmail</Button>\n          </>\n        }\n      />\n      <div className=\"flex flex-col gap-5\">\n        <EmptyState\n          variant=\"card\"\n          size=\"sm\"\n          icon={<SearchX />}\n          title=\"No deals match “renewal Q1”\"\n          description=\"Try fewer words or clear the stage filter.\"\n          actions={<Button size=\"xs\" variant=\"outline\" onPress={() => toast(\"Filters cleared\", { description: \"Showing all 37 deals.\" })}>Clear filters</Button>}\n        />\n        <EmptyState\n          variant=\"subtle\"\n          size=\"sm\"\n          icon={<Inbox />}\n          title=\"You're all caught up\"\n          description=\"New mentions and assignments will appear here.\"\n          actions={<Button size=\"xs\" variant=\"ghost\" onPress={() => toast.success(\"Task created\", { description: \"“Untitled task” is assigned to you, due Friday.\" })}><Plus /> Create task</Button>}\n        />\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/empty-state"
+  }
+}

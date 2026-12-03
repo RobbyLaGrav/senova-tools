@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Accessible action button with nine variants, six sizes and a built-in pending state.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/spinner.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/button.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, Link as AriaLink, composeRenderProps, type ButtonProps as AriaButtonProps, type LinkProps as AriaLinkProps } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport const buttonVariants = cva(\n  [\n    \"relative inline-flex shrink-0 cursor-default items-center justify-center gap-2 whitespace-nowrap font-medium select-none\",\n    \"rounded-lg outline-none transition-[background-color,box-shadow,color,transform,border-color] duration-150\",\n    \"data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring\",\n    \"data-[pressed]:scale-[0.97] data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n    \"[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n  ],\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground shadow-sm shadow-primary/20 data-[hovered]:bg-primary/90\",\n        secondary: \"bg-secondary text-secondary-foreground data-[hovered]:bg-secondary/70\",\n        outline: \"border border-input bg-background shadow-xs data-[hovered]:bg-accent data-[hovered]:text-accent-foreground\",\n        ghost: \"data-[hovered]:bg-accent data-[hovered]:text-accent-foreground\",\n        soft: \"bg-primary/10 text-primary data-[hovered]:bg-primary/15\",\n        link: \"h-auto px-0 text-primary underline-offset-4 data-[hovered]:underline\",\n        destructive: \"bg-destructive text-destructive-foreground shadow-sm data-[hovered]:bg-destructive/90\",\n        gradient: \"bg-gradient-to-r from-brand-from to-brand-to text-white shadow-md shadow-brand-to/25 data-[hovered]:shadow-lg data-[hovered]:shadow-brand-to/35 data-[hovered]:brightness-110\",\n        glass: \"border border-white/20 bg-white/10 text-foreground backdrop-blur-md data-[hovered]:bg-white/20\",\n      },\n      size: {\n        xs: \"h-7 gap-1 rounded-md px-2 text-xs [&_svg]:size-3.5\",\n        sm: \"h-8 rounded-md px-3 text-sm\",\n        md: \"h-9 px-4 text-sm\",\n        lg: \"h-10 px-5 text-sm\",\n        xl: \"h-12 rounded-xl px-6 text-base\",\n        icon: \"size-9\",\n        \"icon-sm\": \"size-8 rounded-md\",\n        \"icon-xs\": \"size-7 rounded-md [&_svg]:size-3.5\",\n        \"icon-lg\": \"size-10\",\n      },\n    },\n    compoundVariants: [\n      // Links sit inside text: no box height or padding, whatever the size.\n      { variant: \"link\", className: \"h-auto px-0 py-0\" },\n    ],\n    defaultVariants: { variant: \"default\", size: \"md\" },\n  },\n)\n\nexport interface ButtonProps extends AriaButtonProps, VariantProps<typeof buttonVariants> {}\n\n/**\n * The primary action control. Built on React Aria: keyboard, touch and screen reader support.\n * Use `onPress` (not onClick). `isPending` shows a spinner and keeps focus.\n */\nexport function Button({ className, variant, size, children, ...props }: ButtonProps) {\n  return (\n    <AriaButton\n      {...props}\n      className={composeRenderProps(className, (cls) => cn(buttonVariants({ variant, size }), cls))}\n    >\n      {composeRenderProps(children, (kids, { isPending }) => (\n        <>\n          {isPending ? (\n            <span className=\"absolute inset-0 flex items-center justify-center\"><Spinner /></span>\n          ) : null}\n          <span className={cn(\"contents\", isPending && \"invisible\")}>{kids}</span>\n        </>\n      ))}\n    </AriaButton>\n  )\n}\n\nexport interface LinkButtonProps extends AriaLinkProps, VariantProps<typeof buttonVariants> {}\n\n/** A link styled as a button. Use for navigation; use Button for actions. */\nexport function LinkButton({ className, variant, size, ...props }: LinkButtonProps) {\n  return (\n    <AriaLink\n      {...props}\n      className={composeRenderProps(className, (cls) => cn(buttonVariants({ variant, size }), \"cursor-pointer\", cls))}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Actions"
+  ],
+  "meta": {
+    "tags": [
+      "action",
+      "cta",
+      "submit",
+      "press"
+    ],
+    "agent": "Use for actions (onPress). For navigation use LinkButton. One 'default' or 'gradient' button per view for the primary action; 'outline'/'ghost' for secondary. isPending for async work.",
+    "exports": [
+      "buttonVariants",
+      "Button",
+      "LinkButton"
+    ],
+    "example": "import { ArrowRight, Plus, Sparkles, Trash2 } from \"@/components/ui/icons\"\nimport * as React from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { AlertDialog, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Button\",\n  description: \"Accessible action button with nine variants, six sizes and a built-in pending state.\",\n  category: \"Actions\",\n  tags: [\"action\", \"cta\", \"submit\", \"press\"],\n  agent: \"Use for actions (onPress). For navigation use LinkButton. One 'default' or 'gradient' button per view for the primary action; 'outline'/'ghost' for secondary. isPending for async work.\",\n}\n\nexport default function Example() {\n  const [generating, setGenerating] = React.useState(false)\n  const pressed = (variant: string) => toast(`${variant} button pressed`, { description: \"Wire onPress to your action.\" })\n  const generate = () => {\n    setGenerating(true)\n    window.setTimeout(() => {\n      setGenerating(false)\n      toast.success(\"Draft generated\", { description: \"A 240-word launch email is ready to edit.\" })\n    }, 1400)\n  }\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <Button onPress={() => pressed(\"Default\")}>Default</Button>\n        <Button variant=\"secondary\" onPress={() => pressed(\"Secondary\")}>Secondary</Button>\n        <Button variant=\"outline\" onPress={() => pressed(\"Outline\")}>Outline</Button>\n        <Button variant=\"ghost\" onPress={() => pressed(\"Ghost\")}>Ghost</Button>\n        <Button variant=\"soft\" onPress={() => pressed(\"Soft\")}>Soft</Button>\n        <Button variant=\"link\" onPress={() => pressed(\"Link\")}>Link</Button>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <Button variant=\"gradient\" isPending={generating} onPress={generate}><Sparkles /> Generate</Button>\n        <AlertDialogTrigger>\n          <Button variant=\"destructive\"><Trash2 /> Delete</Button>\n          <AlertDialog\n            title=\"Delete this project?\"\n            description=\"“Website relaunch” and its 12 tasks will be removed for everyone. This can't be undone.\"\n            confirmLabel=\"Delete project\"\n            onConfirm={() => { toast.success(\"Project deleted\", { description: \"“Website relaunch” was removed.\" }) }}\n          />\n        </AlertDialogTrigger>\n        <Button isPending>Saving</Button>\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Add\" onPress={() => toast.success(\"Project added\", { description: \"“Untitled project” is ready.\" })}><Plus /></Button>\n        <Button size=\"lg\" onPress={() => toast(\"Step 2 of 3\", { description: \"Next: invite your team.\" })}>Continue <ArrowRight /></Button>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/button"
+  }
+}

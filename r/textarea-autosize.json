@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-autosize",
+  "type": "registry:ui",
+  "title": "Textarea Autosize",
+  "description": "A textarea that grows with its content between min and max rows, with a live character counter.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/textarea-autosize.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { TextArea, TextField, composeRenderProps, type TextFieldProps, type ValidationResult } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label, inputStyles } from \"@/components/ui/field\"\n\nexport interface TextareaAutosizeProps extends TextFieldProps {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  placeholder?: string\n  /** Rows shown when empty. */\n  minRows?: number\n  /** Stop growing after this many rows and scroll instead. */\n  maxRows?: number\n  /** Show a live character counter (uses maxLength when set). */\n  showCount?: boolean\n  textAreaClassName?: string\n}\n\n/**\n * A multi-line text input that grows with its content between `minRows` and `maxRows`, with an optional character counter.\n * Pass `maxLength` with `showCount` for a limit that warns as it approaches.\n */\nexport function TextareaAutosize({ label, description, errorMessage, placeholder, minRows = 2, maxRows = 10, showCount, maxLength, className, textAreaClassName, value, defaultValue, onChange, ...props }: TextareaAutosizeProps) {\n  const ref = React.useRef<HTMLTextAreaElement>(null)\n  const [internal, setInternal] = React.useState(defaultValue ?? \"\")\n  const current = value ?? internal\n\n  React.useLayoutEffect(() => {\n    const el = ref.current\n    if (!el) return\n    const cs = window.getComputedStyle(el)\n    const line = parseFloat(cs.lineHeight) || 20\n    const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)\n    el.style.height = \"auto\"\n    const min = line * minRows + pad\n    const max = line * maxRows + pad\n    const next = Math.min(max, Math.max(min, el.scrollHeight + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)))\n    el.style.height = `${next}px`\n    el.style.overflowY = el.scrollHeight + 2 > max ? \"auto\" : \"hidden\"\n  }, [current, minRows, maxRows])\n\n  const count = current.length\n  const ratio = maxLength ? count / maxLength : 0\n\n  return (\n    <TextField\n      {...props}\n      value={current}\n      maxLength={maxLength}\n      onChange={(v) => { if (value === undefined) setInternal(v); onChange?.(v) }}\n      className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}\n    >\n      {label ? <Label>{label}</Label> : null}\n      <TextArea\n        ref={ref}\n        placeholder={placeholder}\n        rows={minRows}\n        className={cn(inputStyles, \"resize-none py-2 leading-5 transition-[border-color,box-shadow,height] duration-100\", textAreaClassName)}\n      />\n      {description || showCount ? (\n        <div className=\"flex items-start justify-between gap-4\">\n          {description ? <FieldDescription>{description}</FieldDescription> : <span />}\n          {showCount ? (\n            <span\n              aria-live={ratio >= 0.9 ? \"polite\" : \"off\"}\n              className={cn(\n                \"shrink-0 text-xs tabular-nums transition-colors\",\n                ratio >= 1 ? \"font-medium text-destructive\" : ratio >= 0.9 ? \"text-warning-foreground dark:text-warning\" : \"text-muted-foreground\",\n              )}\n            >\n              {maxLength ? `${count} / ${maxLength}` : `${count} characters`}\n            </span>\n          ) : null}\n        </div>\n      ) : null}\n      <FieldError>{errorMessage}</FieldError>\n    </TextField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "textarea",
+      "autosize",
+      "auto grow",
+      "multiline",
+      "counter",
+      "composer"
+    ],
+    "agent": "Use for comments, bios, chat composers and descriptions. Props: minRows, maxRows, maxLength + showCount, value/onChange, label, description. For a fixed-size field use TextField multiline.",
+    "exports": [
+      "TextareaAutosize"
+    ],
+    "example": "import { useState } from \"react\"\nimport { FileTrigger } from \"react-aria-components\"\nimport { ArrowUp, Paperclip } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\nimport { TextareaAutosize } from \"@/components/ui/textarea-autosize\"\n\nexport const meta = {\n  title: \"Textarea Autosize\",\n  description: \"A textarea that grows with its content between min and max rows, with a live character counter.\",\n  category: \"Inputs\",\n  tags: [\"textarea\", \"autosize\", \"auto grow\", \"multiline\", \"counter\", \"composer\"],\n  agent: \"Use for comments, bios, chat composers and descriptions. Props: minRows, maxRows, maxLength + showCount, value/onChange, label, description. For a fixed-size field use TextField multiline.\",\n}\n\nexport default function Example() {\n  const [msg, setMsg] = useState(\"\")\n  const [files, setFiles] = useState<string[]>([])\n  const [picking, setPicking] = useState(false)\n  return (\n    <div className=\"grid w-full max-w-2xl items-start gap-8 @xl:grid-cols-2 @xl:gap-10\">\n      <TextareaAutosize\n        label=\"Bio\"\n        defaultValue=\"Product designer at Northwind. Previously building design systems at Lumen. I care about type, motion and accessible defaults.\"\n        maxLength={160}\n        showCount\n        description=\"Shown on your public profile.\"\n        minRows={3}\n      />\n      <div className=\"flex flex-col gap-2\">\n        <span className=\"text-sm font-medium\">Message Orbit</span>\n        <div className=\"rounded-2xl border bg-card p-2 shadow-sm transition-shadow focus-within:shadow-md\">\n          <TextareaAutosize\n            aria-label=\"Message\"\n            placeholder=\"Ask Orbit anything… (try pasting a few paragraphs)\"\n            value={msg}\n            onChange={setMsg}\n            minRows={1}\n            maxRows={6}\n            textAreaClassName=\"border-0 bg-transparent shadow-none data-[focused]:ring-0 px-2\"\n          />\n          <div className=\"flex items-center justify-between px-1 pt-1\">\n            <FileTrigger allowsMultiple onSelect={(list) => { setPicking(false); if (list) setFiles((f) => [...f, ...Array.from(list).map((x) => x.name)]) }}>\n              <Button\n                variant=\"ghost\"\n                size=\"icon-sm\"\n                aria-label=\"Attach file\"\n                onPress={() => {\n                  setPicking(true)\n                  window.addEventListener(\"focus\", () => window.setTimeout(() => setPicking(false), 300), { once: true })\n                }}\n              >\n                <Paperclip />\n              </Button>\n            </FileTrigger>\n            <Button size=\"icon-sm\" aria-label=\"Send\" isDisabled={!msg.trim()} className=\"rounded-full\" onPress={() => { toast.success(\"Message sent\", { description: files.length ? `With ${files.length} attachment${files.length > 1 ? \"s\" : \"\"}.` : msg.trim().slice(0, 60) }); setMsg(\"\"); setFiles([]) }}><ArrowUp /></Button>\n          </div>\n        </div>\n        <p className=\"px-1 text-xs text-muted-foreground\" aria-live=\"polite\">{picking ? \"Choose a file in the dialog…\" : files.length ? `Attached: ${files.join(\", \")}` : \"Grows up to six lines, then scrolls.\"}</p>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/textarea-autosize"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Compact label for status, counts and categories, with semantic colours and an optional dot.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const badgeVariants = cva(\n  \"inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-full border font-medium transition-colors [&_svg]:size-3 [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"border-transparent bg-primary text-primary-foreground\",\n        secondary: \"border-transparent bg-secondary text-secondary-foreground\",\n        outline: \"text-foreground\",\n        soft: \"border-transparent bg-primary/10 text-primary\",\n        success: \"border-transparent bg-success/12 text-success\",\n        warning: \"border-transparent bg-warning/18 text-warning-foreground dark:text-warning\",\n        destructive: \"border-transparent bg-destructive/10 text-destructive\",\n        info: \"border-transparent bg-info/12 text-info\",\n        gradient: \"border-transparent bg-gradient-to-r from-brand-from to-brand-to text-white\",\n      },\n      size: { sm: \"h-5 px-1.5 text-[10.5px]\", md: \"h-6 px-2 text-xs\", lg: \"h-7 px-2.5 text-sm\" },\n    },\n    defaultVariants: { variant: \"secondary\", size: \"md\" },\n  },\n)\n\nexport interface BadgeProps extends React.ComponentProps<\"span\">, VariantProps<typeof badgeVariants> {\n  /** Show a coloured status dot before the label. */\n  dot?: boolean\n}\n\n/** A compact label for status, counts and categories. */\nexport function Badge({ className, variant, size, dot, children, ...props }: BadgeProps) {\n  return (\n    <span data-slot=\"badge\" className={cn(badgeVariants({ variant, size }), className)} {...props}>\n      {dot ? <span aria-hidden className=\"size-1.5 rounded-full bg-current\" /> : null}\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Data Display"
+  ],
+  "meta": {
+    "tags": [
+      "tag",
+      "label",
+      "status",
+      "pill",
+      "chip"
+    ],
+    "agent": "Use semantic variants for status (success/warning/destructive/info) and 'dot' for live states. Not interactive: for removable tags use TagGroup.",
+    "exports": [
+      "badgeVariants",
+      "Badge"
+    ],
+    "example": "import * as React from \"react\"\nimport { Check, Zap } from \"@/components/ui/icons\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport const meta = {\n  title: \"Badge\",\n  description: \"Compact label for status, counts and categories, with semantic colours and an optional dot.\",\n  category: \"Data Display\",\n  tags: [\"tag\", \"label\", \"status\", \"pill\", \"chip\"],\n  agent: \"Use semantic variants for status (success/warning/destructive/info) and 'dot' for live states. Not interactive: for removable tags use TagGroup.\",\n}\n\nfunction Row({ label, children }: { label: string; children: React.ReactNode }) {\n  return (\n    <div className=\"grid gap-2 @md:grid-cols-[5.5rem_1fr] @md:items-center\">\n      <span className=\"text-xs text-muted-foreground\">{label}</span>\n      <div className=\"flex flex-wrap items-center gap-2\">{children}</div>\n    </div>\n  )\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs\">\n      <Row label=\"Variants\">\n        <Badge variant=\"default\">New</Badge>\n        <Badge>Secondary</Badge>\n        <Badge variant=\"outline\">Outline</Badge>\n        <Badge variant=\"soft\">Soft</Badge>\n        <Badge variant=\"gradient\"><Zap /> Pro</Badge>\n      </Row>\n      <Row label=\"Status\">\n        <Badge variant=\"success\" dot>Active</Badge>\n        <Badge variant=\"warning\" dot>Pending</Badge>\n        <Badge variant=\"destructive\" dot>Overdue</Badge>\n        <Badge variant=\"info\"><Check /> Verified</Badge>\n      </Row>\n      <Row label=\"Sizes\">\n        <Badge size=\"sm\" variant=\"outline\">v2.4</Badge>\n        <Badge variant=\"soft\">Beta</Badge>\n        <Badge size=\"lg\" variant=\"soft\">Early access</Badge>\n      </Row>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/badge"
+  }
+}

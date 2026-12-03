@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grain",
+  "type": "registry:ui",
+  "title": "Grain",
+  "description": "A subtle animated film-grain overlay from SVG noise that gives flat gradients a tactile, printed feel.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/grain.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface GrainProps extends React.ComponentProps<\"div\"> {\n  /** Strength of the grain, 0-1. Default 0.12. */\n  opacity?: number\n  /** Noise frequency; higher is finer. Default 0.85. */\n  frequency?: number\n  /** Size of the repeating noise tile in px. Default 180. */\n  tile?: number\n  /** Jitter the grain like film (CSS steps, about 10 fps). Default true. Off for reduced motion. */\n  animate?: boolean\n  /** Cover the viewport (position fixed) instead of the nearest positioned parent. */\n  fixed?: boolean\n}\n\nconst KEYFRAMES =\n  \"@keyframes senova-grain{0%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}20%{transform:translate(-12%,4%)}30%{transform:translate(6%,-14%)}40%{transform:translate(-4%,18%)}50%{transform:translate(-12%,8%)}60%{transform:translate(14%,0)}70%{transform:translate(0,12%)}80%{transform:translate(3%,26%)}90%{transform:translate(-8%,8%)}100%{transform:translate(0,0)}}\"\n\n/**\n * A subtle animated film-grain overlay from an SVG feTurbulence tile. Put it last inside any `relative` element\n * (pointer-events none). Dark specks on light themes, light specks on dark ones. Keep `opacity` low (0.06-0.2).\n */\nexport function Grain({ opacity = 0.12, frequency = 0.85, tile = 180, animate = true, fixed, className, style, ...props }: GrainProps) {\n  // Turbulence becomes the alpha channel of black specks, so the overlay never tints the content.\n  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${tile}' height='${tile}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -1.05'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`\n  const url = `url(\"data:image/svg+xml;utf8,${svg.replace(/</g, \"%3C\").replace(/>/g, \"%3E\").replace(/\"/g, \"'\")}\")`\n  return (\n    <div\n      aria-hidden\n      data-slot=\"grain\"\n      className={cn(\"pointer-events-none inset-0 overflow-hidden\", fixed ? \"fixed z-50\" : \"absolute rounded-[inherit]\", className)}\n      style={{ opacity, ...style }}\n      {...props}\n    >\n      {animate ? <style href=\"senova-grain\" precedence=\"senova\">{KEYFRAMES}</style> : null}\n      <div\n        className={cn(\"absolute -inset-1/2 dark:invert\", animate && \"motion-safe:animate-[senova-grain_1s_steps(10)_infinite]\")}\n        style={{ backgroundImage: url, backgroundSize: `${tile}px ${tile}px` }}\n      />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Signature"
+  ],
+  "meta": {
+    "tags": [
+      "noise",
+      "film grain",
+      "texture",
+      "overlay",
+      "gradient",
+      "background"
+    ],
+    "agent": "Put <Grain/> last inside any relative surface (it ignores pointer events and inherits the radius), or fixed for the whole page. opacity 0.06-0.2 is the useful range; animate jitters it like film (off for reduced motion); frequency sets fineness. Pair with gradients, Aurora or RibbonBackdrop.",
+    "exports": [
+      "Grain"
+    ],
+    "example": "import * as React from \"react\"\nimport { Grain } from \"@/components/ui/grain\"\nimport { Slider } from \"@/components/ui/slider\"\nimport { Switch } from \"@/components/ui/switch\"\n\nexport const meta = {\n  title: \"Grain\",\n  description: \"A subtle animated film-grain overlay from SVG noise that gives flat gradients a tactile, printed feel.\",\n  category: \"Signature\",\n  tags: [\"noise\", \"film grain\", \"texture\", \"overlay\", \"gradient\", \"background\"],\n  agent: \"Put <Grain/> last inside any relative surface (it ignores pointer events and inherits the radius), or fixed for the whole page. opacity 0.06-0.2 is the useful range; animate jitters it like film (off for reduced motion); frequency sets fineness. Pair with gradients, Aurora or RibbonBackdrop.\",\n}\n\nexport default function Example() {\n  const [amount, setAmount] = React.useState(18)\n  const [moving, setMoving] = React.useState(true)\n  return (\n    <div className=\"flex w-full max-w-[820px] flex-col gap-6\">\n      <div className=\"grid grid-cols-2 gap-4\">\n        {[false, true].map((on) => (\n          <div key={String(on)} className=\"relative isolate flex h-56 flex-col justify-end overflow-hidden rounded-2xl bg-[radial-gradient(120%_90%_at_10%_10%,var(--brand-to),transparent_60%),radial-gradient(90%_90%_at_90%_80%,var(--chart-5),transparent_60%),linear-gradient(135deg,var(--brand-from),var(--primary))] p-4 text-white shadow-md @lg:p-5\">\n            <div className=\"text-xs font-medium tracking-wide uppercase opacity-80\">{on ? \"With grain\" : \"Without\"}</div>\n            <div className=\"mt-1 font-display text-2xl leading-tight @lg:text-3xl\">Halcyon Winter Edit</div>\n            {on ? <Grain opacity={amount / 100} animate={moving} className=\"mix-blend-overlay dark:mix-blend-soft-light\" /> : null}\n          </div>\n        ))}\n      </div>\n      <div className=\"flex flex-col gap-4 rounded-xl border bg-card px-5 py-4 @md:flex-row @md:items-end @md:gap-8\">\n        <Slider label=\"Grain strength\" value={amount} onChange={(v) => setAmount(v as number)} minValue={0} maxValue={40} formatOptions={{ style: \"unit\", unit: \"percent\" }} className=\"w-full @md:flex-1\" />\n        <Switch isSelected={moving} onChange={setMoving}>Film jitter</Switch>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/grain"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-reveal",
+  "type": "registry:ui",
+  "title": "Word Reveal",
+  "description": "Reveal a paragraph word by word, on entering view or linked to scroll position for storytelling.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-in-view.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/word-reveal.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { useInView } from \"@/hooks/use-in-view\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface WordRevealProps extends Omit<React.ComponentProps<\"p\">, \"children\"> {\n  /** The text to reveal. */\n  children: string\n  /**\n   * \"view\": words blur and rise in one after another when the text enters view.\n   * \"scroll\": each word brightens as you scroll through it (scroll-linked, works inside scroll containers).\n   */\n  mode?: \"view\" | \"scroll\"\n  /** Ms between words in \"view\" mode. Default 60. */\n  stagger?: number\n  /** Opacity of not-yet-revealed words in \"scroll\" mode. Default 0.15. */\n  dimOpacity?: number\n}\n\nfunction scrollParent(el: HTMLElement | null): HTMLElement | null {\n  let p = el?.parentElement ?? null\n  while (p && p !== document.body) {\n    const oy = getComputedStyle(p).overflowY\n    if ((oy === \"auto\" || oy === \"scroll\" || oy === \"overlay\") && p.scrollHeight > p.clientHeight) return p\n    p = p.parentElement\n  }\n  return null\n}\n\n/**\n * Reveals a paragraph word by word: on entering view, or linked to scroll position for long-form storytelling.\n * The full sentence is always in the DOM for screen readers and search. Reduced motion shows it immediately.\n */\nexport function WordReveal({ children, mode = \"view\", stagger = 60, dimOpacity = 0.15, className, ...props }: WordRevealProps) {\n  const words = React.useMemo(() => children.split(/(\\s+)/).filter((w) => w.length), [children])\n  const [inViewRef, inView] = useInView<HTMLParagraphElement>({ once: true, amount: 0.4 })\n  const el = React.useRef<HTMLParagraphElement | null>(null)\n  const [progress, setProgress] = React.useState(0)\n  const [reduce, setReduce] = React.useState(false)\n\n  React.useEffect(() => { setReduce(window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) }, [])\n\n  React.useEffect(() => {\n    if (mode !== \"scroll\" || !el.current) return\n    const node = el.current\n    let frame = 0\n    const measure = () => {\n      frame = 0\n      const root = scrollParent(node)\n      const rr = root ? root.getBoundingClientRect() : { top: 0, height: window.innerHeight }\n      const r = node.getBoundingClientRect()\n      const start = rr.top + rr.height * 0.9\n      const end = rr.top + rr.height * 0.4 - r.height\n      setProgress(Math.min(1, Math.max(0, (start - r.top) / (start - end))))\n    }\n    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure) }\n    measure()\n    window.addEventListener(\"scroll\", onScroll, { capture: true, passive: true })\n    window.addEventListener(\"resize\", onScroll)\n    return () => { cancelAnimationFrame(frame); window.removeEventListener(\"scroll\", onScroll, { capture: true }); window.removeEventListener(\"resize\", onScroll) }\n  }, [mode])\n\n  const setRef = (node: HTMLParagraphElement | null) => { el.current = node; inViewRef(node) }\n  const wordCount = words.filter((w) => w.trim()).length\n  let wi = -1\n\n  return (\n    <p ref={setRef} data-slot=\"word-reveal\" className={cn(\"text-pretty\", className)} {...props}>\n      <span className=\"sr-only\">{children}</span>\n      {words.map((w, i) => {\n        if (!w.trim()) return w\n        wi++\n        if (mode === \"scroll\") {\n          const local = Math.min(1, Math.max(0, progress * wordCount - wi))\n          const o = reduce ? 1 : dimOpacity + (1 - dimOpacity) * local\n          return <span key={i} aria-hidden className=\"transition-opacity duration-150\" style={{ opacity: o }}>{w}</span>\n        }\n        const shown = inView || reduce\n        return (\n          <span\n            key={i}\n            aria-hidden\n            className=\"inline-block transition-[opacity,transform,filter] duration-700 ease-out-expo\"\n            style={{\n              opacity: shown ? 1 : 0,\n              transform: shown ? \"none\" : \"translateY(0.35em)\",\n              filter: shown ? \"blur(0)\" : \"blur(6px)\",\n              transitionDelay: `${wi * stagger}ms`,\n            }}\n          >\n            {w}\n          </span>\n        )\n      })}\n    </p>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "text reveal",
+      "scroll",
+      "scrollytelling",
+      "words",
+      "on view",
+      "manifesto"
+    ],
+    "agent": "Pass the text as a string child. mode='view' (default) blurs words in one after another; mode='scroll' brightens each word as the user scrolls through it (works inside scroll containers). stagger ms per word; dimOpacity for unread words.",
+    "exports": [
+      "WordReveal"
+    ],
+    "example": "import { WordReveal } from \"@/components/ui/word-reveal\"\n\nexport const meta = {\n  title: \"Word Reveal\",\n  description: \"Reveal a paragraph word by word, on entering view or linked to scroll position for storytelling.\",\n  category: \"Motion\",\n  tags: [\"text reveal\", \"scroll\", \"scrollytelling\", \"words\", \"on view\", \"manifesto\"],\n  agent: \"Pass the text as a string child. mode='view' (default) blurs words in one after another; mode='scroll' brightens each word as the user scrolls through it (works inside scroll containers). stagger ms per word; dimOpacity for unread words.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-4xl gap-6 @2xl:grid-cols-2\">\n      <div className=\"flex flex-col justify-center rounded-2xl border bg-card p-8 shadow-xs\">\n        <p className=\"text-xs font-medium uppercase tracking-[0.14em] text-primary\">On view</p>\n        <WordReveal className=\"mt-3 text-3xl font-semibold leading-tight tracking-tight\">\n          Great tools disappear. What's left is the work, and the people doing it.\n        </WordReveal>\n      </div>\n      <div className=\"relative h-[340px] overflow-y-auto rounded-2xl border bg-card px-8 shadow-xs\">\n        <p className=\"sticky top-0 z-10 -mx-8 bg-card/90 px-8 pb-2 pt-6 text-xs font-medium uppercase tracking-[0.14em] text-primary backdrop-blur\">Scroll inside ↓</p>\n        <div className=\"h-56\" />\n        <WordReveal mode=\"scroll\" className=\"font-display text-3xl leading-snug\">\n          We started Fieldnote because every team we joined had the same problem. Knowledge lived in a hundred tabs, decisions vanished into chat, and the newest person always paid the price. So we built one quiet place to write things down, and made it fast enough that you actually would.\n        </WordReveal>\n        <div className=\"h-64\" />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/word-reveal"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle Group",
+  "description": "Grouped toggle buttons with single or multiple selection, arrow-key navigation and three surface styles.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/toggle-button.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ToggleButtonGroup as AriaToggleButtonGroup, composeRenderProps, type ToggleButtonGroupProps as AriaToggleButtonGroupProps } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\nimport { ToggleButton, type ToggleButtonProps } from \"@/components/ui/toggle-button\"\n\nexport const toggleGroupVariants = cva(\"inline-flex w-fit items-center data-[disabled]:opacity-50\", {\n  variants: {\n    variant: {\n      /** Joined segments inside one bordered surface. */\n      outline: \"gap-0.5 rounded-lg border border-input bg-background p-0.5 shadow-xs data-[orientation=vertical]:flex-col\",\n      /** Separate buttons with a small gap. */\n      ghost: \"gap-1 data-[orientation=vertical]:flex-col\",\n      /** Muted track, selected item lifts out as a card. */\n      soft: \"gap-0.5 rounded-lg bg-muted p-0.5 data-[orientation=vertical]:flex-col\",\n    },\n  },\n  defaultVariants: { variant: \"outline\" },\n})\n\ntype GroupVariant = NonNullable<VariantProps<typeof toggleGroupVariants>[\"variant\"]>\nconst ToggleGroupVariantContext = React.createContext<{ variant: GroupVariant; size: ToggleButtonProps[\"size\"] }>({ variant: \"outline\", size: \"sm\" })\n\nexport interface ToggleGroupProps extends AriaToggleButtonGroupProps, VariantProps<typeof toggleGroupVariants> {\n  /** Size passed to every item. */\n  size?: ToggleButtonProps[\"size\"]\n}\n\n/**\n * A set of toggle buttons with single or multiple selection (text alignment, bold/italic).\n * Arrow keys move between items. Set `selectionMode=\"multiple\"` for independent toggles; items need an `id`.\n */\nexport function ToggleGroup({ className, variant = \"outline\", size = \"sm\", ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupVariantContext.Provider value={{ variant: variant ?? \"outline\", size }}>\n      <AriaToggleButtonGroup\n        {...props}\n        className={composeRenderProps(className, (c) => cn(toggleGroupVariants({ variant }), c))}\n      />\n    </ToggleGroupVariantContext.Provider>\n  )\n}\n\nexport interface ToggleGroupItemProps extends Omit<ToggleButtonProps, \"variant\"> {\n  id: string | number\n}\n\nconst itemByVariant: Record<GroupVariant, string> = {\n  outline: \"rounded-md data-[selected]:bg-accent data-[selected]:text-foreground data-[selected]:shadow-xs\",\n  ghost: \"data-[selected]:bg-primary/10 data-[selected]:text-primary\",\n  soft: \"rounded-md data-[hovered]:bg-background/50 data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-sm\",\n}\n\n/** One button inside a ToggleGroup. Requires a unique `id`; icon-only items need an `aria-label`. */\nexport function ToggleGroupItem({ className, size, ...props }: ToggleGroupItemProps) {\n  const ctx = React.useContext(ToggleGroupVariantContext)\n  return (\n    <ToggleButton\n      {...props}\n      variant=\"ghost\"\n      size={size ?? ctx.size}\n      className={composeRenderProps(className, (c) => cn(\"data-[pressed]:scale-100\", itemByVariant[ctx.variant], c))}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Actions"
+  ],
+  "meta": {
+    "tags": [
+      "toggle",
+      "group",
+      "toolbar",
+      "alignment",
+      "formatting",
+      "view switcher"
+    ],
+    "agent": "Use for formatting toolbars (selectionMode='multiple') or picking one option (selectionMode='single' + disallowEmptySelection). variant: outline, ghost, soft. Items are ToggleGroupItem with an id. For a prominent animated choice use SegmentedControl.",
+    "exports": [
+      "toggleGroupVariants",
+      "ToggleGroup",
+      "ToggleGroupItem"
+    ],
+    "example": "import { useState } from \"react\"\nimport type { Key } from \"react-aria-components\"\nimport { AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, Grid2x2, Italic, List, Rows3, Strikethrough, Underline } from \"@/components/ui/icons\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\nexport const meta = {\n  title: \"Toggle Group\",\n  description: \"Grouped toggle buttons with single or multiple selection, arrow-key navigation and three surface styles.\",\n  category: \"Actions\",\n  tags: [\"toggle\", \"group\", \"toolbar\", \"alignment\", \"formatting\", \"view switcher\"],\n  agent: \"Use for formatting toolbars (selectionMode='multiple') or picking one option (selectionMode='single' + disallowEmptySelection). variant: outline, ghost, soft. Items are ToggleGroupItem with an id. For a prominent animated choice use SegmentedControl.\",\n}\n\nexport default function Example() {\n  const [align, setAlign] = useState<Set<Key>>(new Set([\"justify\"]))\n  const [marks, setMarks] = useState<Set<Key>>(new Set([\"bold\"]))\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <ToggleGroup aria-label=\"Text formatting\" selectionMode=\"multiple\" selectedKeys={marks} onSelectionChange={setMarks}>\n          <ToggleGroupItem id=\"bold\" size=\"icon-sm\" aria-label=\"Bold\"><Bold /></ToggleGroupItem>\n          <ToggleGroupItem id=\"italic\" size=\"icon-sm\" aria-label=\"Italic\"><Italic /></ToggleGroupItem>\n          <ToggleGroupItem id=\"underline\" size=\"icon-sm\" aria-label=\"Underline\"><Underline /></ToggleGroupItem>\n          <ToggleGroupItem id=\"strike\" size=\"icon-sm\" aria-label=\"Strikethrough\"><Strikethrough /></ToggleGroupItem>\n        </ToggleGroup>\n        <ToggleGroup aria-label=\"Text alignment\" selectionMode=\"single\" disallowEmptySelection selectedKeys={align} onSelectionChange={setAlign}>\n          <ToggleGroupItem id=\"left\" size=\"icon-sm\" aria-label=\"Align left\"><AlignLeft /></ToggleGroupItem>\n          <ToggleGroupItem id=\"center\" size=\"icon-sm\" aria-label=\"Align center\"><AlignCenter /></ToggleGroupItem>\n          <ToggleGroupItem id=\"right\" size=\"icon-sm\" aria-label=\"Align right\"><AlignRight /></ToggleGroupItem>\n          <ToggleGroupItem id=\"justify\" size=\"icon-sm\" aria-label=\"Justify\"><AlignJustify /></ToggleGroupItem>\n        </ToggleGroup>\n      </div>\n      <p\n        className=\"max-w-sm text-sm leading-relaxed text-muted-foreground transition-all\"\n        style={{\n          textAlign: ([...align][0] as \"left\" | \"center\" | \"right\" | \"justify\") ?? \"left\",\n          fontWeight: marks.has(\"bold\") ? 600 : 400,\n          fontStyle: marks.has(\"italic\") ? \"italic\" : \"normal\",\n          textDecoration: [marks.has(\"underline\") && \"underline\", marks.has(\"strike\") && \"line-through\"].filter(Boolean).join(\" \") || \"none\",\n        }}\n      >\n        Northwind ships every order within two business days, with free returns for thirty days after delivery.\n      </p>\n      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <ToggleGroup variant=\"soft\" aria-label=\"View\" selectionMode=\"single\" disallowEmptySelection defaultSelectedKeys={[\"board\"]}>\n          <ToggleGroupItem id=\"list\"><List /> List</ToggleGroupItem>\n          <ToggleGroupItem id=\"board\"><Grid2x2 /> Board</ToggleGroupItem>\n          <ToggleGroupItem id=\"timeline\"><Rows3 /> Timeline</ToggleGroupItem>\n        </ToggleGroup>\n        <ToggleGroup variant=\"ghost\" aria-label=\"Filter by status\" selectionMode=\"multiple\" defaultSelectedKeys={[\"open\", \"review\"]}>\n          <ToggleGroupItem id=\"open\">Open</ToggleGroupItem>\n          <ToggleGroupItem id=\"review\">In review</ToggleGroupItem>\n          <ToggleGroupItem id=\"done\">Done</ToggleGroupItem>\n        </ToggleGroup>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/toggle-group"
+  }
+}

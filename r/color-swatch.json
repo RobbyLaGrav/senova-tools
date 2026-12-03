@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatch",
+  "type": "registry:ui",
+  "title": "Color Swatch",
+  "description": "A colour preview with alpha checkerboard, five sizes, three shapes and a spoken colour name.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/color-swatch.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ColorSwatch as AriaColorSwatch, composeRenderProps, type ColorSwatchProps as AriaColorSwatchProps } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const colorSwatchVariants = cva(\n  \"relative shrink-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]\",\n  {\n    variants: {\n      size: { xs: \"size-4\", sm: \"size-6\", md: \"size-8\", lg: \"size-10\", xl: \"size-14\" },\n      shape: { circle: \"rounded-full\", square: \"rounded-md\", rounded: \"rounded-lg\" },\n    },\n    defaultVariants: { size: \"md\", shape: \"rounded\" },\n  },\n)\n\nexport interface ColorSwatchProps extends AriaColorSwatchProps, VariantProps<typeof colorSwatchVariants> {}\n\n/**\n * A preview of a colour, with a checkerboard behind transparent colours and an accessible colour name (e.g. \"dark vibrant blue\").\n * Pass `color` as a string (\"#f97316\", \"hsl(…)\") or a Color object; use `colorName` to override the spoken name.\n */\nexport function ColorSwatch({ size, shape, className, ...props }: ColorSwatchProps) {\n  return <AriaColorSwatch {...props} className={composeRenderProps(className, (c) => cn(colorSwatchVariants({ size, shape }), c))} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "color",
+      "swatch",
+      "palette",
+      "preview",
+      "chip"
+    ],
+    "agent": "Use to display a colour (palettes, tokens, product variants). Props: color (string or Color), size xs-xl, shape circle|square|rounded, colorName for a custom spoken name. To let users pick one use ColorSwatchPicker.",
+    "exports": [
+      "colorSwatchVariants",
+      "ColorSwatch"
+    ],
+    "example": "import { ColorSwatch } from \"@/components/ui/color-swatch\"\n\nexport const meta = {\n  title: \"Color Swatch\",\n  description: \"A colour preview with alpha checkerboard, five sizes, three shapes and a spoken colour name.\",\n  category: \"Pickers\",\n  tags: [\"color\", \"swatch\", \"palette\", \"preview\", \"chip\"],\n  agent: \"Use to display a colour (palettes, tokens, product variants). Props: color (string or Color), size xs-xl, shape circle|square|rounded, colorName for a custom spoken name. To let users pick one use ColorSwatchPicker.\",\n}\n\nconst PALETTE = [\n  { name: \"Ember\", scale: [\"#fff1eb\", \"#ffd3c0\", \"#ffa585\", \"#f9734a\", \"#e2522a\", \"#b83d1d\", \"#8a2f18\"] },\n  { name: \"Lagoon\", scale: [\"#e9f7fb\", \"#c4ebf4\", \"#8dd7ea\", \"#4dbbd9\", \"#2299bd\", \"#1b7899\", \"#195e77\"] },\n  { name: \"Moss\", scale: [\"#eef7ec\", \"#d3ecce\", \"#a9d9a0\", \"#76c06a\", \"#52a246\", \"#3f8136\", \"#33652e\"] },\n]\n\nconst SIZES = [\n  { label: \"xs\", size: \"xs\", shape: \"circle\", color: \"#6d5dfc\" },\n  { label: \"sm\", size: \"sm\", shape: \"circle\", color: \"#6d5dfc\" },\n  { label: \"md\", size: \"md\", shape: \"circle\", color: \"#6d5dfc\" },\n  { label: \"lg\", size: \"lg\", shape: \"square\", color: \"#6d5dfc\" },\n  { label: \"xl · 45%\", size: \"xl\", shape: undefined, color: \"rgba(109, 93, 252, 0.45)\", name: \"Iris at 45% opacity\" },\n  { label: \"xl · 20%\", size: \"xl\", shape: \"circle\", color: \"hsla(150, 70%, 45%, 0.2)\" },\n] as const\n\nexport default function Example() {\n  return (\n    <div className=\"flex min-w-0 max-w-full flex-col items-center gap-8\">\n      <div className=\"flex min-w-0 flex-col gap-3\">\n        {PALETTE.map((p) => (\n          <div key={p.name} className=\"flex flex-col gap-1.5 @md:flex-row @md:items-center @md:gap-4\">\n            <span className=\"text-sm font-medium @md:w-14\">{p.name}</span>\n            <div className=\"flex flex-wrap gap-1.5\">\n              {p.scale.map((c, i) => (\n                <div key={c} className=\"flex flex-col items-center gap-1\">\n                  <ColorSwatch color={c} size=\"lg\" />\n                  <span className=\"font-mono text-[10px] text-muted-foreground\">{(i + 1) * 100}</span>\n                </div>\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n      <div className=\"flex flex-wrap items-end justify-center gap-4\">\n        {SIZES.map((x) => (\n          <div key={x.label} className=\"flex flex-col items-center gap-1.5\">\n            <ColorSwatch color={x.color} size={x.size} shape={x.shape} colorName={\"name\" in x ? x.name : undefined} />\n            <span className=\"font-mono text-[10px] text-muted-foreground\">{x.label}</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/color-swatch"
+  }
+}

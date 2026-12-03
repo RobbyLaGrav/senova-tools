@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-button",
+  "type": "registry:ui",
+  "title": "Toggle Button",
+  "description": "A pressable on/off button with ghost, outline, soft and solid variants, announced as pressed to assistive tech.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle-button.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ToggleButton as AriaToggleButton, composeRenderProps, type ToggleButtonProps as AriaToggleButtonProps } from \"react-aria-components\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const toggleButtonVariants = cva(\n  [\n    \"relative inline-flex shrink-0 cursor-default select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium\",\n    \"outline-none transition-[background-color,color,box-shadow,border-color,transform] duration-150\",\n    \"data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring\",\n    \"data-[pressed]:scale-[0.96] data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n    \"[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n  ],\n  {\n    variants: {\n      variant: {\n        ghost: [\n          \"text-muted-foreground data-[hovered]:bg-accent data-[hovered]:text-accent-foreground\",\n          \"data-[selected]:bg-accent data-[selected]:text-foreground\",\n        ],\n        outline: [\n          \"border border-input bg-background text-muted-foreground shadow-xs data-[hovered]:bg-accent data-[hovered]:text-accent-foreground\",\n          \"data-[selected]:border-foreground/20 data-[selected]:bg-accent data-[selected]:text-foreground\",\n        ],\n        soft: [\n          \"text-muted-foreground data-[hovered]:bg-primary/5 data-[hovered]:text-foreground\",\n          \"data-[selected]:bg-primary/12 data-[selected]:text-primary\",\n        ],\n        solid: [\n          \"border border-input bg-background text-foreground shadow-xs data-[hovered]:bg-accent\",\n          \"data-[selected]:border-primary data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:shadow-sm data-[selected]:shadow-primary/25\",\n        ],\n      },\n      size: {\n        sm: \"h-8 rounded-md px-2.5 text-xs\",\n        md: \"h-9 px-3\",\n        lg: \"h-10 px-4\",\n        icon: \"size-9\",\n        \"icon-sm\": \"size-8 rounded-md\",\n        \"icon-lg\": \"size-10\",\n      },\n    },\n    defaultVariants: { variant: \"ghost\", size: \"md\" },\n  },\n)\n\nexport interface ToggleButtonProps extends AriaToggleButtonProps, VariantProps<typeof toggleButtonVariants> {}\n\n/**\n * A two-state button (pressed / not pressed) such as Bold or Mute, announced with aria-pressed.\n * Control with `isSelected` / `onChange`; icon-only toggles need an `aria-label`.\n */\nexport function ToggleButton({ className, variant, size, ...props }: ToggleButtonProps) {\n  return (\n    <AriaToggleButton\n      {...props}\n      className={composeRenderProps(className, (c) => cn(toggleButtonVariants({ variant, size }), c))}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Actions"
+  ],
+  "meta": {
+    "tags": [
+      "toggle",
+      "pressed",
+      "switch",
+      "bold",
+      "mute",
+      "favorite"
+    ],
+    "agent": "Use for a single on/off action that applies immediately (bold, mute, pin). For settings use Switch; for one-of-many use ToggleGroup. Props: isSelected/onChange (or defaultSelected), variant, size; icon-only needs aria-label.",
+    "exports": [
+      "toggleButtonVariants",
+      "ToggleButton"
+    ],
+    "example": "import { useState } from \"react\"\nimport { Bell, BellOff, Bold, Bookmark, Italic, Mic, MicOff, Pin, Star, Underline } from \"@/components/ui/icons\"\nimport { ToggleButton } from \"@/components/ui/toggle-button\"\n\nexport const meta = {\n  title: \"Toggle Button\",\n  description: \"A pressable on/off button with ghost, outline, soft and solid variants, announced as pressed to assistive tech.\",\n  category: \"Actions\",\n  tags: [\"toggle\", \"pressed\", \"switch\", \"bold\", \"mute\", \"favorite\"],\n  agent: \"Use for a single on/off action that applies immediately (bold, mute, pin). For settings use Switch; for one-of-many use ToggleGroup. Props: isSelected/onChange (or defaultSelected), variant, size; icon-only needs aria-label.\",\n}\n\nexport default function Example() {\n  const [muted, setMuted] = useState(false)\n  const [notify, setNotify] = useState(true)\n  return (\n    <div className=\"flex flex-col items-center gap-7\">\n      <div className=\"flex items-center gap-1 rounded-xl border bg-card p-1 shadow-xs\">\n        <ToggleButton size=\"icon-sm\" aria-label=\"Bold\" defaultSelected><Bold /></ToggleButton>\n        <ToggleButton size=\"icon-sm\" aria-label=\"Italic\"><Italic /></ToggleButton>\n        <ToggleButton size=\"icon-sm\" aria-label=\"Underline\"><Underline /></ToggleButton>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <ToggleButton variant=\"outline\" defaultSelected><Pin /> Pinned</ToggleButton>\n        <ToggleButton variant=\"soft\"><Star /> Favorite</ToggleButton>\n        <ToggleButton variant=\"solid\" defaultSelected><Bookmark /> Saved</ToggleButton>\n        <ToggleButton variant=\"outline\" isDisabled><Star /> Disabled</ToggleButton>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <ToggleButton\n          variant=\"outline\"\n          size=\"icon-lg\"\n          isSelected={muted}\n          onChange={setMuted}\n          aria-label=\"Mute microphone\"\n          className=\"rounded-full data-[selected]:border-destructive/30 data-[selected]:bg-destructive/10 data-[selected]:text-destructive\"\n        >\n          {muted ? <MicOff /> : <Mic />}\n        </ToggleButton>\n        <ToggleButton variant=\"soft\" isSelected={notify} onChange={setNotify}>\n          {notify ? <Bell /> : <BellOff />} {notify ? \"Notifications on\" : \"Notifications off\"}\n        </ToggleButton>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/toggle-button"
+  }
+}

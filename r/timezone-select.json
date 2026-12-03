@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timezone-select",
+  "type": "registry:ui",
+  "title": "Time Zone Select",
+  "description": "Searchable IANA time zone picker grouped by region, with live DST-aware UTC offsets and local times computed via Intl.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/combobox.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/timezone-select.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { useLocale } from \"react-aria-components\"\nimport { Earth } from \"@/components/ui/icons\"\nimport { ComboBox, ComboBoxHeader, ComboBoxItem, ComboBoxSection, type ComboBoxProps } from \"@/components/ui/combobox\"\n\nexport interface TimeZoneOption {\n  /** IANA id, e.g. \"Europe/Berlin\". */\n  id: string\n  /** Display name, e.g. \"Berlin\". */\n  city: string\n  /** Region (continent / ocean), e.g. \"Europe\". */\n  region: string\n  /** Offset from UTC in minutes right now (DST aware). */\n  offsetMinutes: number\n  /** \"UTC+01:00\" */\n  offsetLabel: string\n}\n\nconst REGIONS = [\"UTC\", \"America\", \"Europe\", \"Asia\", \"Africa\", \"Australia\", \"Pacific\", \"Atlantic\", \"Indian\", \"Antarctica\"]\n\nconst FALLBACK_ZONES = [\n  \"America/Los_Angeles\", \"America/Denver\", \"America/Chicago\", \"America/New_York\", \"America/Toronto\", \"America/Mexico_City\", \"America/Sao_Paulo\", \"America/Buenos_Aires\",\n  \"Europe/London\", \"Europe/Dublin\", \"Europe/Lisbon\", \"Europe/Paris\", \"Europe/Berlin\", \"Europe/Madrid\", \"Europe/Rome\", \"Europe/Stockholm\", \"Europe/Athens\", \"Europe/Istanbul\", \"Europe/Moscow\",\n  \"Africa/Lagos\", \"Africa/Cairo\", \"Africa/Nairobi\", \"Africa/Johannesburg\",\n  \"Asia/Dubai\", \"Asia/Karachi\", \"Asia/Kolkata\", \"Asia/Bangkok\", \"Asia/Singapore\", \"Asia/Shanghai\", \"Asia/Hong_Kong\", \"Asia/Seoul\", \"Asia/Tokyo\",\n  \"Australia/Perth\", \"Australia/Sydney\", \"Pacific/Auckland\", \"Pacific/Honolulu\",\n]\n\nfunction offsetOf(timeZone: string, at: Date) {\n  const part = new Intl.DateTimeFormat(\"en-US\", { timeZone, timeZoneName: \"longOffset\" }).formatToParts(at).find((p) => p.type === \"timeZoneName\")?.value ?? \"GMT\"\n  const m = /GMT([+-])(\\d{2}):?(\\d{2})?/.exec(part)\n  const minutes = m ? (m[1] === \"-\" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0)) : 0\n  const sign = minutes < 0 ? \"−\" : \"+\"\n  const abs = Math.abs(minutes)\n  return { minutes, label: `UTC${sign}${String(Math.floor(abs / 60)).padStart(2, \"0\")}:${String(abs % 60).padStart(2, \"0\")}` }\n}\n\n/** Build the grouped, offset-sorted list of time zones from the browser's Intl data. Call on the client. */\nexport function getTimeZones(at = new Date()): TimeZoneOption[] {\n  const ids = typeof Intl.supportedValuesOf === \"function\" ? Intl.supportedValuesOf(\"timeZone\") : FALLBACK_ZONES\n  const utc: TimeZoneOption = { id: \"UTC\", region: \"UTC\", city: \"Universal Time\", offsetMinutes: 0, offsetLabel: \"UTC+00:00\" }\n  return [\n    utc,\n    ...ids\n      .filter((id) => REGIONS.includes(id.split(\"/\")[0]!) && id.split(\"/\").length >= 2)\n      .map((id) => {\n        const { minutes, label } = offsetOf(id, at)\n        return { id, region: id.split(\"/\")[0]!, city: id.split(\"/\").slice(-1)[0]!.replace(/_/g, \" \"), offsetMinutes: minutes, offsetLabel: label }\n      }),\n  ]\n    .sort((a, b) => a.offsetMinutes - b.offsetMinutes || a.city.localeCompare(b.city))\n}\n\nexport interface TimeZoneSelectProps extends Omit<ComboBoxProps<TimeZoneOption>, \"children\" | \"items\"> {\n  /** Show the current local time in each zone. */\n  showLocalTime?: boolean\n}\n\n/**\n * Searchable IANA time zone picker grouped by region, with live UTC offsets (DST aware) computed via Intl.\n * Keys are IANA ids (\"Europe/Berlin\"). Search matches city names and offsets like \"UTC+05:30\".\n */\nexport function TimeZoneSelect({ showLocalTime = true, placeholder = \"Search city or UTC offset…\", ...props }: TimeZoneSelectProps) {\n  const { locale } = useLocale()\n  const [zones, setZones] = React.useState<TimeZoneOption[]>([])\n  // Intl data and the current time differ between server and client, so build the list after mount.\n  React.useEffect(() => setZones(getTimeZones()), [])\n  const groups = React.useMemo(() => REGIONS.map((r) => ({ region: r, zones: zones.filter((z) => z.region === r) })).filter((g) => g.zones.length), [zones])\n  const timeFmt = React.useCallback((tz: string) => new Intl.DateTimeFormat(locale, { timeZone: tz, hour: \"numeric\", minute: \"2-digit\" }).format(new Date()), [locale])\n\n  return (\n    <ComboBox placeholder={placeholder} icon={<Earth />} popoverClassName=\"min-w-80\" {...props}>\n      {groups.map((g) => (\n        <ComboBoxSection key={g.region} id={`region-${g.region}`}>\n          <ComboBoxHeader className=\"sticky top-0 z-10 bg-popover/95 backdrop-blur-sm\">{g.region}</ComboBoxHeader>\n          {g.zones.map((z) => (\n            <ComboBoxItem\n              key={z.id}\n              id={z.id}\n              textValue={`${z.city} (${z.offsetLabel})`}\n              description={showLocalTime ? `${z.id.replace(/_/g, \" \")} · ${timeFmt(z.id)}` : z.id.replace(/_/g, \" \")}\n              detail={<span className=\"font-mono text-[11px]\">{z.offsetLabel}</span>}\n            >\n              {z.city}\n            </ComboBoxItem>\n          ))}\n        </ComboBoxSection>\n      ))}\n    </ComboBox>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "timezone",
+      "time zone",
+      "utc",
+      "offset",
+      "locale",
+      "scheduling"
+    ],
+    "agent": "Use in profile and scheduling settings. Keys are IANA ids (\"Europe/Berlin\"). Props: selectedKey/onSelectionChange, showLocalTime. The list is built on the client from Intl.supportedValuesOf; use getTimeZones() for the raw data.",
+    "exports": [
+      "getTimeZones",
+      "TimeZoneSelect"
+    ],
+    "example": "import * as React from \"react\"\nimport type { Key } from \"react-aria-components\"\nimport { TimeZoneSelect } from \"@/components/ui/timezone-select\"\n\nexport const meta = {\n  title: \"Time Zone Select\",\n  description: \"Searchable IANA time zone picker grouped by region, with live DST-aware UTC offsets and local times computed via Intl.\",\n  category: \"Pickers\",\n  tags: [\"timezone\", \"time zone\", \"utc\", \"offset\", \"locale\", \"scheduling\"],\n  agent: \"Use in profile and scheduling settings. Keys are IANA ids (\\\"Europe/Berlin\\\"). Props: selectedKey/onSelectionChange, showLocalTime. The list is built on the client from Intl.supportedValuesOf; use getTimeZones() for the raw data.\",\n}\n\nexport default function Example() {\n  const [zone, setZone] = React.useState<Key | null>(\"Europe/Berlin\")\n  React.useEffect(() => {\n    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone\n    setZone(detected === \"Etc/UTC\" ? \"UTC\" : detected)\n  }, [])\n  return (\n    <div className=\"grid w-full max-w-2xl gap-6 @md:grid-cols-2\">\n      <TimeZoneSelect label=\"Your time zone\" selectedKey={zone} onSelectionChange={setZone} description=\"Detected from your browser. Meetings are shown in this zone.\" />\n      <TimeZoneSelect label=\"Team default\" defaultSelectedKey=\"America/New_York\" showLocalTime={false} description=\"Used for digests and reminders.\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/timezone-select"
+  }
+}

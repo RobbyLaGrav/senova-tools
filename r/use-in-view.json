@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-in-view",
+  "type": "registry:hook",
+  "title": "useInView",
+  "description": "Know when an element enters or leaves the viewport, built on IntersectionObserver.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-in-view.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\nexport interface UseInViewOptions {\n  /** Stop observing after the element first enters view. Default false. */\n  once?: boolean\n  /** Fraction of the element that must be visible (0-1). Default 0. */\n  amount?: number\n  /** IntersectionObserver rootMargin, e.g. \"0px 0px -10% 0px\". */\n  rootMargin?: string\n  /** Scroll container to observe against. Default: the viewport. */\n  root?: React.RefObject<Element | null>\n  /** Value before the observer reports (and during SSR). Default false. */\n  initial?: boolean\n}\n\n/**\n * Track whether an element is in the viewport with IntersectionObserver.\n * Returns [ref, inView]. Use `once` for enter-only animations.\n */\nexport function useInView<T extends Element = HTMLDivElement>({ once = false, amount = 0, rootMargin, root, initial = false }: UseInViewOptions = {}) {\n  const [node, setNode] = React.useState<T | null>(null)\n  const [inView, setInView] = React.useState(initial)\n  const ref = React.useCallback((el: T | null) => setNode(el), [])\n\n  React.useEffect(() => {\n    if (!node) return\n    if (typeof IntersectionObserver === \"undefined\") { setInView(true); return }\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry) return\n        const visible = entry.isIntersecting && entry.intersectionRatio >= amount * 0.999\n        if (visible) { setInView(true); if (once) io.disconnect() }\n        else if (!once) setInView(false)\n      },\n      { threshold: amount > 0 ? [0, amount] : 0, rootMargin, root: root?.current ?? null },\n    )\n    io.observe(node)\n    return () => io.disconnect()\n  }, [node, once, amount, rootMargin, root])\n\n  return [ref, inView] as const\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "intersection observer",
+      "viewport",
+      "lazy load",
+      "scroll",
+      "visibility",
+      "hook"
+    ],
+    "agent": "const [ref, inView] = useInView({ once, amount, rootMargin, root }). Attach ref to the element. once for enter-only animations and lazy loading; amount (0-1) is how much must be visible; root to observe inside a scroll container.",
+    "exports": [
+      "useInView"
+    ],
+    "example": "import { Eye, EyeOff } from \"@/components/ui/icons\"\nimport { useInView } from \"@/hooks/use-in-view\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"useInView\",\n  description: \"Know when an element enters or leaves the viewport, built on IntersectionObserver.\",\n  category: \"Hooks\",\n  tags: [\"intersection observer\", \"viewport\", \"lazy load\", \"scroll\", \"visibility\", \"hook\"],\n  agent: \"const [ref, inView] = useInView({ once, amount, rootMargin, root }). Attach ref to the element. once for enter-only animations and lazy loading; amount (0-1) is how much must be visible; root to observe inside a scroll container.\",\n}\n\nfunction Tracked({ label, amount }: { label: string; amount: number }) {\n  const [ref, inView] = useInView({ amount })\n  return (\n    <div ref={ref} className={cn(\"flex h-28 items-center justify-between rounded-xl border px-5 transition-all duration-500 ease-out-expo\", inView ? \"scale-100 border-primary/40 bg-primary/10 opacity-100\" : \"scale-95 bg-card opacity-50\")}>\n      <div>\n        <p className=\"font-medium\">{label}</p>\n        <p className=\"text-xs text-muted-foreground\">amount: {amount}</p>\n      </div>\n      <span className={cn(\"flex items-center gap-1.5 text-sm font-medium\", inView ? \"text-primary\" : \"text-muted-foreground\")}>\n        {inView ? <Eye className=\"size-4\" /> : <EyeOff className=\"size-4\" />} {inView ? \"In view\" : \"Hidden\"}\n      </span>\n    </div>\n  )\n}\n\nexport default function Example() {\n  return (\n    <div className=\"h-[340px] w-full max-w-md overflow-y-auto rounded-2xl border bg-muted/30 p-4\">\n      <p className=\"pb-40 pt-8 text-center text-sm text-muted-foreground\">Scroll down inside this box ↓</p>\n      <div className=\"flex flex-col gap-24 pb-40\">\n        <Tracked label=\"Pricing section\" amount={0} />\n        <Tracked label=\"Testimonials\" amount={0.5} />\n        <Tracked label=\"Footer CTA\" amount={1} />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-in-view"
+  }
+}

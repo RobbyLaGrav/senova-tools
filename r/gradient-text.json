@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-text",
+  "type": "registry:ui",
+  "title": "Gradient Text",
+  "description": "Text filled with a slowly panning gradient built from theme tokens, for the one word that matters.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/gradient-text.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const gradientTextVariants = cva(\"inline-block bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] bg-[length:200%_auto] [background-position:0%_50%]\", {\n  variants: {\n    gradient: {\n      brand: \"bg-[linear-gradient(90deg,var(--brand-from),var(--brand-to),var(--brand-from))]\",\n      aurora: \"bg-[linear-gradient(90deg,var(--chart-2),var(--chart-5),var(--chart-1),var(--chart-3),var(--chart-2))]\",\n      sunset: \"bg-[linear-gradient(90deg,var(--warning),var(--primary),var(--brand-to),var(--warning))]\",\n      ocean: \"bg-[linear-gradient(90deg,var(--info),var(--chart-3),var(--chart-5),var(--info))]\",\n      mono: \"bg-[linear-gradient(90deg,var(--foreground),var(--muted-foreground),var(--foreground))]\",\n    },\n    animate: {\n      true: \"animate-gradient\",\n      false: \"\",\n    },\n  },\n  defaultVariants: { gradient: \"brand\", animate: true },\n})\n\nexport interface GradientTextProps extends React.ComponentProps<\"span\">, VariantProps<typeof gradientTextVariants> {\n  /** Seconds for one full pan of the gradient. Default 8. */\n  speed?: number\n}\n\n/**\n * Text filled with a slowly panning gradient, for one or two words in a hero headline.\n * Inherits font size and weight from its parent; choose a `gradient` preset built from theme tokens.\n */\nexport function GradientText({ className, gradient, animate, speed, style, ...props }: GradientTextProps) {\n  return (\n    <span\n      data-slot=\"gradient-text\"\n      className={cn(gradientTextVariants({ gradient, animate }), className)}\n      style={speed ? { animationDuration: `${speed}s`, ...style } : style}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "gradient",
+      "hero",
+      "headline",
+      "animated text",
+      "shine"
+    ],
+    "agent": "Wrap one to three words of a headline. gradient: brand (default), aurora, sunset, ocean, mono. animate={false} for a static fill; speed sets seconds per pan. Avoid for body text.",
+    "exports": [
+      "gradientTextVariants",
+      "GradientText"
+    ],
+    "example": "import { GradientText } from \"@/components/ui/gradient-text\"\n\nexport const meta = {\n  title: \"Gradient Text\",\n  description: \"Text filled with a slowly panning gradient built from theme tokens, for the one word that matters.\",\n  category: \"Typography\",\n  tags: [\"gradient\", \"hero\", \"headline\", \"animated text\", \"shine\"],\n  agent: \"Wrap one to three words of a headline. gradient: brand (default), aurora, sunset, ocean, mono. animate={false} for a static fill; speed sets seconds per pan. Avoid for body text.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-8 text-center\">\n      <h2 className=\"max-w-2xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight\">\n        Design systems that <GradientText>ship themselves</GradientText>\n      </h2>\n      <p className=\"font-display text-4xl\">\n        Made for <GradientText gradient=\"aurora\" speed={6}>curious</GradientText> teams\n      </p>\n      <div className=\"flex flex-wrap justify-center gap-x-8 gap-y-2 text-2xl font-semibold tracking-tight\">\n        <GradientText gradient=\"sunset\">Sunset</GradientText>\n        <GradientText gradient=\"ocean\">Ocean</GradientText>\n        <GradientText gradient=\"mono\">Mono</GradientText>\n        <GradientText animate={false}>Static</GradientText>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/gradient-text"
+  }
+}

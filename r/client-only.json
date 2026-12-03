@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "client-only",
+  "type": "registry:ui",
+  "title": "Client Only",
+  "description": "Render browser-only UI after hydration with a size-matched fallback, avoiding hydration mismatches.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/client-only.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\nconst noop = () => () => {}\n\n/** True on the client after hydration, false on the server and during hydration. No extra render on client-only apps. */\nexport function useIsClient() {\n  return React.useSyncExternalStore(noop, () => true, () => false)\n}\n\nexport interface ClientOnlyProps {\n  /** Content that needs the browser (window, localStorage, canvas). A function is called only on the client. */\n  children: React.ReactNode | (() => React.ReactNode)\n  /** Rendered on the server and during hydration. Match the final size to avoid layout shift. */\n  fallback?: React.ReactNode\n}\n\n/**\n * Renders children only in the browser, after hydration, with an optional fallback until then.\n * Use for widgets that read browser-only APIs; prefer fixing the hydration mismatch when you can.\n */\nexport function ClientOnly({ children, fallback = null }: ClientOnlyProps) {\n  const isClient = useIsClient()\n  if (!isClient) return <>{fallback}</>\n  return <>{typeof children === \"function\" ? children() : children}</>\n}\n"
+    }
+  ],
+  "categories": [
+    "Utilities"
+  ],
+  "meta": {
+    "tags": [
+      "ssr",
+      "hydration",
+      "no-ssr",
+      "mounted",
+      "browser only",
+      "next.js"
+    ],
+    "agent": "Wrap components that read window, localStorage, canvas or the user's locale/time zone: <ClientOnly fallback={<Skeleton/>}>. children may be a function so browser code runs only on the client. useIsClient() for the same check in a hook.",
+    "exports": [
+      "useIsClient",
+      "ClientOnly"
+    ],
+    "example": "import { Monitor } from \"@/components/ui/icons\"\nimport { ClientOnly } from \"@/components/ui/client-only\"\n\nexport const meta = {\n  title: \"Client Only\",\n  description: \"Render browser-only UI after hydration with a size-matched fallback, avoiding hydration mismatches.\",\n  category: \"Utilities\",\n  tags: [\"ssr\", \"hydration\", \"no-ssr\", \"mounted\", \"browser only\", \"next.js\"],\n  agent: \"Wrap components that read window, localStorage, canvas or the user's locale/time zone: <ClientOnly fallback={<Skeleton/>}>. children may be a function so browser code runs only on the client. useIsClient() for the same check in a hook.\",\n}\n\nfunction Fallback() {\n  return <div className=\"h-[140px] animate-pulse-soft rounded-xl bg-muted\" />\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-4\">\n      <ClientOnly fallback={<Fallback />}>\n        {() => (\n          <div className=\"rounded-xl border bg-card p-5 shadow-xs\">\n            <div className=\"flex items-center gap-2 text-sm font-medium\"><Monitor className=\"size-4 text-primary\" /> Your environment</div>\n            <dl className=\"mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm\">\n              <dt className=\"text-muted-foreground\">Time zone</dt><dd className=\"truncate\">{Intl.DateTimeFormat().resolvedOptions().timeZone}</dd>\n              <dt className=\"text-muted-foreground\">Locale</dt><dd>{navigator.language}</dd>\n              <dt className=\"text-muted-foreground\">Viewport</dt><dd className=\"tabular-nums\">{window.innerWidth} × {window.innerHeight}</dd>\n              <dt className=\"text-muted-foreground\">Pixel ratio</dt><dd className=\"tabular-nums\">{window.devicePixelRatio}×</dd>\n            </dl>\n          </div>\n        )}\n      </ClientOnly>\n      <p className=\"text-center text-sm text-muted-foreground\">On the server this renders a skeleton of the same height, so nothing shifts.</p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/client-only"
+  }
+}

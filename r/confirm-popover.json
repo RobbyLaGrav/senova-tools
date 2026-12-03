@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-popover",
+  "type": "registry:ui",
+  "title": "Confirm Popover",
+  "description": "A small inline 'Are you sure?' popover anchored to the button, with arrow, safe default focus and async pending.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/popover.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/confirm-popover.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Dialog, DialogTrigger, Heading, OverlayArrow, Popover as AriaPopover, type PopoverProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport { popoverSurface } from \"@/components/ui/popover\"\n\nexport interface ConfirmPopoverProps extends Omit<PopoverProps, \"children\"> {\n  /** The trigger element, usually a Button. */\n  children: React.ReactElement\n  title: React.ReactNode\n  description?: React.ReactNode\n  confirmLabel?: React.ReactNode\n  cancelLabel?: React.ReactNode\n  variant?: \"destructive\" | \"default\"\n  /** Return a promise to show a pending state; closes when it resolves. */\n  onConfirm?: () => void | Promise<unknown>\n}\n\n/**\n * A small \"Are you sure?\" popover anchored to its trigger, for quick reversible-ish actions (remove a row, discard a draft).\n * Focus starts on Cancel; Escape and outside click dismiss. For high-stakes actions use AlertDialog.\n */\nexport function ConfirmPopover({ children, title, description, confirmLabel = \"Confirm\", cancelLabel = \"Cancel\", variant = \"destructive\", onConfirm, className, placement = \"top\", ...props }: ConfirmPopoverProps) {\n  const [open, setOpen] = React.useState(false)\n  const [pending, setPending] = React.useState(false)\n  const confirm = async () => {\n    const r = onConfirm?.()\n    if (r instanceof Promise) {\n      setPending(true)\n      try {\n        await r\n      } finally {\n        setPending(false)\n      }\n    }\n    setOpen(false)\n  }\n  return (\n    <DialogTrigger isOpen={open} onOpenChange={setOpen}>\n      {children}\n      <AriaPopover placement={placement} offset={10} {...props} className={cn(popoverSurface, \"w-64 p-3.5 text-sm\", typeof className === \"string\" ? className : undefined)}>\n        <OverlayArrow className=\"group\">\n          <svg width={12} height={12} viewBox=\"0 0 12 12\" className=\"block fill-popover stroke-border group-data-[placement=bottom]:rotate-180 group-data-[placement=left]:-rotate-90 group-data-[placement=right]:rotate-90\">\n            <path d=\"M0 0 L6 6 L12 0\" />\n          </svg>\n        </OverlayArrow>\n        <Dialog role=\"alertdialog\" className=\"outline-none\">\n          <Heading slot=\"title\" className=\"font-medium leading-snug tracking-tight\">{title}</Heading>\n          {description ? <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground\">{description}</p> : null}\n          <div className=\"mt-3 flex justify-end gap-2\">\n            <Button size=\"xs\" variant=\"ghost\" autoFocus onPress={() => setOpen(false)} isDisabled={pending}>{cancelLabel}</Button>\n            <Button size=\"xs\" variant={variant === \"destructive\" ? \"destructive\" : \"default\"} onPress={() => void confirm()} isPending={pending}>{confirmLabel}</Button>\n          </div>\n        </Dialog>\n      </AriaPopover>\n    </DialogTrigger>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Overlays"
+  ],
+  "meta": {
+    "tags": [
+      "confirm",
+      "are you sure",
+      "inline confirmation",
+      "popconfirm",
+      "delete"
+    ],
+    "agent": "Wrap the trigger Button: <ConfirmPopover title description onConfirm><Button/></ConfirmPopover>. Use for light, local actions (remove a member, discard a draft). Return a promise for pending. For irreversible or high-impact actions use AlertDialog.",
+    "exports": [
+      "ConfirmPopover"
+    ],
+    "example": "import * as React from \"react\"\nimport { Archive, Trash2 } from \"@/components/ui/icons\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { ConfirmPopover } from \"@/components/ui/confirm-popover\"\n\nexport const meta = {\n  title: \"Confirm Popover\",\n  description: \"A small inline 'Are you sure?' popover anchored to the button, with arrow, safe default focus and async pending.\",\n  category: \"Overlays\",\n  tags: [\"confirm\", \"are you sure\", \"inline confirmation\", \"popconfirm\", \"delete\"],\n  agent: \"Wrap the trigger Button: <ConfirmPopover title description onConfirm><Button/></ConfirmPopover>. Use for light, local actions (remove a member, discard a draft). Return a promise for pending. For irreversible or high-impact actions use AlertDialog.\",\n}\n\nconst initial = [\n  { name: \"Maya Chen\", email: \"maya@lumen.app\", role: \"Admin\" },\n  { name: \"Omar Haddad\", email: \"omar@lumen.app\", role: \"Member\" },\n  { name: \"Lena Fischer\", email: \"lena@lumen.app\", role: \"Member\" },\n]\n\nexport default function Example() {\n  const [members, setMembers] = React.useState(initial)\n  return (\n    <div className=\"w-[30rem] max-w-full rounded-xl border bg-card shadow-xs\">\n      <div className=\"flex items-center justify-between border-b px-4 py-3\">\n        <p className=\"text-sm font-semibold tracking-tight\">Team members</p>\n        {members.length < initial.length ? <Button size=\"xs\" variant=\"ghost\" onPress={() => setMembers(initial)}>Restore all</Button> : null}\n      </div>\n      <ul className=\"divide-y\">\n        {members.map((m) => (\n          <li key={m.email} className=\"flex animate-fade-in items-center gap-3 px-4 py-3\">\n            <Avatar name={m.name} size=\"sm\" />\n            <div className=\"min-w-0 flex-1\">\n              <p className=\"truncate text-sm font-medium\">{m.name}</p>\n              <p className=\"truncate text-xs text-muted-foreground\">{m.email}</p>\n            </div>\n            <Badge variant={m.role === \"Admin\" ? \"soft\" : \"outline\"} size=\"sm\">{m.role}</Badge>\n            <ConfirmPopover\n              title={`Remove ${m.name.split(\" \")[0]}?`}\n              description=\"They lose access to all projects right away. You can invite them again later.\"\n              confirmLabel=\"Remove\"\n              onConfirm={() => new Promise((r) => setTimeout(r, 500)).then(() => setMembers((ms) => ms.filter((x) => x.email !== m.email)))}\n            >\n              <Button size=\"icon-sm\" variant=\"ghost\" aria-label={`Remove ${m.name}`}><Trash2 /></Button>\n            </ConfirmPopover>\n          </li>\n        ))}\n        {members.length === 0 ? <li className=\"px-4 py-8 text-center text-sm text-muted-foreground\">No members left.</li> : null}\n      </ul>\n      <div className=\"flex justify-end border-t px-4 py-3\">\n        <ConfirmPopover placement=\"bottom end\" variant=\"default\" title=\"Archive this team?\" description=\"Projects become read-only.\" confirmLabel=\"Archive\">\n          <Button size=\"sm\" variant=\"outline\"><Archive /> Archive team</Button>\n        </ConfirmPopover>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/confirm-popover"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "type": "registry:ui",
+  "title": "Number Ticker",
+  "description": "Numbers that count up (or down) to their value with an ease-out curve when they scroll into view.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/use-in-view.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/number-ticker.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { useInView } from \"@/hooks/use-in-view\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface NumberTickerProps extends Omit<React.ComponentProps<\"span\">, \"children\"> {\n  /** The number to count to. Changing it animates from the current value. */\n  value: number\n  /** Starting value for the first animation. Default 0. */\n  from?: number\n  /** Animation length in ms. Default 1800. */\n  duration?: number\n  /** Delay before the first animation, in ms. */\n  delay?: number\n  /** Intl.NumberFormat options: currency, percent, compact, fraction digits. */\n  format?: Intl.NumberFormatOptions\n  locale?: string\n  /** Wait until scrolled into view before animating. Default true. */\n  startOnView?: boolean\n}\n\nconst decimalsOf = (n: number) => {\n  const s = String(n)\n  if (s.includes(\"e-\")) return Math.min(20, Number(s.split(\"e-\")[1]))\n  return s.includes(\".\") ? s.split(\".\")[1]!.length : 0\n}\n\nconst easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))\n\n/**\n * Animated number that counts up (or down) to `value` with an ease-out curve once it scrolls into view.\n * Uses tabular figures so width stays stable; screen readers get the final value only. Honours reduced motion.\n */\nexport function NumberTicker({ value, from = 0, duration = 1800, delay = 0, format, locale, startOnView = true, className, ...props }: NumberTickerProps) {\n  const [ref, inView] = useInView<HTMLSpanElement>({ once: true, amount: 0.5 })\n  const [display, setDisplay] = React.useState(from)\n  const current = React.useRef(from)\n  const fmt = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, JSON.stringify(format)]) // eslint-disable-line react-hooks/exhaustive-deps\n  const active = !startOnView || inView\n\n  React.useEffect(() => {\n    if (!active) return\n    const start = current.current\n    if (start === value) return\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) { current.current = value; setDisplay(value); return }\n    let frame = 0\n    let t0 = 0\n    const step = (now: number) => {\n      if (!t0) t0 = now\n      const p = Math.min(1, (now - t0) / duration)\n      const v = start + (value - start) * easeOutExpo(p)\n      current.current = v\n      setDisplay(v)\n      if (p < 1) frame = requestAnimationFrame(step)\n      else current.current = value\n    }\n    const timer = setTimeout(() => { frame = requestAnimationFrame(step) }, current.current === from ? delay : 0)\n    return () => { clearTimeout(timer); cancelAnimationFrame(frame) }\n  }, [active, value, duration, delay, from])\n\n  // Round in-between frames to the precision of the target so \"1,675.079\" never flashes by.\n  const places = Math.min(format?.maximumFractionDigits ?? decimalsOf(value), 20)\n  const shown = display === value ? value : Number(display.toFixed(places))\n  return (\n    <span ref={ref} data-slot=\"number-ticker\" className={cn(\"inline-block tabular-nums tracking-tight\", className)} {...props}>\n      <span aria-hidden>{fmt.format(shown)}</span>\n      <span className=\"sr-only\">{fmt.format(value)}</span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "counter",
+      "count up",
+      "stats",
+      "kpi",
+      "animated number"
+    ],
+    "agent": "Use <NumberTicker value={...} /> for headline stats on landing pages and dashboards. format takes Intl.NumberFormat options (currency, percent, compact, fraction digits). Changing value animates from the current number. Screen readers get only the final value.",
+    "exports": [
+      "NumberTicker"
+    ],
+    "example": "import * as React from \"react\"\nimport { RefreshCw } from \"@/components/ui/icons\"\nimport { NumberTicker } from \"@/components/ui/number-ticker\"\nimport { Button } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"Number Ticker\",\n  description: \"Numbers that count up (or down) to their value with an ease-out curve when they scroll into view.\",\n  category: \"Motion\",\n  tags: [\"counter\", \"count up\", \"stats\", \"kpi\", \"animated number\"],\n  agent: \"Use <NumberTicker value={...} /> for headline stats on landing pages and dashboards. format takes Intl.NumberFormat options (currency, percent, compact, fraction digits). Changing value animates from the current number. Screen readers get only the final value.\",\n}\n\nexport default function Example() {\n  const [arr, setArr] = React.useState(2_480_000)\n  return (\n    <div className=\"flex w-full max-w-3xl flex-col items-center gap-8\">\n      <div className=\"grid w-full grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border @xl:grid-cols-4\">\n        {[\n          { label: \"Developers\", node: <NumberTicker value={128400} format={{ notation: \"compact\", maximumFractionDigits: 1 }} /> },\n          { label: \"Uptime\", node: <NumberTicker value={99.99} from={90} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} />, suffix: \"%\" },\n          { label: \"Deploys / day\", node: <NumberTicker value={3120} delay={200} /> },\n          { label: \"Cold start\", node: <NumberTicker value={42} from={400} />, suffix: \"ms\" },\n        ].map((s) => (\n          <div key={s.label} className=\"bg-card px-6 py-6 text-center\">\n            <div className=\"whitespace-nowrap text-4xl font-semibold tracking-tight\">{s.node}<span className=\"text-2xl text-muted-foreground\">{s.suffix}</span></div>\n            <p className=\"mt-1 text-sm text-muted-foreground\">{s.label}</p>\n          </div>\n        ))}\n      </div>\n      <div className=\"flex items-center gap-4 rounded-xl border bg-card px-5 py-4 shadow-xs\">\n        <div>\n          <p className=\"text-xs text-muted-foreground\">Annual recurring revenue</p>\n          <NumberTicker className=\"text-2xl font-semibold\" value={arr} duration={1200} format={{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }} />\n        </div>\n        <Button variant=\"outline\" size=\"sm\" onPress={() => setArr(1_500_000 + Math.round(Math.random() * 3_000_000))}>\n          <RefreshCw /> New value\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/number-ticker"
+  }
+}

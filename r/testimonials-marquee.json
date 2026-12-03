@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-marquee",
+  "type": "registry:block",
+  "title": "Testimonials: two-row marquee",
+  "description": "Two infinitely scrolling rows of review cards moving in opposite directions, with faded edges and pause on hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/avatar.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/testimonials-marquee.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { BadgeCheck } from \"@/components/ui/icons\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"Testimonials: two-row marquee\",\n  description: \"Two infinitely scrolling rows of review cards moving in opposite directions, with faded edges and pause on hover.\",\n  category: \"Marketing\",\n  tags: [\"testimonials\", \"marquee\", \"scrolling\", \"carousel\", \"reviews\", \"animated\"],\n  agent: \"Use as a lively social-proof strip. Edit ROW_A and ROW_B (6+ each so the loop is seamless). Animation pauses on hover and respects reduced motion.\",\n  height: 740,\n}\n\ntype Review = { name: string; role: string; text: string }\n\nconst ROW_A: Review[] = [\n  { name: \"Priya Shah\", role: \"Founder, Loomcraft\", text: \"Moved our store to Basalt in a weekend. Checkout conversion is up 18%.\" },\n  { name: \"Daniel Kim\", role: \"CTO, Hatchery\", text: \"Edge rendering made our product pages instant everywhere. Lighthouse 100 across the board.\" },\n  { name: \"Emma Novak\", role: \"Ecom lead, Marlow & Co\", text: \"Inventory sync across three warehouses with zero oversells since launch.\" },\n  { name: \"Lucas Moreau\", role: \"Dev, Petal Studio\", text: \"The headless API is so well-typed I barely open the docs.\" },\n  { name: \"Zara Ahmed\", role: \"Owner, Kiln Ceramics\", text: \"I run a 6-figure shop alone. Basalt is the reason that's possible.\" },\n  { name: \"Theo Lindqvist\", role: \"Growth, Sundial\", text: \"Subscriptions just work. Churn dropped once dunning emails got smart.\" },\n]\n\nconst ROW_B: Review[] = [\n  { name: \"Maya Johnson\", role: \"Head of Digital, Cobalt\", text: \"Black Friday: 41k orders in an hour, p99 under 300ms. Slept fine.\" },\n  { name: \"Ravi Patel\", role: \"Engineer, Northbound\", text: \"Webhooks with replay and signed payloads. Whoever designed this has been on call.\" },\n  { name: \"Sofia Rossi\", role: \"Brand, Verdant\", text: \"Our themes look custom-built, but we started from their starter in a day.\" },\n  { name: \"Kenji Watanabe\", role: \"Ops, Tsuru Tea\", text: \"Multi-currency and local taxes for 30 countries without a single plugin.\" },\n  { name: \"Olivia Brown\", role: \"CEO, Hearth Goods\", text: \"Support helped us migrate 12,000 SKUs. Felt like an extension of our team.\" },\n  { name: \"Felix Wagner\", role: \"Freelancer\", text: \"I recommend Basalt to every client now. Fewer support calls for me, too.\" },\n]\n\nfunction Card({ r }: { r: Review }) {\n  return (\n    <figure className=\"w-[300px] shrink-0 rounded-2xl border bg-card p-5 shadow-xs sm:w-[340px]\">\n      <blockquote className=\"text-sm leading-relaxed\">{r.text}</blockquote>\n      <figcaption className=\"mt-4 flex items-center gap-3\">\n        <Avatar name={r.name} size=\"sm\" />\n        <div className=\"min-w-0\">\n          <p className=\"flex items-center gap-1 text-sm font-medium\">{r.name}<BadgeCheck className=\"size-3.5 text-info\" aria-label=\"Verified customer\" /></p>\n          <p className=\"truncate text-xs text-muted-foreground\">{r.role}</p>\n        </div>\n      </figcaption>\n    </figure>\n  )\n}\n\nfunction Row({ items, reverse, duration }: { items: Review[]; reverse?: boolean; duration: string }) {\n  return (\n    <div className=\"group flex overflow-hidden [--marquee-gap:1rem] [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]\">\n      <div\n        className={cn(\"flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused]\", reverse && \"[animation-direction:reverse]\")}\n        style={{ \"--marquee-duration\": duration } as React.CSSProperties}\n      >\n        {[...items, ...items].map((r, i) => (\n          <div key={i} aria-hidden={i >= items.length || undefined}><Card r={r} /></div>\n        ))}\n      </div>\n    </div>\n  )\n}\n\nexport default function TestimonialsMarquee() {\n  return (\n    <section className=\"overflow-hidden bg-background py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-3xl px-4 text-center sm:px-6\">\n        <h2 className=\"text-balance text-4xl font-semibold tracking-tight sm:text-5xl\">\n          The commerce platform <span className=\"bg-gradient-to-r from-brand-from to-brand-to bg-clip-text text-transparent\">merchants switch to</span>\n        </h2>\n        <p className=\"mt-4 text-lg text-muted-foreground\">38,000 brands sell on Basalt. Here's why they stay.</p>\n      </div>\n      <div className=\"mt-14 flex flex-col gap-4\">\n        <Row items={ROW_A} duration=\"60s\" />\n        <Row items={ROW_B} duration=\"70s\" reverse />\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "testimonials",
+      "marquee",
+      "scrolling",
+      "carousel",
+      "reviews",
+      "animated"
+    ],
+    "agent": "Use as a lively social-proof strip. Edit ROW_A and ROW_B (6+ each so the loop is seamless). Animation pauses on hover and respects reduced motion.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/testimonials-marquee"
+  }
+}

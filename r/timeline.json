@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline",
+  "description": "Vertical timeline with icon or dot markers, timestamps, rich content and dashed connectors for upcoming steps.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/timeline.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const timelineMarkerVariants = cva(\"relative z-[1] flex shrink-0 items-center justify-center rounded-full ring-4 ring-background\", {\n  variants: {\n    tone: {\n      neutral: \"bg-muted text-muted-foreground\",\n      primary: \"bg-primary text-primary-foreground\",\n      success: \"bg-success text-success-foreground\",\n      warning: \"bg-warning text-warning-foreground\",\n      destructive: \"bg-destructive text-destructive-foreground\",\n      info: \"bg-info text-info-foreground\",\n      outline: \"border bg-card text-muted-foreground\",\n    },\n  },\n  defaultVariants: { tone: \"neutral\" },\n})\n\n/** Vertical timeline (`<ol>`). Children are TimelineItem; the connector line is drawn for you and stops at the last item. */\nexport function Timeline({ className, ...props }: React.ComponentProps<\"ol\">) {\n  return <ol data-slot=\"timeline\" className={cn(\"relative flex flex-col\", className)} {...props} />\n}\n\nexport interface TimelineItemProps extends Omit<React.ComponentProps<\"li\">, \"title\">, VariantProps<typeof timelineMarkerVariants> {\n  /** Icon in the marker. Without it a small dot is drawn. */\n  icon?: React.ReactNode\n  title: React.ReactNode\n  /** Timestamp text, shown on the right of the title. */\n  time?: React.ReactNode\n  /** Machine-readable time for the `<time>` element. */\n  dateTime?: string\n  /** Rich content under the title: text, a quote card, attachments. */\n  children?: React.ReactNode\n  /** Draw the connector below as dashed (pending / future steps). */\n  pending?: boolean\n}\n\n/** One event: marker (icon or dot), title, timestamp and optional rich content. */\nexport function TimelineItem({ icon, title, time, dateTime, tone, pending, className, children, ...props }: TimelineItemProps) {\n  return (\n    <li data-slot=\"timeline-item\" className={cn(\"group/tl relative flex gap-4 pb-7 last:pb-0\", className)} {...props}>\n      <span\n        aria-hidden\n        className={cn(\n          \"absolute left-[15px] top-8 -bottom-0 w-px group-last/tl:hidden\",\n          pending ? \"border-l border-dashed border-border bg-transparent\" : \"bg-border\",\n        )}\n      />\n      <div className=\"flex w-8 shrink-0 justify-center\">\n        {icon ? (\n          <span className={cn(timelineMarkerVariants({ tone }), \"size-8 [&_svg]:size-4\")}>{icon}</span>\n        ) : (\n          <span className=\"flex size-8 items-center justify-center\">\n            <span className={cn(timelineMarkerVariants({ tone: tone ?? \"primary\" }), \"size-2.5 ring-[5px]\")} />\n          </span>\n        )}\n      </div>\n      <div className=\"min-w-0 flex-1 pt-1.5\">\n        <div className=\"flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5\">\n          <div className=\"text-sm font-medium leading-5 text-foreground\">{title}</div>\n          {time ? (\n            <time dateTime={dateTime} className=\"shrink-0 text-xs tabular-nums text-muted-foreground\">\n              {time}\n            </time>\n          ) : null}\n        </div>\n        {children ? <div className=\"mt-1.5 text-sm text-muted-foreground\">{children}</div> : null}\n      </div>\n    </li>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Data Display"
+  ],
+  "meta": {
+    "tags": [
+      "timeline",
+      "history",
+      "events",
+      "steps",
+      "changelog",
+      "audit log"
+    ],
+    "agent": "Use for a chronological record (deal history, order tracking, release notes). TimelineItem `icon`, `tone`, `title`, `time`, children for rich content, `pending` for future steps. For social-style 'X did Y' entries grouped by day use ActivityFeed.",
+    "exports": [
+      "timelineMarkerVariants",
+      "Timeline",
+      "TimelineItem"
+    ],
+    "example": "import { CheckCircle2, FileSignature, GitPullRequest, Mail, Phone, Rocket, Sparkles } from \"@/components/ui/icons\"\nimport { Timeline, TimelineItem } from \"@/components/ui/timeline\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport const meta = {\n  title: \"Timeline\",\n  description: \"Vertical timeline with icon or dot markers, timestamps, rich content and dashed connectors for upcoming steps.\",\n  category: \"Data Display\",\n  tags: [\"timeline\", \"history\", \"events\", \"steps\", \"changelog\", \"audit log\"],\n  agent: \"Use for a chronological record (deal history, order tracking, release notes). TimelineItem `icon`, `tone`, `title`, `time`, children for rich content, `pending` for future steps. For social-style 'X did Y' entries grouped by day use ActivityFeed.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-[820px] max-w-full grid-cols-1 gap-10 @2xl:grid-cols-[1.3fr_1fr]\">\n      <Timeline>\n        <TimelineItem icon={<Mail />} tone=\"outline\" title=\"Intro email sent to Elena Rossi\" time=\"Nov 12\">\n          Subject: “Northwind × Lumen: renewal and 40 new seats”\n        </TimelineItem>\n        <TimelineItem icon={<Phone />} tone=\"info\" title=\"Discovery call · 32 min\" time=\"Nov 15\">\n          <div className=\"rounded-lg border bg-card p-3 text-foreground/80 shadow-xs\">\n            Ops team wants SSO and audit logs before expanding. Budget approved for Q1; procurement needs a security review.\n          </div>\n        </TimelineItem>\n        <TimelineItem icon={<FileSignature />} tone=\"warning\" title=\"Proposal sent\" time=\"Nov 21\">\n          <span className=\"inline-flex items-center gap-2\">\n            <Badge variant=\"outline\" size=\"sm\">Northwind-proposal-v3.pdf</Badge> opened 4 times\n          </span>\n        </TimelineItem>\n        <TimelineItem icon={<CheckCircle2 />} tone=\"success\" title={<>Deal moved to <span className=\"text-success\">Won</span></>} time=\"Today, 10:24\">\n          <span className=\"flex items-center gap-2\"><Avatar name=\"Maya Chen\" size=\"xs\" /> Maya Chen closed $48,000 ARR</span>\n        </TimelineItem>\n      </Timeline>\n      <Timeline>\n        <TimelineItem tone=\"success\" title=\"v4.2 released\" time=\"Nov 26\">Workflow builder is now generally available.</TimelineItem>\n        <TimelineItem icon={<GitPullRequest />} tone=\"primary\" title=\"Release candidate\" time=\"Nov 24\" />\n        <TimelineItem icon={<Sparkles />} tone=\"outline\" title=\"AI summaries beta\" time=\"Dec 2\" pending />\n        <TimelineItem icon={<Rocket />} tone=\"outline\" title=\"v4.3 launch\" time=\"Dec 15\" />\n      </Timeline>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/timeline"
+  }
+}

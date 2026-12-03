@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "relative-time",
+  "type": "registry:ui",
+  "title": "Relative Time",
+  "description": "A live “3 minutes ago” timestamp built on Intl.RelativeTimeFormat, with the full date on hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/relative-time.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nconst UNITS: [Intl.RelativeTimeFormatUnit, number][] = [\n  [\"year\", 31536000], [\"month\", 2592000], [\"week\", 604800], [\"day\", 86400], [\"hour\", 3600], [\"minute\", 60], [\"second\", 1],\n]\n\nexport interface FormatRelativeOptions {\n  locale?: string\n  /** \"auto\" gives \"yesterday\" / \"now\"; \"always\" gives \"1 day ago\". Default \"auto\". */\n  numeric?: Intl.RelativeTimeFormatNumeric\n  style?: Intl.RelativeTimeFormatStyle\n  /** Reference time. Default: now. */\n  now?: number\n}\n\n/** Format a date relative to now with Intl.RelativeTimeFormat (\"3 minutes ago\", \"in 2 days\"). */\nexport function formatRelativeTime(date: Date | number | string, { locale, numeric = \"auto\", style = \"long\", now = Date.now() }: FormatRelativeOptions = {}) {\n  const t = new Date(date).getTime()\n  const diff = Math.round((t - now) / 1000)\n  const abs = Math.abs(diff)\n  const rtf = new Intl.RelativeTimeFormat(locale, { numeric, style })\n  if (abs < 10) return rtf.format(0, \"second\")\n  for (const [unit, secs] of UNITS) {\n    if (abs >= secs || unit === \"second\") return rtf.format(Math.round(diff / secs), unit)\n  }\n  return rtf.format(diff, \"second\")\n}\n\n/** How long until the label could change, so updates are frequent for fresh times and rare for old ones. */\nfunction nextTick(date: number, now: number) {\n  const abs = Math.abs(now - date) / 1000\n  if (abs < 60) return 1000\n  if (abs < 3600) return 15000\n  if (abs < 86400) return 5 * 60000\n  return 60 * 60000\n}\n\nexport interface RelativeTimeProps extends Omit<React.ComponentProps<\"time\">, \"dateTime\" | \"children\"> {\n  locale?: string\n  /** \"auto\" gives \"yesterday\" / \"now\"; \"always\" gives \"1 day ago\". Default \"auto\". */\n  numeric?: Intl.RelativeTimeFormatNumeric\n  /** Unit length: \"long\" (3 minutes ago), \"short\" (3 min. ago), \"narrow\" (3m ago). */\n  format?: Intl.RelativeTimeFormatStyle\n  date: Date | number | string\n  /** Keep updating as time passes. Default true. */\n  live?: boolean\n  /** Options for the full date in the tooltip. */\n  titleFormat?: Intl.DateTimeFormatOptions\n}\n\n/**\n * A live \"3 minutes ago\" timestamp in a semantic `<time>` element. The full date is in the title tooltip, and the\n * refresh rate adapts (every second for fresh times, hourly for old ones). Pass any Date, ISO string or epoch ms.\n */\nexport function RelativeTime({ date, locale, numeric, format = \"long\", live = true, titleFormat, className, ...props }: RelativeTimeProps) {\n  const t = new Date(date).getTime()\n  const [now, setNow] = React.useState(() => Date.now())\n\n  React.useEffect(() => {\n    if (!live) return\n    let id: ReturnType<typeof setTimeout>\n    const schedule = () => {\n      id = setTimeout(() => { const n = Date.now(); setNow(n); schedule() }, nextTick(t, Date.now()))\n    }\n    setNow(Date.now())\n    schedule()\n    return () => clearTimeout(id)\n  }, [t, live])\n\n  if (Number.isNaN(t)) return null\n  const label = formatRelativeTime(t, { locale, numeric, style: format, now })\n  const full = new Intl.DateTimeFormat(locale, titleFormat ?? { dateStyle: \"full\", timeStyle: \"short\" }).format(t)\n  return (\n    <time data-slot=\"relative-time\" dateTime={new Date(t).toISOString()} title={full} suppressHydrationWarning className={cn(\"tabular-nums\", className)} {...props}>\n      {label}\n    </time>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "time ago",
+      "timestamp",
+      "date",
+      "intl",
+      "live",
+      "fromNow"
+    ],
+    "agent": "Use <RelativeTime date={...} /> for activity feeds, comments and lists. It updates itself (fast for fresh times, rarely for old ones). format: long/short/narrow; numeric='always' to avoid 'yesterday'; locale for other languages. formatRelativeTime() for strings.",
+    "exports": [
+      "formatRelativeTime",
+      "RelativeTime"
+    ],
+    "example": "import * as React from \"react\"\nimport { RelativeTime } from \"@/components/ui/relative-time\"\nimport { Avatar } from \"@/components/ui/avatar\"\n\nexport const meta = {\n  title: \"Relative Time\",\n  description: \"A live “3 minutes ago” timestamp built on Intl.RelativeTimeFormat, with the full date on hover.\",\n  category: \"Typography\",\n  tags: [\"time ago\", \"timestamp\", \"date\", \"intl\", \"live\", \"fromNow\"],\n  agent: \"Use <RelativeTime date={...} /> for activity feeds, comments and lists. It updates itself (fast for fresh times, rarely for old ones). format: long/short/narrow; numeric='always' to avoid 'yesterday'; locale for other languages. formatRelativeTime() for strings.\",\n}\n\nexport default function Example() {\n  const [base] = React.useState(() => Date.now())\n  const events = [\n    { who: \"Amara Chen\", what: \"deployed web-app to production\", at: base - 12_000 },\n    { who: \"Leo Martins\", what: \"commented on “Billing v2”\", at: base - 4 * 60_000 },\n    { who: \"Sofia Novak\", what: \"merged #2481\", at: base - 3 * 3_600_000 },\n    { who: \"Kenji Watanabe\", what: \"created the Q1 roadmap\", at: base - 26 * 3_600_000 },\n    { who: \"Priya Raman\", what: \"invited 4 people\", at: base - 9 * 86_400_000 },\n  ]\n  return (\n    <div className=\"grid w-full max-w-3xl grid-cols-1 gap-6 @2xl:grid-cols-[1.5fr_1fr]\">\n      <ul className=\"divide-y rounded-xl border bg-card shadow-xs\">\n        {events.map((e) => (\n          <li key={e.who} className=\"flex items-center gap-3 px-4 py-3 text-sm\">\n            <Avatar size=\"sm\" name={e.who} />\n            <p className=\"min-w-0 flex-1\"><span className=\"font-medium\">{e.who}</span> <span className=\"text-muted-foreground\">{e.what}</span></p>\n            <RelativeTime date={e.at} className=\"shrink-0 text-xs text-muted-foreground\" />\n          </li>\n        ))}\n      </ul>\n      <div className=\"flex flex-col gap-3 rounded-xl border bg-card p-4 text-sm shadow-xs\">\n        <p className=\"text-xs font-medium uppercase tracking-wider text-muted-foreground\">Formats</p>\n        <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">Short</span><RelativeTime date={base - 4 * 60_000} format=\"short\" /></div>\n        <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">Narrow</span><RelativeTime date={base - 3 * 3_600_000} format=\"narrow\" /></div>\n        <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">Future</span><RelativeTime date={base + 2 * 86_400_000} /></div>\n        <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">Always numeric</span><RelativeTime date={base - 86_400_000} numeric=\"always\" /></div>\n        <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">Français</span><RelativeTime date={base - 26 * 3_600_000} locale=\"fr\" /></div>\n        <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">日本語</span><RelativeTime date={base - 9 * 86_400_000} locale=\"ja\" /></div>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/relative-time"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field",
+  "type": "registry:ui",
+  "title": "Text Field",
+  "description": "Labelled input or textarea with description and native plus custom validation.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/text-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { TextField as AriaTextField, Input as AriaInput, TextArea as AriaTextArea, type TextFieldProps as AriaTextFieldProps, type InputProps, type TextAreaProps, type ValidationResult, composeRenderProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { Label, FieldDescription, FieldError, inputStyles } from \"@/components/ui/field\"\n\nexport function Input({ className, ...props }: InputProps) {\n  return <AriaInput {...props} className={composeRenderProps(className, (c) => cn(inputStyles, \"h-9\", c))} />\n}\n\nexport function TextArea({ className, ...props }: TextAreaProps) {\n  return <AriaTextArea {...props} className={composeRenderProps(className, (c) => cn(inputStyles, \"min-h-20 resize-y py-2\", c))} />\n}\n\nexport interface TextFieldProps extends AriaTextFieldProps {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  placeholder?: string\n  /** Render a multi-line textarea instead of an input. */\n  multiline?: boolean\n  rows?: number\n}\n\n/**\n * A labelled text input with description and validation message.\n * Supports native validation props (isRequired, type=\"email\", minLength, pattern, validate).\n */\nexport function TextField({ label, description, errorMessage, placeholder, multiline, rows, className, ...props }: TextFieldProps) {\n  return (\n    <AriaTextField {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      {multiline ? <TextArea placeholder={placeholder} rows={rows} /> : <Input placeholder={placeholder} />}\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaTextField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "input",
+      "form",
+      "textarea",
+      "validation"
+    ],
+    "agent": "Always pass a label (or aria-label). Use type='email' / isRequired / validate for validation; errors show after blur or submit inside a Form.",
+    "exports": [
+      "Input",
+      "TextArea",
+      "TextField"
+    ],
+    "example": "import { TextField } from \"@/components/ui/text-field\"\n\nexport const meta = {\n  title: \"Text Field\",\n  description: \"Labelled input or textarea with description and native plus custom validation.\",\n  category: \"Inputs\",\n  tags: [\"input\", \"form\", \"textarea\", \"validation\"],\n  agent: \"Always pass a label (or aria-label). Use type='email' / isRequired / validate for validation; errors show after blur or submit inside a Form.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-sm gap-5\">\n      <TextField label=\"Email\" type=\"email\" placeholder=\"you@company.com\" description=\"We'll never share it.\" isRequired />\n      <TextField label=\"Bio\" multiline rows={3} placeholder=\"Tell us about yourself\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/text-field"
+  }
+}

@@ -1,0 +1,1 @@
+import{fp as e,pp as t}from"./index-MpoHmKJ-.js";var n=t(e(),1);function r(e,t){let r=n.useRef(e);n.useLayoutEffect(()=>{r.current=e}),n.useEffect(()=>{if(t===null)return;let e=setInterval(()=>r.current(),t);return()=>clearInterval(e)},[t])}export{r as t};

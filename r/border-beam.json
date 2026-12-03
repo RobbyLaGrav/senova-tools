@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "type": "registry:ui",
+  "title": "Border Beam",
+  "description": "A light that travels around a card's border, inheriting its radius. Stack two for a richer trail.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/border-beam.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface BorderBeamProps extends React.ComponentProps<\"div\"> {\n  /** Length of the beam in px. Default 90. */\n  size?: number\n  /** Seconds per lap. Default 7. */\n  duration?: number\n  /** Delay in seconds (negative starts mid-lap; use to offset two beams). */\n  delay?: number\n  /** Border thickness in px. Default 1.5. */\n  borderWidth?: number\n  /** Beam head and tail colours. Default the brand gradient. */\n  colorFrom?: string\n  colorTo?: string\n  /** Travel counter-clockwise. */\n  reverse?: boolean\n}\n\nconst KEYFRAMES = \"@keyframes senova-border-beam{to{offset-distance:100%}}\"\n\n/**\n * A light that travels around its parent's border. Drop it inside any `relative` element with rounded corners\n * (it inherits the radius). Stack two with different `delay`/colours for a richer effect. Hidden with reduced motion.\n */\nexport function BorderBeam({\n  size = 90, duration = 7, delay = 0, borderWidth = 1.5, colorFrom = \"var(--brand-from)\", colorTo = \"var(--brand-to)\",\n  reverse, className, style, ...props\n}: BorderBeamProps) {\n  return (\n    <div\n      aria-hidden\n      data-slot=\"border-beam\"\n      className={cn(\"pointer-events-none absolute inset-0 rounded-[inherit] border-solid border-transparent motion-reduce:hidden\", className)}\n      style={{\n        borderWidth,\n        maskImage: \"linear-gradient(transparent, transparent), linear-gradient(black, black)\",\n        WebkitMaskImage: \"linear-gradient(transparent, transparent), linear-gradient(black, black)\",\n        maskClip: \"padding-box, border-box\",\n        WebkitMaskClip: \"padding-box, border-box\",\n        maskComposite: \"intersect\",\n        WebkitMaskComposite: \"source-in\",\n        ...style,\n      } as React.CSSProperties}\n      {...props}\n    >\n      <style href=\"senova-border-beam\" precedence=\"senova\">{KEYFRAMES}</style>\n      <div\n        className=\"absolute aspect-square\"\n        style={{\n          width: size,\n          background: `linear-gradient(to left, ${colorFrom}, ${colorTo}, transparent)`,\n          offsetPath: `rect(0 auto auto 0 round ${size}px)`,\n          animation: `senova-border-beam ${duration}s linear ${delay}s infinite${reverse ? \" reverse\" : \"\"}`,\n        } as React.CSSProperties}\n      />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "border",
+      "glow",
+      "beam",
+      "highlight",
+      "animated border",
+      "card"
+    ],
+    "agent": "Place <BorderBeam /> as the last child of a `relative` rounded element. size (beam length), duration (s per lap), delay (negative to offset a second beam), colorFrom/colorTo, borderWidth, reverse. Use on one featured card, e.g. the recommended pricing plan.",
+    "exports": [
+      "BorderBeam"
+    ],
+    "example": "import { Sparkles } from \"@/components/ui/icons\"\nimport { BorderBeam } from \"@/components/ui/border-beam\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Border Beam\",\n  description: \"A light that travels around a card's border, inheriting its radius. Stack two for a richer trail.\",\n  category: \"Motion\",\n  tags: [\"border\", \"glow\", \"beam\", \"highlight\", \"animated border\", \"card\"],\n  agent: \"Place <BorderBeam /> as the last child of a `relative` rounded element. size (beam length), duration (s per lap), delay (negative to offset a second beam), colorFrom/colorTo, borderWidth, reverse. Use on one featured card, e.g. the recommended pricing plan.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-8\">\n      <div className=\"relative w-80 rounded-2xl border bg-card p-6 shadow-md\">\n        <div className=\"flex items-center justify-between\">\n          <p className=\"font-semibold tracking-tight\">Pro</p>\n          <span className=\"rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary\">Most popular</span>\n        </div>\n        <p className=\"mt-4 text-4xl font-semibold tracking-tight\">$24<span className=\"text-base font-normal text-muted-foreground\"> / seat / mo</span></p>\n        <ul className=\"mt-5 space-y-2 text-sm text-muted-foreground\">\n          <li>Unlimited projects and guests</li>\n          <li>Advanced automations</li>\n          <li>Priority support, 4h response</li>\n        </ul>\n        <Button className=\"mt-6 w-full\" onPress={() => toast.success(\"You're on Pro\", { description: \"$24 per seat, billed monthly. Advanced automations are unlocked.\" })}>Upgrade to Pro</Button>\n        <BorderBeam duration={8} size={120} />\n        <BorderBeam duration={8} size={120} delay={-4} colorFrom=\"var(--chart-2)\" colorTo=\"var(--chart-3)\" />\n      </div>\n      <div className=\"relative flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium shadow-xs\">\n        <Sparkles className=\"size-4 text-primary\" />\n        Introducing Copilot for Sheets\n        <BorderBeam size={40} duration={5} borderWidth={1.5} />\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/border-beam"
+  }
+}

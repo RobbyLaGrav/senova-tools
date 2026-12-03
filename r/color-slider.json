@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-slider",
+  "type": "registry:ui",
+  "title": "Color Slider",
+  "description": "Adjust one colour channel (hue, saturation, lightness, RGB or alpha) on a live gradient track.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/color-slider.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ColorSlider as AriaColorSlider, ColorThumb, Label, SliderOutput, SliderTrack, composeRenderProps, type ColorSliderProps as AriaColorSliderProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\n\n/** Thumb styles shared by ColorSlider, ColorArea and ColorWheel: a white ring that shows the colour inside. */\nexport const colorThumbStyles = cn(\n  \"size-5 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_2px_6px_rgb(0_0_0/0.25)] outline-none\",\n  \"transition-[width,height,box-shadow] duration-150\",\n  \"data-[dragging]:size-6 data-[focus-visible]:size-6 data-[focus-visible]:shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_0_0_4px_var(--color-ring)]\",\n)\n\n/** Checkerboard behind alpha tracks so transparency is visible. */\nexport const checkerboard = \"repeating-conic-gradient(rgb(0 0 0 / 0.08) 0% 25%, transparent 0% 50%) 50% / 12px 12px\"\n\nexport interface ColorSliderProps extends AriaColorSliderProps {\n  label?: React.ReactNode\n  /** Show the channel value next to the label. */\n  showValue?: boolean\n}\n\n/**\n * A slider for one colour channel (hue, saturation, lightness, alpha, red…), with a live gradient track.\n * Pass `channel` and a `value`/`defaultValue` colour; `orientation=\"vertical\"` is supported.\n */\nexport function ColorSlider({ label, showValue = true, className, orientation = \"horizontal\", ...props }: ColorSliderProps) {\n  const vertical = orientation === \"vertical\"\n  return (\n    <AriaColorSlider\n      {...props}\n      orientation={orientation}\n      className={composeRenderProps(className, (c) => cn(\"flex gap-2\", vertical ? \"h-48 flex-col items-center\" : \"w-full flex-col\", c))}\n    >\n      {label || showValue ? (\n        <div className=\"flex items-center justify-between gap-3\">\n          {label ? <Label className=\"text-sm font-medium\">{label}</Label> : null}\n          {showValue ? <SliderOutput className=\"text-sm tabular-nums text-muted-foreground\" /> : null}\n        </div>\n      ) : null}\n      <SliderTrack\n        className={cn(\"relative rounded-full\", vertical ? \"w-6 flex-1\" : \"h-6 w-full\")}\n        style={({ defaultStyle }) => ({ background: `${defaultStyle.background}, ${checkerboard}` })}\n      >\n        <div aria-hidden className=\"pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]\" />\n        <ColorThumb className={cn(colorThumbStyles, vertical ? \"left-1/2\" : \"top-1/2\")} />\n      </SliderTrack>\n    </AriaColorSlider>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "color",
+      "slider",
+      "hue",
+      "alpha",
+      "saturation",
+      "rgb",
+      "hsl"
+    ],
+    "agent": "Use to edit individual channels of a colour. Props: channel ('hue' | 'saturation' | 'lightness' | 'alpha' | 'red' | …), value/onChange (Color from parseColor), label, showValue, orientation. Combine several for a full editor or use ColorPicker.",
+    "exports": [
+      "colorThumbStyles",
+      "checkerboard",
+      "ColorSlider"
+    ],
+    "example": "import { useState } from \"react\"\nimport { parseColor } from \"react-aria-components\"\nimport { ColorSlider } from \"@/components/ui/color-slider\"\nimport { ColorSwatch } from \"@/components/ui/color-swatch\"\n\nexport const meta = {\n  title: \"Color Slider\",\n  description: \"Adjust one colour channel (hue, saturation, lightness, RGB or alpha) on a live gradient track.\",\n  category: \"Pickers\",\n  tags: [\"color\", \"slider\", \"hue\", \"alpha\", \"saturation\", \"rgb\", \"hsl\"],\n  agent: \"Use to edit individual channels of a colour. Props: channel ('hue' | 'saturation' | 'lightness' | 'alpha' | 'red' | …), value/onChange (Color from parseColor), label, showValue, orientation. Combine several for a full editor or use ColorPicker.\",\n}\n\nexport default function Example() {\n  const [hsl, setHsl] = useState(parseColor(\"hsla(18, 92%, 58%, 0.85)\"))\n  const [rgb, setRgb] = useState(parseColor(\"rgb(56, 132, 255)\"))\n  return (\n    <div className=\"grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-[1fr_1fr_auto]\">\n      <div className=\"flex flex-col gap-4\">\n        <div className=\"flex items-center gap-3\">\n          <ColorSwatch color={hsl} size=\"lg\" shape=\"rounded\" />\n          <div className=\"font-mono text-xs text-muted-foreground\">\n            <div className=\"text-foreground\">{hsl.toString(\"hsla\")}</div>\n            <div>{hsl.toString(\"hexa\")}</div>\n          </div>\n        </div>\n        <ColorSlider label=\"Hue\" channel=\"hue\" value={hsl} onChange={setHsl} />\n        <ColorSlider label=\"Saturation\" channel=\"saturation\" value={hsl} onChange={setHsl} />\n        <ColorSlider label=\"Lightness\" channel=\"lightness\" value={hsl} onChange={setHsl} />\n        <ColorSlider label=\"Opacity\" channel=\"alpha\" value={hsl} onChange={setHsl} />\n      </div>\n      <div className=\"flex flex-col gap-4\">\n        <div className=\"flex items-center gap-3\">\n          <ColorSwatch color={rgb} size=\"lg\" shape=\"rounded\" />\n          <span className=\"font-mono text-xs\">{rgb.toString(\"hex\")}</span>\n        </div>\n        <ColorSlider label=\"Red\" channel=\"red\" value={rgb} onChange={setRgb} />\n        <ColorSlider label=\"Green\" channel=\"green\" value={rgb} onChange={setRgb} />\n        <ColorSlider label=\"Blue\" channel=\"blue\" value={rgb} onChange={setRgb} />\n      </div>\n      <div className=\"flex flex-col items-center gap-2 justify-self-center\">\n        <div className=\"flex gap-4\">\n          <ColorSlider aria-label=\"Hue\" channel=\"hue\" orientation=\"vertical\" defaultValue=\"hsl(280, 80%, 55%)\" showValue={false} />\n          <ColorSlider aria-label=\"Opacity\" channel=\"alpha\" orientation=\"vertical\" defaultValue=\"hsla(280, 80%, 55%, 0.6)\" showValue={false} />\n        </div>\n        <span className=\"text-xs text-muted-foreground\">Vertical</span>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/color-slider"
+  }
+}

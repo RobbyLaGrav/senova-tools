@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-newsletter",
+  "type": "registry:block",
+  "title": "Footer: with newsletter",
+  "description": "A footer led by a newsletter signup on the left (with validation and success state) and three compact link columns on the right.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/footer-newsletter.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Form, TextField } from \"react-aria-components\"\nimport { ArrowRight, Check } from \"@/components/ui/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { FieldError, Label } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/text-field\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Footer: with newsletter\",\n  description: \"A footer led by a newsletter signup on the left (with validation and success state) and three compact link columns on the right.\",\n  category: \"Marketing\",\n  tags: [\"footer\", \"newsletter\", \"subscribe\", \"email\", \"links\"],\n  agent: \"Use on content-heavy or e-commerce sites. Replace the onSubmit handler with your ESP call; edit COLUMNS.\",\n  height: 430,\n}\n\nconst COLUMNS = [\n  { title: \"Shop\", links: [\"Coffee\", \"Equipment\", \"Subscriptions\", \"Gift cards\"] },\n  { title: \"Learn\", links: [\"Brew guides\", \"Origins\", \"Journal\", \"Wholesale\"] },\n  { title: \"Help\", links: [\"Shipping\", \"Returns\", \"FAQ\", \"Contact\"] },\n]\n\nexport default function FooterNewsletter() {\n  const [subscribed, setSubscribed] = React.useState(false)\n  return (\n    <footer className=\"bg-muted/50\">\n      <div className=\"mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6\">\n        <div className=\"grid gap-14 lg:grid-cols-[1.2fr_1fr]\">\n          <div className=\"max-w-md\">\n            <a href=\"#\" onClick={go(\"/\")} className=\"text-xl font-semibold tracking-tight\">Lumen Roasters</a>\n            <h2 className=\"mt-6 text-2xl font-semibold tracking-tight\">Fresh drops, first.</h2>\n            <p className=\"mt-2 text-sm text-muted-foreground\">New single origins every other Friday, brew tips, and 10% off your first bag.</p>\n            {subscribed ? (\n              <p role=\"status\" className=\"mt-6 flex items-center gap-2 text-sm font-medium text-success animate-fade-in\"><Check className=\"size-4\" /> You're on the list. Check your inbox.</p>\n            ) : (\n              <Form className=\"mt-6\" onSubmit={(e) => { e.preventDefault(); setSubscribed(true) }}>\n                <TextField name=\"email\" type=\"email\" isRequired className=\"flex flex-col gap-2\">\n                  <Label className=\"sr-only\">Email</Label>\n                  <div className=\"flex gap-2\">\n                    <Input placeholder=\"you@example.com\" className=\"h-10 bg-background\" />\n                    <Button type=\"submit\" size=\"lg\" aria-label=\"Subscribe\" className=\"shrink-0\">Subscribe <ArrowRight className=\"hidden sm:block\" /></Button>\n                  </div>\n                  <FieldError />\n                </TextField>\n              </Form>\n            )}\n            <p className=\"mt-3 text-xs text-muted-foreground\">Unsubscribe anytime. We never share your email.</p>\n          </div>\n          <div className=\"grid grid-cols-2 gap-8 sm:grid-cols-3\">\n            {COLUMNS.map((c) => (\n              <nav key={c.title} aria-label={c.title}>\n                <h3 className=\"text-xs font-semibold uppercase tracking-wider text-muted-foreground\">{c.title}</h3>\n                <ul className=\"mt-4 space-y-2.5 text-sm\">\n                  {c.links.map((l) => <li key={l}><a href=\"#\" onClick={go(path(l))} className=\"transition-colors hover:text-primary\">{l}</a></li>)}\n                </ul>\n              </nav>\n            ))}\n          </div>\n        </div>\n        <div className=\"mt-14 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between\">\n          <p>© 2026 Lumen Roasters · Roasted in Portland, Oregon</p>\n          <p className=\"flex gap-4\"><a href=\"#\" onClick={go(\"/privacy\")} className=\"hover:text-foreground\">Privacy</a><a href=\"#\" onClick={go(\"/terms\")} className=\"hover:text-foreground\">Terms</a><a href=\"#\" onClick={go(\"/accessibility\")} className=\"hover:text-foreground\">Accessibility</a></p>\n        </div>\n      </div>\n      <Toaster />\n    </footer>\n  )\n}\n\n/** Demo: links say where they would go. Swap href=\"#\" for your real routes. */\nfunction go(to: string) {\n  return (e: React.MouseEvent) => {\n    e.preventDefault()\n    toast(`Would open ${to}`)\n  }\n}\nconst path = (label: string) => \"/\" + label.toLowerCase().replace(/&/g, \"and\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "footer",
+      "newsletter",
+      "subscribe",
+      "email",
+      "links"
+    ],
+    "agent": "Use on content-heavy or e-commerce sites. Replace the onSubmit handler with your ESP call; edit COLUMNS.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/footer-newsletter"
+  }
+}

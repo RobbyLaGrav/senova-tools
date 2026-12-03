@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "visually-hidden",
+  "type": "registry:ui",
+  "title": "Visually Hidden",
+  "description": "Content that screen readers announce but sighted users don't see, plus focusable skip links.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/visually-hidden.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface VisuallyHiddenProps extends React.ComponentProps<\"span\"> {\n  /** Become visible when focused (for skip links). */\n  focusable?: boolean\n}\n\n/**\n * Hides content visually while keeping it available to screen readers: labels for icon buttons, extra context,\n * live status text. With `focusable`, it appears on keyboard focus (skip-to-content links). Never use display:none for this.\n */\nexport function VisuallyHidden({ focusable, className, ...props }: VisuallyHiddenProps) {\n  return (\n    <span\n      data-slot=\"visually-hidden\"\n      className={cn(\"sr-only\", focusable && \"focus-within:not-sr-only focus:not-sr-only\", className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Utilities"
+  ],
+  "meta": {
+    "tags": [
+      "sr-only",
+      "screen reader",
+      "accessibility",
+      "a11y",
+      "skip link"
+    ],
+    "agent": "Use <VisuallyHidden> for icon-button labels, extra context ('opens in new tab') and status text. focusable makes it appear on keyboard focus (skip links). Never hide accessible text with display:none.",
+    "exports": [
+      "VisuallyHidden"
+    ],
+    "example": "import { Bell, Download, Settings } from \"@/components/ui/icons\"\nimport { VisuallyHidden } from \"@/components/ui/visually-hidden\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Visually Hidden\",\n  description: \"Content that screen readers announce but sighted users don't see, plus focusable skip links.\",\n  category: \"Utilities\",\n  tags: [\"sr-only\", \"screen reader\", \"accessibility\", \"a11y\", \"skip link\"],\n  agent: \"Use <VisuallyHidden> for icon-button labels, extra context ('opens in new tab') and status text. focusable makes it appear on keyboard focus (skip links). Never hide accessible text with display:none.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-6\">\n      <div className=\"relative rounded-xl border bg-card p-4 shadow-xs\">\n        <a href=\"#main\" className=\"block\">\n          <VisuallyHidden focusable className=\"absolute left-3 top-3 z-10 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-md\">\n            Skip to content\n          </VisuallyHidden>\n        </a>\n        <div className=\"flex items-center justify-between\">\n          <span className=\"font-semibold tracking-tight\">Northwind</span>\n          <div className=\"flex gap-1\">\n            <Button variant=\"ghost\" size=\"icon-sm\" onPress={() => toast.info(\"3 unread notifications\", { description: \"Priya mentioned you in “Q4 forecast”.\" })}><Bell /><VisuallyHidden>Notifications (3 unread)</VisuallyHidden></Button>\n            <Button variant=\"ghost\" size=\"icon-sm\" onPress={() => toast.success(\"report-nov.pdf downloaded\")}><Download /><VisuallyHidden>Download report</VisuallyHidden></Button>\n            <Button variant=\"ghost\" size=\"icon-sm\" onPress={() => toast.info(\"Opening settings\")}><Settings /><VisuallyHidden>Settings</VisuallyHidden></Button>\n          </div>\n        </div>\n      </div>\n      <p className=\"text-sm text-muted-foreground\">\n        Press <kbd className=\"rounded border bg-muted px-1.5 font-mono text-xs\">Tab</kbd> inside the card: the skip link appears on focus. The icon\n        buttons have hidden labels that screen readers announce, such as “Notifications (3 unread)”.\n      </p>\n      <p className=\"text-sm\">\n        Total due: <span aria-hidden>$1,240</span>\n        <VisuallyHidden>one thousand two hundred forty dollars</VisuallyHidden>\n      </p>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/visually-hidden"
+  }
+}

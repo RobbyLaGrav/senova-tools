@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "Date Picker",
+  "description": "Type a date in segments or browse a calendar popover, with min/max bounds, unavailable days and validation.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/calendar.json",
+    "https://robbylagrav.github.io/senova-tools/r/date-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/popover.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/date-picker.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport {\n  Button as AriaButton,\n  DatePicker as AriaDatePicker,\n  Dialog,\n  Group,\n  Popover as AriaPopover,\n  composeRenderProps,\n  type DatePickerProps as AriaDatePickerProps,\n  type DateValue,\n  type PopoverProps,\n  type ValidationResult,\n} from \"react-aria-components\"\nimport { CalendarDays } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\nimport { popoverSurface } from \"@/components/ui/popover\"\nimport { DateInput } from \"@/components/ui/date-field\"\nimport { Calendar } from \"@/components/ui/calendar\"\n\n/** The bordered group that holds date segments and the calendar button. Shared by the date pickers. */\nexport const pickerGroupStyles = cn(\n  \"flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-background pl-3 pr-1 shadow-xs transition-[border-color,box-shadow]\",\n  \"data-[hovered]:border-foreground/25 data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/40\",\n  \"group-data-[invalid]:border-destructive data-[disabled]:opacity-50\",\n)\n\nexport const pickerButtonStyles = cn(\n  \"ml-auto inline-flex size-7 shrink-0 cursor-default items-center justify-center rounded-md text-muted-foreground outline-none transition-colors\",\n  \"data-[hovered]:bg-accent data-[hovered]:text-foreground data-[pressed]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\",\n  \"[&_svg]:size-4\",\n)\n\n/** The popover surface used by date pickers: zoom animation plus padding. */\nexport function PickerPopover({ className, children, ...props }: PopoverProps & { children: React.ReactNode }) {\n  return (\n    <AriaPopover offset={8} placement=\"bottom start\" {...props} className={composeRenderProps(className, (c) => cn(popoverSurface, \"overflow-auto\", c))}>\n      <Dialog className=\"outline-none\">{children}</Dialog>\n    </AriaPopover>\n  )\n}\n\nexport interface DatePickerProps<T extends DateValue> extends AriaDatePickerProps<T> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  /** Forwarded to the calendar in the popover. */\n  visibleMonths?: number\n}\n\n/**\n * A date input with segments for typing plus a calendar popover for browsing.\n * Value is a CalendarDate (or CalendarDateTime with `granularity`). Supports minValue, maxValue, isDateUnavailable and form validation.\n */\nexport function DatePicker<T extends DateValue>({ label, description, errorMessage, visibleMonths = 1, className, ...props }: DatePickerProps<T>) {\n  return (\n    <AriaDatePicker {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <Group className={pickerGroupStyles}>\n        <DateInput bare className=\"flex-1\" />\n        <AriaButton className={pickerButtonStyles}>\n          <CalendarDays />\n        </AriaButton>\n      </Group>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n      <PickerPopover className=\"p-3\">\n        <Calendar visibleMonths={visibleMonths} />\n      </PickerPopover>\n    </AriaDatePicker>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "date",
+      "calendar",
+      "datepicker",
+      "input",
+      "form"
+    ],
+    "agent": "Default choice for a single date in a form. Value is CalendarDate from @internationalized/date. Props: label, minValue/maxValue, isDateUnavailable, isRequired, granularity (for time use DateTimePicker). For ranges use DateRangePicker.",
+    "exports": [
+      "pickerGroupStyles",
+      "pickerButtonStyles",
+      "PickerPopover",
+      "DatePicker"
+    ],
+    "example": "import { getLocalTimeZone, isWeekend, today, type DateValue } from \"@internationalized/date\"\nimport { useLocale } from \"react-aria-components\"\nimport { DatePicker } from \"@/components/ui/date-picker\"\n\nexport const meta = {\n  title: \"Date Picker\",\n  description: \"Type a date in segments or browse a calendar popover, with min/max bounds, unavailable days and validation.\",\n  category: \"Pickers\",\n  tags: [\"date\", \"calendar\", \"datepicker\", \"input\", \"form\"],\n  agent: \"Default choice for a single date in a form. Value is CalendarDate from @internationalized/date. Props: label, minValue/maxValue, isDateUnavailable, isRequired, granularity (for time use DateTimePicker). For ranges use DateRangePicker.\",\n}\n\nexport default function Example() {\n  const now = today(getLocalTimeZone())\n  const { locale } = useLocale()\n  return (\n    <div className=\"grid w-full max-w-xl gap-6 @md:grid-cols-2\">\n      <DatePicker label=\"Due date\" defaultValue={now.add({ days: 7 })} description=\"We'll remind the assignee a day before.\" />\n      <DatePicker\n        label=\"Delivery day\"\n        minValue={now.add({ days: 1 })}\n        isDateUnavailable={(d: DateValue) => isWeekend(d, locale)}\n        description=\"Weekdays only, from tomorrow.\"\n      />\n      <DatePicker label=\"Contract start\" isRequired defaultValue={now.subtract({ days: 3 })} minValue={now} errorMessage=\"Start date can't be in the past.\" validationBehavior=\"aria\" />\n      <DatePicker label=\"Archived on\" defaultValue={now.subtract({ months: 4 })} isDisabled />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/date-picker"
+  }
+}

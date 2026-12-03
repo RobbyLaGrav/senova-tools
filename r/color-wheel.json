@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-wheel",
+  "type": "registry:ui",
+  "title": "Color Wheel",
+  "description": "A circular hue ring with drag and arrow-key control, and a slot in the middle for a swatch or colour area.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/color-slider.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/color-wheel.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ColorThumb, ColorWheel as AriaColorWheel, ColorWheelTrack, composeRenderProps, type ColorWheelProps as AriaColorWheelProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { colorThumbStyles } from \"@/components/ui/color-slider\"\n\nexport interface ColorWheelProps extends Omit<AriaColorWheelProps, \"outerRadius\" | \"innerRadius\"> {\n  /** Outer diameter in px. */\n  size?: number\n  /** Ring thickness in px. */\n  thickness?: number\n  /** Content in the hole of the ring, e.g. a swatch or ColorArea. */\n  children?: React.ReactNode\n}\n\n/**\n * A circular hue ring. Drag around it or use arrow keys; place a swatch or ColorArea inside via children.\n * Controls hue only: pair with ColorArea or sliders for saturation and lightness.\n */\nexport function ColorWheel({ size = 192, thickness = 24, className, children, ...props }: ColorWheelProps) {\n  const outer = size / 2\n  const inner = outer - thickness\n  return (\n    <AriaColorWheel\n      {...props}\n      outerRadius={outer}\n      innerRadius={inner}\n      className={composeRenderProps(className, (c) => cn(\"relative shrink-0 data-[disabled]:opacity-40\", c))}\n    >\n      <ColorWheelTrack />\n      <div aria-hidden className=\"pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]\" />\n      {children ? (\n        <div className=\"absolute flex items-center justify-center\" style={{ inset: thickness + 8 }}>{children}</div>\n      ) : null}\n      <ColorThumb className={colorThumbStyles} />\n    </AriaColorWheel>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "color",
+      "wheel",
+      "hue",
+      "ring",
+      "picker"
+    ],
+    "agent": "Use for hue selection in creative tools. Props: value/onChange (Color), size (px), thickness (px), children for the centre (ColorSwatch, ColorArea). Controls hue only.",
+    "exports": [
+      "ColorWheel"
+    ],
+    "example": "import { useState } from \"react\"\nimport { parseColor } from \"react-aria-components\"\nimport { ColorWheel } from \"@/components/ui/color-wheel\"\nimport { ColorSwatch } from \"@/components/ui/color-swatch\"\nimport { ColorArea } from \"@/components/ui/color-area\"\n\nexport const meta = {\n  title: \"Color Wheel\",\n  description: \"A circular hue ring with drag and arrow-key control, and a slot in the middle for a swatch or colour area.\",\n  category: \"Pickers\",\n  tags: [\"color\", \"wheel\", \"hue\", \"ring\", \"picker\"],\n  agent: \"Use for hue selection in creative tools. Props: value/onChange (Color), size (px), thickness (px), children for the centre (ColorSwatch, ColorArea). Controls hue only.\",\n}\n\nexport default function Example() {\n  const [color, setColor] = useState(parseColor(\"hsl(24, 90%, 56%)\"))\n  const [color2, setColor2] = useState(parseColor(\"hsb(200, 70%, 90%)\"))\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-12\">\n      <div className=\"flex flex-col items-center gap-3\">\n        <ColorWheel value={color} onChange={setColor} size={200}>\n          <ColorSwatch color={color} className=\"size-full rounded-full\" />\n        </ColorWheel>\n        <span className=\"font-mono text-xs text-muted-foreground\">hue {Math.round(color.getChannelValue(\"hue\"))}° · {color.toString(\"hex\")}</span>\n      </div>\n      <div className=\"flex flex-col items-center gap-3\">\n        <ColorWheel value={color2} onChange={setColor2} size={240} thickness={20}>\n          <ColorArea value={color2} onChange={setColor2} xChannel=\"saturation\" yChannel=\"brightness\" className=\"size-[124px] rounded-lg\" />\n        </ColorWheel>\n        <span className=\"font-mono text-xs text-muted-foreground\">{color2.toString(\"hex\")}</span>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/color-wheel"
+  }
+}

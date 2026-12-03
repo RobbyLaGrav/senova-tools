@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy Button",
+  "description": "Copies text to the clipboard with an animated copy-to-check morph and a screen reader announcement.",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/copy-button.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, composeRenderProps, type ButtonProps as AriaButtonProps } from \"react-aria-components\"\nimport type { VariantProps } from \"class-variance-authority\"\nimport { Check, Copy } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { buttonVariants } from \"@/components/ui/button\"\n\n/** Copy text to the clipboard, falling back to a hidden textarea where the async Clipboard API is unavailable. */\nexport async function copyToClipboard(text: string): Promise<boolean> {\n  try {\n    if (navigator.clipboard?.writeText) {\n      await navigator.clipboard.writeText(text)\n      return true\n    }\n  } catch {\n    /* fall through to the legacy path */\n  }\n  try {\n    const el = document.createElement(\"textarea\")\n    el.value = text\n    el.setAttribute(\"readonly\", \"\")\n    el.style.position = \"fixed\"\n    el.style.opacity = \"0\"\n    document.body.appendChild(el)\n    el.select()\n    const ok = document.execCommand(\"copy\")\n    el.remove()\n    return ok\n  } catch {\n    return false\n  }\n}\n\nexport interface CopyButtonProps extends Omit<AriaButtonProps, \"children\" | \"onPress\" | \"onCopy\" | \"value\">, VariantProps<typeof buttonVariants> {\n  /** The text to copy, or a function returning it (read at press time). */\n  value: string | (() => string)\n  /** Visible label. Omit for an icon-only button (it gets an aria-label). */\n  label?: React.ReactNode\n  /** Label shown after copying. */\n  copiedLabel?: React.ReactNode\n  /** How long the copied state lasts, in ms. */\n  timeout?: number\n  onCopy?: (value: string) => void\n}\n\n/**\n * Copies a value to the clipboard and morphs its icon into a check. Announces \"Copied\" to screen readers.\n * Pass `label` for a text button; without it the button is icon-only.\n */\nexport function CopyButton({ value, label, copiedLabel = \"Copied\", timeout = 1600, onCopy, variant = \"ghost\", size, className, ...props }: CopyButtonProps) {\n  const [copied, setCopied] = React.useState(false)\n  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)\n  React.useEffect(() => () => clearTimeout(timer.current), [])\n\n  const iconOnly = label == null\n  const handlePress = async () => {\n    const text = typeof value === \"function\" ? value() : value\n    const ok = await copyToClipboard(text)\n    if (!ok) return\n    setCopied(true)\n    onCopy?.(text)\n    clearTimeout(timer.current)\n    timer.current = setTimeout(() => setCopied(false), timeout)\n  }\n\n  return (\n    <AriaButton\n      aria-label={iconOnly ? (copied ? \"Copied\" : \"Copy to clipboard\") : undefined}\n      {...props}\n      onPress={handlePress}\n      data-copied={copied || undefined}\n      className={composeRenderProps(className, (c) =>\n        cn(buttonVariants({ variant, size: size ?? (iconOnly ? \"icon-sm\" : \"sm\") }), \"data-[copied]:text-success\", c),\n      )}\n    >\n      <span className=\"relative inline-grid size-4 place-items-center\" aria-hidden>\n        <Copy className={cn(\"col-start-1 row-start-1 transition-all duration-300 ease-out-expo\", copied ? \"scale-50 rotate-[-30deg] opacity-0\" : \"scale-100 opacity-100\")} />\n        <Check className={cn(\"col-start-1 row-start-1 transition-all duration-300 ease-spring\", copied ? \"scale-100 opacity-100\" : \"scale-50 rotate-[30deg] opacity-0\")} strokeWidth={2.5} />\n      </span>\n      {!iconOnly ? <span>{copied ? copiedLabel : label}</span> : null}\n      <span className=\"sr-only\" role=\"status\" aria-live=\"polite\">{copied ? \"Copied to clipboard\" : \"\"}</span>\n    </AriaButton>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Actions"
+  ],
+  "meta": {
+    "tags": [
+      "clipboard",
+      "copy",
+      "code",
+      "snippet",
+      "api key"
+    ],
+    "agent": "Use next to code snippets, API keys, links or IDs. Props: value (string or function), label for a text button (omit for icon-only), variant/size from Button, onCopy callback, timeout.",
+    "exports": [
+      "copyToClipboard",
+      "CopyButton"
+    ],
+    "example": "import { CopyButton } from \"@/components/ui/copy-button\"\n\nexport const meta = {\n  title: \"Copy Button\",\n  description: \"Copies text to the clipboard with an animated copy-to-check morph and a screen reader announcement.\",\n  category: \"Actions\",\n  tags: [\"clipboard\", \"copy\", \"code\", \"snippet\", \"api key\"],\n  agent: \"Use next to code snippets, API keys, links or IDs. Props: value (string or function), label for a text button (omit for icon-only), variant/size from Button, onCopy callback, timeout.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5\">\n      <div className=\"overflow-hidden rounded-xl border bg-card shadow-xs\">\n        <div className=\"flex items-center justify-between border-b bg-muted/50 py-1.5 pl-4 pr-1.5\">\n          <span className=\"font-mono text-xs text-muted-foreground\">Terminal</span>\n          <CopyButton value=\"npx shadcn add @senova/date-picker\" />\n        </div>\n        <pre className=\"overflow-x-auto px-4 py-3 font-mono text-[13px]\">\n          <span className=\"text-muted-foreground select-none\">$ </span>npx shadcn add @senova/date-picker\n        </pre>\n      </div>\n      <div className=\"flex flex-col gap-1.5\">\n        <span className=\"text-sm font-medium\">Secret key</span>\n        <div className=\"flex h-9 items-center gap-2 rounded-lg border bg-background pl-3 pr-1 shadow-xs\">\n          <code className=\"flex-1 truncate font-mono text-[13px] text-muted-foreground\">sk_live_51Nf9••••••••••••••Qz7T</code>\n          <CopyButton value=\"sk_live_51Nf9xK2mVq8sLr3Qz7T\" size=\"icon-xs\" />\n        </div>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-3 pt-1\">\n        <CopyButton value=\"https://acme.dev/invite/7Hq2Lm\" label=\"Copy invite link\" variant=\"outline\" />\n        <CopyButton value=\"ORD-48213\" label=\"Copy order ID\" variant=\"soft\" copiedLabel=\"Order ID copied\" />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/copy-button"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "User avatar with image, name-coloured initials fallback, presence status and overlapping groups.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/avatar.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const avatarVariants = cva(\"relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-muted font-medium text-muted-foreground\", {\n  variants: {\n    size: { xs: \"size-6 text-[10px]\", sm: \"size-8 text-xs\", md: \"size-10 text-sm\", lg: \"size-12 text-base\", xl: \"size-16 text-lg\" },\n    shape: { circle: \"rounded-full\", square: \"rounded-lg\" },\n  },\n  defaultVariants: { size: \"md\", shape: \"circle\" },\n})\n\nconst HUES = [25, 50, 145, 200, 250, 290, 330]\n/** Deterministic colour from a name, so the same person always gets the same avatar colour. */\nexport function colorFor(name: string) {\n  let h = 0\n  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0\n  const hue = HUES[h % HUES.length]\n  return { background: `oklch(0.92 0.05 ${hue})`, color: `oklch(0.38 0.1 ${hue})` }\n}\n\nexport const initials = (name: string) => name.split(/\\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join(\"\")\n\nexport interface AvatarProps extends Omit<React.ComponentProps<\"span\">, \"children\">, VariantProps<typeof avatarVariants> {\n  src?: string\n  /** Full name: used for alt text, initials and fallback colour. */\n  name: string\n  status?: \"online\" | \"away\" | \"busy\" | \"offline\"\n}\n\nconst statusColor = { online: \"bg-success\", away: \"bg-warning\", busy: \"bg-destructive\", offline: \"bg-muted-foreground\" }\n\n/** User avatar with image, initials fallback (coloured by name) and optional presence dot. */\nexport function Avatar({ src, name, size, shape, status, className, style, ...props }: AvatarProps) {\n  const [failed, setFailed] = React.useState(false)\n  const showImg = src && !failed\n  return (\n    <span data-slot=\"avatar\" className={cn(\"relative inline-flex shrink-0\", className)} {...props}>\n      <span className={avatarVariants({ size, shape })} style={showImg ? style : { ...colorFor(name), ...style }}>\n        {showImg ? <img src={src} alt={name} className=\"size-full object-cover\" onError={() => setFailed(true)} /> : <span aria-label={name} role=\"img\">{initials(name)}</span>}\n      </span>\n      {status ? <span aria-label={status} className={cn(\"absolute bottom-0 right-0 size-[28%] min-h-2 min-w-2 rounded-full ring-2 ring-background\", statusColor[status])} /> : null}\n    </span>\n  )\n}\n\nexport interface AvatarGroupProps extends React.ComponentProps<\"div\"> {\n  people: { name: string; src?: string }[]\n  max?: number\n  size?: AvatarProps[\"size\"]\n}\n\n/** Overlapping stack of avatars with a +N overflow counter. */\nexport function AvatarGroup({ people, max = 4, size = \"sm\", className, ...props }: AvatarGroupProps) {\n  const shown = people.slice(0, max)\n  const extra = people.length - shown.length\n  return (\n    <div data-slot=\"avatar-group\" className={cn(\"flex items-center -space-x-2\", className)} {...props}>\n      {shown.map((p) => <Avatar key={p.name} name={p.name} src={p.src} size={size} className=\"rounded-full ring-2 ring-background\" />)}\n      {extra > 0 ? <span className={cn(avatarVariants({ size }), \"ring-2 ring-background\")}>+{extra}</span> : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Data Display"
+  ],
+  "meta": {
+    "tags": [
+      "user",
+      "profile",
+      "picture",
+      "presence",
+      "group"
+    ],
+    "agent": "Always pass name (alt text + initials). Use AvatarGroup with max for lists of people (assignees, collaborators).",
+    "exports": [
+      "avatarVariants",
+      "colorFor",
+      "initials",
+      "Avatar",
+      "AvatarGroup"
+    ],
+    "example": "import * as React from \"react\"\nimport { Avatar, AvatarGroup } from \"@/components/ui/avatar\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"Avatar\",\n  description: \"User avatar with image, name-coloured initials fallback, presence status and overlapping groups.\",\n  category: \"Data Display\",\n  tags: [\"user\", \"profile\", \"picture\", \"presence\", \"group\"],\n  agent: \"Always pass name (alt text + initials). Use AvatarGroup with max for lists of people (assignees, collaborators).\",\n}\n\nconst team = [\"Ada Lovelace\", \"Grace Hopper\", \"Alan Turing\", \"Katherine Johnson\", \"Linus Torvalds\", \"Margaret Hamilton\", \"Dennis Ritchie\"]\n\nfunction Group({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {\n  return (\n    <div className={cn(\"flex flex-col items-center gap-3\", className)}>\n      <div className=\"flex min-h-16 items-center gap-3\">{children}</div>\n      <span className=\"text-xs text-muted-foreground\">{label}</span>\n    </div>\n  )\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full max-w-3xl grid-cols-1 gap-8 rounded-xl border bg-card px-6 py-8 shadow-xs @2xl:grid-cols-2 @2xl:gap-x-4\">\n      <Group label=\"Sizes xs → xl\">\n        <div className=\"flex items-end gap-2.5\">\n          <Avatar name=\"Ada Lovelace\" size=\"xs\" />\n          <Avatar name=\"Grace Hopper\" size=\"sm\" />\n          <Avatar name=\"Alan Turing\" />\n          <Avatar name=\"Katherine Johnson\" size=\"lg\" />\n          <Avatar name=\"Margaret Hamilton\" size=\"xl\" />\n        </div>\n      </Group>\n      <Group label=\"Online · away · busy · square\">\n        <Avatar name=\"Grace Hopper\" size=\"lg\" status=\"online\" />\n        <Avatar name=\"Alan Turing\" size=\"lg\" status=\"away\" />\n        <Avatar name=\"Katherine Johnson\" size=\"lg\" status=\"busy\" />\n        <Avatar name=\"Acme Robotics\" size=\"lg\" shape=\"square\" />\n      </Group>\n      <Group label=\"Group · 7 people, 5 shown\" className=\"@2xl:col-span-2\">\n        <AvatarGroup people={team.map((name) => ({ name }))} max={5} size=\"md\" />\n      </Group>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/avatar"
+  }
+}

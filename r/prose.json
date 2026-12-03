@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "type": "registry:ui",
+  "title": "Prose",
+  "description": "Beautiful default styles for any rich HTML or rendered markdown, from headings and tables to code and quotes.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/prose.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const proseVariants = cva(\n  [\n    \"max-w-[68ch] text-pretty text-foreground/90\",\n    // flow\n    \"[&>*:first-child]:mt-0 [&>*:last-child]:mb-0\",\n    // headings\n    \"[&_:is(h1,h2,h3,h4,h5,h6)]:scroll-m-20 [&_:is(h1,h2,h3,h4,h5,h6)]:text-balance [&_:is(h1,h2,h3,h4,h5,h6)]:font-semibold [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-tight [&_:is(h1,h2,h3,h4,h5,h6)]:text-foreground\",\n    \"[&_h1]:mb-[0.6em] [&_h1]:mt-0 [&_h1]:text-[2.25em] [&_h1]:leading-[1.1]\",\n    \"[&_h2]:mb-[0.6em] [&_h2]:mt-[1.8em] [&_h2]:border-b [&_h2]:pb-[0.3em] [&_h2]:text-[1.5em] [&_h2]:leading-tight\",\n    \"[&_h3]:mb-[0.5em] [&_h3]:mt-[1.6em] [&_h3]:text-[1.25em] [&_h3]:leading-snug\",\n    \"[&_h4]:mb-[0.5em] [&_h4]:mt-[1.5em] [&_h4]:text-[1.05em]\",\n    // paragraphs\n    \"[&_p]:my-[1.1em] [&_p]:leading-[1.75]\",\n    \"[&_strong]:font-semibold [&_strong]:text-foreground [&_em]:italic\",\n    // links\n    \"[&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/35 [&_a]:decoration-1 [&_a]:underline-offset-[3px] [&_a]:transition-colors hover:[&_a]:decoration-primary\",\n    // lists\n    \"[&_:is(ul,ol)]:my-[1.1em] [&_:is(ul,ol)]:pl-[1.5em] [&_ul]:list-disc [&_ol]:list-decimal [&_li]:my-[0.4em] [&_li]:pl-[0.25em] [&_li]:leading-[1.7]\",\n    \"[&_li]:marker:text-muted-foreground [&_ol>li]:marker:font-medium [&_:is(ul,ol)_:is(ul,ol)]:my-[0.4em]\",\n    // inline code\n    \"[&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:border [&_:not(pre)>code]:border-border/70 [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-[0.35em] [&_:not(pre)>code]:py-[0.1em] [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.86em] [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-foreground\",\n    // code blocks\n    \"[&_pre]:my-[1.4em] [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:bg-muted/50 [&_pre]:px-[1.1em] [&_pre]:py-[0.9em] [&_pre]:text-[0.86em] [&_pre]:leading-relaxed\",\n    \"[&_pre_code]:font-mono [&_pre_code]:text-foreground\",\n    // blockquote\n    \"[&_blockquote]:my-[1.4em] [&_blockquote]:border-l-2 [&_blockquote]:border-primary/60 [&_blockquote]:pl-[1.1em] [&_blockquote]:italic [&_blockquote]:text-muted-foreground [&_blockquote_p]:my-[0.5em]\",\n    // tables\n    \"[&_table]:my-[1.6em] [&_table]:w-full [&_table]:border-collapse [&_table]:text-[0.92em]\",\n    \"[&_thead]:border-b [&_th]:px-[0.75em] [&_th]:py-[0.55em] [&_th]:text-left [&_th]:font-semibold [&_th]:text-foreground\",\n    \"[&_td]:border-b [&_td]:border-border/60 [&_td]:px-[0.75em] [&_td]:py-[0.55em] [&_td]:align-top [&_tbody_tr:last-child_td]:border-b-0\",\n    // media\n    \"[&_img]:my-[1.6em] [&_img]:rounded-xl [&_img]:border [&_:is(img,video)]:max-w-full\",\n    \"[&_figure]:my-[1.6em] [&_figcaption]:mt-[0.6em] [&_figcaption]:text-center [&_figcaption]:text-[0.85em] [&_figcaption]:text-muted-foreground\",\n    // misc\n    \"[&_hr]:my-[2.2em] [&_hr]:border-border\",\n    \"[&_kbd]:rounded [&_kbd]:border [&_kbd]:border-b-2 [&_kbd]:bg-muted [&_kbd]:px-[0.35em] [&_kbd]:font-mono [&_kbd]:text-[0.8em]\",\n    \"[&_mark]:rounded-sm [&_mark]:bg-warning/30 [&_mark]:px-[0.15em] [&_mark]:text-foreground\",\n  ],\n  {\n    variants: {\n      size: {\n        sm: \"text-sm\",\n        md: \"text-[15px]\",\n        lg: \"text-[17px]\",\n      },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n)\n\nexport interface ProseProps extends React.ComponentProps<\"div\">, VariantProps<typeof proseVariants> {\n  /** Remove the reading-width cap (68ch). */\n  fluid?: boolean\n}\n\n/**\n * Styles arbitrary rich HTML or rendered markdown: headings, lists, links, code, blockquotes, tables, images.\n * Wrap CMS or markdown output in it; spacing scales with `size`. Use the Typography components for hand-built UI.\n */\nexport function Prose({ className, size, fluid, ...props }: ProseProps) {\n  return <div data-slot=\"prose\" className={cn(proseVariants({ size }), fluid && \"max-w-none\", className)} {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Typography"
+  ],
+  "meta": {
+    "tags": [
+      "typography plugin",
+      "article",
+      "rich text",
+      "cms",
+      "markdown",
+      "blog"
+    ],
+    "agent": "Wrap HTML you don't control (CMS, MDX, markdown output) in <Prose>. `size` sm/md/lg scales everything; `fluid` removes the 68ch measure. For hand-built UI copy use Typography components.",
+    "exports": [
+      "proseVariants",
+      "Prose"
+    ],
+    "example": "import { Prose } from \"@/components/ui/prose\"\n\nexport const meta = {\n  title: \"Prose\",\n  description: \"Beautiful default styles for any rich HTML or rendered markdown, from headings and tables to code and quotes.\",\n  category: \"Typography\",\n  tags: [\"typography plugin\", \"article\", \"rich text\", \"cms\", \"markdown\", \"blog\"],\n  agent: \"Wrap HTML you don't control (CMS, MDX, markdown output) in <Prose>. `size` sm/md/lg scales everything; `fluid` removes the 68ch measure. For hand-built UI copy use Typography components.\",\n}\n\nexport default function Example() {\n  return (\n    <Prose className=\"mx-auto py-2\">\n      <h1>Release 4.2: Faster builds, fewer surprises</h1>\n      <p>\n        This release focuses on the everyday loop. Incremental builds are <strong>up to 3× faster</strong>, cache hits are\n        visible in the CLI, and the new <code>--explain</code> flag tells you <em>why</em> a step re-ran. Read the{\" \"}\n        <a href=\"#migration\">migration notes</a> before upgrading.\n      </p>\n      <h2>Highlights</h2>\n      <ul>\n        <li>Remote cache now shared across branches by default.</li>\n        <li>\n          Parallel test sharding, configured per package:\n          <ul>\n            <li><code>shards: auto</code> picks a count from history.</li>\n            <li>Flaky tests are retried once and reported.</li>\n          </ul>\n        </li>\n        <li>Press <kbd>⌘</kbd> <kbd>K</kbd> in the dashboard to jump to any build.</li>\n      </ul>\n      <h3 id=\"migration\">Migration</h3>\n      <ol>\n        <li>Upgrade the CLI.</li>\n        <li>Run the codemod and commit the result.</li>\n      </ol>\n      <pre><code>{`npm i -g @fieldnote/cli@4.2\nfieldnote migrate --to 4.2 --write`}</code></pre>\n      <blockquote>\n        <p>“Our CI bill dropped by a third the week we turned on the shared cache.” — Platform team, Halcyon</p>\n      </blockquote>\n      <table>\n        <thead>\n          <tr><th>Project</th><th>4.1</th><th>4.2</th><th>Change</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>web-app</td><td>4m 12s</td><td>1m 31s</td><td>−64%</td></tr>\n          <tr><td>api</td><td>2m 48s</td><td>1m 05s</td><td>−61%</td></tr>\n          <tr><td>design-system</td><td>58s</td><td>22s</td><td>−62%</td></tr>\n        </tbody>\n      </table>\n      <hr />\n      <p>Questions? Reply on the <a href=\"#forum\">community forum</a> or reach us at <mark>support@fieldnote.dev</mark>.</p>\n    </Prose>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/prose"
+  }
+}

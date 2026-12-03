@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-media-query",
+  "type": "registry:hook",
+  "title": "useMediaQuery",
+  "description": "Subscribe to any CSS media query from React, SSR-safe and in sync with resizes and OS settings.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-media-query.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\n/**\n * Subscribe to a CSS media query. Returns `defaultValue` during SSR and the first client render,\n * then the live match. Example: `useMediaQuery(\"(min-width: 768px)\")`.\n */\nexport function useMediaQuery(query: string, defaultValue = false): boolean {\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      const mql = window.matchMedia(query)\n      mql.addEventListener(\"change\", onChange)\n      return () => mql.removeEventListener(\"change\", onChange)\n    },\n    [query],\n  )\n  return React.useSyncExternalStore(\n    subscribe,\n    () => window.matchMedia(query).matches,\n    () => defaultValue,\n  )\n}\n\n/** True when the user asked the OS to reduce motion. */\nexport function usePrefersReducedMotion() {\n  return useMediaQuery(\"(prefers-reduced-motion: reduce)\")\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "responsive",
+      "breakpoint",
+      "matchMedia",
+      "dark mode",
+      "reduced motion",
+      "hook"
+    ],
+    "agent": "const isDesktop = useMediaQuery('(min-width: 1024px)'). Second argument is the SSR/default value. Prefer CSS (Tailwind breakpoints) for pure styling; use this when behaviour changes (drawer vs dialog). usePrefersReducedMotion() is exported too.",
+    "exports": [
+      "useMediaQuery",
+      "usePrefersReducedMotion"
+    ],
+    "example": "import { Monitor, Moon, Smartphone, Tablet, Zap } from \"@/components/ui/icons\"\nimport { useMediaQuery } from \"@/hooks/use-media-query\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"useMediaQuery\",\n  description: \"Subscribe to any CSS media query from React, SSR-safe and in sync with resizes and OS settings.\",\n  category: \"Hooks\",\n  tags: [\"responsive\", \"breakpoint\", \"matchMedia\", \"dark mode\", \"reduced motion\", \"hook\"],\n  agent: \"const isDesktop = useMediaQuery('(min-width: 1024px)'). Second argument is the SSR/default value. Prefer CSS (Tailwind breakpoints) for pure styling; use this when behaviour changes (drawer vs dialog). usePrefersReducedMotion() is exported too.\",\n}\n\nfunction Row({ label, query, icon: Icon }: { label: string; query: string; icon: typeof Monitor }) {\n  const on = useMediaQuery(query)\n  return (\n    <div className=\"flex items-center gap-3 px-4 py-3\">\n      <Icon className={cn(\"size-4 shrink-0\", on ? \"text-primary\" : \"text-muted-foreground\")} />\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"text-sm font-medium\">{label}</p>\n        <p className=\"font-mono text-xs break-words text-muted-foreground\">{query}</p>\n      </div>\n      <span className={cn(\"shrink-0 rounded-full px-2 py-0.5 text-xs font-medium\", on ? \"bg-success/12 text-success\" : \"bg-muted text-muted-foreground\")}>{on ? \"matches\" : \"no\"}</span>\n    </div>\n  )\n}\n\nexport default function Example() {\n  return (\n    <div className=\"w-full max-w-md\">\n      <div className=\"divide-y rounded-xl border bg-card shadow-xs\">\n        <Row label=\"Phone\" query=\"(max-width: 639px)\" icon={Smartphone} />\n        <Row label=\"Tablet\" query=\"(min-width: 640px) and (max-width: 1023px)\" icon={Tablet} />\n        <Row label=\"Desktop\" query=\"(min-width: 1024px)\" icon={Monitor} />\n        <Row label=\"Prefers dark\" query=\"(prefers-color-scheme: dark)\" icon={Moon} />\n        <Row label=\"Reduced motion\" query=\"(prefers-reduced-motion: reduce)\" icon={Zap} />\n      </div>\n      <p className=\"mt-3 text-center text-sm text-muted-foreground\">Resize the window or change your OS appearance.</p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-media-query"
+  }
+}

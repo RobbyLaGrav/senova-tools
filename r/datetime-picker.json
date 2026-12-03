@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "datetime-picker",
+  "type": "registry:ui",
+  "title": "Date Time Picker",
+  "description": "One field for date and time: typed segments, plus a popover with a calendar, a time input and suggested slots.",
+  "dependencies": [
+    "@internationalized/date",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/calendar.json",
+    "https://robbylagrav.github.io/senova-tools/r/date-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/date-picker.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/time-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/datetime-picker.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport {\n  Button as AriaButton,\n  DatePicker as AriaDatePicker,\n  DatePickerStateContext,\n  Group,\n  composeRenderProps,\n  useLocale,\n  type DatePickerProps as AriaDatePickerProps,\n  type DateValue,\n  type ValidationResult,\n} from \"react-aria-components\"\nimport { Time } from \"@internationalized/date\"\nimport { CalendarClock } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\nimport { DateInput } from \"@/components/ui/date-field\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { TimeField } from \"@/components/ui/time-field\"\nimport { Button } from \"@/components/ui/button\"\nimport { PickerPopover, pickerButtonStyles, pickerGroupStyles } from \"@/components/ui/date-picker\"\n\nfunction TimePanel({ slots }: { slots: Time[] }) {\n  const state = React.useContext(DatePickerStateContext)\n  const { locale } = useLocale()\n  const fmt = React.useMemo(() => new Intl.DateTimeFormat(locale, { hour: \"numeric\", minute: \"2-digit\", timeZone: \"UTC\" }), [locale])\n  const listRef = React.useRef<HTMLDivElement>(null)\n  const current = state?.timeValue\n  React.useEffect(() => {\n    const list = listRef.current\n    const el = list?.querySelector<HTMLElement>(\"[data-active]\")\n    if (list && el) list.scrollTop = el.offsetTop - list.clientHeight / 2 + el.offsetHeight / 2\n  }, [])\n  if (!state) return null\n  return (\n    <div className=\"flex w-full flex-col gap-3 border-t p-3 sm:w-40 sm:border-l sm:border-t-0\">\n      <TimeField aria-label=\"Time\" value={current ?? null} onChange={(t) => t && state.setTimeValue(t)} granularity=\"minute\" />\n      <div ref={listRef} role=\"group\" aria-label=\"Suggested times\" className=\"relative -mx-1 flex max-h-[15.5rem] flex-col gap-1 overflow-y-auto px-1 pb-1\">\n        {slots.map((t) => {\n          const active = !!current && current.hour === t.hour && current.minute === t.minute\n          return (\n            <AriaButton\n              key={t.toString()}\n              data-active={active || undefined}\n              onPress={() => state.setTimeValue(t)}\n              className={cn(\n                \"shrink-0 cursor-default rounded-md border px-3 py-1.5 text-center text-sm tabular-nums outline-none transition-colors\",\n                \"data-[hovered]:border-foreground/20 data-[hovered]:bg-accent data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\",\n                active ? \"border-primary bg-primary text-primary-foreground data-[hovered]:border-primary data-[hovered]:bg-primary/90\" : \"border-border\",\n              )}\n            >\n              {fmt.format(new Date(Date.UTC(2000, 0, 1, t.hour, t.minute)))}\n            </AriaButton>\n          )\n        })}\n      </div>\n      <Button size=\"sm\" onPress={() => state.close()} isDisabled={!state.dateValue || !state.timeValue}>\n        Done\n      </Button>\n    </div>\n  )\n}\n\nexport interface DateTimePickerProps<T extends DateValue> extends Omit<AriaDatePickerProps<T>, \"granularity\"> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  granularity?: \"hour\" | \"minute\"\n  /** Minutes between suggested time slots (default 30). */\n  step?: number\n  /** First and last suggested hours, 24h (default [8, 20]). */\n  hours?: [number, number]\n}\n\n/**\n * Date and time in one field: segments for typing, and a popover with a calendar plus a time input and suggested slots.\n * Value is a CalendarDateTime (or ZonedDateTime for time zones). Popover stays open until both parts are chosen.\n */\nexport function DateTimePicker<T extends DateValue>({ label, description, errorMessage, granularity = \"minute\", step = 30, hours = [8, 20], className, ...props }: DateTimePickerProps<T>) {\n  const slots = React.useMemo(() => {\n    const out: Time[] = []\n    for (let m = hours[0] * 60; m <= hours[1] * 60; m += step) out.push(new Time(Math.floor(m / 60), m % 60))\n    return out\n  }, [hours, step])\n  return (\n    <AriaDatePicker granularity={granularity} shouldCloseOnSelect={false} {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <Group className={pickerGroupStyles}>\n        <DateInput bare className=\"flex-1\" />\n        <AriaButton className={pickerButtonStyles}>\n          <CalendarClock />\n        </AriaButton>\n      </Group>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n      <PickerPopover>\n        <div className=\"flex flex-col sm:flex-row\">\n          <div className=\"p-3\">\n            <Calendar />\n          </div>\n          <TimePanel slots={slots} />\n        </div>\n      </PickerPopover>\n    </AriaDatePicker>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "datetime",
+      "schedule",
+      "appointment",
+      "time slot",
+      "publish at"
+    ],
+    "agent": "Use for scheduling (publish at, meeting time). Value is CalendarDateTime or ZonedDateTime. Props: step (slot minutes), hours ([from, to]), minValue, granularity. Date only: DatePicker; time only: TimeField.",
+    "exports": [
+      "DateTimePicker"
+    ],
+    "example": "import * as React from \"react\"\nimport { CalendarDateTime, getLocalTimeZone, now as nowZoned, today } from \"@internationalized/date\"\nimport type { DateValue } from \"react-aria-components\"\nimport { useLocale } from \"react-aria-components\"\nimport { DateTimePicker } from \"@/components/ui/datetime-picker\"\n\nexport const meta = {\n  title: \"Date Time Picker\",\n  description: \"One field for date and time: typed segments, plus a popover with a calendar, a time input and suggested slots.\",\n  category: \"Pickers\",\n  tags: [\"datetime\", \"schedule\", \"appointment\", \"time slot\", \"publish at\"],\n  agent: \"Use for scheduling (publish at, meeting time). Value is CalendarDateTime or ZonedDateTime. Props: step (slot minutes), hours ([from, to]), minValue, granularity. Date only: DatePicker; time only: TimeField.\",\n}\n\nexport default function Example() {\n  const d = today(getLocalTimeZone()).add({ days: 2 })\n  const { locale } = useLocale()\n  const [value, setValue] = React.useState<DateValue | null>(new CalendarDateTime(d.year, d.month, d.day, 10, 30))\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-6\">\n      <DateTimePicker\n        label=\"Publish at\"\n        value={value}\n        onChange={setValue}\n        minValue={new CalendarDateTime(d.year, d.month, d.day).subtract({ days: 2 })}\n        description={value ? `Goes live ${value.toDate(getLocalTimeZone()).toLocaleString(locale, { weekday: \"long\", hour: \"numeric\", minute: \"2-digit\" })}` : \"Pick a date and time\"}\n      />\n      <DateTimePicker label=\"Webinar (with time zone)\" defaultValue={nowZoned(getLocalTimeZone()).set({ minute: 0, second: 0, millisecond: 0 }).add({ days: 7 })} step={60} hours={[9, 18]} />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/datetime-picker"
+  }
+}

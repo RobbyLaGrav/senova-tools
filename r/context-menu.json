@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "Context Menu",
+  "description": "Right-click, long-press or Shift+F10 menu that opens at the pointer and shares every style with Menu.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/menu.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/context-menu.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { MenuTrigger, Pressable } from \"react-aria-components\"\nimport { MousePointerClick } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nexport { Menu as ContextMenuContent, MenuItem as ContextMenuItem, MenuSection as ContextMenuSection, MenuSeparator as ContextMenuSeparator, MenuPopover as ContextMenuPopover, SubmenuTrigger as ContextSubmenuTrigger } from \"@/components/ui/menu\"\n\nexport interface ContextMenuProps {\n  /** Two children: the target area (ContextMenuArea or any focusable element) and a ContextMenuPopover. */\n  children: [React.ReactElement, React.ReactElement]\n  isOpen?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (isOpen: boolean) => void\n  isDisabled?: boolean\n}\n\n/**\n * Opens a menu at the pointer on right-click, on long press (touch) and with Shift+F10 or the Menu key.\n * The first child is the target, the second a ContextMenuPopover containing a ContextMenuContent.\n */\nexport function ContextMenu({ children, ...props }: ContextMenuProps) {\n  const [target, popover] = children\n  return (\n    <MenuTrigger trigger=\"contextMenu\" {...props}>\n      <Pressable>{target as React.ReactElement<React.DOMAttributes<HTMLElement>, string>}</Pressable>\n      {popover}\n    </MenuTrigger>\n  )\n}\n\nexport interface ContextMenuAreaProps extends React.ComponentProps<\"div\"> {\n  /** Dashed placeholder style with a hint; turn off to wrap real content. */\n  placeholder?: boolean\n}\n\n/** A focusable target (role=\"button\") that receives the context menu. Keyboard users focus it and press Shift+F10. Give it an aria-label. */\nexport function ContextMenuArea({ className, placeholder = false, children, ...props }: ContextMenuAreaProps) {\n  return (\n    <div\n      tabIndex={0}\n      role=\"button\"\n      {...props}\n      className={cn(\n        \"relative rounded-xl outline-none transition-[box-shadow,background-color] focus-visible:ring-[3px] focus-visible:ring-ring\",\n        placeholder && \"flex flex-col items-center justify-center gap-2 border border-dashed border-border bg-muted/40 text-sm text-muted-foreground\",\n        className,\n      )}\n    >\n      {placeholder && !children ? (\n        <>\n          <MousePointerClick aria-hidden className=\"size-5\" />\n          <span>Right-click or long-press here</span>\n        </>\n      ) : (\n        children\n      )}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Overlays"
+  ],
+  "meta": {
+    "tags": [
+      "right click",
+      "long press",
+      "contextmenu",
+      "actions"
+    ],
+    "agent": "Wrap a target (ContextMenuArea or any focusable element) and a ContextMenuPopover with ContextMenuContent inside ContextMenu. Items, sections and submenus are the Menu components re-exported. Do not hide the only way to do an action in a context menu: also offer it in visible UI.",
+    "exports": [
+      "ContextMenu",
+      "ContextMenuArea",
+      "ContextMenuContent",
+      "ContextMenuItem",
+      "ContextMenuSection",
+      "ContextMenuSeparator",
+      "ContextMenuPopover",
+      "ContextSubmenuTrigger"
+    ],
+    "example": "import * as React from \"react\"\nimport { Copy, Download, ExternalLink, Folder, FolderInput, Pencil, Scissors, Star, Trash2 } from \"@/components/ui/icons\"\nimport {\n  ContextMenu,\n  ContextMenuArea,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuPopover,\n  ContextMenuSection,\n  ContextMenuSeparator,\n  ContextSubmenuTrigger,\n} from \"@/components/ui/context-menu\"\n\nexport const meta = {\n  title: \"Context Menu\",\n  description: \"Right-click, long-press or Shift+F10 menu that opens at the pointer and shares every style with Menu.\",\n  category: \"Overlays\",\n  tags: [\"right click\", \"long press\", \"contextmenu\", \"actions\"],\n  agent: \"Wrap a target (ContextMenuArea or any focusable element) and a ContextMenuPopover with ContextMenuContent inside ContextMenu. Items, sections and submenus are the Menu components re-exported. Do not hide the only way to do an action in a context menu: also offer it in visible UI.\",\n}\n\nexport default function Example() {\n  const [last, setLast] = React.useState<string | null>(null)\n  const [selected, setSelected] = React.useState(false)\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-3\">\n      <ContextMenu>\n        <ContextMenuArea aria-label=\"Q4 planning file. Open the context menu for actions.\" aria-pressed={selected} onClick={() => setSelected((s) => !s)} className={`group w-full border bg-card p-5 shadow-xs data-[pressed]:bg-accent/40 ${selected ? \"ring-2 ring-primary/60\" : \"\"}`}>\n          <div className=\"flex items-center gap-4\">\n            <div className=\"flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-from to-brand-to text-white shadow-md shadow-brand-to/20\">\n              <Folder className=\"size-5\" />\n            </div>\n            <div className=\"min-w-0 flex-1\">\n              <p className=\"truncate font-medium tracking-tight\">Q4 planning</p>\n              <p className=\"text-sm text-muted-foreground\">24 files · Edited 3 hours ago</p>\n            </div>\n          </div>\n          <p className=\"mt-4 rounded-lg bg-muted/60 px-3 py-2 text-center text-xs text-muted-foreground\">\n            Right-click, long-press, or focus and press <kbd className=\"font-sans font-medium text-foreground\">Shift F10</kbd>\n          </p>\n        </ContextMenuArea>\n        <ContextMenuPopover>\n          <ContextMenuContent aria-label=\"File actions\" onAction={(k) => setLast(String(k))}>\n            <ContextMenuSection>\n              <ContextMenuItem id=\"open\" icon={<ExternalLink />} shortcut=\"↵\">Open</ContextMenuItem>\n              <ContextMenuItem id=\"rename\" icon={<Pencil />} shortcut=\"F2\">Rename</ContextMenuItem>\n              <ContextMenuItem id=\"star\" icon={<Star />}>Add to starred</ContextMenuItem>\n            </ContextMenuSection>\n            <ContextMenuSeparator />\n            <ContextMenuSection>\n              <ContextMenuItem id=\"cut\" icon={<Scissors />} shortcut=\"⌘X\">Cut</ContextMenuItem>\n              <ContextMenuItem id=\"copy\" icon={<Copy />} shortcut=\"⌘C\">Copy</ContextMenuItem>\n              <ContextSubmenuTrigger>\n                <ContextMenuItem id=\"move\" icon={<FolderInput />}>Move to</ContextMenuItem>\n                <ContextMenuPopover>\n                  <ContextMenuContent aria-label=\"Move to\" onAction={(k) => setLast(`move to ${String(k)}`)}>\n                    <ContextMenuItem id=\"Design\">Design</ContextMenuItem>\n                    <ContextMenuItem id=\"Marketing\">Marketing</ContextMenuItem>\n                    <ContextMenuItem id=\"Archive\">Archive</ContextMenuItem>\n                  </ContextMenuContent>\n                </ContextMenuPopover>\n              </ContextSubmenuTrigger>\n              <ContextMenuItem id=\"download\" icon={<Download />}>Download</ContextMenuItem>\n            </ContextMenuSection>\n            <ContextMenuSeparator />\n            <ContextMenuItem id=\"delete\" icon={<Trash2 />} shortcut=\"⌫\" variant=\"destructive\">Move to trash</ContextMenuItem>\n          </ContextMenuContent>\n        </ContextMenuPopover>\n      </ContextMenu>\n      <p className=\"h-5 text-sm text-muted-foreground\" aria-live=\"polite\">\n        {last ? <>Chose <span className=\"font-medium text-foreground\">{last}</span></> : selected ? \"Q4 planning selected. Right-click it for actions.\" : null}\n      </p>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/context-menu"
+  }
+}

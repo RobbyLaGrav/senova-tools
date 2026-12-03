@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-slider",
+  "type": "registry:ui",
+  "title": "Range Slider",
+  "description": "Two-thumb range selection with a highlighted price histogram, live labels and keyboard support.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/slider.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/range-slider.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Slider as AriaSlider, SliderOutput, composeRenderProps, type SliderProps as AriaSliderProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { Label } from \"@/components/ui/field\"\nimport { SliderBody, type SliderMark } from \"@/components/ui/slider\"\n\nexport interface RangeSliderProps extends Omit<AriaSliderProps<number[]>, \"children\"> {\n  label?: React.ReactNode\n  showValue?: boolean\n  showTooltip?: boolean\n  marks?: (number | SliderMark)[]\n  size?: \"sm\" | \"md\" | \"lg\"\n  formatValue?: (value: number) => string\n  /** Accessible labels for the two thumbs. */\n  thumbLabels?: [string, string]\n  /** Optional histogram heights (0–1) drawn above the track, e.g. price distribution. Bars inside the range are highlighted. */\n  histogram?: number[]\n}\n\n/**\n * Select a range with two thumbs (price, dates, sizes). Thumbs can't cross; each is keyboard accessible.\n * Pass `value` as [min, max]; add `histogram` to show the distribution behind the range.\n */\nexport function RangeSlider({ label, showValue = true, showTooltip, marks, size = \"md\", formatValue, formatOptions, thumbLabels = [\"Minimum\", \"Maximum\"], histogram, className, minValue = 0, maxValue = 100, value, defaultValue, onChange, ...props }: RangeSliderProps) {\n  const fmt = React.useMemo(() => new Intl.NumberFormat(undefined, formatOptions), [formatOptions])\n  const format = formatValue ?? ((v: number) => fmt.format(v))\n  const [internal, setInternal] = React.useState<number[]>(defaultValue ?? [minValue, maxValue])\n  const current = value ?? internal\n  return (\n    <AriaSlider\n      {...props}\n      value={current}\n      onChange={(v) => { if (value === undefined) setInternal(v); onChange?.(v) }}\n      minValue={minValue}\n      maxValue={maxValue}\n      formatOptions={formatOptions}\n      className={composeRenderProps(className, (c) => cn(\"flex w-full flex-col gap-2.5\", c))}\n    >\n      {label || showValue ? (\n        <div className=\"flex items-center justify-between gap-3\">\n          {label ? <Label>{label}</Label> : <span />}\n          {showValue ? (\n            <SliderOutput className=\"text-sm font-medium tabular-nums text-muted-foreground\">\n              {({ state }) => `${format(state.values[0])} – ${format(state.values[1])}`}\n            </SliderOutput>\n          ) : null}\n        </div>\n      ) : null}\n      {histogram?.length ? (\n        <div aria-hidden className=\"-mb-2.5 flex h-14 items-end gap-[2px] px-0.5\">\n          {histogram.map((h, i) => {\n            const v = minValue + ((i + 0.5) / histogram.length) * (maxValue - minValue)\n            const inside = v >= current[0] && v <= current[1]\n            return <span key={i} className={cn(\"flex-1 rounded-t-[2px] transition-colors duration-200\", inside ? \"bg-primary/45\" : \"bg-muted\")} style={{ height: `${Math.max(4, h * 100)}%` }} />\n          })}\n        </div>\n      ) : null}\n      <SliderBody marks={marks} min={minValue} max={maxValue} showTooltip={showTooltip} format={format} size={size} thumbLabels={thumbLabels} />\n    </AriaSlider>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "range",
+      "slider",
+      "price",
+      "filter",
+      "min max",
+      "histogram"
+    ],
+    "agent": "Use for min/max filters (price, size, dates as numbers). Props: value [min,max] / onChange, minValue/maxValue/step, formatOptions, histogram (0-1 heights), marks, thumbLabels. For a single value use Slider.",
+    "exports": [
+      "RangeSlider"
+    ],
+    "example": "import { useState } from \"react\"\nimport { RangeSlider } from \"@/components/ui/range-slider\"\n\nexport const meta = {\n  title: \"Range Slider\",\n  description: \"Two-thumb range selection with a highlighted price histogram, live labels and keyboard support.\",\n  category: \"Inputs\",\n  tags: [\"range\", \"slider\", \"price\", \"filter\", \"min max\", \"histogram\"],\n  agent: \"Use for min/max filters (price, size, dates as numbers). Props: value [min,max] / onChange, minValue/maxValue/step, formatOptions, histogram (0-1 heights), marks, thumbLabels. For a single value use Slider.\",\n}\n\nconst HISTOGRAM = [0.12, 0.2, 0.34, 0.52, 0.7, 0.86, 1, 0.92, 0.78, 0.66, 0.58, 0.47, 0.4, 0.33, 0.3, 0.24, 0.2, 0.16, 0.14, 0.1, 0.09, 0.07, 0.05, 0.04]\n\nexport default function Example() {\n  const [price, setPrice] = useState([120, 480])\n  const usd = { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 } as const\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-10\">\n      <div className=\"rounded-xl border bg-card p-5 shadow-xs\">\n        <RangeSlider\n          label=\"Price per night\"\n          minValue={0}\n          maxValue={1200}\n          step={10}\n          value={price}\n          onChange={setPrice}\n          formatOptions={usd}\n          histogram={HISTOGRAM}\n          thumbLabels={[\"Minimum price\", \"Maximum price\"]}\n        />\n        <div className=\"mt-4 grid grid-cols-2 gap-3\">\n          {([\"Minimum\", \"Maximum\"] as const).map((l, i) => (\n            <div key={l} className=\"rounded-lg border bg-background px-3 py-2\">\n              <p className=\"text-[11px] text-muted-foreground\">{l}</p>\n              <p className=\"text-sm font-medium tabular-nums\">${price[i].toLocaleString()}{i === 1 && price[1] === 1200 ? \"+\" : \"\"}</p>\n            </div>\n          ))}\n        </div>\n      </div>\n      <RangeSlider\n        label=\"Screen size\"\n        minValue={11}\n        maxValue={17}\n        step={0.1}\n        defaultValue={[13, 15.6]}\n        formatValue={(v) => `${v.toFixed(1)}″`}\n        marks={[{ value: 11, label: \"11″\" }, { value: 13, label: \"13″\" }, { value: 15, label: \"15″\" }, { value: 17, label: \"17″\" }]}\n        showTooltip\n        size=\"sm\"\n      />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/range-slider"
+  }
+}

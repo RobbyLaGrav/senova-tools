@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aurora",
+  "type": "registry:ui",
+  "title": "Aurora",
+  "description": "A section background of soft, slowly drifting aurora light, coloured from your theme tokens.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/aurora.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AuroraProps extends React.ComponentProps<\"div\"> {\n  /** Colour set. \"brand\" uses the theme brand gradient; \"aurora\" the chart palette. Default \"aurora\". */\n  palette?: \"aurora\" | \"brand\" | \"mono\"\n  /** Overall strength, 0-1. Default 0.9. */\n  intensity?: number\n  /** Seconds per drift cycle; higher is calmer. Default 22. */\n  speed?: number\n  /** Fade the aurora out toward the bottom. Default true. */\n  fade?: boolean\n  /** Class for the content wrapper. */\n  contentClassName?: string\n}\n\nconst PALETTES = {\n  aurora: [\"var(--chart-2)\", \"var(--chart-5)\", \"var(--chart-3)\", \"var(--chart-1)\"],\n  brand: [\"var(--brand-from)\", \"var(--brand-to)\", \"var(--primary)\", \"var(--brand-from)\"],\n  mono: [\"var(--muted-foreground)\", \"var(--foreground)\", \"var(--muted-foreground)\", \"var(--border)\"],\n}\n\nconst KEYFRAMES = `\n@keyframes senova-aurora-a{0%,100%{transform:translate3d(-10%,-6%,0) rotate(0deg) scale(1)}50%{transform:translate3d(14%,8%,0) rotate(30deg) scale(1.18)}}\n@keyframes senova-aurora-b{0%,100%{transform:translate3d(12%,4%,0) rotate(0deg) scale(1.1)}50%{transform:translate3d(-14%,-8%,0) rotate(-24deg) scale(0.9)}}\n@keyframes senova-aurora-c{0%,100%{transform:translate3d(0,10%,0) scale(0.95)}33%{transform:translate3d(-12%,-4%,0) scale(1.15)}66%{transform:translate3d(10%,-10%,0) scale(1)}}`\n\nconst BLOBS = [\n  { cls: \"left-[-10%] top-[-30%] h-[80%] w-[60%]\", anim: \"senova-aurora-a\", k: 1 },\n  { cls: \"right-[-10%] top-[-20%] h-[75%] w-[55%]\", anim: \"senova-aurora-b\", k: 1.3 },\n  { cls: \"left-[20%] top-[10%] h-[70%] w-[50%]\", anim: \"senova-aurora-c\", k: 0.8 },\n  { cls: \"left-[45%] top-[-35%] h-[60%] w-[40%]\", anim: \"senova-aurora-a\", k: 1.6 },\n]\n\n/**\n * A section with a slow, soft aurora of blurred colour drifting behind its content. Owns its background;\n * put hero copy in children. Colours come from theme tokens so it adapts to every theme and dark mode.\n */\nexport function Aurora({ palette = \"aurora\", intensity = 0.9, speed = 22, fade = true, className, contentClassName, children, ...props }: AuroraProps) {\n  const colors = PALETTES[palette]\n  const mask = fade ? \"linear-gradient(to bottom, black 30%, transparent 95%)\" : undefined\n  return (\n    <div data-slot=\"aurora\" className={cn(\"relative isolate overflow-hidden bg-background\", className)} {...props}>\n      <style href=\"senova-aurora\" precedence=\"senova\">{KEYFRAMES}</style>\n      <div aria-hidden className=\"pointer-events-none absolute inset-0 -z-10 overflow-hidden\" style={{ opacity: intensity, maskImage: mask, WebkitMaskImage: mask }}>\n        {BLOBS.map((b, i) => (\n          <div\n            key={i}\n            className={cn(\"absolute rounded-full blur-3xl will-change-transform dark:opacity-70\", b.cls)}\n            style={{\n              background: `radial-gradient(closest-side, color-mix(in oklch, ${colors[i]} 70%, transparent), transparent)`,\n              animation: `${b.anim} ${speed * b.k}s ease-in-out ${-i * 3}s infinite`,\n            }}\n          />\n        ))}\n        <div className=\"absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_100%)] opacity-60\" />\n      </div>\n      <div className={cn(\"relative\", contentClassName)}>{children}</div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "meta": {
+    "tags": [
+      "background",
+      "gradient",
+      "hero",
+      "blur",
+      "glow",
+      "mesh gradient"
+    ],
+    "agent": "Wrap hero content in <Aurora className='py-24'>. palette: aurora (chart colours), brand, mono. intensity 0-1, speed (s per cycle, higher is calmer), fade toward the bottom. It owns its background and clips overflow.",
+    "exports": [
+      "Aurora"
+    ],
+    "example": "import { ArrowRight } from \"@/components/ui/icons\"\nimport { Aurora } from \"@/components/ui/aurora\"\nimport { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Aurora\",\n  description: \"A section background of soft, slowly drifting aurora light, coloured from your theme tokens.\",\n  category: \"Motion\",\n  tags: [\"background\", \"gradient\", \"hero\", \"blur\", \"glow\", \"mesh gradient\"],\n  agent: \"Wrap hero content in <Aurora className='py-24'>. palette: aurora (chart colours), brand, mono. intensity 0-1, speed (s per cycle, higher is calmer), fade toward the bottom. It owns its background and clips overflow.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-full min-w-0 max-w-4xl gap-4 @2xl:grid-cols-[1.6fr_1fr]\">\n      <Aurora className=\"rounded-2xl border\" contentClassName=\"flex min-h-[340px] flex-col items-center justify-center px-5 text-center @md:px-8\">\n        <span className=\"rounded-full border bg-background/60 px-3 py-1 text-xs font-medium backdrop-blur\">Orbit 3.0 is here</span>\n        <h2 className=\"mt-5 max-w-md text-balance text-3xl font-semibold @md:text-4xl leading-tight tracking-tight\">Plan, build and launch in one quiet place</h2>\n        <p className=\"mt-3 max-w-sm text-muted-foreground\">Roadmaps, docs and releases that stay in sync while you work.</p>\n        <Button className=\"mt-6\" onPress={() => toast.success(\"Welcome to Orbit 3.0\", { description: \"Your workspace is ready. Start with a roadmap template.\" })}>Get started <ArrowRight /></Button>\n      </Aurora>\n      <div className=\"grid gap-4 @md:grid-cols-2 @2xl:grid-cols-1\">\n        <Aurora palette=\"brand\" intensity={1} speed={14} className=\"rounded-2xl border\" contentClassName=\"flex h-full min-h-[160px] items-end p-5\">\n          <p className=\"text-sm font-medium\">palette=\"brand\"</p>\n        </Aurora>\n        <Aurora palette=\"mono\" fade={false} className=\"rounded-2xl border\" contentClassName=\"flex h-full min-h-[160px] items-end p-5\">\n          <p className=\"text-sm font-medium\">palette=\"mono\"</p>\n        </Aurora>\n      </div>\n      <Toaster />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/aurora"
+  }
+}

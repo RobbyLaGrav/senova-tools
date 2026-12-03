@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-field",
+  "type": "registry:ui",
+  "title": "Date Field",
+  "description": "Keyboard-first date input with locale-aware segments, placeholders, date-time granularity and validation.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/date-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport {\n  DateField as AriaDateField,\n  DateInput as AriaDateInput,\n  DateSegment,\n  composeRenderProps,\n  type DateFieldProps as AriaDateFieldProps,\n  type DateInputProps as AriaDateInputProps,\n  type DateValue,\n  type ValidationResult,\n} from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, Label } from \"@/components/ui/field\"\n\n/** Styles for one editable segment (month, day, hour...). The focused segment is filled with the primary colour. */\nexport const dateSegmentStyles = cn(\n  \"inline rounded-[5px] px-0.5 tabular-nums caret-transparent outline-none transition-colors\",\n  \"data-[type=literal]:px-0 data-[type=literal]:text-muted-foreground/70\",\n  \"data-[placeholder]:text-muted-foreground/70\",\n  \"data-[focused]:bg-primary data-[focused]:text-primary-foreground data-[focused]:data-[placeholder]:text-primary-foreground\",\n  \"data-[invalid]:text-destructive data-[invalid]:data-[focused]:bg-destructive data-[invalid]:data-[focused]:text-destructive-foreground\",\n  \"data-[disabled]:text-muted-foreground\",\n)\n\nexport interface DateInputProps extends Omit<AriaDateInputProps, \"children\"> {\n  /** Render only the segments, without the bordered field surface (used inside DatePicker groups). */\n  bare?: boolean\n}\n\n/** The segmented input itself. Each part is a spin button: type digits or use the arrow keys. */\nexport function DateInput({ className, bare, ...props }: DateInputProps) {\n  return (\n    <AriaDateInput\n      {...props}\n      className={composeRenderProps(className, (c) =>\n        cn(\n          \"flex items-center whitespace-nowrap text-sm\",\n          !bare && [\n            \"h-9 w-full min-w-0 rounded-lg border border-input bg-background px-3 shadow-xs transition-[border-color,box-shadow]\",\n            \"data-[hovered]:border-foreground/25 data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/40\",\n            \"data-[invalid]:border-destructive data-[invalid]:data-[focus-within]:ring-destructive/25 data-[disabled]:opacity-50\",\n          ],\n          c,\n        ),\n      )}\n    >\n      {(segment) => <DateSegment segment={segment} className={dateSegmentStyles} />}\n    </AriaDateInput>\n  )\n}\n\nexport interface DateFieldProps<T extends DateValue> extends AriaDateFieldProps<T> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n}\n\n/**\n * Type a date with locale-aware segments (no popover). Good for birthdays and dates people know by heart.\n * Use `granularity` for date-time, `minValue`/`maxValue` and `isRequired` for validation.\n */\nexport function DateField<T extends DateValue>({ label, description, errorMessage, className, ...props }: DateFieldProps<T>) {\n  return (\n    <AriaDateField {...props} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <DateInput />\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaDateField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Pickers"
+  ],
+  "meta": {
+    "tags": [
+      "date input",
+      "birthday",
+      "segments",
+      "typed date"
+    ],
+    "agent": "Use when people know the date (birthday, expiry) and a calendar would slow them down. Use DatePicker when browsing helps. Values are CalendarDate/CalendarDateTime; use granularity, minValue/maxValue, isRequired.",
+    "exports": [
+      "dateSegmentStyles",
+      "DateInput",
+      "DateField"
+    ],
+    "example": "import { CalendarDate, CalendarDateTime, getLocalTimeZone, today } from \"@internationalized/date\"\nimport { DateField } from \"@/components/ui/date-field\"\n\nexport const meta = {\n  title: \"Date Field\",\n  description: \"Keyboard-first date input with locale-aware segments, placeholders, date-time granularity and validation.\",\n  category: \"Pickers\",\n  tags: [\"date input\", \"birthday\", \"segments\", \"typed date\"],\n  agent: \"Use when people know the date (birthday, expiry) and a calendar would slow them down. Use DatePicker when browsing helps. Values are CalendarDate/CalendarDateTime; use granularity, minValue/maxValue, isRequired.\",\n}\n\nexport default function Example() {\n  const now = today(getLocalTimeZone())\n  return (\n    <div className=\"grid w-full max-w-xl gap-6 @md:grid-cols-2\">\n      <DateField label=\"Date of birth\" defaultValue={new CalendarDate(1992, 3, 14)} description=\"Used to verify your identity.\" />\n      <DateField label=\"Start date\" placeholderValue={now} isRequired description=\"Type or use the arrow keys.\" />\n      <DateField label=\"Meeting\" granularity=\"minute\" defaultValue={new CalendarDateTime(now.year, now.month, now.day, 14, 30)} />\n      <DateField label=\"Card expiry\" defaultValue={now.subtract({ months: 2 })} minValue={now} errorMessage=\"This card has expired.\" validationBehavior=\"aria\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/date-field"
+  }
+}

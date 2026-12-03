@@ -1,0 +1,1 @@
+import{$c as e,Ff as t}from"./index-DyH_lmHh.js";import{t as n}from"./donut-chart-Bf2pDvEg.js";t();var r=e();function i({showLabels:e=!0,showLegend:t=!1,label:i=`Pie chart`,height:a=240,...o}){return(0,r.jsx)(n,{variant:`pie`,showLabels:e,showLegend:t,label:i,height:a,legendPosition:`bottom`,...o})}export{i as t};

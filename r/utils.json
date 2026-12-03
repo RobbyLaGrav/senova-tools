@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "type": "registry:lib",
+  "title": "Utils",
+  "description": "cn() class merging plus number formatting helpers.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\n/** Merge class names, letting later Tailwind utilities win over earlier ones. */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n\n/** Compose a React Aria render-prop className with extra classes. */\nexport function composeRenderProps<T>(\n  className: string | ((values: T) => string) | undefined,\n  fn: (className: string, values: T) => string,\n): string | ((values: T) => string) {\n  if (typeof className === \"function\") return (values: T) => fn(className(values), values)\n  return ((values: T) => fn(className ?? \"\", values)) as (values: T) => string\n}\n\n/** Format a number compactly (12.4k, 3.1M). */\nexport function formatCompact(n: number) {\n  return new Intl.NumberFormat(\"en\", { notation: \"compact\", maximumFractionDigits: 1 }).format(n)\n}\n\n/** Format a currency amount. */\nexport function formatCurrency(n: number, currency = \"USD\") {\n  return new Intl.NumberFormat(\"en\", { style: \"currency\", currency, maximumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n)\n}\n\n/**\n * Scroll `el` into view inside its own scrolling box only. Unlike `el.scrollIntoView()`, this never scrolls the\n * page around it, or the page that embeds it in an iframe, so a chat that follows its newest message doesn't yank\n * the surrounding page. Pass `\"end\"` to stick to the bottom (chat), `\"start\"` to bring it to the top.\n */\nexport function scrollWithin(el: Element | null | undefined, block: \"start\" | \"end\" | \"nearest\" = \"nearest\", behavior: ScrollBehavior = \"auto\") {\n  if (!el) return\n  let box = el.parentElement\n  while (box && box !== document.body && box !== document.documentElement) {\n    const o = getComputedStyle(box).overflowY\n    if ((o === \"auto\" || o === \"scroll\") && box.scrollHeight > box.clientHeight) break\n    box = box.parentElement\n  }\n  const scroller = box && box !== document.body && box !== document.documentElement ? box : document.scrollingElement\n  if (!scroller) return\n  const r = el.getBoundingClientRect()\n  const b = scroller === document.scrollingElement ? { top: 0, bottom: window.innerHeight } : scroller.getBoundingClientRect()\n  let delta = 0\n  if (block === \"start\") delta = r.top - b.top\n  else if (block === \"end\") delta = r.bottom - b.bottom\n  else if (r.top < b.top) delta = r.top - b.top\n  else if (r.bottom > b.bottom) delta = r.bottom - b.bottom\n  if (delta) scroller.scrollBy({ top: delta, behavior })\n}\n"
+    }
+  ]
+}

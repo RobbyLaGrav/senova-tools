@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-big-wordmark",
+  "type": "registry:block",
+  "title": "Footer: giant wordmark",
+  "description": "An editorial footer with contact details and link lists above a giant, edge-to-edge brand wordmark that fades into the page.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/footer-big-wordmark.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { ArrowUpRight } from \"@/components/ui/icons\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Footer: giant wordmark\",\n  description: \"An editorial footer with contact details and link lists above a giant, edge-to-edge brand wordmark that fades into the page.\",\n  category: \"Marketing\",\n  tags: [\"footer\", \"wordmark\", \"big type\", \"editorial\", \"agency\", \"brand\"],\n  agent: \"Use for agencies, studios and brand-forward sites. Edit WORDMARK (short words work best) and the link groups. Wordmark scales with viewport width.\",\n  height: 620,\n}\n\nconst WORDMARK = \"halcyon\"\n\nconst GROUPS = [\n  { title: \"Studio\", links: [\"Work\", \"Services\", \"About\", \"Journal\"] },\n  { title: \"Follow\", links: [\"Instagram\", \"Dribbble\", \"LinkedIn\", \"Are.na\"], external: true },\n]\n\nexport default function FooterBigWordmark() {\n  return (\n    <footer className=\"overflow-hidden bg-background\">\n      <div className=\"mx-auto max-w-7xl px-4 pt-20 sm:px-6\">\n        <div className=\"grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]\">\n          <div>\n            <p className=\"text-sm text-muted-foreground\">Have a project in mind?</p>\n            <a href=\"#\" onClick={(e) => { e.preventDefault(); navigator.clipboard?.writeText(\"hello@halcyon.studio\").catch(() => {}); toast.success(\"Email address copied\", { description: \"hello@halcyon.studio\" }) }} className=\"group mt-3 inline-flex items-center gap-3 text-3xl font-medium tracking-tight sm:text-4xl\">\n              hello@halcyon.studio\n              <ArrowUpRight className=\"size-7 transition-transform duration-300 ease-out-expo group-hover:-translate-y-1 group-hover:translate-x-1\" />\n            </a>\n            <p className=\"mt-6 max-w-sm text-sm text-muted-foreground\">Independent brand & product design studio. Lisbon and New York. Currently booking from February.</p>\n          </div>\n          {GROUPS.map((g) => (\n            <nav key={g.title} aria-label={g.title}>\n              <h3 className=\"text-sm text-muted-foreground\">{g.title}</h3>\n              <ul className=\"mt-4 space-y-2 text-lg tracking-tight\">\n                {g.links.map((l) => (\n                  <li key={l}>\n                    <a href=\"#\" onClick={go(g.external ? `Halcyon on ${l}` : path(l))} className=\"group inline-flex items-center gap-1.5 transition-colors hover:text-primary\">\n                      {l}{g.external ? <ArrowUpRight className=\"size-4 opacity-40 transition-opacity group-hover:opacity-100\" /> : null}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </nav>\n          ))}\n        </div>\n        <div className=\"mt-16 flex flex-col gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between\">\n          <p>© 2026 Halcyon Studio Lda.</p>\n          <p>Lisbon 14:32 · New York 09:32</p>\n        </div>\n      </div>\n      <div aria-hidden className=\"relative mt-6 select-none\">\n        <p className=\"-mb-[0.08em] text-center font-semibold leading-[0.8] tracking-[-0.06em] text-[25vw] min-[1600px]:text-[400px] bg-gradient-to-b from-foreground from-10% via-foreground/50 to-foreground/0 to-85% bg-clip-text text-transparent\">\n          {WORDMARK}\n        </p>\n      </div>\n      <Toaster />\n    </footer>\n  )\n}\n\n/** Demo: links say where they would go. Swap href=\"#\" for your real routes. */\nfunction go(to: string) {\n  return (e: React.MouseEvent) => {\n    e.preventDefault()\n    toast(`Would open ${to}`)\n  }\n}\nconst path = (label: string) => \"/\" + label.toLowerCase().replace(/&/g, \"and\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\")\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "footer",
+      "wordmark",
+      "big type",
+      "editorial",
+      "agency",
+      "brand"
+    ],
+    "agent": "Use for agencies, studios and brand-forward sites. Edit WORDMARK (short words work best) and the link groups. Wordmark scales with viewport width.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/footer-big-wordmark"
+  }
+}

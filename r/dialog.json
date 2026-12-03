@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "Modal window with focus trapping, scroll locking, focus restore and animated enter/exit.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/dialog.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { DialogTrigger, Modal, ModalOverlay, Dialog as AriaDialog, Heading, Button as AriaButton, type ModalOverlayProps, type DialogProps as AriaDialogProps, type HeadingProps, composeRenderProps } from \"react-aria-components\"\nimport { X } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\n/** Wraps a trigger (usually a Button) and a DialogContent. Opening and closing are handled for you. */\nexport { DialogTrigger as Dialog }\n\nexport const overlayStyles = cn(\n  \"fixed inset-0 z-50 flex min-h-full items-center justify-center overflow-y-auto bg-black/40 p-4 backdrop-blur-[2px]\",\n  \"data-[entering]:animate-fade-in data-[exiting]:animate-fade-out\",\n)\n\nexport interface DialogContentProps extends Omit<ModalOverlayProps, \"children\"> {\n  children: AriaDialogProps[\"children\"]\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"\n  /** Hide the top-right close button. */\n  hideClose?: boolean\n  role?: \"dialog\" | \"alertdialog\"\n  \"aria-label\"?: string\n}\n\nconst sizes = { sm: \"max-w-sm\", md: \"max-w-lg\", lg: \"max-w-2xl\", xl: \"max-w-4xl\", full: \"max-w-[calc(100vw-2rem)] h-[calc(100vh-2rem)]\" }\n\n/**\n * A modal dialog: traps focus, restores it on close, closes on Escape and outside click (unless isDismissable={false}).\n * Children may be a function receiving { close }.\n */\nexport function DialogContent({ children, className, size = \"md\", hideClose, role, isDismissable = true, ...props }: DialogContentProps) {\n  return (\n    <ModalOverlay isDismissable={isDismissable} {...props} className={overlayStyles}>\n      <Modal\n        className={composeRenderProps(className, (c) =>\n          cn(\n            \"relative w-full rounded-2xl border bg-popover text-popover-foreground shadow-xl outline-none\",\n            \"data-[entering]:animate-zoom-in data-[exiting]:animate-zoom-out\",\n            sizes[size],\n            c,\n          ),\n        )}\n      >\n        <AriaDialog role={role} aria-label={props[\"aria-label\"]} className=\"relative flex max-h-[inherit] flex-col gap-4 p-6 outline-none\">\n          {(renderProps) => (\n            <>\n              {typeof children === \"function\" ? children(renderProps) : children}\n              {!hideClose ? (\n                <AriaButton slot=\"close\" aria-label=\"Close\" className=\"absolute right-3.5 top-3.5 rounded-md p-1 text-muted-foreground outline-none transition-colors data-[hovered]:bg-accent data-[hovered]:text-foreground data-[focus-visible]:ring-2 data-[focus-visible]:ring-ring\">\n                  <X className=\"size-4\" />\n                </AriaButton>\n              ) : null}\n            </>\n          )}\n        </AriaDialog>\n      </Modal>\n    </ModalOverlay>\n  )\n}\n\nexport function DialogHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"flex flex-col gap-1.5 pr-6\", className)} {...props} />\n}\n\nexport function DialogTitle({ className, ...props }: HeadingProps) {\n  return <Heading slot=\"title\" {...props} className={cn(\"text-lg font-semibold leading-tight tracking-tight\", className)} />\n}\n\nexport function DialogDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport function DialogBody({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"-mx-6 overflow-y-auto px-6\", className)} {...props} />\n}\n\nexport function DialogFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end\", className)} {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Overlays"
+  ],
+  "meta": {
+    "tags": [
+      "modal",
+      "popup",
+      "window"
+    ],
+    "agent": "Wrap <Button> and <DialogContent> in <Dialog>. Children can be ({ close }) => ... for a cancel button. Use AlertDialog for destructive confirmation, Sheet for side panels.",
+    "exports": [
+      "overlayStyles",
+      "DialogContent",
+      "DialogHeader",
+      "DialogTitle",
+      "DialogDescription",
+      "DialogBody",
+      "DialogFooter",
+      "Dialog"
+    ],
+    "example": "import * as React from \"react\"\nimport { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from \"@/components/ui/dialog\"\nimport { Button } from \"@/components/ui/button\"\nimport { TextField } from \"@/components/ui/text-field\"\nimport { Avatar } from \"@/components/ui/avatar\"\n\nexport const meta = {\n  title: \"Dialog\",\n  description: \"Modal window with focus trapping, scroll locking, focus restore and animated enter/exit.\",\n  category: \"Overlays\",\n  tags: [\"modal\", \"popup\", \"window\"],\n  agent: \"Wrap <Button> and <DialogContent> in <Dialog>. Children can be ({ close }) => ... for a cancel button. Use AlertDialog for destructive confirmation, Sheet for side panels.\",\n}\n\nexport default function Example() {\n  const [profile, setProfile] = React.useState({ name: \"Ada Lovelace\", handle: \"@ada\" })\n  return (\n    <div className=\"flex w-full max-w-sm items-center gap-3 rounded-2xl border bg-card p-4 shadow-xs\">\n      <Avatar name={profile.name} />\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-medium\">{profile.name}</p>\n        <p className=\"truncate text-xs text-muted-foreground\">{profile.handle} · Product design</p>\n      </div>\n      <Dialog>\n        <Button variant=\"outline\" size=\"sm\">Edit profile</Button>\n        <DialogContent>\n          {({ close }) => (\n            <form\n              className=\"flex min-h-0 flex-col gap-4\"\n              onSubmit={(e) => {\n                e.preventDefault()\n                const data = new FormData(e.currentTarget)\n                setProfile({ name: String(data.get(\"name\") || profile.name), handle: String(data.get(\"handle\") || profile.handle) })\n                close()\n              }}\n            >\n              <DialogHeader>\n                <DialogTitle>Edit profile</DialogTitle>\n                <DialogDescription>Changes are saved to your workspace.</DialogDescription>\n              </DialogHeader>\n              <DialogBody className=\"grid gap-4\">\n                <TextField label=\"Name\" name=\"name\" defaultValue={profile.name} autoFocus />\n                <TextField label=\"Handle\" name=\"handle\" defaultValue={profile.handle} />\n              </DialogBody>\n              <DialogFooter>\n                <Button variant=\"outline\" onPress={close}>Cancel</Button>\n                <Button type=\"submit\">Save changes</Button>\n              </DialogFooter>\n            </form>\n          )}\n        </DialogContent>\n      </Dialog>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/dialog"
+  }
+}

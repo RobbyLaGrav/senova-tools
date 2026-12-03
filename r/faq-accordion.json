@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-accordion",
+  "type": "registry:block",
+  "title": "FAQ: accordion",
+  "description": "A centered, single-column FAQ of rounded accordion cards; the open card lifts onto a raised surface with a rotating chevron.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/faq-accordion.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport { Button as AriaButton, Disclosure, DisclosureGroup, DisclosurePanel, Heading } from \"react-aria-components\"\nimport { ChevronDown } from \"@/components/ui/icons\"\nimport { LinkButton } from \"@/components/ui/button\"\n\nexport const meta = {\n  title: \"FAQ: accordion\",\n  description: \"A centered, single-column FAQ of rounded accordion cards; the open card lifts onto a raised surface with a rotating chevron.\",\n  category: \"Marketing\",\n  tags: [\"faq\", \"accordion\", \"questions\", \"disclosure\", \"help\"],\n  agent: \"Use on landing and pricing pages. Edit FAQS. Built on React Aria DisclosureGroup (one open at a time; set allowsMultipleExpanded to change).\",\n  height: 1020,\n}\n\nconst FAQS = [\n  { q: \"Can Harbor see my passwords?\", a: \"No. Your vault is encrypted on your device with a key derived from your master password before anything is synced. We never receive your master password or the key, so we couldn't read your data even if we were compelled to.\" },\n  { q: \"What happens if I forget my master password?\", a: \"During setup you create an Emergency Kit with a recovery code. Use it to regain access on any device. You can also nominate up to three trusted contacts who can approve a recovery after a waiting period you choose.\" },\n  { q: \"Does Harbor work with passkeys?\", a: \"Yes. Harbor stores and syncs passkeys across macOS, Windows, iOS, Android and every major browser, so you can sign in to sites that support passkeys with Face ID, Touch ID or Windows Hello.\" },\n  { q: \"Can I import from my current password manager?\", a: \"Import directly from 1Password, Bitwarden, LastPass, Dashlane, Chrome, Safari and Firefox, or any CSV. Most imports take less than a minute and keep folders and tags intact.\" },\n  { q: \"How does family sharing work?\", a: \"Family plans include up to 6 people, each with a private vault, plus shared vaults for things like streaming accounts and the Wi-Fi password. Admins can recover locked-out members.\" },\n  { q: \"Has Harbor been independently audited?\", a: \"Every year. Our latest audits by Cure53 and Trail of Bits are published in full on our security page, along with our bug bounty results.\" },\n]\n\nexport default function FaqAccordion() {\n  return (\n    <section className=\"bg-background py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-3xl px-4 sm:px-6\">\n        <div className=\"text-center\">\n          <h2 className=\"text-balance text-4xl font-semibold tracking-tight sm:text-5xl\">Questions, answered</h2>\n          <p className=\"mt-4 text-lg text-muted-foreground\">Everything you need to know about keeping your digital life safe with Harbor.</p>\n        </div>\n\n        <DisclosureGroup defaultExpandedKeys={[\"0\"]} className=\"mt-12 space-y-3\">\n          {FAQS.map((f, i) => (\n            <Disclosure\n              key={f.q}\n              id={String(i)}\n              className=\"group rounded-2xl border bg-muted/30 transition-[background-color,box-shadow] duration-200 data-[expanded]:bg-card data-[expanded]:shadow-md\"\n            >\n              <Heading>\n                <AriaButton slot=\"trigger\" className=\"flex w-full items-center justify-between gap-6 rounded-2xl px-5 py-4 text-left font-medium outline-none data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring sm:px-6 sm:py-5\">\n                  {f.q}\n                  <span className=\"grid size-7 shrink-0 place-items-center rounded-full border bg-background transition-transform duration-300 ease-out-expo group-data-[expanded]:rotate-180 group-data-[expanded]:border-primary/30 group-data-[expanded]:text-primary\">\n                    <ChevronDown className=\"size-4\" />\n                  </span>\n                </AriaButton>\n              </Heading>\n              <DisclosurePanel>\n                <p className=\"px-5 pb-5 text-[15px] leading-relaxed text-muted-foreground sm:px-6 sm:pr-16\">{f.a}</p>\n              </DisclosurePanel>\n            </Disclosure>\n          ))}\n        </DisclosureGroup>\n\n        <p className=\"mt-10 text-center text-sm text-muted-foreground\">\n          Still curious? <LinkButton href=\"#\" variant=\"link\" className=\"text-sm\">Read our security whitepaper</LinkButton>\n        </p>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "faq",
+      "accordion",
+      "questions",
+      "disclosure",
+      "help"
+    ],
+    "agent": "Use on landing and pricing pages. Edit FAQS. Built on React Aria DisclosureGroup (one open at a time; set allowsMultipleExpanded to change).",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/faq-accordion"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "A single show/hide region with a rotating chevron and smooth height animation, controlled or uncontrolled.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/collapsible.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport {\n  Disclosure,\n  DisclosurePanel,\n  Button as AriaButton,\n  composeRenderProps,\n  type DisclosureProps,\n  type DisclosurePanelProps,\n  type ButtonProps as AriaButtonProps,\n} from \"react-aria-components\"\nimport { ChevronDown } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface CollapsibleProps extends DisclosureProps {}\n\n/**\n * A single show/hide region (React Aria Disclosure). Compose CollapsibleTrigger and CollapsibleContent inside.\n * Uncontrolled with `defaultExpanded`, controlled with `isExpanded` + `onExpandedChange`. For several sections use Accordion.\n */\nexport function Collapsible({ className, ...props }: CollapsibleProps) {\n  return <Disclosure {...props} className={composeRenderProps(className, (c) => cn(\"group/collapsible flex flex-col\", c))} />\n}\n\nexport interface CollapsibleTriggerProps extends AriaButtonProps {\n  /** Show the rotating chevron at the end. Default true. */\n  showChevron?: boolean\n}\n\n/** The button that toggles a Collapsible. Unstyled except for focus ring and chevron; style it like any button. */\nexport function CollapsibleTrigger({ className, showChevron = true, children, ...props }: CollapsibleTriggerProps) {\n  return (\n    <AriaButton\n      slot=\"trigger\"\n      {...props}\n      className={composeRenderProps(className, (c) =>\n        cn(\n          \"flex items-center gap-2 rounded-md text-left text-sm font-medium outline-none transition-colors\",\n          \"data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring data-[disabled]:opacity-50\",\n          c,\n        ),\n      )}\n    >\n      {composeRenderProps(children, (kids) => (\n        <>\n          {kids}\n          {showChevron ? (\n            <ChevronDown aria-hidden className=\"ml-auto size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-out-expo group-data-[expanded]/collapsible:rotate-180\" />\n          ) : null}\n        </>\n      ))}\n    </AriaButton>\n  )\n}\n\n/** The content that expands and collapses with a smooth height animation. Searchable with the browser's find (hidden=\"until-found\"). */\nexport function CollapsibleContent({ className, children, ...props }: DisclosurePanelProps) {\n  return (\n    <DisclosurePanel\n      {...props}\n      className={composeRenderProps(className, (c) =>\n        cn(\"h-(--disclosure-panel-height) overflow-clip transition-[height,opacity] duration-300 ease-out-expo group-data-[expanded]/collapsible:opacity-100 opacity-0\", c),\n      )}\n    >\n      {children}\n    </DisclosurePanel>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "collapsible",
+      "disclosure",
+      "expand",
+      "toggle",
+      "show more",
+      "details"
+    ],
+    "agent": "Use to hide secondary detail behind one trigger (advanced options, more rows, release notes). <Collapsible defaultExpanded | isExpanded onExpandedChange> > <CollapsibleTrigger> + <CollapsibleContent>. The trigger is unstyled except focus ring: style it to fit. For several related sections use Accordion.",
+    "exports": [
+      "Collapsible",
+      "CollapsibleTrigger",
+      "CollapsibleContent"
+    ],
+    "example": "import * as React from \"react\"\nimport { GitBranch, GitCommit as GitCommitHorizontal } from \"@/components/ui/icons\"\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from \"@/components/ui/collapsible\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport const meta = {\n  title: \"Collapsible\",\n  description: \"A single show/hide region with a rotating chevron and smooth height animation, controlled or uncontrolled.\",\n  category: \"Layout\",\n  tags: [\"collapsible\", \"disclosure\", \"expand\", \"toggle\", \"show more\", \"details\"],\n  agent: \"Use to hide secondary detail behind one trigger (advanced options, more rows, release notes). <Collapsible defaultExpanded | isExpanded onExpandedChange> > <CollapsibleTrigger> + <CollapsibleContent>. The trigger is unstyled except focus ring: style it to fit. For several related sections use Accordion.\",\n}\n\nconst COMMITS = [\n  [\"a1f9c3e\", \"Add icon collapse to sidebar\", \"Maya Okafor\"],\n  [\"7d02b11\", \"Fix tooltip offset on nav rail\", \"Theo Lindqvist\"],\n  [\"c44e8a0\", \"Animate tab indicator\", \"Priya Raman\"],\n]\n\nexport default function Example() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-6\">\n      <Collapsible defaultExpanded className=\"rounded-xl border bg-card\">\n        <CollapsibleTrigger className=\"w-full px-4 py-3 data-[hovered]:bg-muted/50\">\n          <GitBranch className=\"size-4 text-muted-foreground\" />\n          <span className=\"font-medium\">feat/navigation</span>\n          <Badge size=\"sm\" variant=\"soft\">3 commits</Badge>\n        </CollapsibleTrigger>\n        <CollapsibleContent>\n          <ul className=\"border-t\">\n            {COMMITS.map(([sha, msg, who]) => (\n              <li key={sha} className=\"flex items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0\">\n                <GitCommitHorizontal className=\"size-4 shrink-0 text-muted-foreground\" />\n                <span className=\"flex-1 truncate\">{msg}</span>\n                <span className=\"hidden text-xs text-muted-foreground sm:inline\">{who}</span>\n                <code className=\"font-mono text-xs text-muted-foreground\">{sha}</code>\n              </li>\n            ))}\n          </ul>\n        </CollapsibleContent>\n      </Collapsible>\n\n      <Collapsible isExpanded={open} onExpandedChange={setOpen}>\n        <p className=\"text-sm leading-relaxed text-muted-foreground\">\n          Senova components are built on React Aria, so keyboard navigation, focus management and screen reader announcements work out of the box.\n        </p>\n        <CollapsibleContent>\n          <p className=\"pt-3 text-sm leading-relaxed text-muted-foreground\">\n            Each component is tested with VoiceOver, NVDA and TalkBack, respects reduced motion, and ships with visible focus rings that meet WCAG 2.2 contrast.\n          </p>\n        </CollapsibleContent>\n        <CollapsibleTrigger className=\"mt-2 w-fit text-primary data-[hovered]:underline\">{open ? \"Show less\" : \"Read more\"}</CollapsibleTrigger>\n      </Collapsible>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/collapsible"
+  }
+}

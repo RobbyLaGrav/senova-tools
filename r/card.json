@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "A composable surface with header, action slot, content and footer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/card.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n/** A surface that groups related content. Compose with CardHeader, CardTitle, CardDescription, CardContent, CardFooter. */\nexport function Card({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"card\" className={cn(\"flex flex-col rounded-xl border bg-card text-card-foreground shadow-xs\", className)} {...props} />\n}\n\nexport function CardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"card-header\" className={cn(\"grid auto-rows-min grid-cols-[1fr_auto] items-start gap-1 p-5 pb-0 [&:has([data-slot=card-action])]:gap-x-4\", className)} {...props} />\n}\n\nexport function CardTitle({ className, ...props }: React.ComponentProps<\"h3\">) {\n  return <h3 data-slot=\"card-title\" className={cn(\"text-base font-semibold leading-tight tracking-tight\", className)} {...props} />\n}\n\nexport function CardDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"card-description\" className={cn(\"col-start-1 text-sm text-muted-foreground\", className)} {...props} />\n}\n\n/** Top-right slot inside CardHeader for a button or menu. */\nexport function CardAction({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"card-action\" className={cn(\"col-start-2 row-span-2 row-start-1 self-start justify-self-end\", className)} {...props} />\n}\n\nexport function CardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"card-content\" className={cn(\"p-5\", className)} {...props} />\n}\n\nexport function CardFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"card-footer\" className={cn(\"flex items-center gap-2 border-t px-5 py-3.5\", className)} {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "Layout"
+  ],
+  "meta": {
+    "tags": [
+      "surface",
+      "panel",
+      "container"
+    ],
+    "agent": "Group related content. Use CardAction for a top-right menu. Don't nest cards more than one level.",
+    "exports": [
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardDescription",
+      "CardAction",
+      "CardContent",
+      "CardFooter"
+    ],
+    "example": "import { MoreHorizontal } from \"@/components/ui/icons\"\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Button } from \"@/components/ui/button\"\nimport { Menu, MenuItem, MenuPopover, MenuTrigger } from \"@/components/ui/menu\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\nexport const meta = {\n  title: \"Card\",\n  description: \"A composable surface with header, action slot, content and footer.\",\n  category: \"Layout\",\n  tags: [\"surface\", \"panel\", \"container\"],\n  agent: \"Group related content. Use CardAction for a top-right menu. Don't nest cards more than one level.\",\n}\n\nexport default function Example() {\n  return (\n    <>\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Team plan</CardTitle>\n        <CardDescription>Renews on Dec 12 for 8 seats.</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\"><MoreHorizontal /></Button>\n            <MenuPopover placement=\"bottom end\">\n              <Menu aria-label=\"Plan actions\" onAction={(k) => toast(k === \"invoices\" ? \"Opening invoices\" : k === \"seats\" ? \"Opening seat management\" : \"Renewal reminder set\", { description: k === \"remind\" ? \"We'll email you 7 days before Dec 12.\" : undefined })}>\n                <MenuItem id=\"invoices\">View invoices</MenuItem>\n                <MenuItem id=\"seats\">Manage seats</MenuItem>\n                <MenuItem id=\"remind\">Remind me before renewal</MenuItem>\n              </Menu>\n            </MenuPopover>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent>\n        <div className=\"flex items-baseline gap-1\"><span className=\"text-3xl font-semibold tracking-tight\">$96</span><span className=\"text-sm text-muted-foreground\">/ month</span></div>\n      </CardContent>\n      <CardFooter className=\"justify-end\">\n        <Button variant=\"outline\" size=\"sm\" onPress={() => toast(\"Opening billing\", { description: \"Change seats, payment method or cancel the Team plan.\" })}>Manage</Button>\n        <Button size=\"sm\" onPress={() => toast.success(\"Upgraded to Business\", { description: \"8 seats at $24/month each, prorated from today.\" })}>Upgrade</Button>\n      </CardFooter>\n    </Card>\n    <Toaster />\n    </>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/card"
+  }
+}

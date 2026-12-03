@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Shimmering placeholders plus composed presets for text, avatars and cards, so loading layouts match the real content.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nexport const skeletonVariants = cva(\"block shrink-0 bg-muted\", {\n  variants: {\n    animation: {\n      pulse: \"animate-pulse-soft\",\n      shimmer:\n        \"animate-shimmer bg-[linear-gradient(90deg,var(--color-muted)_0%,color-mix(in_oklch,var(--color-foreground)_7%,var(--color-muted))_50%,var(--color-muted)_100%)] bg-[length:200%_100%]\",\n      none: \"\",\n    },\n    shape: { rect: \"rounded-md\", circle: \"rounded-full\", pill: \"rounded-full\", text: \"h-3 rounded-sm\" },\n  },\n  defaultVariants: { animation: \"shimmer\", shape: \"rect\" },\n})\n\nexport interface SkeletonProps extends React.ComponentProps<\"span\">, VariantProps<typeof skeletonVariants> {}\n\n/** A placeholder block shown while content loads. Size it with Tailwind (`h-4 w-32`); hidden from assistive tech. */\nexport function Skeleton({ className, animation, shape, ...props }: SkeletonProps) {\n  return <span aria-hidden data-slot=\"skeleton\" className={cn(skeletonVariants({ animation, shape }), className)} {...props} />\n}\n\nexport interface SkeletonTextProps extends React.ComponentProps<\"div\"> {\n  /** Number of lines. The last line is shorter, like real paragraphs. */\n  lines?: number\n  animation?: SkeletonProps[\"animation\"]\n}\n\n/** A paragraph-shaped placeholder: several text lines with a ragged last line. */\nexport function SkeletonText({ lines = 3, animation, className, ...props }: SkeletonTextProps) {\n  const widths = [\"100%\", \"94%\", \"97%\", \"88%\", \"92%\"]\n  return (\n    <div aria-hidden className={cn(\"flex w-full flex-col gap-2\", className)} {...props}>\n      {Array.from({ length: lines }, (_, i) => (\n        <Skeleton key={i} shape=\"text\" animation={animation} style={{ width: i === lines - 1 && lines > 1 ? \"62%\" : widths[i % widths.length] }} />\n      ))}\n    </div>\n  )\n}\n\nconst avatarSizes = { xs: \"size-6\", sm: \"size-8\", md: \"size-10\", lg: \"size-12\", xl: \"size-16\" }\n\nexport interface SkeletonAvatarProps extends Omit<SkeletonProps, \"shape\"> {\n  size?: keyof typeof avatarSizes\n  shape?: \"circle\" | \"square\"\n}\n\n/** A placeholder matching Avatar sizes. */\nexport function SkeletonAvatar({ size = \"md\", shape = \"circle\", className, ...props }: SkeletonAvatarProps) {\n  return <Skeleton shape={shape === \"circle\" ? \"circle\" : \"rect\"} className={cn(avatarSizes[size], shape === \"square\" && \"rounded-lg\", className)} {...props} />\n}\n\nexport interface SkeletonCardProps extends React.ComponentProps<\"div\"> {\n  /** Show a media area on top (image or chart placeholder). */\n  media?: boolean\n  /** Show a footer with action placeholders. */\n  footer?: boolean\n  animation?: SkeletonProps[\"animation\"]\n}\n\n/** A card-shaped loading placeholder: optional media, avatar header, text lines and footer. Announces \"Loading\" once. */\nexport function SkeletonCard({ media = true, footer = true, animation, className, ...props }: SkeletonCardProps) {\n  return (\n    <div role=\"status\" aria-label=\"Loading\" aria-busy className={cn(\"flex w-full flex-col overflow-hidden rounded-xl border bg-card shadow-xs\", className)} {...props}>\n      {media ? <Skeleton animation={animation} className=\"h-32 w-full rounded-none\" /> : null}\n      <div className=\"flex flex-col gap-4 p-5\">\n        <div className=\"flex items-center gap-3\">\n          <SkeletonAvatar size=\"sm\" animation={animation} />\n          <div className=\"flex flex-1 flex-col gap-1.5\">\n            <Skeleton shape=\"text\" animation={animation} className=\"w-1/2\" />\n            <Skeleton shape=\"text\" animation={animation} className=\"h-2.5 w-1/3\" />\n          </div>\n        </div>\n        <SkeletonText lines={3} animation={animation} />\n      </div>\n      {footer ? (\n        <div className=\"flex items-center gap-2 border-t px-5 py-3.5\">\n          <Skeleton animation={animation} className=\"h-8 w-20 rounded-md\" />\n          <Skeleton animation={animation} className=\"h-8 w-16 rounded-md\" />\n        </div>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "skeleton",
+      "loading",
+      "placeholder",
+      "shimmer",
+      "shell"
+    ],
+    "agent": "Use while first-loading content: mirror the real layout with Skeleton (size via className), SkeletonText (lines), SkeletonAvatar (size) and SkeletonCard. `animation` shimmer/pulse/none. For reloading existing content use LoadingOverlay.",
+    "exports": [
+      "skeletonVariants",
+      "Skeleton",
+      "SkeletonText",
+      "SkeletonAvatar",
+      "SkeletonCard"
+    ],
+    "example": "import { Skeleton, SkeletonText, SkeletonAvatar, SkeletonCard } from \"@/components/ui/skeleton\"\n\nexport const meta = {\n  title: \"Skeleton\",\n  description: \"Shimmering placeholders plus composed presets for text, avatars and cards, so loading layouts match the real content.\",\n  category: \"Feedback\",\n  tags: [\"skeleton\", \"loading\", \"placeholder\", \"shimmer\", \"shell\"],\n  agent: \"Use while first-loading content: mirror the real layout with Skeleton (size via className), SkeletonText (lines), SkeletonAvatar (size) and SkeletonCard. `animation` shimmer/pulse/none. For reloading existing content use LoadingOverlay.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-[820px] max-w-full grid-cols-1 gap-5 @xl:grid-cols-[1fr_1.2fr]\">\n      <SkeletonCard />\n      <div className=\"flex flex-col gap-5\">\n        <div role=\"status\" aria-label=\"Loading contacts\" className=\"divide-y rounded-xl border bg-card shadow-xs\">\n          {[0, 1, 2].map((i) => (\n            <div key={i} className=\"flex items-center gap-3 px-4 py-3\">\n              <SkeletonAvatar size=\"sm\" />\n              <div className=\"flex flex-1 flex-col gap-1.5\">\n                <Skeleton shape=\"text\" style={{ width: `${48 - i * 8}%` }} />\n                <Skeleton shape=\"text\" className=\"h-2.5\" style={{ width: `${32 + i * 6}%` }} />\n              </div>\n              <Skeleton shape=\"pill\" className=\"h-5 w-14\" />\n            </div>\n          ))}\n        </div>\n        <div role=\"status\" aria-label=\"Loading article\" className=\"rounded-xl border bg-card p-5 shadow-xs\">\n          <Skeleton animation=\"pulse\" className=\"mb-4 h-5 w-2/3\" />\n          <SkeletonText lines={4} animation=\"pulse\" />\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\" role=\"status\" aria-label=\"Loading metrics\">\n          {[0, 1, 2].map((i) => (\n            <div key={i} className=\"flex flex-col gap-2.5 rounded-xl border bg-card p-4 shadow-xs\">\n              <Skeleton shape=\"text\" className=\"w-1/2\" />\n              <Skeleton className=\"h-7 w-3/4\" />\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/skeleton"
+  }
+}

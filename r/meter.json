@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "type": "registry:ui",
+  "title": "Meter",
+  "description": "Accessible gauge for a value within a range, coloured by thresholds, with optional segments and threshold ticks.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/meter.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Meter as AriaMeter, composeRenderProps, type MeterProps as AriaMeterProps } from \"react-aria-components\"\nimport { cn } from \"@/lib/utils\"\nimport { Label } from \"@/components/ui/field\"\n\nexport type MeterTone = \"primary\" | \"success\" | \"warning\" | \"destructive\" | \"info\"\n\n/** A colour band: applies while the percentage is at or above `from`. */\nexport interface MeterThreshold {\n  from: number\n  tone: MeterTone\n}\n\nconst fill: Record<MeterTone, string> = { primary: \"bg-primary\", success: \"bg-success\", warning: \"bg-warning\", destructive: \"bg-destructive\", info: \"bg-info\" }\nconst text: Record<MeterTone, string> = { primary: \"text-primary\", success: \"text-success\", warning: \"text-warning-foreground dark:text-warning\", destructive: \"text-destructive\", info: \"text-info\" }\n\n/** Default bands: green until 70%, amber until 90%, then red. */\nexport const defaultMeterThresholds: MeterThreshold[] = [\n  { from: 0, tone: \"success\" },\n  { from: 70, tone: \"warning\" },\n  { from: 90, tone: \"destructive\" },\n]\n\n/** Pick the tone for a percentage from a threshold list. */\nexport function toneForPercent(pct: number, thresholds: MeterThreshold[] = defaultMeterThresholds): MeterTone {\n  let t: MeterTone = thresholds[0]?.tone ?? \"primary\"\n  for (const th of [...thresholds].sort((a, b) => a.from - b.from)) if (pct >= th.from) t = th.tone\n  return t\n}\n\nexport interface MeterProps extends AriaMeterProps {\n  label?: React.ReactNode\n  /** Show the value text. Default true. */\n  showValue?: boolean\n  /** Colour bands by percentage. Pass [] or `tone` for a single colour. */\n  thresholds?: MeterThreshold[]\n  /** Fixed colour; overrides thresholds. */\n  tone?: MeterTone\n  /** Split the bar into N segments (battery / signal style). */\n  segments?: number\n  size?: \"sm\" | \"md\" | \"lg\"\n  description?: React.ReactNode\n  /** Draw tick marks at each threshold. */\n  showThresholds?: boolean\n}\n\nconst heights = { sm: \"h-1.5\", md: \"h-2\", lg: \"h-3\" }\n\n/**\n * A static measurement within a known range (React Aria Meter), coloured by thresholds: storage, quota, password strength, health.\n * Use Progress for task completion instead.\n */\nexport function Meter({ label, showValue = true, thresholds = defaultMeterThresholds, tone, segments, size = \"md\", description, showThresholds, className, ...props }: MeterProps) {\n  return (\n    <AriaMeter {...props} className={composeRenderProps(className, (c) => cn(\"flex w-full flex-col gap-2\", c))}>\n      {({ percentage, valueText }) => {\n        const t = tone ?? toneForPercent(percentage, thresholds)\n        return (\n          <>\n            {label || showValue ? (\n              <div className=\"flex items-baseline justify-between gap-3\">\n                {label ? <Label>{label}</Label> : <span />}\n                {showValue ? <span className={cn(\"shrink-0 whitespace-nowrap text-sm font-medium tabular-nums\", text[t])}>{valueText}</span> : null}\n              </div>\n            ) : null}\n            {segments ? (\n              <div className={cn(\"flex w-full gap-1\", heights[size])}>\n                {Array.from({ length: segments }, (_, i) => {\n                  const on = percentage >= ((i + 1) / segments) * 100 - 100 / segments / 2\n                  return <span key={i} className={cn(\"h-full flex-1 rounded-full transition-colors duration-300\", on ? fill[t] : \"bg-muted\")} />\n                })}\n              </div>\n            ) : (\n              <div className={cn(\"relative w-full overflow-hidden rounded-full bg-muted\", heights[size])}>\n                <div className={cn(\"h-full rounded-full transition-[width,background-color] duration-500 ease-out-expo\", fill[t])} style={{ width: `${percentage}%` }} />\n                {showThresholds\n                  ? thresholds.filter((th) => th.from > 0 && th.from < 100).map((th) => (\n                      <span key={th.from} aria-hidden className=\"absolute inset-y-0 w-0.5 bg-background\" style={{ left: `${th.from}%` }} />\n                    ))\n                  : null}\n              </div>\n            )}\n            {description ? <p className=\"text-xs text-muted-foreground\">{description}</p> : null}\n          </>\n        )\n      }}\n    </AriaMeter>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Feedback"
+  ],
+  "meta": {
+    "tags": [
+      "meter",
+      "gauge",
+      "quota",
+      "storage",
+      "strength",
+      "threshold",
+      "capacity"
+    ],
+    "agent": "Use for measurements in a known range (disk, CPU, quota, password strength). `thresholds` [{from, tone}] colour the fill (default green <70, amber <90, red); `tone` forces one colour; `segments` gives a stepped look. Use Progress for task completion, UsageMeter for plan limits.",
+    "exports": [
+      "defaultMeterThresholds",
+      "toneForPercent",
+      "Meter"
+    ],
+    "example": "import { Meter } from \"@/components/ui/meter\"\n\nexport const meta = {\n  title: \"Meter\",\n  description: \"Accessible gauge for a value within a range, coloured by thresholds, with optional segments and threshold ticks.\",\n  category: \"Feedback\",\n  tags: [\"meter\", \"gauge\", \"quota\", \"storage\", \"strength\", \"threshold\", \"capacity\"],\n  agent: \"Use for measurements in a known range (disk, CPU, quota, password strength). `thresholds` [{from, tone}] colour the fill (default green <70, amber <90, red); `tone` forces one colour; `segments` gives a stepped look. Use Progress for task completion, UsageMeter for plan limits.\",\n}\n\nexport default function Example() {\n  return (\n    <div className=\"grid w-[680px] max-w-full grid-cols-1 gap-x-10 gap-y-7 @md:grid-cols-2\">\n      <Meter label=\"CPU\" value={34} showThresholds description=\"8 vCPU · us-east-1\" />\n      <Meter label=\"Memory\" value={78} showThresholds description=\"12.5 of 16 GB\" />\n      <Meter label=\"Disk\" value={96} showThresholds description=\"Cleanup recommended\" />\n      <Meter label=\"Database connections\" value={142} maxValue={200} valueLabel=\"142 / 200\" />\n      <Meter\n        label=\"Password strength\"\n        value={3}\n        maxValue={4}\n        segments={4}\n        valueLabel=\"Strong\"\n        thresholds={[\n          { from: 0, tone: \"destructive\" },\n          { from: 50, tone: \"warning\" },\n          { from: 75, tone: \"success\" },\n        ]}\n      />\n      <Meter label=\"Lead score\" value={68} tone=\"info\" segments={10} size=\"sm\" valueLabel=\"68 / 100\" />\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/meter"
+  }
+}

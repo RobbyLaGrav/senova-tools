@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-centered-gradient",
+  "type": "registry:block",
+  "title": "Hero: centered with gradient glow",
+  "description": "Centered hero with a soft brand-gradient aura, gradient-ink headline, dual CTAs and social proof under a fading grid.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/avatar.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/dialog.json",
+    "https://robbylagrav.github.io/senova-tools/r/form.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/text-field.json",
+    "https://robbylagrav.github.io/senova-tools/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/hero-centered-gradient.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ArrowRight, Sparkles, CircleCheck } from \"@/components/ui/icons\"\nimport { LinkButton, Button } from \"@/components/ui/button\"\nimport { AvatarGroup } from \"@/components/ui/avatar\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\nimport { DialogContent, DialogDescription, DialogHeader, DialogTitle } from \"@/components/ui/dialog\"\nimport { Form } from \"@/components/ui/form\"\nimport { TextField } from \"@/components/ui/text-field\"\n\nexport const meta = {\n  title: \"Hero: centered with gradient glow\",\n  description: \"Centered hero with a soft brand-gradient aura, gradient-ink headline, dual CTAs and social proof under a fading grid.\",\n  category: \"Marketing\",\n  tags: [\"hero\", \"landing\", \"gradient\", \"centered\", \"headline\", \"cta\"],\n  agent: \"Top of a landing page. Replace HERO copy, CTA hrefs and CUSTOMERS. The glow uses brand-from/brand-to so it follows the theme.\",\n  height: 680,\n}\n\nconst HERO = {\n  eyebrow: \"Lumen 3.0 is here\",\n  title: [\"Analytics that answer\", \"before you ask\"],\n  body: \"Lumen watches every metric in your warehouse and tells you what changed, why it changed, and who should care. No dashboards to babysit.\",\n  primary: { label: \"Start free trial\", href: \"#\" },\n  secondary: { label: \"Book a demo\", href: \"#\" },\n}\n\nconst CUSTOMERS = [\n  { name: \"Priya Raman\" }, { name: \"Diego Alvarez\" }, { name: \"Hana Sato\" }, { name: \"Tom Becker\" }, { name: \"Ola Nwosu\" },\n]\n\nexport default function HeroCenteredGradient() {\n  const [cta, setCta] = React.useState<Cta | null>(null)\n  return (\n    <section className=\"relative isolate overflow-hidden bg-background px-4 py-24 sm:px-6 sm:py-32\">\n      <div aria-hidden className=\"absolute inset-0 -z-10 [background-image:linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_0%,black,transparent)] opacity-70\" />\n      <div aria-hidden className=\"absolute left-1/2 top-[-12rem] -z-10 h-[34rem] w-[60rem] max-w-[160vw] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-from/40 via-brand-to/30 to-chart-2/30 blur-3xl animate-pulse-soft\" />\n      <div aria-hidden className=\"absolute left-1/2 top-24 -z-10 h-64 w-64 -translate-x-[140%] rounded-full bg-brand-to/20 blur-3xl\" />\n\n      <div className=\"mx-auto flex max-w-3xl flex-col items-center text-center\">\n        <a href=\"#\" onClick={(e) => { e.preventDefault(); toast(\"Would open /changelog/lumen-3\", { description: \"Everything new in Lumen 3.0.\" }) }} className=\"group inline-flex items-center gap-2 rounded-full border bg-background/70 py-1 pl-1 pr-3 text-xs font-medium shadow-xs backdrop-blur animate-rise\">\n          <span className=\"inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-from to-brand-to px-2 py-0.5 text-white\"><Sparkles className=\"size-3\" />New</span>\n          {HERO.eyebrow}\n          <ArrowRight className=\"size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5\" />\n        </a>\n        <h1 className=\"mt-8 text-balance text-4xl font-semibold tracking-tighter sm:text-6xl lg:text-7xl animate-rise [animation-delay:40ms]\">\n          {HERO.title[0]}{\" \"}\n          <span className=\"bg-gradient-to-r from-brand-from via-brand-to to-chart-5 bg-clip-text text-transparent\">{HERO.title[1]}</span>\n        </h1>\n        <p className=\"mt-6 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg animate-rise [animation-delay:80ms]\">{HERO.body}</p>\n        <div className=\"mt-10 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center\">\n          <LinkButton href={HERO.primary.href} onPress={() => setCta({ title: \"Start your free trial\", text: \"Full access for 14 days. No credit card needed.\", submit: \"Start free trial\", done: \"Your trial has started\" })} variant=\"gradient\" size=\"xl\">{HERO.primary.label}<ArrowRight /></LinkButton>\n          <LinkButton href={HERO.secondary.href} onPress={() => setCta({ title: \"Book a demo\", text: \"A 30-minute walkthrough with our team, tailored to your setup.\", submit: \"Request demo\", done: \"Demo requested\" })} variant=\"outline\" size=\"xl\">{HERO.secondary.label}</LinkButton>\n        </div>\n        <div className=\"mt-12 flex flex-col items-center gap-3 sm:flex-row\">\n          <AvatarGroup people={CUSTOMERS} max={5} size=\"sm\" />\n          <p className=\"text-sm text-muted-foreground\"><span className=\"font-semibold text-foreground\">4,800+ data teams</span> stopped refreshing dashboards</p>\n        </div>\n      </div>\n      <CtaDialog cta={cta} onClose={() => setCta(null)} />\n      <Toaster />\n    </section>\n  )\n}\n\ntype Cta = { title: string; text: string; submit: string; done: string }\n\n/** Demo: a call to action opens a short email form that ends in a success state. Point onSubmit at your sign-up or sales endpoint. */\nfunction CtaDialog({ cta, onClose }: { cta: Cta | null; onClose: () => void }) {\n  const [sent, setSent] = React.useState(false)\n  const last = React.useRef(cta)\n  if (cta) last.current = cta\n  const c = last.current\n  return (\n    <DialogContent size=\"sm\" isOpen={!!cta} onOpenChange={(open) => { if (!open) { onClose(); setSent(false) } }}>\n      {!c ? null : sent ? (\n        <div className=\"flex flex-col items-center gap-2 py-4 text-center\">\n          <CircleCheck className=\"mb-1 size-10 text-success\" />\n          <DialogTitle>{c.done}</DialogTitle>\n          <DialogDescription>We sent the next step to your inbox.</DialogDescription>\n        </div>\n      ) : (\n        <Form className=\"grid gap-4\" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>\n          <DialogHeader>\n            <DialogTitle>{c.title}</DialogTitle>\n            <DialogDescription>{c.text}</DialogDescription>\n          </DialogHeader>\n          <TextField name=\"email\" type=\"email\" label=\"Work email\" placeholder=\"you@company.com\" isRequired autoFocus />\n          <Button type=\"submit\" className=\"w-full\">{c.submit}</Button>\n        </Form>\n      )}\n    </DialogContent>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "hero",
+      "landing",
+      "gradient",
+      "centered",
+      "headline",
+      "cta"
+    ],
+    "agent": "Top of a landing page. Replace HERO copy, CTA hrefs and CUSTOMERS. The glow uses brand-from/brand-to so it follows the theme.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/hero-centered-gradient"
+  }
+}

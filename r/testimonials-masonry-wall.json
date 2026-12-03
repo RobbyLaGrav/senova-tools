@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-masonry-wall",
+  "type": "registry:block",
+  "title": "Testimonials: masonry wall of love",
+  "description": "A dense masonry 'wall of love' with mixed-length quotes in CSS columns, highlighted phrases, and a fade-out with a show-more button.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/avatar.json",
+    "https://robbylagrav.github.io/senova-tools/r/button.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/testimonials-masonry-wall.tsx",
+      "type": "registry:component",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { ChevronDown } from \"@/components/ui/icons\"\nimport { Avatar } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"Testimonials: masonry wall of love\",\n  description: \"A dense masonry 'wall of love' with mixed-length quotes in CSS columns, highlighted phrases, and a fade-out with a show-more button.\",\n  category: \"Marketing\",\n  tags: [\"testimonials\", \"masonry\", \"wall of love\", \"reviews\", \"columns\"],\n  agent: \"Use on a landing page or /customers page. Edit WALL; wrap phrases in **double asterisks** to highlight them. Show more expands the clipped wall.\",\n  height: 1070,\n}\n\nconst WALL = [\n  { name: \"Sven Halvorsen\", handle: \"@svenh\", text: \"Quicklane replaced Spotlight, Alfred, my clipboard manager and two window tools. **My dock is empty now.**\" },\n  { name: \"Leila Haddad\", handle: \"@leilacodes\", text: \"The snippet expansion with dynamic dates is criminally underrated.\" },\n  { name: \"Owen Park\", handle: \"@owenpark\", text: \"I timed it: opening a Linear issue from anywhere went from 11 seconds to under 2. Multiply that by forty times a day and **I got an hour of my week back**. Not exaggerating, I made a spreadsheet.\" },\n  { name: \"Grace Mbeki\", handle: \"@gracem\", text: \"Extensions API is beautifully designed. Shipped my first one in an evening.\" },\n  { name: \"Tomás Rivera\", handle: \"@tomasr\", text: \"Every Mac app should feel this fast. **It's the bar now.**\" },\n  { name: \"Mia Johansson\", handle: \"@miaj\", text: \"Our whole design team switched in a week without anyone asking them to. That basically never happens with tooling.\" },\n  { name: \"Arjun Mehta\", handle: \"@arjunm\", text: \"AI commands that run on selected text are magic. Rewrite, translate, summarize, **without leaving the app I'm in**.\" },\n  { name: \"Chloe Martin\", handle: \"@chloebuilds\", text: \"Window management with hyperkey shortcuts finally clicked for me. My ultrawide is useful again.\" },\n  { name: \"Yusuf Demir\", handle: \"@yusufd\", text: \"Floating notes is the feature I didn't know I needed. Meeting notes live there now.\" },\n  { name: \"Nora Fischer\", handle: \"@norafischer\", text: \"Calendar integration shows my next meeting and **joins the call with one keystroke**. I'm never late anymore. My manager noticed.\" },\n  { name: \"Ben Carter\", handle: \"@bencarter\", text: \"Lightweight, gorgeous, and the team ships updates every week.\" },\n  { name: \"Ines Moreau\", handle: \"@inesm\", text: \"Clipboard history with search across 3 months saved me from retyping an entire contract clause. Worth it for that alone.\" },\n]\n\nfunction Rich({ text }: { text: string }) {\n  return (\n    <>\n      {text.split(\"**\").map((part, i) =>\n        i % 2 ? <mark key={i} className=\"rounded bg-primary/12 px-0.5 font-medium text-foreground\">{part}</mark> : <React.Fragment key={i}>{part}</React.Fragment>,\n      )}\n    </>\n  )\n}\n\nexport default function TestimonialsMasonryWall() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <section className=\"bg-muted py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"font-mono text-xs uppercase tracking-widest text-muted-foreground\">Wall of love</p>\n          <h2 className=\"mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl\">Don't take our word for it</h2>\n          <p className=\"mt-4 text-lg text-muted-foreground\">Over 400,000 people start their day with Quicklane. Here's what a few of them say.</p>\n        </div>\n\n        <div className=\"relative mt-14\">\n          {/* Collapsed: show whole cards (3 on phones, 6 on tablets, 9 on desktop) instead of cutting text off mid-card. */}\n          <div className=\"columns-1 gap-4 sm:columns-2 lg:columns-3\">\n            {(open ? WALL : WALL.slice(0, 9)).map((t, i) => (\n              <figure key={t.handle} className={cn(\"mb-4 break-inside-avoid rounded-2xl\", !open && i >= 3 && (i >= 6 ? \"hidden lg:block\" : \"hidden sm:block\"), \"border bg-card p-5 shadow-xs transition-shadow hover:shadow-md\")}>\n                <figcaption className=\"flex items-center gap-3\">\n                  <Avatar name={t.name} size=\"sm\" />\n                  <div className=\"min-w-0\">\n                    <p className=\"truncate text-sm font-semibold\">{t.name}</p>\n                    <p className=\"truncate text-xs text-muted-foreground\">{t.handle}</p>\n                  </div>\n                </figcaption>\n                <blockquote className=\"mt-4 text-[15px] leading-relaxed text-muted-foreground\"><Rich text={t.text} /></blockquote>\n              </figure>\n            ))}\n          </div>\n          {!open ? <div aria-hidden className=\"pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-muted via-muted/60 to-transparent\" /> : null}\n        </div>\n        {!open ? (\n          <div className=\"relative -mt-4 flex justify-center\">\n            <Button variant=\"outline\" onPress={() => setOpen(true)} className=\"rounded-full\">Show more love <ChevronDown /></Button>\n          </div>\n        ) : null}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Marketing"
+  ],
+  "meta": {
+    "tags": [
+      "testimonials",
+      "masonry",
+      "wall of love",
+      "reviews",
+      "columns"
+    ],
+    "agent": "Use on a landing page or /customers page. Edit WALL; wrap phrases in **double asterisks** to highlight them. Show more expands the clipped wall.",
+    "exports": [],
+    "docs": "https://robbylagrav.github.io/senova-tools/blocks/testimonials-masonry-wall"
+  }
+}

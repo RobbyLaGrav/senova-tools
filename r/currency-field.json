@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "currency-field",
+  "type": "registry:ui",
+  "title": "Currency Field",
+  "description": "Amount input with a currency picker that formats symbols and decimals correctly for each currency.",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json",
+    "https://robbylagrav.github.io/senova-tools/r/field.json",
+    "https://robbylagrav.github.io/senova-tools/r/icons.json",
+    "https://robbylagrav.github.io/senova-tools/r/list-box.json",
+    "https://robbylagrav.github.io/senova-tools/r/popover.json",
+    "https://robbylagrav.github.io/senova-tools/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/currency-field.tsx",
+      "type": "registry:ui",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\nimport { Button as AriaButton, Input, ListBox, ListBoxItem, NumberField, Select, SelectValue, composeRenderProps, type Key, type NumberFieldProps, type ValidationResult } from \"react-aria-components\"\nimport { Check, ChevronDown } from \"@/components/ui/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { FieldDescription, FieldError, FieldGroup, Label } from \"@/components/ui/field\"\nimport { PopoverSurface } from \"@/components/ui/popover\"\nimport { itemStyles } from \"@/components/ui/list-box\"\n\nexport interface CurrencyOption {\n  /** ISO 4217 code, e.g. \"EUR\". */\n  code: string\n  name: string\n}\n\n/** A starter list of common currencies. */\nexport const CURRENCIES: CurrencyOption[] = [\n  { code: \"USD\", name: \"US Dollar\" },\n  { code: \"EUR\", name: \"Euro\" },\n  { code: \"GBP\", name: \"British Pound\" },\n  { code: \"JPY\", name: \"Japanese Yen\" },\n  { code: \"CAD\", name: \"Canadian Dollar\" },\n  { code: \"AUD\", name: \"Australian Dollar\" },\n  { code: \"CHF\", name: \"Swiss Franc\" },\n  { code: \"INR\", name: \"Indian Rupee\" },\n  { code: \"BRL\", name: \"Brazilian Real\" },\n]\n\nfunction symbolFor(code: string) {\n  return new Intl.NumberFormat(\"en\", { style: \"currency\", currency: code, currencyDisplay: \"narrowSymbol\" }).formatToParts(0).find((p) => p.type === \"currency\")?.value ?? code\n}\n\nexport interface CurrencyFieldProps extends Omit<NumberFieldProps, \"formatOptions\"> {\n  label?: React.ReactNode\n  description?: React.ReactNode\n  errorMessage?: string | ((v: ValidationResult) => string)\n  placeholder?: string\n  currencies?: CurrencyOption[]\n  currency?: string\n  defaultCurrency?: string\n  onCurrencyChange?: (code: string) => void\n  /** Hide the currency picker and show only the code (fixed currency). */\n  hideCurrencyPicker?: boolean\n}\n\n/**\n * An amount input with a currency picker. Formats in the chosen currency (symbol, decimals: JPY has none) as you leave the field.\n * `value` is a plain number; read the currency from `onCurrencyChange`.\n */\nexport function CurrencyField({ label, description, errorMessage, placeholder, currencies = CURRENCIES, currency, defaultCurrency = \"USD\", onCurrencyChange, hideCurrencyPicker, className, minValue = 0, ...props }: CurrencyFieldProps) {\n  const [internal, setInternal] = React.useState(defaultCurrency)\n  const code = currency ?? internal\n  const formatOptions = React.useMemo<Intl.NumberFormatOptions>(() => ({ style: \"currency\", currency: code, currencyDisplay: \"narrowSymbol\" }), [code])\n  return (\n    <NumberField {...props} minValue={minValue} formatOptions={formatOptions} className={composeRenderProps(className, (c) => cn(\"group flex flex-col gap-1.5\", c))}>\n      {label ? <Label>{label}</Label> : null}\n      <FieldGroup className=\"w-full\">\n        <Input placeholder={placeholder ?? `${symbolFor(code)}0.00`} className=\"w-full min-w-0 flex-1 bg-transparent px-3 text-sm tabular-nums outline-none placeholder:text-muted-foreground/50\" />\n        {hideCurrencyPicker ? (\n          <span className=\"flex h-full items-center border-l bg-muted/50 px-3 text-sm font-medium text-muted-foreground\">{code}</span>\n        ) : (\n          <Select\n            aria-label=\"Currency\"\n            selectedKey={code}\n            onSelectionChange={(k: Key | null) => { if (k == null) return; if (currency === undefined) setInternal(String(k)); onCurrencyChange?.(String(k)) }}\n            className=\"h-full shrink-0\"\n          >\n            <AriaButton className=\"flex h-full cursor-default items-center gap-1 border-l bg-muted/50 pl-3 pr-2 text-sm font-medium outline-none transition-colors data-[hovered]:bg-accent data-[focus-visible]:bg-accent data-[pressed]:bg-accent\">\n              <SelectValue>{() => code}</SelectValue>\n              <ChevronDown aria-hidden className=\"size-3.5 text-muted-foreground\" />\n            </AriaButton>\n            <PopoverSurface placement=\"bottom end\" className=\"w-60\">\n              <ListBox items={currencies.map((c) => ({ ...c, id: c.code }))} className=\"max-h-72 overflow-auto p-1 outline-none\">\n                {(item) => (\n                  <ListBoxItem id={item.code} textValue={`${item.code} ${item.name}`} className={cn(itemStyles, \"pr-2\")}>\n                    {({ isSelected }) => (\n                      <>\n                        <span className=\"flex size-6 items-center justify-center rounded-md bg-muted text-xs font-semibold text-muted-foreground\">{symbolFor(item.code)}</span>\n                        <span className=\"w-9 font-medium\">{item.code}</span>\n                        <span className=\"flex-1 truncate text-muted-foreground\">{item.name}</span>\n                        <Check aria-hidden className={cn(\"!text-primary\", isSelected ? \"opacity-100\" : \"opacity-0\")} />\n                      </>\n                    )}\n                  </ListBoxItem>\n                )}\n              </ListBox>\n            </PopoverSurface>\n          </Select>\n        )}\n      </FieldGroup>\n      {description ? <FieldDescription>{description}</FieldDescription> : null}\n      <FieldError>{errorMessage}</FieldError>\n    </NumberField>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "Inputs"
+  ],
+  "meta": {
+    "tags": [
+      "currency",
+      "money",
+      "amount",
+      "price",
+      "payment",
+      "number"
+    ],
+    "agent": "Use for money amounts where the currency can vary (invoices, transfers). value is a number; currency via currency/onCurrencyChange. Props: defaultCurrency, currencies, minValue, hideCurrencyPicker for a fixed currency. For plain numbers use NumberField.",
+    "exports": [
+      "CURRENCIES",
+      "CurrencyField"
+    ],
+    "example": "import { useState } from \"react\"\nimport { CurrencyField } from \"@/components/ui/currency-field\"\n\nexport const meta = {\n  title: \"Currency Field\",\n  description: \"Amount input with a currency picker that formats symbols and decimals correctly for each currency.\",\n  category: \"Inputs\",\n  tags: [\"currency\", \"money\", \"amount\", \"price\", \"payment\", \"number\"],\n  agent: \"Use for money amounts where the currency can vary (invoices, transfers). value is a number; currency via currency/onCurrencyChange. Props: defaultCurrency, currencies, minValue, hideCurrencyPicker for a fixed currency. For plain numbers use NumberField.\",\n}\n\nexport default function Example() {\n  const [amount, setAmount] = useState(1250)\n  const [currency, setCurrency] = useState(\"EUR\")\n  const fee = amount * 0.012\n  const fmt = (n: number) => new Intl.NumberFormat(\"en\", { style: \"currency\", currency }).format(n)\n  return (\n    <div className=\"grid w-full max-w-2xl items-start gap-10 @xl:grid-cols-2\">\n      <div className=\"rounded-xl border bg-card p-5 shadow-xs\">\n        <CurrencyField label=\"You send\" value={amount} onChange={setAmount} currency={currency} onCurrencyChange={setCurrency} />\n        <dl className=\"mt-4 flex flex-col gap-2 border-t pt-4 text-sm\">\n          <div className=\"flex justify-between\"><dt className=\"text-muted-foreground\">Transfer fee (1.2%)</dt><dd className=\"tabular-nums\">{fmt(fee || 0)}</dd></div>\n          <div className=\"flex justify-between font-medium\"><dt>Total</dt><dd className=\"tabular-nums\">{fmt((amount || 0) + (fee || 0))}</dd></div>\n        </dl>\n      </div>\n      <div className=\"flex flex-col gap-6\">\n        <CurrencyField label=\"Hourly rate\" defaultValue={185} defaultCurrency=\"USD\" description=\"Shown on invoices to Acme Corp.\" />\n        <CurrencyField label=\"Budget\" defaultValue={2400000} defaultCurrency=\"JPY\" />\n        <CurrencyField label=\"Refund amount\" defaultValue={320} defaultCurrency=\"GBP\" maxValue={249} hideCurrencyPicker isInvalid errorMessage=\"Refund can’t exceed the £249.00 paid.\" />\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/currency-field"
+  }
+}

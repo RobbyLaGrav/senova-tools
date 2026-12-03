@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-copy-to-clipboard",
+  "type": "registry:hook",
+  "title": "useCopyToClipboard",
+  "description": "Copy text with one call and get a short-lived copied flag for instant feedback.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://robbylagrav.github.io/senova-tools/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-copy-to-clipboard.ts",
+      "type": "registry:hook",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 Senova Systems LLC and contributors\n\"use client\"\nimport * as React from \"react\"\n\nexport interface UseCopyToClipboardOptions {\n  /** How long `copied` stays true, in ms. Default 1600. */\n  timeout?: number\n  onCopy?: (text: string) => void\n  onError?: (error: unknown) => void\n}\n\n/**\n * Copy text to the clipboard and expose a short-lived `copied` flag for feedback.\n * Falls back to a hidden textarea when the async Clipboard API is unavailable.\n */\nexport function useCopyToClipboard({ timeout = 1600, onCopy, onError }: UseCopyToClipboardOptions = {}) {\n  const [copied, setCopied] = React.useState(false)\n  const [error, setError] = React.useState<unknown>(null)\n  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined)\n\n  React.useEffect(() => () => clearTimeout(timer.current), [])\n\n  const copy = React.useCallback(\n    async (text: string) => {\n      try {\n        if (navigator.clipboard?.writeText) {\n          await navigator.clipboard.writeText(text)\n        } else {\n          const ta = document.createElement(\"textarea\")\n          ta.value = text\n          ta.setAttribute(\"readonly\", \"\")\n          ta.style.position = \"fixed\"\n          ta.style.opacity = \"0\"\n          document.body.appendChild(ta)\n          ta.select()\n          document.execCommand(\"copy\")\n          ta.remove()\n        }\n        setError(null)\n        setCopied(true)\n        onCopy?.(text)\n        clearTimeout(timer.current)\n        timer.current = setTimeout(() => setCopied(false), timeout)\n        return true\n      } catch (e) {\n        setError(e)\n        setCopied(false)\n        onError?.(e)\n        return false\n      }\n    },\n    [timeout, onCopy, onError],\n  )\n\n  const reset = React.useCallback(() => { clearTimeout(timer.current); setCopied(false) }, [])\n  return { copy, copied, error, reset }\n}\n"
+    }
+  ],
+  "categories": [
+    "Hooks"
+  ],
+  "meta": {
+    "tags": [
+      "clipboard",
+      "copy",
+      "paste",
+      "share",
+      "hook"
+    ],
+    "agent": "const { copy, copied } = useCopyToClipboard(); call copy(text) from onPress and swap the icon while copied is true. timeout sets how long copied stays true; onCopy/onError callbacks. Falls back to execCommand when the Clipboard API is missing.",
+    "exports": [
+      "useCopyToClipboard"
+    ],
+    "example": "import { Check, Copy } from \"@/components/ui/icons\"\nimport { useCopyToClipboard } from \"@/hooks/use-copy-to-clipboard\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport const meta = {\n  title: \"useCopyToClipboard\",\n  description: \"Copy text with one call and get a short-lived copied flag for instant feedback.\",\n  category: \"Hooks\",\n  tags: [\"clipboard\", \"copy\", \"paste\", \"share\", \"hook\"],\n  agent: \"const { copy, copied } = useCopyToClipboard(); call copy(text) from onPress and swap the icon while copied is true. timeout sets how long copied stays true; onCopy/onError callbacks. Falls back to execCommand when the Clipboard API is missing.\",\n}\n\nfunction CopyField({ label, value }: { label: string; value: string }) {\n  const { copy, copied } = useCopyToClipboard()\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <span className=\"text-sm font-medium\">{label}</span>\n      <div className=\"flex h-9 items-center overflow-hidden rounded-lg border bg-muted/40 pl-3 shadow-xs\">\n        <code className=\"min-w-0 flex-1 truncate font-mono text-sm\">{value}</code>\n        <Button variant=\"ghost\" size=\"icon-sm\" className=\"mr-0.5\" aria-label={copied ? \"Copied\" : `Copy ${label}`} onPress={() => copy(value)}>\n          <span className=\"relative size-4\">\n            <Copy className={cn(\"absolute inset-0 transition-all duration-200\", copied && \"scale-50 opacity-0\")} />\n            <Check className={cn(\"absolute inset-0 text-success transition-all duration-200\", !copied && \"scale-50 opacity-0\")} />\n          </span>\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport default function Example() {\n  const { copy, copied } = useCopyToClipboard({ timeout: 2000 })\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5 rounded-xl border bg-card p-5 shadow-xs\">\n      <CopyField label=\"Publishable key\" value=\"pk_live_51Nx8Q2LkT9vRw3aYb\" />\n      <CopyField label=\"Webhook URL\" value=\"https://api.northwind.io/hooks/stripe\" />\n      <div className=\"flex items-center gap-3 border-t pt-4\">\n        <Button variant={copied ? \"soft\" : \"outline\"} onPress={() => copy(\"npx senova add theme-provider\")}>\n          {copied ? <Check /> : <Copy />} {copied ? \"Copied!\" : \"Copy install command\"}\n        </Button>\n        <span aria-live=\"polite\" className=\"text-sm text-muted-foreground\">{copied ? \"Paste it in your terminal\" : \"\"}</span>\n      </div>\n    </div>\n  )\n}\n",
+    "docs": "https://robbylagrav.github.io/senova-tools/components/use-copy-to-clipboard"
+  }
+}
